@@ -1,0 +1,324 @@
+{
+  "n": 200,
+  "trained_router": true,
+  "agree": 189,
+  "demo_answer_correct": 175,
+  "reference_answer_correct": 166,
+  "model_path": 166,
+  "event_rule_fired": 64,
+  "find_events_no_model_call": 34,
+  "answer_correct_ids_worse_than_reference": [],
+  "answer_correct_ids_better_than_reference": [
+    "find_events-011",
+    "find_events-005",
+    "find_events-035",
+    "find_events-038",
+    "find_events-002",
+    "find_events-001",
+    "find_events-017",
+    "find_events-009",
+    "find_events-022"
+  ],
+  "model_ms_median": 672.0,
+  "model_ms_p95": 1063.3,
+  "total_ms_median": 661.6,
+  "disagreements": [
+    {
+      "id": "compare_modes-016",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": false,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "compare_modes",
+        "arguments": {
+          "signal": "battery_temp_c",
+          "start_day": "2026-10-08",
+          "end_day": "2026-10-13"
+        }
+      },
+      "ref_pred": {
+        "tool": "compare_modes",
+        "arguments": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-08",
+          "end_day": "2026-10-13"
+        }
+      },
+      "model_ms": 728.4,
+      "total_ms": 731.8
+    },
+    {
+      "id": "find_events-011",
+      "path": "rules",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": "rule",
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "find_events",
+        "arguments": {
+          "event_type": "ADAS_DISENGAGE",
+          "start_day": "2026-10-12",
+          "end_day": "2026-10-15"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-12",
+          "end_day": "2026-10-15"
+        }
+      },
+      "model_ms": 0.0,
+      "total_ms": 1.8
+    },
+    {
+      "id": "find_events-005",
+      "path": "rules",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": "rule",
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "find_events",
+        "arguments": {
+          "event_type": "ADAS_DISENGAGE",
+          "start_day": "2026-10-17",
+          "end_day": "2026-10-20"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-17",
+          "end_day": "2026-10-20"
+        }
+      },
+      "model_ms": 0.0,
+      "total_ms": 2.0
+    },
+    {
+      "id": "find_events-035",
+      "path": "rules",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": "rule",
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "find_events",
+        "arguments": {
+          "event_type": "ADAS_DISENGAGE",
+          "start_day": "2026-10-18",
+          "end_day": "2026-10-21"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-18",
+          "end_day": "2026-10-21"
+        }
+      },
+      "model_ms": 0.0,
+      "total_ms": 2.7
+    },
+    {
+      "id": "find_events-038",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "find_events",
+        "arguments": {
+          "event_type": "ADAS_DISENGAGE",
+          "start_day": "2026-10-09",
+          "end_day": "2026-10-11"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-09",
+          "end_day": "2026-10-11"
+        }
+      },
+      "model_ms": 704.0,
+      "total_ms": 706.2
+    },
+    {
+      "id": "find_events-002",
+      "path": "rules",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": "rule",
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "find_events",
+        "arguments": {
+          "event_type": "ADAS_DISENGAGE",
+          "start_day": "2026-10-09",
+          "end_day": "2026-10-15"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-09",
+          "end_day": "2026-10-15"
+        }
+      },
+      "model_ms": 0.0,
+      "total_ms": 2.6
+    },
+    {
+      "id": "find_events-001",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "find_events",
+        "arguments": {
+          "event_type": "ADAS_DISENGAGE",
+          "start_day": "2026-10-08",
+          "end_day": "2026-10-13"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-08",
+          "end_day": "2026-10-13"
+        }
+      },
+      "model_ms": 698.8,
+      "total_ms": 701.3
+    },
+    {
+      "id": "find_events-017",
+      "path": "rules",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": "rule",
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "find_events",
+        "arguments": {
+          "event_type": "ADAS_DISENGAGE",
+          "start_day": "2026-10-02",
+          "end_day": "2026-10-06"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-02",
+          "end_day": "2026-10-06"
+        }
+      },
+      "model_ms": 0.0,
+      "total_ms": 2.0
+    },
+    {
+      "id": "find_events-009",
+      "path": "rules",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": "rule",
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "find_events",
+        "arguments": {
+          "event_type": "ADAS_DISENGAGE",
+          "start_day": "2026-10-06",
+          "end_day": "2026-10-14"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-06",
+          "end_day": "2026-10-14"
+        }
+      },
+      "model_ms": 0.0,
+      "total_ms": 3.1
+    },
+    {
+      "id": "find_events-022",
+      "path": "rules",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": "rule",
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "find_events",
+        "arguments": {
+          "event_type": "ADAS_DISENGAGE",
+          "start_day": "2026-10-15",
+          "end_day": "2026-10-21"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-15",
+          "end_day": "2026-10-21"
+        }
+      },
+      "model_ms": 0.0,
+      "total_ms": 1.9
+    },
+    {
+      "id": "compare_modes-020",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": false,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "compare_modes",
+        "arguments": {
+          "signal": "battery_temp_c",
+          "start_day": "2026-10-14",
+          "end_day": "2026-10-21"
+        }
+      },
+      "ref_pred": {
+        "tool": "compare_modes",
+        "arguments": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-14",
+          "end_day": "2026-10-21"
+        }
+      },
+      "model_ms": 696.7,
+      "total_ms": 700.0
+    }
+  ]
+}

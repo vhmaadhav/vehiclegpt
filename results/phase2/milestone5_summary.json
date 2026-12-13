@@ -1,0 +1,311 @@
+{
+  "timestamp_utc": "2026-11-26T08:03:27+00:00",
+  "total_cases": 51,
+  "unique_clusters": 32,
+  "memory": {
+    "tracemalloc_peak_mib": 3.493,
+    "ru_maxrss_mib": 41.11
+  },
+  "experiments": {
+    "E0_existing_eavr": {
+      "experiment": "E0_existing_eavr",
+      "macro_f1": 0.6273,
+      "macro_f1_95ci_clustered": [
+        0.42,
+        0.7967
+      ],
+      "macro_pr_auc": 0.9435,
+      "corruption": {
+        "precision": 0.7037,
+        "recall": 1.0,
+        "f1": 0.8261,
+        "tp": 19,
+        "fp": 8,
+        "fn": 0,
+        "pr_auc": 1.0,
+        "brier": 0.0618,
+        "ece": 0.1203
+      },
+      "genuine_fault": {
+        "precision": 1.0,
+        "recall": 0.2727,
+        "f1": 0.4286,
+        "tp": 3,
+        "fp": 0,
+        "fn": 8,
+        "pr_auc": 0.8871,
+        "brier": 0.1238,
+        "ece": 0.1305
+      },
+      "clean_normal_accepted": "11/14",
+      "clean_false_fault_or_corrupt": "3/14",
+      "clean_false_alarm_rate": 0.2143,
+      "clean_indeterminate_uds_abstentions": 0,
+      "unknown_rejected": "4/4",
+      "missing_prereq_indeterminate": "0/3",
+      "beihang_real_faults_4ev": "3/4",
+      "real_external_macro_f1": 0.8634,
+      "controlled_macro_f1": 0.2857,
+      "selective_risk_coverage": {
+        "total": 44,
+        "accepted": 39,
+        "abstained": 5,
+        "coverage": 0.8864,
+        "selective_risk": 0.1538
+      },
+      "median_progressive_delay_s": null,
+      "latency_p50_ms": 4.399,
+      "latency_p95_ms": 7.189
+    },
+    "E1_cross_vehicle_prior": {
+      "experiment": "E1_cross_vehicle_prior",
+      "macro_f1": 0.6273,
+      "macro_f1_95ci_clustered": [
+        0.42,
+        0.7967
+      ],
+      "macro_pr_auc": 0.8136,
+      "corruption": {
+        "precision": 0.7037,
+        "recall": 1.0,
+        "f1": 0.8261,
+        "tp": 19,
+        "fp": 8,
+        "fn": 0,
+        "pr_auc": 1.0,
+        "brier": 0.0618,
+        "ece": 0.1203
+      },
+      "genuine_fault": {
+        "precision": 1.0,
+        "recall": 0.2727,
+        "f1": 0.4286,
+        "tp": 3,
+        "fp": 0,
+        "fn": 8,
+        "pr_auc": 0.6273,
+        "brier": 0.1715,
+        "ece": 0.1718
+      },
+      "clean_normal_accepted": "11/14",
+      "clean_false_fault_or_corrupt": "3/14",
+      "clean_false_alarm_rate": 0.2143,
+      "clean_indeterminate_uds_abstentions": 0,
+      "unknown_rejected": "4/4",
+      "missing_prereq_indeterminate": "0/3",
+      "beihang_real_faults_4ev": "3/4",
+      "real_external_macro_f1": 0.8634,
+      "controlled_macro_f1": 0.2857,
+      "selective_risk_coverage": {
+        "total": 44,
+        "accepted": 42,
+        "abstained": 2,
+        "coverage": 0.9545,
+        "selective_risk": 0.2143
+      },
+      "median_progressive_delay_s": null,
+      "latency_p50_ms": 4.985,
+      "latency_p95_ms": 7.464
+    },
+    "E2_trust_gated_adapt": {
+      "experiment": "E2_trust_gated_adapt",
+      "macro_f1": 0.6273,
+      "macro_f1_95ci_clustered": [
+        0.42,
+        0.7967
+      ],
+      "macro_pr_auc": 0.9217,
+      "corruption": {
+        "precision": 0.7037,
+        "recall": 1.0,
+        "f1": 0.8261,
+        "tp": 19,
+        "fp": 8,
+        "fn": 0,
+        "pr_auc": 1.0,
+        "brier": 0.0618,
+        "ece": 0.1203
+      },
+      "genuine_fault": {
+        "precision": 1.0,
+        "recall": 0.2727,
+        "f1": 0.4286,
+        "tp": 3,
+        "fp": 0,
+        "fn": 8,
+        "pr_auc": 0.8433,
+        "brier": 0.1248,
+        "ece": 0.132
+      },
+      "clean_normal_accepted": "11/14",
+      "clean_false_fault_or_corrupt": "3/14",
+      "clean_false_alarm_rate": 0.2143,
+      "clean_indeterminate_uds_abstentions": 0,
+      "unknown_rejected": "4/4",
+      "missing_prereq_indeterminate": "0/3",
+      "beihang_real_faults_4ev": "3/4",
+      "real_external_macro_f1": 0.8634,
+      "controlled_macro_f1": 0.2857,
+      "selective_risk_coverage": {
+        "total": 44,
+        "accepted": 39,
+        "abstained": 5,
+        "coverage": 0.8864,
+        "selective_risk": 0.1538
+      },
+      "median_progressive_delay_s": null,
+      "latency_p50_ms": 4.334,
+      "latency_p95_ms": 6.729
+    },
+    "E3_progressive_temporal": {
+      "experiment": "E3_progressive_temporal",
+      "macro_f1": 0.8341,
+      "macro_f1_95ci_clustered": [
+        0.6879,
+        0.9468
+      ],
+      "macro_pr_auc": 0.9153,
+      "corruption": {
+        "precision": 0.7037,
+        "recall": 1.0,
+        "f1": 0.8261,
+        "tp": 19,
+        "fp": 8,
+        "fn": 0,
+        "pr_auc": 1.0,
+        "brier": 0.0618,
+        "ece": 0.1203
+      },
+      "genuine_fault": {
+        "precision": 1.0,
+        "recall": 0.7273,
+        "f1": 0.8421,
+        "tp": 8,
+        "fp": 0,
+        "fn": 3,
+        "pr_auc": 0.8305,
+        "brier": 0.1229,
+        "ece": 0.1205
+      },
+      "clean_normal_accepted": "11/14",
+      "clean_false_fault_or_corrupt": "3/14",
+      "clean_false_alarm_rate": 0.2143,
+      "clean_indeterminate_uds_abstentions": 0,
+      "unknown_rejected": "4/4",
+      "missing_prereq_indeterminate": "0/3",
+      "beihang_real_faults_4ev": "4/4",
+      "real_external_macro_f1": 0.9348,
+      "controlled_macro_f1": 0.7857,
+      "selective_risk_coverage": {
+        "total": 44,
+        "accepted": 44,
+        "abstained": 0,
+        "coverage": 1.0,
+        "selective_risk": 0.1364
+      },
+      "median_progressive_delay_s": 390.0,
+      "latency_p50_ms": 4.854,
+      "latency_p95_ms": 7.605
+    },
+    "E4_openset_5outcome": {
+      "experiment": "E4_openset_5outcome",
+      "macro_f1": 0.7143,
+      "macro_f1_95ci_clustered": [
+        0.5,
+        0.8637
+      ],
+      "macro_pr_auc": 0.9153,
+      "corruption": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 19,
+        "fp": 0,
+        "fn": 0,
+        "pr_auc": 1.0,
+        "brier": 0.0618,
+        "ece": 0.1203
+      },
+      "genuine_fault": {
+        "precision": 1.0,
+        "recall": 0.2727,
+        "f1": 0.4286,
+        "tp": 3,
+        "fp": 0,
+        "fn": 8,
+        "pr_auc": 0.8305,
+        "brier": 0.1229,
+        "ece": 0.1205
+      },
+      "clean_normal_accepted": "11/14",
+      "clean_false_fault_or_corrupt": "0/14",
+      "clean_false_alarm_rate": 0.0,
+      "clean_indeterminate_uds_abstentions": 3,
+      "unknown_rejected": "4/4",
+      "missing_prereq_indeterminate": "3/3",
+      "beihang_real_faults_4ev": "3/4",
+      "real_external_macro_f1": 0.9285,
+      "controlled_macro_f1": 0.5,
+      "selective_risk_coverage": {
+        "total": 44,
+        "accepted": 34,
+        "abstained": 10,
+        "coverage": 0.7727,
+        "selective_risk": 0.0294
+      },
+      "median_progressive_delay_s": null,
+      "latency_p50_ms": 5.173,
+      "latency_p95_ms": 7.759
+    },
+    "E5_full_eavr_adapt": {
+      "experiment": "E5_full_eavr_adapt",
+      "macro_f1": 0.921,
+      "macro_f1_95ci_clustered": [
+        0.7941,
+        1.0
+      ],
+      "macro_pr_auc": 0.9153,
+      "corruption": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 19,
+        "fp": 0,
+        "fn": 0,
+        "pr_auc": 1.0,
+        "brier": 0.0618,
+        "ece": 0.1203
+      },
+      "genuine_fault": {
+        "precision": 1.0,
+        "recall": 0.7273,
+        "f1": 0.8421,
+        "tp": 8,
+        "fp": 0,
+        "fn": 3,
+        "pr_auc": 0.8305,
+        "brier": 0.1229,
+        "ece": 0.1205
+      },
+      "clean_normal_accepted": "11/14",
+      "clean_false_fault_or_corrupt": "0/14",
+      "clean_false_alarm_rate": 0.0,
+      "clean_indeterminate_uds_abstentions": 3,
+      "unknown_rejected": "4/4",
+      "missing_prereq_indeterminate": "3/3",
+      "beihang_real_faults_4ev": "4/4",
+      "real_external_macro_f1": 1.0,
+      "controlled_macro_f1": 1.0,
+      "selective_risk_coverage": {
+        "total": 44,
+        "accepted": 39,
+        "abstained": 5,
+        "coverage": 0.8864,
+        "selective_risk": 0.0256
+      },
+      "median_progressive_delay_s": 390.0,
+      "latency_p50_ms": 5.292,
+      "latency_p95_ms": 8.371
+    }
+  }
+}

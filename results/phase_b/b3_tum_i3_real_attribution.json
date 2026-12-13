@@ -1,0 +1,106 @@
+{
+  "schema": "vehiclegpt.b3_tum_i3_real.v2",
+  "generated_utc": "2026-12-03T03:51:50.286081+00:00",
+  "dataset": "TUM BMW i3 Battery and Heating Data in Real Driving Cycles (DOI 10.21227/6jr9-5235)",
+  "licence": "CC BY 4.0",
+  "csv_files_scanned": 70,
+  "valid_trips_used": 69,
+  "summer_trips": 32,
+  "winter_trips": 37,
+  "low_hvac_trips_n": 2,
+  "low_hvac_mean_kwh_100km": 11.55,
+  "high_hvac_trips_n": 47,
+  "high_hvac_mean_kwh_100km": 18.28,
+  "physics_decomposed_ridge": {
+    "method": "E_total = E_hvac_measured + E_traction_ridge(ambient_temp_c, speed_kmh, v_rms2, grade_pct)",
+    "wording": "associated with",
+    "train_loo_cv_lambda": 0.01,
+    "train_loo_cv_mae_kwh_100km": 1.246,
+    "heldout_temp_only_mae_kwh_100km": 1.912,
+    "heldout_physics_ridge_mae_kwh_100km": 1.337,
+    "mae_delta_vs_baseline_kwh_100km": -0.576,
+    "mae_delta_bootstrap95_ci": [
+      -1.467,
+      0.568
+    ],
+    "beats_baseline": true,
+    "no_hvac_control_hvac_kwh_100km": 0.0,
+    "traction_weights": {
+      "intercept": 11.859,
+      "ambient_temp_c": -0.1311,
+      "speed_kmh_div50": 0.984,
+      "v_rms2_k_div5": 1.969,
+      "grade_pct": 3.495
+    }
+  },
+  "naive_ols_attribution": {
+    "schema": "vehiclegpt.range_attribution.v1",
+    "wording_policy": "associated_with_only",
+    "n_train": 46,
+    "n_test": 23,
+    "full_model_heldout": {
+      "mae_kwh_100km": 2.1459,
+      "rmse_kwh_100km": 4.2533
+    },
+    "temp_only_baseline_heldout": {
+      "mae_kwh_100km": 1.9125,
+      "rmse_kwh_100km": 2.3119
+    },
+    "beats_baseline": false,
+    "no_hvac_control_delta": 0.0,
+    "factors": {
+      "ambient_temp_c": {
+        "coef": -0.09254,
+        "coef_ci95": [
+          -0.18781,
+          0.02175
+        ],
+        "delta_kwh_100km": 0.041,
+        "delta_ci95": [
+          -0.01,
+          0.084
+        ],
+        "description": "Changes in ambient_temp_c are associated with +0.04 kWh/100 km (95% CI [-0.01, +0.08])."
+      },
+      "hvac_power_w": {
+        "coef": 0.00311,
+        "coef_ci95": [
+          0.00194,
+          0.0048
+        ],
+        "delta_kwh_100km": 0.068,
+        "delta_ci95": [
+          0.042,
+          0.105
+        ],
+        "description": "Changes in hvac_power_w are associated with +0.07 kWh/100 km (95% CI [+0.04, +0.11])."
+      },
+      "speed_kmh": {
+        "coef": 0.04046,
+        "coef_ci95": [
+          -0.03204,
+          0.08169
+        ],
+        "delta_kwh_100km": 0.041,
+        "delta_ci95": [
+          -0.032,
+          0.083
+        ],
+        "description": "Changes in speed_kmh are associated with +0.04 kWh/100 km (95% CI [-0.03, +0.08])."
+      },
+      "soc_pct": {
+        "coef": 0.0264,
+        "coef_ci95": [
+          -0.03715,
+          0.09205
+        ],
+        "delta_kwh_100km": -0.164,
+        "delta_ci95": [
+          -0.579,
+          0.226
+        ],
+        "description": "Changes in soc_pct are associated with -0.16 kWh/100 km (95% CI [-0.58, +0.23])."
+      }
+    }
+  }
+}

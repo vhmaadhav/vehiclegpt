@@ -1,0 +1,251 @@
+{"id": "signal_daily_mean-012", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-034", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-029", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-026", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-008", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-009", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-017", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-028", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "largest_daily_drop-021", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-003", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-013", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-036", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-025", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-010", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-023", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-002", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-029", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "compare_modes-004", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-016", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-038", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-011", "agree": false, "answer_ok": true, "path": "rules"}
+{"id": "largest_daily_drop-014", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-005", "agree": false, "answer_ok": true, "path": "rules"}
+{"id": "signal_daily_mean-036", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-037", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-033", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-029", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-002", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-020", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "compare_modes-036", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-004", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-028", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-039", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "largest_daily_drop-016", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-019", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-009", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-011", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-035", "agree": false, "answer_ok": true, "path": "rules"}
+{"id": "largest_daily_drop-003", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-000", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-005", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-006", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "largest_daily_drop-026", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-013", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-033", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "find_events-026", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "largest_daily_drop-032", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-000", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-016", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-038", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-024", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-000", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-038", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-006", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-015", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-031", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-017", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-039", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-015", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-012", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-019", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-003", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "largest_daily_drop-022", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-000", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-023", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-023", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "signal_before_event-009", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-005", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-036", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "signal_daily_mean-007", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-039", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "find_events-014", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "largest_daily_drop-012", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-037", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "signal_before_event-027", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-032", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-017", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-001", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-007", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-032", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-004", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-002", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-014", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-016", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-004", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-031", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-002", "agree": false, "answer_ok": true, "path": "rules"}
+{"id": "signal_daily_mean-006", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-007", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-025", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-035", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-018", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-001", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "find_events-017", "agree": false, "answer_ok": true, "path": "rules"}
+{"id": "find_events-024", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "signal_before_event-031", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-028", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-024", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-025", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "signal_daily_mean-021", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-018", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-022", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-005", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-030", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "signal_daily_mean-037", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-028", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-038", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-021", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-027", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-035", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-010", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "signal_before_event-036", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-018", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-025", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-003", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-026", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-001", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-009", "agree": false, "answer_ok": true, "path": "rules"}
+{"id": "largest_daily_drop-035", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-022", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-033", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-020", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-000", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-023", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-026", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-034", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-028", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-022", "agree": false, "answer_ok": true, "path": "rules"}
+{"id": "find_events-019", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "compare_modes-024", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-010", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "find_events-032", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "signal_before_event-035", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-010", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-011", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-006", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-021", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "compare_modes-014", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-015", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-020", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-034", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-021", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-027", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-002", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-005", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-008", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-014", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-008", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-003", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-017", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-031", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "compare_modes-018", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-012", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-013", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-008", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "signal_before_event-023", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-024", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-020", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-027", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "compare_modes-013", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-032", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-011", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-039", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-016", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-011", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-001", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-037", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-007", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "signal_before_event-038", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-019", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-019", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-025", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-034", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-009", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-008", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-007", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-033", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-010", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-030", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-031", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-001", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-039", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-027", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_daily_mean-022", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-018", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "signal_before_event-029", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-013", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-030", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-006", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "largest_daily_drop-020", "agree": false, "answer_ok": true, "path": "model"}
+{"id": "find_events-015", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "signal_before_event-034", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-015", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "signal_before_event-030", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-030", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-037", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "compare_modes-029", "agree": true, "answer_ok": true, "path": "model"}
+{"id": "find_events-012", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "find_events-004", "agree": true, "answer_ok": true, "path": "rules"}
+{"id": "signal_daily_mean-033", "agree": true, "answer_ok": true, "path": "model"}
+{
+  "n": 200,
+  "trained_router": true,
+  "arm_g": true,
+  "agree": 166,
+  "demo_answer_correct": 200,
+  "reference_answer_correct": 166,
+  "model_path": 166,
+  "event_rule_fired": 64,
+  "find_events_no_model_call": 34,
+  "answer_correct_ids_worse_than_reference": [],
+  "answer_correct_ids_better_than_reference": [
+    "compare_modes-016",
+    "find_events-011",
+    "find_events-005",
+    "signal_daily_mean-036",
+    "signal_daily_mean-004",
+    "largest_daily_drop-016",
+    "find_events-035",
+    "largest_daily_drop-026",
+    "find_events-038",
+    "signal_before_event-009",
+    "largest_daily_drop-039",
+    "largest_daily_drop-004",
+    "find_events-002",
+    "find_events-001",
+    "find_events-017",
+    "signal_daily_mean-028",
+    "largest_daily_drop-027",
+    "signal_before_event-036",
+    "largest_daily_drop-025",
+    "find_events-009",
+    "largest_daily_drop-035",
+    "find_events-022",
+    "signal_before_event-010",
+    "signal_before_event-011",
+    "compare_modes-020",
+    "compare_modes-021",
+    "signal_before_event-003",
+    "signal_daily_mean-019",
+    "largest_daily_drop-009",
+    "largest_daily_drop-008",
+    "signal_daily_mean-010",
+    "signal_before_event-029",
+    "largest_daily_drop-013",
+    "largest_daily_drop-020"
+  ],
+  "model_ms_median": 1399.2,
+  "model_ms_p95": 2420.2,
+  "total_ms_median": 1304.7
+}

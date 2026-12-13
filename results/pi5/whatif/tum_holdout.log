@@ -1,0 +1,2 @@
+WHATIF TUM HOLDOUT | n_heldout=23 | model MAE=3.619 | baseline MAE=1.912 | delta CI95=[0.909, 2.611] | significant: model worse than ambient-only baseline
+CAP_MEMORY_MAX=2147483648 CAP_SWAP_MAX=0 CAP_MEMORY_PEAK=158760960 RC=0

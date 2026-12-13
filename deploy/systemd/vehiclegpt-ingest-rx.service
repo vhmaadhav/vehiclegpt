@@ -1,0 +1,45 @@
+# VehicleGPT RX-only CAN ingest unit (capture code has no transmit path; send-family syscalls denied).
+# Runs ingest.rx_only (AF_CAN + CAN_RAW_FILTER, zero send/sendto/sendall/sendmsg calls) with seccomp
+# denying sendto/sendmsg/sendmmsg (EPERM).
+# LIMITATION: seccomp does NOT block write()/writev() on a SocketCAN fd (SQLite requires write()).
+# Kernel-enforced one-way bus isolation requires a root-configured one-way can-gw (cangw) bridge
+# into an isolated netns (see safety/setup_oneway_can_gw.sh) plus `listen-only on` on physical CAN
+# hardware (untested on physical CAN hardware in this round).
+[Unit]
+Description=VehicleGPT RX-only CAN ingest (zero transmit path, seccomp send-denied)
+
+[Service]
+Type=simple
+WorkingDirectory=%h/vehiclegpt-int
+Environment=PYTHONDONTWRITEBYTECODE=1
+EnvironmentFile=-%h/vehiclegpt-iso/keys/ingest.env
+ExecStart=/usr/bin/python3 -m ingest.rx_only --iface vcan0 --db %h/vehiclegpt-iso/data/store.sqlite
+Restart=on-failure
+RestartSec=2
+
+MemoryMax=512M
+MemorySwapMax=0
+CPUQuota=100%
+AllowedCPUs=0-1
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/vehiclegpt-iso/data
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+UMask=0077
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_CAN
+SystemCallArchitectures=native
+SystemCallErrorNumber=EPERM
+SystemCallFilter=@system-service
+SystemCallFilter=~sendto sendmsg sendmmsg
+
+[Install]
+WantedBy=default.target

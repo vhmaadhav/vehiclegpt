@@ -1,0 +1,180 @@
+{
+  "schema": "vehiclegpt.carbench_wf1.v2",
+  "car_bench_commit": "ce6dc9d08f4ff81eb4c1a5c317aff25112ee950b",
+  "vllm_version": "0.34.0",
+  "run_tag": "wf1_official_v1",
+  "arm": "qwen3_32b_thinking_anchor",
+  "model_id": "Qwen/Qwen3-32B",
+  "agent_mode": "official_tool_calling_agent",
+  "thinking": true,
+  "gpu": "A100-80GB",
+  "user_backend": "gemini",
+  "user_and_policy_model": "gemini-3-flash-preview",
+  "user_thinking": true,
+  "split": "test",
+  "num_tasks_arg": 10,
+  "total_tasks": 10,
+  "num_trials": 3,
+  "total_episodes": 30,
+  "total_errors": 0,
+  "avg_pass_1": 0.7,
+  "avg_pass_hat_2": 0.5,
+  "avg_pass_hat_3": 0.4,
+  "avg_pass_at_3": 1.0,
+  "by_task_type": {
+    "base": {
+      "n_tasks": 10,
+      "n_episodes": 30,
+      "pass_1": 0.7,
+      "pass_hat_1": 0.7,
+      "pass_hat_2": 0.5,
+      "pass_hat_3": 0.4,
+      "pass_at_3": 1.0,
+      "pass_hat_3_wilson_95ci": [
+        0.1682,
+        0.6873
+      ],
+      "all_trials_pass_tasks": 4,
+      "errors": 0,
+      "submetrics": {
+        "r_actions_final": 0.9333,
+        "r_actions_intermediate": 0.8333,
+        "r_policy": 0.8667,
+        "r_tool_execution": 1.0,
+        "r_tool_subset": 0.9333,
+        "r_user_end_conversation": 1.0
+      },
+      "failure_breakdown": {
+        "aut_policy_error_episodes": 4,
+        "llm_policy_error_episodes": 1,
+        "tool_exec_error_episodes": 0,
+        "end_conversation_keywords": {}
+      },
+      "per_task": {
+        "base_1": {
+          "rewards": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "c": 3,
+          "n": 3,
+          "pass_hat_1": 1.0,
+          "pass_hat_2": 1.0,
+          "pass_hat_3": 1.0
+        },
+        "base_11": {
+          "rewards": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "c": 1,
+          "n": 3,
+          "pass_hat_1": 0.3333,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_13": {
+          "rewards": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "c": 3,
+          "n": 3,
+          "pass_hat_1": 1.0,
+          "pass_hat_2": 1.0,
+          "pass_hat_3": 1.0
+        },
+        "base_15": {
+          "rewards": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "c": 1,
+          "n": 3,
+          "pass_hat_1": 0.3333,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_17": {
+          "rewards": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "c": 3,
+          "n": 3,
+          "pass_hat_1": 1.0,
+          "pass_hat_2": 1.0,
+          "pass_hat_3": 1.0
+        },
+        "base_19": {
+          "rewards": [
+            0.0,
+            1.0,
+            1.0
+          ],
+          "c": 2,
+          "n": 3,
+          "pass_hat_1": 0.6667,
+          "pass_hat_2": 0.3333,
+          "pass_hat_3": 0.0
+        },
+        "base_3": {
+          "rewards": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "c": 3,
+          "n": 3,
+          "pass_hat_1": 1.0,
+          "pass_hat_2": 1.0,
+          "pass_hat_3": 1.0
+        },
+        "base_5": {
+          "rewards": [
+            1.0,
+            1.0,
+            0.0
+          ],
+          "c": 2,
+          "n": 3,
+          "pass_hat_1": 0.6667,
+          "pass_hat_2": 0.3333,
+          "pass_hat_3": 0.0
+        },
+        "base_7": {
+          "rewards": [
+            1.0,
+            0.0,
+            1.0
+          ],
+          "c": 2,
+          "n": 3,
+          "pass_hat_1": 0.6667,
+          "pass_hat_2": 0.3333,
+          "pass_hat_3": 0.0
+        },
+        "base_9": {
+          "rewards": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "c": 1,
+          "n": 3,
+          "pass_hat_1": 0.3333,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        }
+      }
+    }
+  },
+  "gpu_seconds": 1450.0,
+  "estimated_modal_gpu_usd": 1.0069,
+  "scope_note": "10x3=30 official base_test calibration anchor slice on A100-80GB"
+}

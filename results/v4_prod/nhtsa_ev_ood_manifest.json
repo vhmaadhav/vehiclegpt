@@ -1,0 +1,39 @@
+{
+  "schema": "vehiclegpt.nhtsa_ev_ood.v1",
+  "source_api": "https://api.nhtsa.gov/complaints/complaintsByVehicle",
+  "total_episodes": 80,
+  "by_slice": {
+    "nhtsa_ood_abstain": 40,
+    "nhtsa_ood_clarify": 20,
+    "nhtsa_ood_grounded": 20
+  },
+  "by_vehicle": {
+    "2023 HYUNDAI IONIQ 5": 20,
+    "2023 TESLA MODEL 3": 20,
+    "2022 CHEVROLET BOLT EV": 20,
+    "2022 FORD MUSTANG MACH-E": 20
+  },
+  "pii_scrub_totals": {
+    "vins_scrubbed": 1,
+    "emails_redacted": 1,
+    "phones_redacted": 3,
+    "urls_redacted": 7
+  },
+  "train_overlap_check": {
+    "schema": "vehiclegpt.v4_custodian_overlap.v1",
+    "embedding_backend": "hashed-multilingual-char-word-ngrams-v1",
+    "cosine_threshold": 0.85,
+    "custodian_blind": true,
+    "n_candidates": 80,
+    "reference_corpus_sizes": {
+      "v4_sft_train_clean": 1825
+    },
+    "exact_matches": 0,
+    "normalized_matches": 0,
+    "ngram8_overlaps": 0,
+    "cosine_flagged_count": 0,
+    "total_flagged": 0,
+    "zero_leakage_gate_passed": true,
+    "flagged_items": []
+  }
+}

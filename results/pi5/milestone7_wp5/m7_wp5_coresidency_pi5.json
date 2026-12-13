@@ -1,0 +1,89 @@
+{
+  "scope": "M7_WP5_FULL_OFFLINE_PI5_CORESIDENCY",
+  "generated_utc": "2026-11-26T15:25:35.139965+00:00",
+  "llm_model": "MiniCPM5-1B-Q4_K_M.gguf",
+  "llm_boot_s": 27.04,
+  "replays": {
+    "normal_driving": {
+      "wall_ms": 5.2,
+      "incidents_created": 0,
+      "classes": [
+        "NORMAL"
+      ],
+      "all_cel_passed": true
+    },
+    "cyber_temp_spoofing": {
+      "wall_ms": 4.7,
+      "incidents_created": 1,
+      "classes": [
+        "CYBER_COMPROMISE_ONLY"
+      ],
+      "all_cel_passed": true
+    },
+    "physical_cooling_fault": {
+      "wall_ms": 4.6,
+      "incidents_created": 1,
+      "classes": [
+        "PHYSICAL_FAULT_ONLY"
+      ],
+      "all_cel_passed": true
+    },
+    "flagship_concurrent_cooling_tamper": {
+      "wall_ms": 4.9,
+      "incidents_created": 1,
+      "classes": [
+        "CONCURRENT_CYBER_AND_PHYSICAL"
+      ],
+      "all_cel_passed": true
+    },
+    "insufficient_evidence_dropout": {
+      "wall_ms": 3.9,
+      "incidents_created": 1,
+      "classes": [
+        "INDETERMINATE"
+      ],
+      "all_cel_passed": true
+    },
+    "multi_incident_vehicle": {
+      "wall_ms": 7.9,
+      "incidents_created": 2,
+      "classes": [
+        "CONCURRENT_CYBER_AND_PHYSICAL",
+        "CYBER_COMPROMISE_ONLY"
+      ],
+      "all_cel_passed": true
+    }
+  },
+  "flagship_qa": {
+    "op_incident_id": "OPINC-44561d7ef1",
+    "answer_source": "minicpm5_cel_verified",
+    "llm_used": true,
+    "llm_fallback_reason": null,
+    "cel_passed": true,
+    "wall_ms": 8578.3,
+    "answer": "The cooling system is failing because the independent cell voltage spread has increased significantly (from 27.8 mV to 95.8 mV), while the battery temperature reading is compromised (target trust 35.0%). The independent cell temperature spread has also expanded, indicating physical cooling degradation."
+  },
+  "telemetry_ask_cel_passed": true,
+  "voice_roundtrip_s": 0.51,
+  "restart_recovery_verified": true,
+  "cgroup_memory": {
+    "cgroup_dir": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p9117-i9118.scope",
+    "peak_bytes": 1392951296,
+    "peak_mib": 1328.4,
+    "current_mib": 1248.5,
+    "stat": {
+      "anon_mib": 1245.0,
+      "file_mib": 0.2,
+      "kernel_mib": 1.9
+    },
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "ok": true
+}

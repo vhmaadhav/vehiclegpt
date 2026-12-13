@@ -1,0 +1,69 @@
+{
+  "schema": "vehiclegpt.b1_someip_figshare.v1",
+  "generated_utc": "2026-12-03T02:57:11.317550+00:00",
+  "dataset": "SOME/IP traffic (Benign and Attack samples), DOI 10.6084/m9.figshare.30970450",
+  "licence": "CC BY 4.0",
+  "slice_note": "20 MB prefix slices of 4 real PCAPs (benign, dos_noti_flood, fuzzy_sd_offer(2), mitm_single_attacker)",
+  "total_someip_packets_decoded": 83331,
+  "total_header_field_exact_matches": 83331,
+  "header_agreement_rate": 1.0,
+  "calibration_on_benign_70pct": {
+    "max_benign_1s_rate": 49,
+    "rate_threshold": 73,
+    "benign_sd_service_ids": [
+      "0x1001",
+      "0x1002",
+      "0x1003"
+    ]
+  },
+  "heldout_benign_30pct": {
+    "n_windows": 39,
+    "false_positives": 0,
+    "false_positive_rate": 0.0,
+    "true_negatives": 39
+  },
+  "attack_classes": {
+    "dos_noti_flood": {
+      "file": "dos_noti_flood_20mb.pcap",
+      "sha256": "134cc180d4e0c5e5a460e586d7ce5ea4f5251c4f9c84f6a4fdc31961c058fd78",
+      "valid_someip_packets": 32076,
+      "header_exact_matches": 32076,
+      "total_1s_windows": 161,
+      "flagged_1s_windows": 158,
+      "window_detection_rate": 0.9814,
+      "first_detection_offset_s": 3,
+      "trigger_breakdown": {
+        "rate>73": 158,
+        "sd_unacked_sub": 158
+      }
+    },
+    "fuzzy_sd_offer": {
+      "file": "fuzzy_sd_offer_20mb.pcap",
+      "sha256": "c763812d0fd1befc6bd975717b1f83c2e01cd470e1722be4640e1fc67ff1e28b",
+      "valid_someip_packets": 4347,
+      "header_exact_matches": 4347,
+      "total_1s_windows": 189,
+      "flagged_1s_windows": 110,
+      "window_detection_rate": 0.582,
+      "first_detection_offset_s": 4,
+      "trigger_breakdown": {
+        "sd_unacked_sub": 110
+      }
+    },
+    "mitm_single_attacker": {
+      "file": "mitm_single_20mb.pcap",
+      "sha256": "57da8cb427cfbde28cc5e7ce605813c7b109d0caf3001bac7bcc4b36e27347ad",
+      "valid_someip_packets": 44987,
+      "header_exact_matches": 44987,
+      "total_1s_windows": 134,
+      "flagged_1s_windows": 128,
+      "window_detection_rate": 0.9552,
+      "first_detection_offset_s": 6,
+      "trigger_breakdown": {
+        "rate>73": 128,
+        "sd_unacked_sub": 128,
+        "sd_stop_offer": 46
+      }
+    }
+  }
+}

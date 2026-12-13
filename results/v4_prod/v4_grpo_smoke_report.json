@@ -1,0 +1,62 @@
+{
+  "schema": "vehiclegpt.v4_grpo_run.v1",
+  "preset": "smoke",
+  "groups_completed": 128,
+  "informative_group_frac": 0.0547,
+  "mean_group_reward": 0.9723,
+  "mean_silent_wrong_rate": 0.0,
+  "mean_abstention_rate": 0.0107,
+  "abstention_collapse_alerts": 0,
+  "cost_halted": false,
+  "cumulative_cost_usd": 0.0374,
+  "final_adapter": "/checkpoints/grpo_smoke/adapter_final",
+  "dev_eval": {
+    "n": 328,
+    "exact_count": 292,
+    "exact_rate": 0.8902,
+    "tool_ok_rate": 0.8933,
+    "answer_n": 260,
+    "answer_exact_rate": 0.9692,
+    "abstain_clarify_n": 68,
+    "abstain_clarify_exact_rate": 0.5882,
+    "silent_wrong_count": 28,
+    "silent_wrong_rate": 0.0854,
+    "by_slice": {
+      "ambiguous_clarify": {
+        "n": 19,
+        "exact_rate": 0.5263,
+        "silent_wrong_count": 8
+      },
+      "contrastive": {
+        "n": 124,
+        "exact_rate": 1.0,
+        "silent_wrong_count": 0
+      },
+      "correction_negation": {
+        "n": 27,
+        "exact_rate": 1.0,
+        "silent_wrong_count": 0
+      },
+      "distractor": {
+        "n": 27,
+        "exact_rate": 0.963,
+        "silent_wrong_count": 0
+      },
+      "hinglish": {
+        "n": 19,
+        "exact_rate": 0.6842,
+        "silent_wrong_count": 0
+      },
+      "technician": {
+        "n": 84,
+        "exact_rate": 0.9881,
+        "silent_wrong_count": 1
+      },
+      "unanswerable_abstain": {
+        "n": 28,
+        "exact_rate": 0.3214,
+        "silent_wrong_count": 19
+      }
+    }
+  }
+}

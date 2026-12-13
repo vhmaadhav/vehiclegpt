@@ -1,0 +1,69 @@
+{
+  "schema": "vehiclegpt.run_manifest.v1",
+  "generated_utc": "2026-12-03T02:34:23.419519+00:00",
+  "git_sha": "4d22028ffec6054bf14d55f4c96979ba037a853f",
+  "binary": {
+    "path": "/home/hermoine/vehiclegpt-r2perf/llama-server",
+    "build": "version: 1.0.0-dev (build 1, commit 1848628)\nbuilt with GNU 14.2.0 for Linux aarch64",
+    "sha256": "90cce4e7f935c0fd5c0c4c24936522034d2019d50747e1f3eeb4612126855937",
+    "help_sha256": "1ada8af063c035d0"
+  },
+  "gguf": {
+    "name": "MiniCPM5-1B-fastcall-Q4_0.gguf",
+    "bytes": 664952128,
+    "sha256": "cd9926366a2935f2b8a22d1804eedf73a15911ac356cc61c44ffa671879243a2"
+  },
+  "adapter_sha256": null,
+  "grammar_sha256": null,
+  "dataset": {
+    "path": null,
+    "sha256": null
+  },
+  "harness": {
+    "path": "/home/hermoine/vehiclegpt-int/bench/eval_b4_repack.py",
+    "sha256": "387450611c104d698dcc793e1ecab4148fec5032045a5ef5a2ca151fa530648e"
+  },
+  "host": {
+    "kernel": "Linux-6.18.50+rpt-rpi-2712-aarch64-with-glibc2.41",
+    "machine": "aarch64",
+    "firmware": "2026/05/26 16:01:25 \nCopyright (c) 2012 Broadcom\nversion 086b83e3 (release) (embedded)",
+    "cpu_mask": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cgroup_cap": {
+      "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p1171-i1172.scope",
+      "memory_max_bytes": 2147483648,
+      "memory_swap_max_bytes": 0,
+      "current_mib": 33.0,
+      "peak_mib": 819.7,
+      "canonical_cap_verified": true
+    },
+    "swap": {
+      "proc_swaps_lines": [
+        "/dev/zram0                              partition\t2097136\t\t0\t\t100"
+      ],
+      "host_swap_devices": 1
+    },
+    "governor": "ondemand",
+    "clock_mhz": {
+      "start": 2300.0,
+      "min": 1500.0,
+      "median": 1800.0,
+      "max": 2300.0,
+      "end": 1600.0
+    },
+    "throttled_flags": [
+      "0x0"
+    ],
+    "repack": false,
+    "threads": 2,
+    "ambient_c": null,
+    "cooler": "none"
+  },
+  "extra": {
+    "stage": "B4"
+  }
+}

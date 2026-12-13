@@ -1,0 +1,123 @@
+{
+  "schema": "vehiclegpt.phase_b7_rca_and_b3.v1",
+  "generated_utc": "2026-12-03T02:14:39.395267+00:00",
+  "provenance": "synthetic_planted_fault_suite (4 classes x 100 episodes)",
+  "episodes_per_class": 100,
+  "total_fault_episodes": 400,
+  "top1_accuracy": 0.975,
+  "top1_wilson95": [
+    0.9546,
+    0.9864
+  ],
+  "top3_accuracy": 0.9975,
+  "per_class": {
+    "thermal_cooling_fault": {
+      "n": 100,
+      "top1": 1.0,
+      "top3": 1.0
+    },
+    "hvac_load_surge": {
+      "n": 100,
+      "top1": 1.0,
+      "top3": 1.0
+    },
+    "tire_drag_or_grade": {
+      "n": 100,
+      "top1": 0.9,
+      "top3": 0.99
+    },
+    "bms_sensor_drift": {
+      "n": 100,
+      "top1": 1.0,
+      "top3": 1.0
+    }
+  },
+  "controls": {
+    "null_control_n": 100,
+    "null_false_positive_rate": 0.0,
+    "permutation_control_top1": 0.2625,
+    "intervention_control_collapse_rate": 1.0
+  },
+  "b3_analytics": {
+    "range_attribution_synthetic_72trips": {
+      "schema": "vehiclegpt.range_attribution.v1",
+      "wording_policy": "associated_with_only",
+      "n_train": 54,
+      "n_test": 18,
+      "full_model_heldout": {
+        "mae_kwh_100km": 0.3958,
+        "rmse_kwh_100km": 0.5571
+      },
+      "temp_only_baseline_heldout": {
+        "mae_kwh_100km": 3.03,
+        "rmse_kwh_100km": 3.8061
+      },
+      "beats_baseline": true,
+      "no_hvac_control_delta": 0.0,
+      "factors": {
+        "ambient_temp_c": {
+          "coef": -0.12549,
+          "coef_ci95": [
+            -0.16129,
+            -0.08854
+          ],
+          "delta_kwh_100km": -0.289,
+          "delta_ci95": [
+            -0.372,
+            -0.204
+          ],
+          "description": "Changes in ambient_temp_c are associated with -0.29 kWh/100 km (95% CI [-0.37, -0.20])."
+        },
+        "hvac_power_w": {
+          "coef": 0.00198,
+          "coef_ci95": [
+            0.00166,
+            0.0023
+          ],
+          "delta_kwh_100km": -2.342,
+          "delta_ci95": [
+            -2.728,
+            -1.963
+          ],
+          "description": "Changes in hvac_power_w are associated with -2.34 kWh/100 km (95% CI [-2.73, -1.96])."
+        },
+        "speed_kmh": {
+          "coef": 0.06384,
+          "coef_ci95": [
+            0.05865,
+            0.06922
+          ],
+          "delta_kwh_100km": 0.194,
+          "delta_ci95": [
+            0.179,
+            0.211
+          ],
+          "description": "Changes in speed_kmh are associated with +0.19 kWh/100 km (95% CI [+0.18, +0.21])."
+        },
+        "soc_pct": {
+          "coef": 0.00182,
+          "coef_ci95": [
+            -0.00346,
+            0.00698
+          ],
+          "delta_kwh_100km": 0.005,
+          "delta_ci95": [
+            -0.01,
+            0.021
+          ],
+          "description": "Changes in soc_pct are associated with +0.01 kWh/100 km (95% CI [-0.01, +0.02])."
+        }
+      }
+    },
+    "pelt_cusum_4week_clean_false_alarms": {
+      "pelt_cps": 0,
+      "cusum_alerts": 0
+    },
+    "pelt_cusum_planted_shift_at_100": {
+      "pelt_cps": [
+        100
+      ],
+      "first_cusum_alert": 100
+    }
+  }
+}

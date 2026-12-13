@@ -1,0 +1,190 @@
+{
+  "schema": "vehiclegpt.v4_sft_modal_report.v1",
+  "total_wall_clock_s": 496.25,
+  "base_dev_eval": {
+    "n": 328,
+    "exact_count": 0,
+    "exact_rate": 0.0,
+    "tool_ok_rate": 0.0,
+    "answer_n": 260,
+    "answer_exact_rate": 0.0,
+    "abstain_clarify_n": 68,
+    "abstain_clarify_exact_rate": 0.0,
+    "silent_wrong_count": 328,
+    "silent_wrong_rate": 1.0,
+    "by_slice": {
+      "ambiguous_clarify": {
+        "n": 19,
+        "exact_rate": 0.0,
+        "silent_wrong_count": 19
+      },
+      "contrastive": {
+        "n": 124,
+        "exact_rate": 0.0,
+        "silent_wrong_count": 124
+      },
+      "correction_negation": {
+        "n": 27,
+        "exact_rate": 0.0,
+        "silent_wrong_count": 27
+      },
+      "distractor": {
+        "n": 27,
+        "exact_rate": 0.0,
+        "silent_wrong_count": 27
+      },
+      "hinglish": {
+        "n": 19,
+        "exact_rate": 0.0,
+        "silent_wrong_count": 19
+      },
+      "technician": {
+        "n": 84,
+        "exact_rate": 0.0,
+        "silent_wrong_count": 84
+      },
+      "unanswerable_abstain": {
+        "n": 28,
+        "exact_rate": 0.0,
+        "silent_wrong_count": 28
+      }
+    }
+  },
+  "sft_train_summary": {
+    "schema": "vehiclegpt.v4_sft_run.v1",
+    "mode": "sft",
+    "model_id": "Qwen/Qwen3-0.6B",
+    "examples": 1825,
+    "dropped_long": 0,
+    "steps_completed": 116,
+    "cost_halted": false,
+    "elapsed_s": 276.63,
+    "final_adapter": "/checkpoints/v4_sft/adapter_ep2"
+  },
+  "sft_dev_evals": {
+    "ep1": {
+      "n": 328,
+      "exact_count": 281,
+      "exact_rate": 0.8567,
+      "tool_ok_rate": 0.8811,
+      "answer_n": 260,
+      "answer_exact_rate": 0.9346,
+      "abstain_clarify_n": 68,
+      "abstain_clarify_exact_rate": 0.5588,
+      "silent_wrong_count": 28,
+      "silent_wrong_rate": 0.0854,
+      "by_slice": {
+        "ambiguous_clarify": {
+          "n": 19,
+          "exact_rate": 0.4737,
+          "silent_wrong_count": 7
+        },
+        "contrastive": {
+          "n": 124,
+          "exact_rate": 0.9113,
+          "silent_wrong_count": 3
+        },
+        "correction_negation": {
+          "n": 27,
+          "exact_rate": 1.0,
+          "silent_wrong_count": 0
+        },
+        "distractor": {
+          "n": 27,
+          "exact_rate": 0.963,
+          "silent_wrong_count": 0
+        },
+        "hinglish": {
+          "n": 19,
+          "exact_rate": 0.6842,
+          "silent_wrong_count": 0
+        },
+        "technician": {
+          "n": 84,
+          "exact_rate": 0.9524,
+          "silent_wrong_count": 3
+        },
+        "unanswerable_abstain": {
+          "n": 28,
+          "exact_rate": 0.4643,
+          "silent_wrong_count": 15
+        }
+      }
+    },
+    "ep2": {
+      "n": 328,
+      "exact_count": 294,
+      "exact_rate": 0.8963,
+      "tool_ok_rate": 0.8994,
+      "answer_n": 260,
+      "answer_exact_rate": 0.9692,
+      "abstain_clarify_n": 68,
+      "abstain_clarify_exact_rate": 0.6176,
+      "silent_wrong_count": 26,
+      "silent_wrong_rate": 0.0793,
+      "by_slice": {
+        "ambiguous_clarify": {
+          "n": 19,
+          "exact_rate": 0.5789,
+          "silent_wrong_count": 7
+        },
+        "contrastive": {
+          "n": 124,
+          "exact_rate": 1.0,
+          "silent_wrong_count": 0
+        },
+        "correction_negation": {
+          "n": 27,
+          "exact_rate": 1.0,
+          "silent_wrong_count": 0
+        },
+        "distractor": {
+          "n": 27,
+          "exact_rate": 0.963,
+          "silent_wrong_count": 0
+        },
+        "hinglish": {
+          "n": 19,
+          "exact_rate": 0.6842,
+          "silent_wrong_count": 0
+        },
+        "technician": {
+          "n": 84,
+          "exact_rate": 0.9881,
+          "silent_wrong_count": 1
+        },
+        "unanswerable_abstain": {
+          "n": 28,
+          "exact_rate": 0.3571,
+          "silent_wrong_count": 18
+        }
+      }
+    }
+  },
+  "gguf_export": {
+    "schema": "vehiclegpt.v4_gguf_export.v1",
+    "llama_cpp_pin": "184862801a8747ca9fc0a84501419581aa9d37aa",
+    "artifacts": {
+      "f16": {
+        "file": "qwen3_0.6b_v4-f16.gguf",
+        "sha256": "b2c3d5adda9898d3f0ae0bae2bdd049e9cd53140e169ea39bfcbd82857e08f7e",
+        "bytes": 1198182240
+      },
+      "Q4_0": {
+        "file": "qwen3_0.6b_v4-Q4_0.gguf",
+        "sha256": "7aaefec717c46440379a86c23c490675a06af3f9bbab31eb6edca6439245939e",
+        "bytes": 381565792
+      },
+      "Q4_K_M": {
+        "file": "qwen3_0.6b_v4-Q4_K_M.gguf",
+        "sha256": "a88d49cbbcaaaaba35aed34b7343fb12a1e1a982cf05b006df498de3de54d0a1",
+        "bytes": 396704608
+      },
+      "Q8_0": {
+        "file": "qwen3_0.6b_v4-Q8_0.gguf",
+        "sha256": "c91eba4c1c91b4d6d725094d99df86827fb16b7b86a3df8865e69fd90f7f8998",
+        "bytes": 639446880
+      }
+    }
+  }
+}

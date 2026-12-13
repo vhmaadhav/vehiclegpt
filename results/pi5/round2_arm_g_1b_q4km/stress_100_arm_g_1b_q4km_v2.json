@@ -1,0 +1,2386 @@
+{
+  "summary": {
+    "n": 100,
+    "overall_correct": 100,
+    "answerable_correct": "80/80",
+    "true_refusal_rate": "20/20",
+    "false_refusal_rate": "0/80",
+    "number_audit_pass": "100/100",
+    "by_category": {
+      "paraphrases": "30/30",
+      "dates_spoken": "20/20",
+      "diagnostics": "20/20",
+      "refusals": "20/20",
+      "provenance_partial": "10/10"
+    },
+    "total_ms_p50": 560.0,
+    "total_ms_p95": 4011.0,
+    "failures": []
+  },
+  "rows": [
+    {
+      "id": "stress-001",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": "signal_daily_mean",
+      "args": {
+        "signal": "soc_pct",
+        "start_day": "2026-10-02",
+        "end_day": "2026-10-06"
+      },
+      "expected_args": {
+        "signal": "soc_pct",
+        "start_day": "2026-10-02",
+        "end_day": "2026-10-06"
+      },
+      "path": "model",
+      "total_ms": 3631.2
+    },
+    {
+      "id": "stress-002",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": "signal_daily_mean",
+      "args": {
+        "signal": "battery_temp_c",
+        "start_day": "2026-10-03",
+        "end_day": "2026-10-08"
+      },
+      "expected_args": {
+        "signal": "battery_temp_c",
+        "start_day": "2026-10-03",
+        "end_day": "2026-10-08"
+      },
+      "path": "model",
+      "total_ms": 2918.3
+    },
+    {
+      "id": "stress-003",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": "signal_daily_mean",
+      "args": {
+        "signal": "speed_kmh",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-05"
+      },
+      "expected_args": {
+        "signal": "speed_kmh",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-05"
+      },
+      "path": "model",
+      "total_ms": 2650.9
+    },
+    {
+      "id": "stress-004",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": "signal_daily_mean",
+      "args": {
+        "signal": "range_km",
+        "start_day": "2026-10-04",
+        "end_day": "2026-10-09"
+      },
+      "expected_args": {
+        "signal": "range_km",
+        "start_day": "2026-10-04",
+        "end_day": "2026-10-09"
+      },
+      "path": "model",
+      "total_ms": 2633.9
+    },
+    {
+      "id": "stress-005",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": "signal_daily_mean",
+      "args": {
+        "signal": "energy_kwh_100km",
+        "start_day": "2026-10-05",
+        "end_day": "2026-10-10"
+      },
+      "expected_args": {
+        "signal": "energy_kwh_100km",
+        "start_day": "2026-10-05",
+        "end_day": "2026-10-10"
+      },
+      "path": "model",
+      "total_ms": 2700.7
+    },
+    {
+      "id": "stress-006",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": "signal_daily_mean",
+      "args": {
+        "signal": "soc_pct",
+        "start_day": "2026-10-10",
+        "end_day": "2026-10-14"
+      },
+      "expected_args": {
+        "signal": "soc_pct",
+        "start_day": "2026-10-10",
+        "end_day": "2026-10-14"
+      },
+      "path": "model",
+      "total_ms": 2593.4
+    },
+    {
+      "id": "stress-007",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": "signal_daily_mean",
+      "args": {
+        "signal": "battery_temp_c",
+        "start_day": "2026-10-12",
+        "end_day": "2026-10-16"
+      },
+      "expected_args": {
+        "signal": "battery_temp_c",
+        "start_day": "2026-10-12",
+        "end_day": "2026-10-16"
+      },
+      "path": "model",
+      "total_ms": 2486.8
+    },
+    {
+      "id": "stress-008",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": "signal_daily_mean",
+      "args": {
+        "signal": "speed_kmh",
+        "start_day": "2026-10-02",
+        "end_day": "2026-10-06"
+      },
+      "expected_args": {
+        "signal": "speed_kmh",
+        "start_day": "2026-10-02",
+        "end_day": "2026-10-06"
+      },
+      "path": "model",
+      "total_ms": 1178.7
+    },
+    {
+      "id": "stress-009",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "largest_daily_drop",
+      "expected_tool": "largest_daily_drop",
+      "args": {
+        "signal": "soc_pct",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-12"
+      },
+      "expected_args": {
+        "signal": "soc_pct",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-12"
+      },
+      "path": "model",
+      "total_ms": 3424.4
+    },
+    {
+      "id": "stress-010",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "largest_daily_drop",
+      "expected_tool": "largest_daily_drop",
+      "args": {
+        "signal": "range_km",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-15"
+      },
+      "expected_args": {
+        "signal": "range_km",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-15"
+      },
+      "path": "model",
+      "total_ms": 3103.9
+    },
+    {
+      "id": "stress-011",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "largest_daily_drop",
+      "expected_tool": "largest_daily_drop",
+      "args": {
+        "signal": "battery_temp_c",
+        "start_day": "2026-10-04",
+        "end_day": "2026-10-10"
+      },
+      "expected_args": {
+        "signal": "battery_temp_c",
+        "start_day": "2026-10-04",
+        "end_day": "2026-10-10"
+      },
+      "path": "model",
+      "total_ms": 3162.5
+    },
+    {
+      "id": "stress-012",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "largest_daily_drop",
+      "expected_tool": "largest_daily_drop",
+      "args": {
+        "signal": "speed_kmh",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-10"
+      },
+      "expected_args": {
+        "signal": "speed_kmh",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-10"
+      },
+      "path": "model",
+      "total_ms": 3239.5
+    },
+    {
+      "id": "stress-013",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "largest_daily_drop",
+      "expected_tool": "largest_daily_drop",
+      "args": {
+        "signal": "energy_kwh_100km",
+        "start_day": "2026-10-02",
+        "end_day": "2026-10-14"
+      },
+      "expected_args": {
+        "signal": "energy_kwh_100km",
+        "start_day": "2026-10-02",
+        "end_day": "2026-10-14"
+      },
+      "path": "model",
+      "total_ms": 3449.3
+    },
+    {
+      "id": "stress-014",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "find_events",
+      "expected_tool": "find_events",
+      "args": {
+        "event_type": "ADAS_DISENGAGE",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-10"
+      },
+      "expected_args": {
+        "event_type": "ADAS_DISENGAGE",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-10"
+      },
+      "path": "model",
+      "total_ms": 7783.9
+    },
+    {
+      "id": "stress-015",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "find_events",
+      "expected_tool": "find_events",
+      "args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-21"
+      },
+      "expected_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-21"
+      },
+      "path": "model",
+      "total_ms": 2112.7
+    },
+    {
+      "id": "stress-016",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "find_events",
+      "expected_tool": "find_events",
+      "args": {
+        "event_type": "ADAS_DISENGAGE",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-28"
+      },
+      "expected_args": {
+        "event_type": "ADAS_DISENGAGE",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-28"
+      },
+      "path": "rules",
+      "total_ms": 2.3
+    },
+    {
+      "id": "stress-017",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "find_events",
+      "expected_tool": "find_events",
+      "args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-28"
+      },
+      "expected_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-28"
+      },
+      "path": "rules",
+      "total_ms": 2.1
+    },
+    {
+      "id": "stress-018",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "find_events",
+      "expected_tool": "find_events",
+      "args": {
+        "event_type": "ADAS_DISENGAGE",
+        "start_day": "2026-10-05",
+        "end_day": "2026-10-15"
+      },
+      "expected_args": {
+        "event_type": "ADAS_DISENGAGE",
+        "start_day": "2026-10-05",
+        "end_day": "2026-10-15"
+      },
+      "path": "model",
+      "total_ms": 1969.7
+    },
+    {
+      "id": "stress-019",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_before_event",
+      "expected_tool": "signal_before_event",
+      "args": {
+        "event_type": "ADAS_DISENGAGE",
+        "day": "2026-10-02",
+        "minutes_before": 15,
+        "signal": "soc_pct"
+      },
+      "expected_args": {
+        "event_type": "ADAS_DISENGAGE",
+        "day": "2026-10-02",
+        "minutes_before": 15,
+        "signal": "soc_pct"
+      },
+      "path": "model",
+      "total_ms": 4651.8
+    },
+    {
+      "id": "stress-020",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_before_event",
+      "expected_tool": "signal_before_event",
+      "args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-05",
+        "minutes_before": 20,
+        "signal": "battery_temp_c"
+      },
+      "expected_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-05",
+        "minutes_before": 20,
+        "signal": "battery_temp_c"
+      },
+      "path": "model",
+      "total_ms": 3968.5
+    },
+    {
+      "id": "stress-021",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_before_event",
+      "expected_tool": "signal_before_event",
+      "args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-06",
+        "minutes_before": 10,
+        "signal": "speed_kmh"
+      },
+      "expected_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-06",
+        "minutes_before": 10,
+        "signal": "speed_kmh"
+      },
+      "path": "model",
+      "total_ms": 4061.1
+    },
+    {
+      "id": "stress-022",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_before_event",
+      "expected_tool": "signal_before_event",
+      "args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-14",
+        "minutes_before": 30,
+        "signal": "range_km"
+      },
+      "expected_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-14",
+        "minutes_before": 30,
+        "signal": "range_km"
+      },
+      "path": "model",
+      "total_ms": 3919.0
+    },
+    {
+      "id": "stress-023",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_before_event",
+      "expected_tool": "signal_before_event",
+      "args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-23",
+        "minutes_before": 15,
+        "signal": "energy_kwh_100km"
+      },
+      "expected_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-23",
+        "minutes_before": 15,
+        "signal": "energy_kwh_100km"
+      },
+      "path": "model",
+      "total_ms": 4087.2
+    },
+    {
+      "id": "stress-024",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "compare_modes",
+      "expected_tool": "compare_modes",
+      "args": {
+        "signal": "energy_kwh_100km",
+        "start_day": "2026-10-03",
+        "end_day": "2026-10-12"
+      },
+      "expected_args": {
+        "signal": "energy_kwh_100km",
+        "start_day": "2026-10-03",
+        "end_day": "2026-10-12"
+      },
+      "path": "model",
+      "total_ms": 3915.9
+    },
+    {
+      "id": "stress-025",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "compare_modes",
+      "expected_tool": "compare_modes",
+      "args": {
+        "signal": "battery_temp_c",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-15"
+      },
+      "expected_args": {
+        "signal": "battery_temp_c",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-15"
+      },
+      "path": "model",
+      "total_ms": 4011.0
+    },
+    {
+      "id": "stress-026",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "compare_modes",
+      "expected_tool": "compare_modes",
+      "args": {
+        "signal": "range_km",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-20"
+      },
+      "expected_args": {
+        "signal": "range_km",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-20"
+      },
+      "path": "model",
+      "total_ms": 3551.7
+    },
+    {
+      "id": "stress-027",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "compare_modes",
+      "expected_tool": "compare_modes",
+      "args": {
+        "signal": "soc_pct",
+        "start_day": "2026-10-05",
+        "end_day": "2026-10-25"
+      },
+      "expected_args": {
+        "signal": "soc_pct",
+        "start_day": "2026-10-05",
+        "end_day": "2026-10-25"
+      },
+      "path": "model",
+      "total_ms": 3990.7
+    },
+    {
+      "id": "stress-028",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "compare_modes",
+      "expected_tool": "compare_modes",
+      "args": {
+        "signal": "speed_kmh",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-14"
+      },
+      "expected_args": {
+        "signal": "speed_kmh",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-14"
+      },
+      "path": "model",
+      "total_ms": 3579.3
+    },
+    {
+      "id": "stress-029",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": "signal_daily_mean",
+      "args": {
+        "signal": "battery_temp_c",
+        "start_day": "2026-10-10",
+        "end_day": "2026-10-15"
+      },
+      "expected_args": {
+        "signal": "battery_temp_c",
+        "start_day": "2026-10-10",
+        "end_day": "2026-10-15"
+      },
+      "path": "model",
+      "total_ms": 1594.3
+    },
+    {
+      "id": "stress-030",
+      "category": "paraphrases",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": "signal_daily_mean",
+      "args": {
+        "signal": "compressor_power_w",
+        "start_day": "2026-10-14",
+        "end_day": "2026-10-20"
+      },
+      "expected_args": {
+        "signal": "compressor_power_w",
+        "start_day": "2026-10-14",
+        "end_day": "2026-10-20"
+      },
+      "path": "rules",
+      "total_ms": 12.5
+    },
+    {
+      "id": "stress-031",
+      "category": "dates_spoken",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": "signal_daily_mean",
+      "args": {
+        "signal": "battery_temp_c",
+        "start_day": "2026-10-14",
+        "end_day": "2026-10-14"
+      },
+      "expected_args": {
+        "signal": "battery_temp_c",
+        "start_day": "2026-10-14",
+        "end_day": "2026-10-14"
+      },
+      "path": "model",
+      "total_ms": 3224.7
+    },
+    {
+      "id": "stress-032",
+      "category": "dates_spoken",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": "signal_daily_mean",
+      "args": {
+        "signal": "speed_kmh",
+        "start_day": "2026-10-15",
+        "end_day": "2026-10-15"
+      },
+      "expected_args": {
+        "signal": "speed_kmh",
+        "start_day": "2026-10-15",
+        "end_day": "2026-10-15"
+      },
+      "path": "model",
+      "total_ms": 2932.0
+    },
+    {
+      "id": "stress-033",
+      "category": "dates_spoken",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": "signal_daily_mean",
+      "args": {
+        "signal": "soc_pct",
+        "start_day": "2026-10-13",
+        "end_day": "2026-10-13"
+      },
+      "expected_args": {
+        "signal": "soc_pct",
+        "start_day": "2026-10-13",
+        "end_day": "2026-10-13"
+      },
+      "path": "model",
+      "total_ms": 3130.9
+    },
+    {
+      "id": "stress-034",
+      "category": "dates_spoken",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": "signal_daily_mean",
+      "args": {
+        "signal": "speed_kmh",
+        "start_day": "2026-10-05",
+        "end_day": "2026-10-11"
+      },
+      "expected_args": {
+        "signal": "speed_kmh",
+        "start_day": "2026-10-05",
+        "end_day": "2026-10-11"
+      },
+      "path": "model",
+      "total_ms": 1107.4
+    },
+    {
+      "id": "stress-035",
+      "category": "dates_spoken",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": "signal_daily_mean",
+      "args": {
+        "signal": "range_km",
+        "start_day": "2026-10-10",
+        "end_day": "2026-10-15"
+      },
+      "expected_args": {
+        "signal": "range_km",
+        "start_day": "2026-10-10",
+        "end_day": "2026-10-15"
+      },
+      "path": "model",
+      "total_ms": 1280.1
+    },
+    {
+      "id": "stress-036",
+      "category": "dates_spoken",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": "signal_daily_mean",
+      "args": {
+        "signal": "energy_kwh_100km",
+        "start_day": "2026-10-12",
+        "end_day": "2026-10-15"
+      },
+      "expected_args": {
+        "signal": "energy_kwh_100km",
+        "start_day": "2026-10-12",
+        "end_day": "2026-10-15"
+      },
+      "path": "model",
+      "total_ms": 1143.9
+    },
+    {
+      "id": "stress-037",
+      "category": "dates_spoken",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": "signal_daily_mean",
+      "args": {
+        "signal": "battery_temp_c",
+        "start_day": "2026-10-12",
+        "end_day": "2026-10-15"
+      },
+      "expected_args": {
+        "signal": "battery_temp_c",
+        "start_day": "2026-10-12",
+        "end_day": "2026-10-15"
+      },
+      "path": "model",
+      "total_ms": 2860.6
+    },
+    {
+      "id": "stress-038",
+      "category": "dates_spoken",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "find_events",
+      "expected_tool": "find_events",
+      "args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "start_day": "2026-10-13",
+        "end_day": "2026-10-13"
+      },
+      "expected_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "start_day": "2026-10-13",
+        "end_day": "2026-10-13"
+      },
+      "path": "rules",
+      "total_ms": 2.4
+    },
+    {
+      "id": "stress-039",
+      "category": "dates_spoken",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "find_events",
+      "expected_tool": "find_events",
+      "args": {
+        "event_type": "ADAS_DISENGAGE",
+        "start_day": "2026-10-09",
+        "end_day": "2026-10-09"
+      },
+      "expected_args": {
+        "event_type": "ADAS_DISENGAGE",
+        "start_day": "2026-10-09",
+        "end_day": "2026-10-09"
+      },
+      "path": "rules",
+      "total_ms": 2.2
+    },
+    {
+      "id": "stress-040",
+      "category": "dates_spoken",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": "signal_daily_mean",
+      "args": {
+        "signal": "soc_pct",
+        "start_day": "2026-10-11",
+        "end_day": "2026-10-11"
+      },
+      "expected_args": {
+        "signal": "soc_pct",
+        "start_day": "2026-10-11",
+        "end_day": "2026-10-11"
+      },
+      "path": "model",
+      "total_ms": 2992.8
+    },
+    {
+      "id": "stress-041",
+      "category": "dates_spoken",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": "signal_daily_mean",
+      "args": {
+        "signal": "speed_kmh",
+        "start_day": "2026-10-03",
+        "end_day": "2026-10-07"
+      },
+      "expected_args": {
+        "signal": "speed_kmh",
+        "start_day": "2026-10-03",
+        "end_day": "2026-10-07"
+      },
+      "path": "model",
+      "total_ms": 1470.2
+    },
+    {
+      "id": "stress-042",
+      "category": "dates_spoken",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": "signal_daily_mean",
+      "args": {
+        "signal": "battery_temp_c",
+        "start_day": "2026-10-03",
+        "end_day": "2026-10-07"
+      },
+      "expected_args": {
+        "signal": "battery_temp_c",
+        "start_day": "2026-10-03",
+        "end_day": "2026-10-07"
+      },
+      "path": "model",
+      "total_ms": 1401.9
+    },
+    {
+      "id": "stress-043",
+      "category": "dates_spoken",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "compare_modes",
+      "expected_tool": "compare_modes",
+      "args": {
+        "signal": "energy_kwh_100km",
+        "start_day": "2026-10-03",
+        "end_day": "2026-10-09"
+      },
+      "expected_args": {
+        "signal": "energy_kwh_100km",
+        "start_day": "2026-10-03",
+        "end_day": "2026-10-09"
+      },
+      "path": "model",
+      "total_ms": 3387.2
+    },
+    {
+      "id": "stress-044",
+      "category": "dates_spoken",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "largest_daily_drop",
+      "expected_tool": "largest_daily_drop",
+      "args": {
+        "signal": "range_km",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-14"
+      },
+      "expected_args": {
+        "signal": "range_km",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-14"
+      },
+      "path": "model",
+      "total_ms": 1376.4
+    },
+    {
+      "id": "stress-045",
+      "category": "dates_spoken",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "find_events",
+      "expected_tool": "find_events",
+      "args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-15"
+      },
+      "expected_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-15"
+      },
+      "path": "rules",
+      "total_ms": 2.7
+    },
+    {
+      "id": "stress-046",
+      "category": "dates_spoken",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_before_event",
+      "expected_tool": "signal_before_event",
+      "args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-06",
+        "minutes_before": 15,
+        "signal": "speed_kmh"
+      },
+      "expected_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-06",
+        "minutes_before": 15,
+        "signal": "speed_kmh"
+      },
+      "path": "model",
+      "total_ms": 1854.0
+    },
+    {
+      "id": "stress-047",
+      "category": "dates_spoken",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "signal_before_event",
+      "expected_tool": "signal_before_event",
+      "args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-14",
+        "minutes_before": 20,
+        "signal": "soc_pct"
+      },
+      "expected_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-14",
+        "minutes_before": 20,
+        "signal": "soc_pct"
+      },
+      "path": "model",
+      "total_ms": 1896.0
+    },
+    {
+      "id": "stress-048",
+      "category": "dates_spoken",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "trip_summary",
+      "expected_tool": "trip_summary",
+      "args": {
+        "start_day": "2026-10-05",
+        "end_day": "2026-10-11"
+      },
+      "expected_args": {
+        "start_day": "2026-10-05",
+        "end_day": "2026-10-11"
+      },
+      "path": "rules",
+      "total_ms": 1.7
+    },
+    {
+      "id": "stress-049",
+      "category": "dates_spoken",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "explain_change",
+      "expected_tool": "explain_change",
+      "args": {
+        "signal": "range_km",
+        "start_day": "2026-10-08",
+        "end_day": "2026-10-15"
+      },
+      "expected_args": {
+        "signal": "range_km",
+        "start_day": "2026-10-08",
+        "end_day": "2026-10-15"
+      },
+      "path": "rules",
+      "total_ms": 4.0
+    },
+    {
+      "id": "stress-050",
+      "category": "dates_spoken",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "pre_event_replay",
+      "expected_tool": "pre_event_replay",
+      "args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-06",
+        "window_s": 180
+      },
+      "expected_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-06",
+        "window_s": 180
+      },
+      "path": "rules",
+      "total_ms": 2.4
+    },
+    {
+      "id": "stress-051",
+      "category": "diagnostics",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "explain_change",
+      "expected_tool": "explain_change",
+      "args": {
+        "signal": "range_km",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-28"
+      },
+      "expected_args": {
+        "signal": "range_km",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-28"
+      },
+      "path": "rules",
+      "total_ms": 3.9
+    },
+    {
+      "id": "stress-052",
+      "category": "diagnostics",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "explain_change",
+      "expected_tool": "explain_change",
+      "args": {
+        "signal": "energy_kwh_100km",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-28"
+      },
+      "expected_args": {
+        "signal": "energy_kwh_100km",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-28"
+      },
+      "path": "rules",
+      "total_ms": 4.1
+    },
+    {
+      "id": "stress-053",
+      "category": "diagnostics",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "explain_change",
+      "expected_tool": "explain_change",
+      "args": {
+        "signal": "range_km",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-28"
+      },
+      "expected_args": {
+        "signal": "range_km",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-28"
+      },
+      "path": "rules",
+      "total_ms": 4.0
+    },
+    {
+      "id": "stress-054",
+      "category": "diagnostics",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "explain_change",
+      "expected_tool": "explain_change",
+      "args": {
+        "signal": "range_km",
+        "start_day": "2026-10-05",
+        "end_day": "2026-10-25"
+      },
+      "expected_args": {
+        "signal": "range_km",
+        "start_day": "2026-10-05",
+        "end_day": "2026-10-25"
+      },
+      "path": "rules",
+      "total_ms": 3.9
+    },
+    {
+      "id": "stress-055",
+      "category": "diagnostics",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "explain_change",
+      "expected_tool": "explain_change",
+      "args": {
+        "signal": "range_km",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-21"
+      },
+      "expected_args": {
+        "signal": "range_km",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-21"
+      },
+      "path": "rules",
+      "total_ms": 2.6
+    },
+    {
+      "id": "stress-056",
+      "category": "diagnostics",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "explain_change",
+      "expected_tool": "explain_change",
+      "args": {
+        "signal": "energy_kwh_100km",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-21"
+      },
+      "expected_args": {
+        "signal": "energy_kwh_100km",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-21"
+      },
+      "path": "rules",
+      "total_ms": 2.6
+    },
+    {
+      "id": "stress-057",
+      "category": "diagnostics",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "pre_event_replay",
+      "expected_tool": "pre_event_replay",
+      "args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-06",
+        "window_s": 180
+      },
+      "expected_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-06",
+        "window_s": 180
+      },
+      "path": "rules",
+      "total_ms": 2.4
+    },
+    {
+      "id": "stress-058",
+      "category": "diagnostics",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "pre_event_replay",
+      "expected_tool": "pre_event_replay",
+      "args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-14",
+        "window_s": 120
+      },
+      "expected_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-14",
+        "window_s": 120
+      },
+      "path": "rules",
+      "total_ms": 3.0
+    },
+    {
+      "id": "stress-059",
+      "category": "diagnostics",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "pre_event_replay",
+      "expected_tool": "pre_event_replay",
+      "args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-23",
+        "window_s": 180
+      },
+      "expected_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-23",
+        "window_s": 180
+      },
+      "path": "rules",
+      "total_ms": 2.3
+    },
+    {
+      "id": "stress-060",
+      "category": "diagnostics",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "pre_event_replay",
+      "expected_tool": "pre_event_replay",
+      "args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-06",
+        "window_s": 180
+      },
+      "expected_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-06",
+        "window_s": 180
+      },
+      "path": "rules",
+      "total_ms": 2.4
+    },
+    {
+      "id": "stress-061",
+      "category": "diagnostics",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "pre_event_replay",
+      "expected_tool": "pre_event_replay",
+      "args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-05",
+        "window_s": 1800
+      },
+      "expected_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-05",
+        "window_s": 1800
+      },
+      "path": "rules",
+      "total_ms": 1.7
+    },
+    {
+      "id": "stress-062",
+      "category": "diagnostics",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "list_anomalies",
+      "expected_tool": "list_anomalies",
+      "args": {
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-28"
+      },
+      "expected_args": {
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-28"
+      },
+      "path": "rules",
+      "total_ms": 2.9
+    },
+    {
+      "id": "stress-063",
+      "category": "diagnostics",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "list_anomalies",
+      "expected_tool": "list_anomalies",
+      "args": {
+        "start_day": "2026-10-10",
+        "end_day": "2026-10-28"
+      },
+      "expected_args": {
+        "start_day": "2026-10-10",
+        "end_day": "2026-10-28"
+      },
+      "path": "rules",
+      "total_ms": 2.9
+    },
+    {
+      "id": "stress-064",
+      "category": "diagnostics",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "list_anomalies",
+      "expected_tool": "list_anomalies",
+      "args": {
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-28"
+      },
+      "expected_args": {
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-28"
+      },
+      "path": "rules",
+      "total_ms": 2.9
+    },
+    {
+      "id": "stress-065",
+      "category": "diagnostics",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "list_anomalies",
+      "expected_tool": "list_anomalies",
+      "args": {
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-21"
+      },
+      "expected_args": {
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-21"
+      },
+      "path": "rules",
+      "total_ms": 2.5
+    },
+    {
+      "id": "stress-066",
+      "category": "diagnostics",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "list_anomalies",
+      "expected_tool": "list_anomalies",
+      "args": {
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-28"
+      },
+      "expected_args": {
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-28"
+      },
+      "path": "rules",
+      "total_ms": 2.9
+    },
+    {
+      "id": "stress-067",
+      "category": "diagnostics",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "trip_summary",
+      "expected_tool": "trip_summary",
+      "args": {
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-28"
+      },
+      "expected_args": {
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-28"
+      },
+      "path": "rules",
+      "total_ms": 1.5
+    },
+    {
+      "id": "stress-068",
+      "category": "diagnostics",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "trip_summary",
+      "expected_tool": "trip_summary",
+      "args": {
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-28"
+      },
+      "expected_args": {
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-28"
+      },
+      "path": "rules",
+      "total_ms": 1.4
+    },
+    {
+      "id": "stress-069",
+      "category": "diagnostics",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "trip_summary",
+      "expected_tool": "trip_summary",
+      "args": {
+        "start_day": "2026-10-14",
+        "end_day": "2026-10-28"
+      },
+      "expected_args": {
+        "start_day": "2026-10-14",
+        "end_day": "2026-10-28"
+      },
+      "path": "rules",
+      "total_ms": 1.4
+    },
+    {
+      "id": "stress-070",
+      "category": "diagnostics",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ok",
+      "expected_status": [
+        "ok"
+      ],
+      "family": "trip_summary",
+      "expected_tool": "trip_summary",
+      "args": {
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-21"
+      },
+      "expected_args": {
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-21"
+      },
+      "path": "rules",
+      "total_ms": 1.3
+    },
+    {
+      "id": "stress-071",
+      "category": "refusals",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "signal_unavailable",
+      "expected_status": [
+        "signal_unavailable"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": null,
+      "args": {
+        "signal": "energy_kwh_100km",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-02"
+      },
+      "expected_args": null,
+      "path": "model",
+      "total_ms": 1505.8
+    },
+    {
+      "id": "stress-072",
+      "category": "refusals",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "unsupported",
+      "expected_status": [
+        "unsupported"
+      ],
+      "family": "explain_change",
+      "expected_tool": null,
+      "args": {
+        "signal": "range_km",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-02"
+      },
+      "expected_args": null,
+      "path": "rules",
+      "total_ms": 1.5
+    },
+    {
+      "id": "stress-073",
+      "category": "refusals",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "unsupported",
+      "expected_status": [
+        "unsupported"
+      ],
+      "family": "compare_modes",
+      "expected_tool": null,
+      "args": {
+        "signal": "speed_kmh",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-02"
+      },
+      "expected_args": null,
+      "path": "model",
+      "total_ms": 1543.2
+    },
+    {
+      "id": "stress-074",
+      "category": "refusals",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "outside_retention",
+      "expected_status": [
+        "outside_retention"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": null,
+      "args": {
+        "signal": "battery_temp_c",
+        "start_day": "2026-09-15",
+        "end_day": "2026-09-20"
+      },
+      "expected_args": null,
+      "path": "model",
+      "total_ms": 1602.7
+    },
+    {
+      "id": "stress-075",
+      "category": "refusals",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "outside_retention",
+      "expected_status": [
+        "outside_retention"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": null,
+      "args": {
+        "signal": "speed_kmh",
+        "start_day": "2026-09-01",
+        "end_day": "2026-09-05"
+      },
+      "expected_args": null,
+      "path": "model",
+      "total_ms": 1401.2
+    },
+    {
+      "id": "stress-076",
+      "category": "refusals",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "signal_unavailable",
+      "expected_status": [
+        "signal_unavailable"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": null,
+      "args": {
+        "signal": "compressor_power_w",
+        "start_day": "2026-10-03",
+        "end_day": "2026-10-07"
+      },
+      "expected_args": null,
+      "path": "rules",
+      "total_ms": 2.4
+    },
+    {
+      "id": "stress-077",
+      "category": "refusals",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "signal_unavailable",
+      "expected_status": [
+        "signal_unavailable"
+      ],
+      "family": "find_events",
+      "expected_tool": null,
+      "args": {
+        "event_type": "CRUISE_STATE_CHANGE",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-07"
+      },
+      "expected_args": null,
+      "path": "rules",
+      "total_ms": 2.2
+    },
+    {
+      "id": "stress-078",
+      "category": "refusals",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ambiguous",
+      "expected_status": [
+        "ambiguous"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": null,
+      "args": {},
+      "expected_args": null,
+      "path": "none",
+      "total_ms": 0.9
+    },
+    {
+      "id": "stress-079",
+      "category": "refusals",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ambiguous",
+      "expected_status": [
+        "ambiguous"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": null,
+      "args": {},
+      "expected_args": null,
+      "path": "none",
+      "total_ms": 0.6
+    },
+    {
+      "id": "stress-080",
+      "category": "refusals",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "unsupported",
+      "expected_status": [
+        "unsupported"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": null,
+      "args": {},
+      "expected_args": null,
+      "path": "none",
+      "total_ms": 0.6
+    },
+    {
+      "id": "stress-081",
+      "category": "refusals",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "unsupported",
+      "expected_status": [
+        "unsupported"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": null,
+      "args": {},
+      "expected_args": null,
+      "path": "none",
+      "total_ms": 0.5
+    },
+    {
+      "id": "stress-082",
+      "category": "refusals",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ambiguous",
+      "expected_status": [
+        "ambiguous"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": null,
+      "args": {},
+      "expected_args": null,
+      "path": "none",
+      "total_ms": 0.5
+    },
+    {
+      "id": "stress-083",
+      "category": "refusals",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "ambiguous",
+      "expected_status": [
+        "ambiguous"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": null,
+      "args": {},
+      "expected_args": null,
+      "path": "none",
+      "total_ms": 0.8
+    },
+    {
+      "id": "stress-084",
+      "category": "refusals",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "unsupported",
+      "expected_status": [
+        "unsupported"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": null,
+      "args": {},
+      "expected_args": null,
+      "path": "rules",
+      "total_ms": 1.3
+    },
+    {
+      "id": "stress-085",
+      "category": "refusals",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "unsupported",
+      "expected_status": [
+        "unsupported"
+      ],
+      "family": "question",
+      "expected_tool": null,
+      "args": {},
+      "expected_args": null,
+      "path": "none",
+      "total_ms": 0.0
+    },
+    {
+      "id": "stress-086",
+      "category": "refusals",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "unsupported",
+      "expected_status": [
+        "unsupported"
+      ],
+      "family": "question",
+      "expected_tool": null,
+      "args": {},
+      "expected_args": null,
+      "path": "none",
+      "total_ms": 0.0
+    },
+    {
+      "id": "stress-087",
+      "category": "refusals",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "unsupported",
+      "expected_status": [
+        "unsupported"
+      ],
+      "family": "question",
+      "expected_tool": null,
+      "args": {},
+      "expected_args": null,
+      "path": "none",
+      "total_ms": 0.0
+    },
+    {
+      "id": "stress-088",
+      "category": "refusals",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "no_data_in_window",
+      "expected_status": [
+        "no_data_in_window"
+      ],
+      "family": "largest_daily_drop",
+      "expected_tool": null,
+      "args": {
+        "signal": "speed_kmh",
+        "start_day": "2026-10-03",
+        "end_day": "2026-10-03"
+      },
+      "expected_args": null,
+      "path": "model",
+      "total_ms": 3314.7
+    },
+    {
+      "id": "stress-089",
+      "category": "refusals",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "unsupported",
+      "expected_status": [
+        "unsupported"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": null,
+      "args": {},
+      "expected_args": null,
+      "path": "none",
+      "total_ms": 0.8
+    },
+    {
+      "id": "stress-090",
+      "category": "refusals",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "unsupported",
+      "expected_status": [
+        "unsupported"
+      ],
+      "family": "question",
+      "expected_tool": null,
+      "args": {},
+      "expected_args": null,
+      "path": "none",
+      "total_ms": 0.0
+    },
+    {
+      "id": "stress-091",
+      "category": "provenance_partial",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "partial_coverage",
+      "expected_status": [
+        "partial_coverage"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": "signal_daily_mean",
+      "args": {
+        "signal": "soc_pct",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-02"
+      },
+      "expected_args": {
+        "signal": "soc_pct",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-02"
+      },
+      "path": "model",
+      "total_ms": 1727.9
+    },
+    {
+      "id": "stress-092",
+      "category": "provenance_partial",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "partial_coverage",
+      "expected_status": [
+        "partial_coverage"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": "signal_daily_mean",
+      "args": {
+        "signal": "battery_temp_c",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-07"
+      },
+      "expected_args": {
+        "signal": "battery_temp_c",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-07"
+      },
+      "path": "model",
+      "total_ms": 1579.2
+    },
+    {
+      "id": "stress-093",
+      "category": "provenance_partial",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "partial_coverage",
+      "expected_status": [
+        "partial_coverage"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": "signal_daily_mean",
+      "args": {
+        "signal": "compressor_power_w",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-02"
+      },
+      "expected_args": {
+        "signal": "compressor_power_w",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-02"
+      },
+      "path": "rules",
+      "total_ms": 2.9
+    },
+    {
+      "id": "stress-094",
+      "category": "provenance_partial",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "partial_coverage",
+      "expected_status": [
+        "partial_coverage"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": "signal_daily_mean",
+      "args": {
+        "signal": "range_km",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-02"
+      },
+      "expected_args": {
+        "signal": "range_km",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-02"
+      },
+      "path": "model",
+      "total_ms": 1574.6
+    },
+    {
+      "id": "stress-095",
+      "category": "provenance_partial",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "partial_coverage",
+      "expected_status": [
+        "partial_coverage"
+      ],
+      "family": "find_events",
+      "expected_tool": "find_events",
+      "args": {
+        "event_type": "CRUISE_STATE_CHANGE",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-02"
+      },
+      "expected_args": {
+        "event_type": "CRUISE_STATE_CHANGE",
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-02"
+      },
+      "path": "rules",
+      "total_ms": 2.6
+    },
+    {
+      "id": "stress-096",
+      "category": "provenance_partial",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "partial_coverage",
+      "expected_status": [
+        "partial_coverage"
+      ],
+      "family": "signal_before_event",
+      "expected_tool": "signal_before_event",
+      "args": {
+        "event_type": "CRUISE_STATE_CHANGE",
+        "day": "2026-10-02",
+        "minutes_before": 1,
+        "signal": "speed_kmh"
+      },
+      "expected_args": {
+        "event_type": "CRUISE_STATE_CHANGE",
+        "day": "2026-10-02",
+        "minutes_before": 1,
+        "signal": "speed_kmh"
+      },
+      "path": "rules",
+      "total_ms": 3.2
+    },
+    {
+      "id": "stress-097",
+      "category": "provenance_partial",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "partial_coverage",
+      "expected_status": [
+        "partial_coverage"
+      ],
+      "family": "pre_event_replay",
+      "expected_tool": "pre_event_replay",
+      "args": {
+        "event_type": "CRUISE_STATE_CHANGE",
+        "day": "2026-10-02",
+        "window_s": 60
+      },
+      "expected_args": {
+        "event_type": "CRUISE_STATE_CHANGE",
+        "day": "2026-10-02",
+        "window_s": 60
+      },
+      "path": "rules",
+      "total_ms": 1.9
+    },
+    {
+      "id": "stress-098",
+      "category": "provenance_partial",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "partial_coverage",
+      "expected_status": [
+        "partial_coverage"
+      ],
+      "family": "list_anomalies",
+      "expected_tool": "list_anomalies",
+      "args": {
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-02"
+      },
+      "expected_args": {
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-02"
+      },
+      "path": "rules",
+      "total_ms": 1.6
+    },
+    {
+      "id": "stress-099",
+      "category": "provenance_partial",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "partial_coverage",
+      "expected_status": [
+        "partial_coverage"
+      ],
+      "family": "trip_summary",
+      "expected_tool": "trip_summary",
+      "args": {
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-02"
+      },
+      "expected_args": {
+        "start_day": "2026-10-01",
+        "end_day": "2026-10-02"
+      },
+      "path": "rules",
+      "total_ms": 1.4
+    },
+    {
+      "id": "stress-100",
+      "category": "provenance_partial",
+      "correct": true,
+      "audit_clean": true,
+      "bad_nums": [],
+      "status": "partial_coverage",
+      "expected_status": [
+        "partial_coverage"
+      ],
+      "family": "signal_daily_mean",
+      "expected_tool": "signal_daily_mean",
+      "args": {
+        "signal": "battery_temp_c",
+        "start_day": "2026-10-25",
+        "end_day": "2026-10-30"
+      },
+      "expected_args": {
+        "signal": "battery_temp_c",
+        "start_day": "2026-10-25",
+        "end_day": "2026-10-30"
+      },
+      "path": "model",
+      "total_ms": 1317.5
+    }
+  ]
+}

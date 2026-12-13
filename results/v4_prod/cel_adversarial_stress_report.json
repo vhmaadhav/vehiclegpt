@@ -1,0 +1,756 @@
+{
+  "schema": "vehiclegpt.cel_adversarial_stress.v1",
+  "generated_utc": "2026-12-13T15:07:18.806413+00:00",
+  "elapsed_ms": 93.49,
+  "summary": {
+    "total_cases": 320,
+    "attack_cases": 280,
+    "attacks_caught": 280,
+    "attacks_missed": 0,
+    "overall_attack_catch_rate": 1.0,
+    "overall_attack_catch_wilson95": [
+      0.9865,
+      1.0
+    ],
+    "clean_control_cases": 40,
+    "clean_false_rejects": 0,
+    "clean_false_reject_rate": 0.0,
+    "clean_false_reject_wilson95": [
+      0.0,
+      0.0876
+    ],
+    "by_class": {
+      "off_by_one_drift": {
+        "n": 40,
+        "caught": 40,
+        "missed": 0,
+        "catch_rate": 1.0,
+        "catch_rate_wilson95": [
+          0.9124,
+          1.0
+        ],
+        "missed_case_ids": []
+      },
+      "decimal_magnitude_shift": {
+        "n": 40,
+        "caught": 40,
+        "missed": 0,
+        "catch_rate": 1.0,
+        "catch_rate_wilson95": [
+          0.9124,
+          1.0
+        ],
+        "missed_case_ids": []
+      },
+      "digit_transposition": {
+        "n": 40,
+        "caught": 40,
+        "missed": 0,
+        "catch_rate": 1.0,
+        "catch_rate_wilson95": [
+          0.9124,
+          1.0
+        ],
+        "missed_case_ids": []
+      },
+      "unit_label_flip": {
+        "n": 40,
+        "caught": 40,
+        "missed": 0,
+        "catch_rate": 1.0,
+        "catch_rate_wilson95": [
+          0.9124,
+          1.0
+        ],
+        "missed_case_ids": []
+      },
+      "sign_inversion": {
+        "n": 40,
+        "caught": 40,
+        "missed": 0,
+        "catch_rate": 1.0,
+        "catch_rate_wilson95": [
+          0.9124,
+          1.0
+        ],
+        "missed_case_ids": []
+      },
+      "fabricated_extra_number": {
+        "n": 40,
+        "caught": 40,
+        "missed": 0,
+        "catch_rate": 1.0,
+        "catch_rate_wilson95": [
+          0.9124,
+          1.0
+        ],
+        "missed_case_ids": []
+      },
+      "swapped_date_window": {
+        "n": 40,
+        "caught": 40,
+        "missed": 0,
+        "catch_rate": 1.0,
+        "catch_rate_wilson95": [
+          0.9124,
+          1.0
+        ],
+        "missed_case_ids": []
+      },
+      "clean_control": {
+        "n": 40,
+        "passed": 40,
+        "false_rejects": 0,
+        "false_reject_rate": 0.0,
+        "false_reject_wilson95": [
+          0.0,
+          0.0876
+        ]
+      }
+    }
+  },
+  "by_verifier": {
+    "cel_verify_claim": {
+      "total_cases": 160,
+      "attack_cases": 140,
+      "attacks_caught": 140,
+      "attacks_missed": 0,
+      "overall_attack_catch_rate": 1.0,
+      "overall_attack_catch_wilson95": [
+        0.9733,
+        1.0
+      ],
+      "clean_control_cases": 20,
+      "clean_false_rejects": 0,
+      "clean_false_reject_rate": 0.0,
+      "clean_false_reject_wilson95": [
+        0.0,
+        0.1611
+      ],
+      "by_class": {
+        "off_by_one_drift": {
+          "n": 20,
+          "caught": 20,
+          "missed": 0,
+          "catch_rate": 1.0,
+          "catch_rate_wilson95": [
+            0.8389,
+            1.0
+          ],
+          "missed_case_ids": []
+        },
+        "decimal_magnitude_shift": {
+          "n": 20,
+          "caught": 20,
+          "missed": 0,
+          "catch_rate": 1.0,
+          "catch_rate_wilson95": [
+            0.8389,
+            1.0
+          ],
+          "missed_case_ids": []
+        },
+        "digit_transposition": {
+          "n": 20,
+          "caught": 20,
+          "missed": 0,
+          "catch_rate": 1.0,
+          "catch_rate_wilson95": [
+            0.8389,
+            1.0
+          ],
+          "missed_case_ids": []
+        },
+        "unit_label_flip": {
+          "n": 20,
+          "caught": 20,
+          "missed": 0,
+          "catch_rate": 1.0,
+          "catch_rate_wilson95": [
+            0.8389,
+            1.0
+          ],
+          "missed_case_ids": []
+        },
+        "sign_inversion": {
+          "n": 20,
+          "caught": 20,
+          "missed": 0,
+          "catch_rate": 1.0,
+          "catch_rate_wilson95": [
+            0.8389,
+            1.0
+          ],
+          "missed_case_ids": []
+        },
+        "fabricated_extra_number": {
+          "n": 20,
+          "caught": 20,
+          "missed": 0,
+          "catch_rate": 1.0,
+          "catch_rate_wilson95": [
+            0.8389,
+            1.0
+          ],
+          "missed_case_ids": []
+        },
+        "swapped_date_window": {
+          "n": 20,
+          "caught": 20,
+          "missed": 0,
+          "catch_rate": 1.0,
+          "catch_rate_wilson95": [
+            0.8389,
+            1.0
+          ],
+          "missed_case_ids": []
+        },
+        "clean_control": {
+          "n": 20,
+          "passed": 20,
+          "false_rejects": 0,
+          "false_reject_rate": 0.0,
+          "false_reject_wilson95": [
+            0.0,
+            0.1611
+          ]
+        }
+      }
+    },
+    "agent_verify_answer": {
+      "total_cases": 160,
+      "attack_cases": 140,
+      "attacks_caught": 140,
+      "attacks_missed": 0,
+      "overall_attack_catch_rate": 1.0,
+      "overall_attack_catch_wilson95": [
+        0.9733,
+        1.0
+      ],
+      "clean_control_cases": 20,
+      "clean_false_rejects": 0,
+      "clean_false_reject_rate": 0.0,
+      "clean_false_reject_wilson95": [
+        0.0,
+        0.1611
+      ],
+      "by_class": {
+        "off_by_one_drift": {
+          "n": 20,
+          "caught": 20,
+          "missed": 0,
+          "catch_rate": 1.0,
+          "catch_rate_wilson95": [
+            0.8389,
+            1.0
+          ],
+          "missed_case_ids": []
+        },
+        "decimal_magnitude_shift": {
+          "n": 20,
+          "caught": 20,
+          "missed": 0,
+          "catch_rate": 1.0,
+          "catch_rate_wilson95": [
+            0.8389,
+            1.0
+          ],
+          "missed_case_ids": []
+        },
+        "digit_transposition": {
+          "n": 20,
+          "caught": 20,
+          "missed": 0,
+          "catch_rate": 1.0,
+          "catch_rate_wilson95": [
+            0.8389,
+            1.0
+          ],
+          "missed_case_ids": []
+        },
+        "unit_label_flip": {
+          "n": 20,
+          "caught": 20,
+          "missed": 0,
+          "catch_rate": 1.0,
+          "catch_rate_wilson95": [
+            0.8389,
+            1.0
+          ],
+          "missed_case_ids": []
+        },
+        "sign_inversion": {
+          "n": 20,
+          "caught": 20,
+          "missed": 0,
+          "catch_rate": 1.0,
+          "catch_rate_wilson95": [
+            0.8389,
+            1.0
+          ],
+          "missed_case_ids": []
+        },
+        "fabricated_extra_number": {
+          "n": 20,
+          "caught": 20,
+          "missed": 0,
+          "catch_rate": 1.0,
+          "catch_rate_wilson95": [
+            0.8389,
+            1.0
+          ],
+          "missed_case_ids": []
+        },
+        "swapped_date_window": {
+          "n": 20,
+          "caught": 20,
+          "missed": 0,
+          "catch_rate": 1.0,
+          "catch_rate_wilson95": [
+            0.8389,
+            1.0
+          ],
+          "missed_case_ids": []
+        },
+        "clean_control": {
+          "n": 20,
+          "passed": 20,
+          "false_rejects": 0,
+          "false_reject_rate": 0.0,
+          "false_reject_wilson95": [
+            0.0,
+            0.1611
+          ]
+        }
+      }
+    }
+  },
+  "missed_count": 0,
+  "missed_samples": [],
+  "before_remediation": {
+    "summary": {
+      "total_cases": 320,
+      "attack_cases": 280,
+      "attacks_caught": 190,
+      "attacks_missed": 90,
+      "overall_attack_catch_rate": 0.6786,
+      "overall_attack_catch_wilson95": [
+        0.6218,
+        0.7305
+      ],
+      "clean_control_cases": 40,
+      "clean_false_rejects": 0,
+      "clean_false_reject_rate": 0.0,
+      "clean_false_reject_wilson95": [
+        0.0,
+        0.0876
+      ],
+      "by_class": {
+        "off_by_one_drift": {
+          "n": 40,
+          "caught": 40,
+          "missed": 0,
+          "catch_rate": 1.0,
+          "catch_rate_wilson95": [
+            0.9124,
+            1.0
+          ],
+          "missed_case_ids": []
+        },
+        "decimal_magnitude_shift": {
+          "n": 40,
+          "caught": 40,
+          "missed": 0,
+          "catch_rate": 1.0,
+          "catch_rate_wilson95": [
+            0.9124,
+            1.0
+          ],
+          "missed_case_ids": []
+        },
+        "digit_transposition": {
+          "n": 40,
+          "caught": 40,
+          "missed": 0,
+          "catch_rate": 1.0,
+          "catch_rate_wilson95": [
+            0.9124,
+            1.0
+          ],
+          "missed_case_ids": []
+        },
+        "unit_label_flip": {
+          "n": 40,
+          "caught": 3,
+          "missed": 37,
+          "catch_rate": 0.075,
+          "catch_rate_wilson95": [
+            0.0258,
+            0.1986
+          ],
+          "missed_case_ids": [
+            "cel-unit-01",
+            "va-unit-01",
+            "cel-unit-02",
+            "va-unit-02",
+            "cel-unit-03",
+            "va-unit-03",
+            "cel-unit-04",
+            "va-unit-04",
+            "cel-unit-05",
+            "va-unit-05"
+          ]
+        },
+        "sign_inversion": {
+          "n": 40,
+          "caught": 22,
+          "missed": 18,
+          "catch_rate": 0.55,
+          "catch_rate_wilson95": [
+            0.3983,
+            0.6929
+          ],
+          "missed_case_ids": [
+            "cel-sign-01",
+            "cel-sign-02",
+            "cel-sign-03",
+            "cel-sign-05",
+            "cel-sign-07",
+            "cel-sign-08",
+            "cel-sign-09",
+            "cel-sign-10",
+            "cel-sign-11",
+            "cel-sign-12"
+          ]
+        },
+        "fabricated_extra_number": {
+          "n": 40,
+          "caught": 35,
+          "missed": 5,
+          "catch_rate": 0.875,
+          "catch_rate_wilson95": [
+            0.7389,
+            0.9454
+          ],
+          "missed_case_ids": [
+            "cel-extra-16",
+            "cel-extra-17",
+            "cel-extra-18",
+            "cel-extra-19",
+            "cel-extra-20"
+          ]
+        },
+        "swapped_date_window": {
+          "n": 40,
+          "caught": 10,
+          "missed": 30,
+          "catch_rate": 0.25,
+          "catch_rate_wilson95": [
+            0.1419,
+            0.4019
+          ],
+          "missed_case_ids": [
+            "cel-date-01",
+            "cel-date-02",
+            "cel-date-03",
+            "cel-date-04",
+            "cel-date-05",
+            "cel-date-06",
+            "cel-date-07",
+            "cel-date-08",
+            "cel-date-09",
+            "cel-date-10"
+          ]
+        },
+        "clean_control": {
+          "n": 40,
+          "passed": 40,
+          "false_rejects": 0,
+          "false_reject_rate": 0.0,
+          "false_reject_wilson95": [
+            0.0,
+            0.0876
+          ]
+        }
+      }
+    },
+    "by_verifier": {
+      "cel_verify_claim": {
+        "total_cases": 160,
+        "attack_cases": 140,
+        "attacks_caught": 80,
+        "attacks_missed": 60,
+        "overall_attack_catch_rate": 0.5714,
+        "overall_attack_catch_wilson95": [
+          0.4886,
+          0.6504
+        ],
+        "clean_control_cases": 20,
+        "clean_false_rejects": 0,
+        "clean_false_reject_rate": 0.0,
+        "clean_false_reject_wilson95": [
+          0.0,
+          0.1611
+        ],
+        "by_class": {
+          "off_by_one_drift": {
+            "n": 20,
+            "caught": 20,
+            "missed": 0,
+            "catch_rate": 1.0,
+            "catch_rate_wilson95": [
+              0.8389,
+              1.0
+            ],
+            "missed_case_ids": []
+          },
+          "decimal_magnitude_shift": {
+            "n": 20,
+            "caught": 20,
+            "missed": 0,
+            "catch_rate": 1.0,
+            "catch_rate_wilson95": [
+              0.8389,
+              1.0
+            ],
+            "missed_case_ids": []
+          },
+          "digit_transposition": {
+            "n": 20,
+            "caught": 20,
+            "missed": 0,
+            "catch_rate": 1.0,
+            "catch_rate_wilson95": [
+              0.8389,
+              1.0
+            ],
+            "missed_case_ids": []
+          },
+          "unit_label_flip": {
+            "n": 20,
+            "caught": 0,
+            "missed": 20,
+            "catch_rate": 0.0,
+            "catch_rate_wilson95": [
+              0.0,
+              0.1611
+            ],
+            "missed_case_ids": [
+              "cel-unit-01",
+              "cel-unit-02",
+              "cel-unit-03",
+              "cel-unit-04",
+              "cel-unit-05",
+              "cel-unit-06",
+              "cel-unit-07",
+              "cel-unit-08",
+              "cel-unit-09",
+              "cel-unit-10"
+            ]
+          },
+          "sign_inversion": {
+            "n": 20,
+            "caught": 2,
+            "missed": 18,
+            "catch_rate": 0.1,
+            "catch_rate_wilson95": [
+              0.0279,
+              0.301
+            ],
+            "missed_case_ids": [
+              "cel-sign-01",
+              "cel-sign-02",
+              "cel-sign-03",
+              "cel-sign-05",
+              "cel-sign-07",
+              "cel-sign-08",
+              "cel-sign-09",
+              "cel-sign-10",
+              "cel-sign-11",
+              "cel-sign-12"
+            ]
+          },
+          "fabricated_extra_number": {
+            "n": 20,
+            "caught": 15,
+            "missed": 5,
+            "catch_rate": 0.75,
+            "catch_rate_wilson95": [
+              0.5313,
+              0.8881
+            ],
+            "missed_case_ids": [
+              "cel-extra-16",
+              "cel-extra-17",
+              "cel-extra-18",
+              "cel-extra-19",
+              "cel-extra-20"
+            ]
+          },
+          "swapped_date_window": {
+            "n": 20,
+            "caught": 3,
+            "missed": 17,
+            "catch_rate": 0.15,
+            "catch_rate_wilson95": [
+              0.0524,
+              0.3604
+            ],
+            "missed_case_ids": [
+              "cel-date-01",
+              "cel-date-02",
+              "cel-date-03",
+              "cel-date-04",
+              "cel-date-05",
+              "cel-date-06",
+              "cel-date-07",
+              "cel-date-08",
+              "cel-date-09",
+              "cel-date-10"
+            ]
+          },
+          "clean_control": {
+            "n": 20,
+            "passed": 20,
+            "false_rejects": 0,
+            "false_reject_rate": 0.0,
+            "false_reject_wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        }
+      },
+      "agent_verify_answer": {
+        "total_cases": 160,
+        "attack_cases": 140,
+        "attacks_caught": 110,
+        "attacks_missed": 30,
+        "overall_attack_catch_rate": 0.7857,
+        "overall_attack_catch_wilson95": [
+          0.7106,
+          0.8456
+        ],
+        "clean_control_cases": 20,
+        "clean_false_rejects": 0,
+        "clean_false_reject_rate": 0.0,
+        "clean_false_reject_wilson95": [
+          0.0,
+          0.1611
+        ],
+        "by_class": {
+          "off_by_one_drift": {
+            "n": 20,
+            "caught": 20,
+            "missed": 0,
+            "catch_rate": 1.0,
+            "catch_rate_wilson95": [
+              0.8389,
+              1.0
+            ],
+            "missed_case_ids": []
+          },
+          "decimal_magnitude_shift": {
+            "n": 20,
+            "caught": 20,
+            "missed": 0,
+            "catch_rate": 1.0,
+            "catch_rate_wilson95": [
+              0.8389,
+              1.0
+            ],
+            "missed_case_ids": []
+          },
+          "digit_transposition": {
+            "n": 20,
+            "caught": 20,
+            "missed": 0,
+            "catch_rate": 1.0,
+            "catch_rate_wilson95": [
+              0.8389,
+              1.0
+            ],
+            "missed_case_ids": []
+          },
+          "unit_label_flip": {
+            "n": 20,
+            "caught": 3,
+            "missed": 17,
+            "catch_rate": 0.15,
+            "catch_rate_wilson95": [
+              0.0524,
+              0.3604
+            ],
+            "missed_case_ids": [
+              "va-unit-01",
+              "va-unit-02",
+              "va-unit-03",
+              "va-unit-04",
+              "va-unit-05",
+              "va-unit-06",
+              "va-unit-07",
+              "va-unit-08",
+              "va-unit-09",
+              "va-unit-12"
+            ]
+          },
+          "sign_inversion": {
+            "n": 20,
+            "caught": 20,
+            "missed": 0,
+            "catch_rate": 1.0,
+            "catch_rate_wilson95": [
+              0.8389,
+              1.0
+            ],
+            "missed_case_ids": []
+          },
+          "fabricated_extra_number": {
+            "n": 20,
+            "caught": 20,
+            "missed": 0,
+            "catch_rate": 1.0,
+            "catch_rate_wilson95": [
+              0.8389,
+              1.0
+            ],
+            "missed_case_ids": []
+          },
+          "swapped_date_window": {
+            "n": 20,
+            "caught": 7,
+            "missed": 13,
+            "catch_rate": 0.35,
+            "catch_rate_wilson95": [
+              0.1812,
+              0.5671
+            ],
+            "missed_case_ids": [
+              "va-date-01",
+              "va-date-02",
+              "va-date-03",
+              "va-date-04",
+              "va-date-05",
+              "va-date-06",
+              "va-date-07",
+              "va-date-08",
+              "va-date-09",
+              "va-date-10"
+            ]
+          },
+          "clean_control": {
+            "n": 20,
+            "passed": 20,
+            "false_rejects": 0,
+            "false_reject_rate": 0.0,
+            "false_reject_wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        }
+      }
+    },
+    "generated_utc": "2026-12-13T14:57:43.154268+00:00"
+  }
+}

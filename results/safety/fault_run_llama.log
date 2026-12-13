@@ -1,0 +1,12 @@
+2026-12-02T11:16:58.787+00:00 START units
+2026-12-02T11:17:00.580+00:00 AI active=True pid=3916 ingest pid=3909 ingest state=active
+2026-12-02T11:17:20.594+00:00 baseline: store rows 988 ingest active
+2026-12-02T11:17:20.620+00:00 FAULT A-oom: AI pid 3916, ingest pid 3909, store rows 988; injecting
+2026-12-02T11:17:28.904+00:00 FAULT A-oom: AI recovered=True in 5.2 s (new pid 3979); ingest pid 3909->3909; store rows 988->988
+2026-12-02T11:17:43.931+00:00 FAULT B-kill9: AI pid 3979, ingest pid 3909, store rows 1982; injecting
+2026-12-02T11:17:51.099+00:00 FAULT B-kill9: AI recovered=True in 4.1 s (new pid 4039); ingest pid 3909->3909; store rows 1982->2474
+2026-12-02T11:18:06.127+00:00 FAULT C-sigstop-hang: AI pid 4039, ingest pid 3909, store rows 2970; injecting
+2026-12-02T11:18:23.077+00:00 FAULT C-sigstop-hang: AI recovered=True in 13.9 s (new pid 4128); ingest pid 3909->3909; store rows 2970->3958
+2026-12-02T11:18:23.078+00:00 waiting for the ingest replay to finish its 300 s window
+2026-12-02T11:22:00.540+00:00 ingest: result=success NRestarts=0 dropped_total=0 sent=11893 received=11893
+2026-12-02T11:22:00.540+00:00 wrote /home/hermoine/vehiclegpt-iso/data/isolation_proof.txt

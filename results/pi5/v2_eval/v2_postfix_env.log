@@ -1,0 +1,28 @@
+=== before_workbench ===
+2026-12-04T02:26:50Z
+ondemand
+2400000
+2400000
+temp=51.0'C
+throttled=0x0
+=== after_workbench_before_dev ===
+2026-12-04T02:26:51Z
+ondemand
+2400000
+2400000
+temp=51.6'C
+throttled=0x0
+=== after_dev_before_aug_dev ===
+2026-12-04T02:35:56Z
+ondemand
+1500000
+1500000
+temp=62.6'C
+throttled=0x0
+=== after_aug_dev ===
+2026-12-04T02:41:04Z
+ondemand
+1500000
+1500000
+temp=62.0'C
+throttled=0x0

@@ -1,0 +1,66 @@
+{
+  "schema": "vehiclegpt.run_manifest.v1",
+  "generated_utc": "2026-12-02T18:28:16.817539+00:00",
+  "git_sha": "4d22028ffec6054bf14d55f4c96979ba037a853f",
+  "binary": {
+    "path": null,
+    "build": null,
+    "sha256": null,
+    "help_sha256": null
+  },
+  "gguf": {
+    "name": null,
+    "bytes": null,
+    "sha256": null
+  },
+  "adapter_sha256": null,
+  "grammar_sha256": null,
+  "dataset": {
+    "path": null,
+    "sha256": null
+  },
+  "harness": {
+    "path": "/home/hermoine/vehiclegpt-int/bench/bench_analytics_a5.py",
+    "sha256": "5f4e0783271fd5bd299083a83a712ac6ecd6ac4e6d022566ef118c522cd8ab37"
+  },
+  "host": {
+    "kernel": "Linux-6.18.50+rpt-rpi-2712-aarch64-with-glibc2.41",
+    "machine": "aarch64",
+    "firmware": "2026/05/26 16:01:25 \nCopyright (c) 2012 Broadcom\nversion 086b83e3 (release) (embedded)",
+    "cpu_mask": [
+      2,
+      3
+    ],
+    "cgroup_cap": {
+      "memory_max_bytes": "max",
+      "memory_swap_max_bytes": "max",
+      "current_mib": 50.1,
+      "peak_mib": 79.8
+    },
+    "swap": {
+      "proc_swaps_lines": [
+        "/dev/zram0                              partition\t2097136\t\t0\t\t100"
+      ],
+      "host_swap_devices": 1
+    },
+    "governor": "ondemand",
+    "clock_mhz": {
+      "start": 2400.0,
+      "min": 2400.0,
+      "max": 2400.0,
+      "end": 2400.0
+    },
+    "throttled_flags": [
+      "0x0"
+    ],
+    "repack": null,
+    "threads": 1,
+    "ambient_c": null,
+    "cooler": "none"
+  },
+  "extra": {
+    "stage": "A5",
+    "fixture_days": 28,
+    "target_points": 500
+  }
+}

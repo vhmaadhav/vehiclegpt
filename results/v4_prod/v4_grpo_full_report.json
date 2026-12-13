@@ -1,0 +1,88 @@
+{
+  "schema": "vehiclegpt.v4_grpo_run.v1",
+  "preset": "full",
+  "groups_completed": 256,
+  "informative_group_frac": 0.25,
+  "mean_group_reward": 0.7509,
+  "mean_silent_wrong_rate": 0.043,
+  "mean_abstention_rate": 0.3584,
+  "abstention_collapse_alerts": 2,
+  "cost_halted": false,
+  "cumulative_cost_usd": 0.1269,
+  "final_adapter": "/checkpoints/grpo_full/adapter_final",
+  "dev_eval": {
+    "n": 328,
+    "exact_count": 294,
+    "exact_rate": 0.8963,
+    "tool_ok_rate": 0.8963,
+    "answer_n": 260,
+    "answer_exact_rate": 0.9577,
+    "abstain_clarify_n": 68,
+    "abstain_clarify_exact_rate": 0.6618,
+    "silent_wrong_count": 22,
+    "silent_wrong_rate": 0.0671,
+    "by_slice": {
+      "ambiguous_clarify": {
+        "n": 19,
+        "exact_rate": 0.6316,
+        "silent_wrong_count": 6
+      },
+      "contrastive": {
+        "n": 124,
+        "exact_rate": 0.9758,
+        "silent_wrong_count": 0
+      },
+      "correction_negation": {
+        "n": 27,
+        "exact_rate": 1.0,
+        "silent_wrong_count": 0
+      },
+      "distractor": {
+        "n": 27,
+        "exact_rate": 0.963,
+        "silent_wrong_count": 0
+      },
+      "hinglish": {
+        "n": 19,
+        "exact_rate": 0.6842,
+        "silent_wrong_count": 0
+      },
+      "technician": {
+        "n": 84,
+        "exact_rate": 0.9881,
+        "silent_wrong_count": 0
+      },
+      "unanswerable_abstain": {
+        "n": 28,
+        "exact_rate": 0.4286,
+        "silent_wrong_count": 16
+      }
+    }
+  },
+  "gguf_export": {
+    "schema": "vehiclegpt.v4_gguf_export.v1",
+    "llama_cpp_pin": "184862801a8747ca9fc0a84501419581aa9d37aa",
+    "artifacts": {
+      "f16": {
+        "file": "qwen3_0.6b_v4_grpo-f16.gguf",
+        "sha256": "cc35fb9b41721e2089ba05059d1ef522f9cdc355b1c9bbd9ae078b46c61dbc99",
+        "bytes": 1198182240
+      },
+      "Q4_0": {
+        "file": "qwen3_0.6b_v4_grpo-Q4_0.gguf",
+        "sha256": "341089ee147c201fcdf4e6e92d7656f6e311fa5718ea51d7a04616fb394a3e7c",
+        "bytes": 381565792
+      },
+      "Q4_K_M": {
+        "file": "qwen3_0.6b_v4_grpo-Q4_K_M.gguf",
+        "sha256": "f7bb89c3e70b80ad7b8e3e35bce6c9c7fbcdc23fdd591e093a5daa1c5fcf083b",
+        "bytes": 396704608
+      },
+      "Q8_0": {
+        "file": "qwen3_0.6b_v4_grpo-Q8_0.gguf",
+        "sha256": "b86993e9e302fb68e9faa1fb8ad2d0396c8f268bb22aae89f0851f6947ca9cd6",
+        "bytes": 639446880
+      }
+    }
+  }
+}

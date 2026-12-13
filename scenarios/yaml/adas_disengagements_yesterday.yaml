@@ -1,0 +1,36 @@
+# Three days. The reference time is 2026-10-04 09:00 UTC, so "yesterday" is day 2 (2026-10-03).
+# Day 2 has four disengagements on highway runs (driver override x2, sensor blocked, lane lines
+# lost). Day 1 has two disengagements that must NOT be counted as yesterday.
+name: adas_disengagements_yesterday
+description: 3 days; reference time 2026-10-04 09:00 UTC; yesterday's ADAS disengagements with reasons
+seed: 31
+days: 3
+reference_ts: "2026-10-04T09:00:00Z"
+emit: {canfd_period_s: 0.5, vhal_period_s: 1, parked_period_s: 600}
+templates:
+  morning_highway:
+    start: "10:00"
+    segments:
+      - {profile: urban, minutes: 10}
+      - {profile: highway, minutes: 45, cruise_kmh: [100, 110]}
+  afternoon_highway:
+    start: "15:00"
+    segments:
+      - {profile: urban, minutes: 10}
+      - {profile: highway, minutes: 40, cruise_kmh: [95, 105]}
+phases:
+  - days: [0, 0]
+    ambient_c: [12, 15]
+    hvac_kw: [0.4, 0.6]
+    trips: [morning_highway, afternoon_highway]
+  - days: [1, 2]
+    ambient_c: [12, 15]
+    hvac_kw: [0.4, 0.6]
+    trips: [morning_highway, afternoon_highway]
+faults:
+  - {type: adas_disengage, day: 1, time: "10:20", feature: LKA, reason: lane_lines_lost}
+  - {type: adas_disengage, day: 1, time: "15:25", feature: ACC, reason: sensor_blocked}
+  - {type: adas_disengage, day: 2, time: "10:20", feature: LKA, reason: driver_override}
+  - {type: adas_disengage, day: 2, time: "10:33", feature: ACC, reason: sensor_blocked}
+  - {type: adas_disengage, day: 2, time: "10:41", feature: LKA, reason: lane_lines_lost}
+  - {type: adas_disengage, day: 2, time: "15:25", feature: ACC, reason: driver_override}

@@ -1,0 +1,42 @@
+# VehicleGPT benchmark/replay simulator unit (vcan0 + UDP loopback).
+# NOTE: This replay simulator embeds VcanTx to inject recorded timelines onto vcan0 for demo/testing.
+# For receive-only CAN capture (zero TX code path + seccomp ~sendto/~sendmsg/~sendmmsg), use
+# deploy/systemd/vehiclegpt-ingest-rx.service (python3 -m ingest.rx_only).
+[Unit]
+Description=VehicleGPT ingest (CAN and vehicle protocols, sole CAN-capable unit)
+
+[Service]
+Type=simple
+WorkingDirectory=%h/vehiclegpt-iso
+Environment=PYTHONDONTWRITEBYTECODE=1
+# VIN and device key path live in a 0600 file (never hardcoded in a unit file):
+#   VEHICLEGPT_VIN=<vehicle vin>
+#   VEHICLEGPT_DEVICE_KEY=%h/vehiclegpt-iso/keys/device.key
+EnvironmentFile=-%h/vehiclegpt-iso/keys/ingest.env
+ExecStart=/usr/bin/python3 -m ingest.replay --timeline %h/vehiclegpt-iso/ingest/data/sample_timeline_30s.jsonl --speed 1 --loop --duration 300 --can vcan --db %h/vehiclegpt-iso/data/store.sqlite --json-out %h/vehiclegpt-iso/data/ingest_report.json
+Restart=on-failure
+RestartSec=2
+
+MemoryMax=512M
+CPUQuota=100%
+AllowedCPUs=0-1
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/vehiclegpt-iso/data
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+UMask=0077
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+# Sockets: Unix (store and notify), IPv4 loopback (UDP replay channels), CAN (vcan0 replay)
+RestrictAddressFamilies=AF_UNIX AF_INET AF_CAN
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+
+[Install]
+WantedBy=default.target

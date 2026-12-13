@@ -1,0 +1,45 @@
+{
+  "schema": "vehiclegpt.v4_intents_manifest.v1",
+  "reference_day": "2026-10-21",
+  "total_authored": 357,
+  "total_verified": 357,
+  "dropped_count": 0,
+  "dropped_examples": [],
+  "by_split": {
+    "audit": 38,
+    "dev": 49,
+    "train": 270
+  },
+  "by_slice": {
+    "ambiguous_clarify": 30,
+    "contrastive": 48,
+    "correction_negation": 36,
+    "distractor": 36,
+    "hinglish": 44,
+    "technician": 127,
+    "unanswerable_abstain": 36
+  },
+  "by_action": {
+    "ABSTAIN": 42,
+    "ANSWER": 285,
+    "CLARIFY": 30
+  },
+  "by_tool_or_action": {
+    "ABSTAIN": 42,
+    "CLARIFY": 30,
+    "compare_modes": 46,
+    "explain_change": 12,
+    "find_events": 21,
+    "largest_daily_drop": 40,
+    "list_anomalies": 6,
+    "list_dtcs": 15,
+    "pre_event_replay": 13,
+    "service_availability": 9,
+    "signal_before_event": 24,
+    "signal_daily_mean": 81,
+    "system_log_errors": 12,
+    "trip_summary": 6
+  },
+  "zero_split_fixture_overlap": true,
+  "zero_split_family_overlap": true
+}

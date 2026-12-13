@@ -1,0 +1,107 @@
+{
+ "files": [
+  "results/brief5/pi_run_1.json",
+  "results/brief5/pi_run_2.json",
+  "results/brief5/pi_run_3.json",
+  "results/brief5/pi_run_4.json",
+  "results/brief5/pi_run_5.json"
+ ],
+ "per_question": {
+  "q1": {
+   "runs": 5,
+   "p50_ms": 92.7,
+   "p95_ms": 109.8,
+   "verdicts": [
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS"
+   ]
+  },
+  "q2": {
+   "runs": 5,
+   "p50_ms": 200.7,
+   "p95_ms": 276.8,
+   "verdicts": [
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS"
+   ]
+  },
+  "q3": {
+   "runs": 5,
+   "p50_ms": 3.7,
+   "p95_ms": 4.1,
+   "verdicts": [
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS"
+   ]
+  },
+  "q4": {
+   "runs": 5,
+   "p50_ms": 4.4,
+   "p95_ms": 5.1,
+   "verdicts": [
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS"
+   ]
+  },
+  "q5": {
+   "runs": 5,
+   "p50_ms": 6.7,
+   "p95_ms": 76.8,
+   "verdicts": [
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS"
+   ]
+  },
+  "q6": {
+   "runs": 5,
+   "p50_ms": 3.3,
+   "p95_ms": 3.6,
+   "verdicts": [
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS"
+   ]
+  },
+  "q7": {
+   "runs": 5,
+   "p50_ms": 2.5,
+   "p95_ms": 2.8,
+   "verdicts": [
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS"
+   ]
+  },
+  "q8": {
+   "runs": 5,
+   "p50_ms": 3.4,
+   "p95_ms": 3.9,
+   "verdicts": [
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS",
+    "PASS"
+   ]
+  }
+ }
+}

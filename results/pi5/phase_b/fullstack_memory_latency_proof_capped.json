@@ -1,0 +1,748 @@
+{
+  "schema_version": "fullstack_memory_latency_proof_v1",
+  "generated_utc": "2026-12-04T09:26:21+00:00",
+  "model": "MiniCPM5-1B-fastcall-v2-Q4_0.gguf",
+  "model_sha256": "306fed4e52d14714a513a3307d06dad60bd5d8754322708c519b6e37a6ce9bc0",
+  "adopted_flags": [
+    "-c",
+    "512",
+    "-lm",
+    "dio",
+    "-fa",
+    "on",
+    "--poll",
+    "100",
+    "--cache-reuse",
+    "32",
+    "-b",
+    "64",
+    "-ub",
+    "64",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0"
+  ],
+  "total_wall_s": 664.3,
+  "arm_cpu_capabilities": {
+    "flags": {
+      "NEON": 1,
+      "ARM_FMA": 1,
+      "FP16_VA": 1,
+      "DOTPROD": 1,
+      "MATMUL_INT8": null,
+      "I8MM": null,
+      "SVE": null,
+      "LLAMAFILE": 1
+    },
+    "cpuinfo_has_asimddp_dotprod": true,
+    "cpuinfo_has_i8mm": false,
+    "cpuinfo_features": [
+      "fp",
+      "asimd",
+      "evtstrm",
+      "aes",
+      "pmull",
+      "sha1",
+      "sha2",
+      "crc32",
+      "atomics",
+      "fphp",
+      "asimdhp",
+      "cpuid",
+      "asimdrdm",
+      "lrcpc",
+      "dcpop",
+      "asimddp"
+    ],
+    "startup_lines": [
+      "0.00.003.086 I cmn  common_param: system_info: n_threads = 2 (n_threads_batch = 2) / 4 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | DOTPROD = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 |"
+    ]
+  },
+  "section_1_fullstack_memory": {
+    "stack_components": [
+      "llama-server (MiniCPM5-1B-fastcall-v2-Q4_0, adopted flags)",
+      "demo.server (HTTP + SQLite + CEL + 1 Hz LiveTelemetryStream)",
+      "Zipformer-EN int8 ASR + BPE hotwords + Silero VAD v5 (inside demo.server)",
+      "Matcha-TTS + Vocos 22 kHz (inside demo.server)"
+    ],
+    "copilot_watcher_note": "CopilotWatcher lives on draft PR #34 (not yet merged); PR #34 measured standalone watcher cgroup peak 71.3 MiB and will be re-measured co-resident in Task 3.",
+    "llama_boot_ms": 21917.72,
+    "demo_server_boot_ms": 11454.27,
+    "health": {
+      "model": true,
+      "db": "vehicle_demo.sqlite",
+      "vehicles": [
+        {
+          "key": "synthetic",
+          "label": "Synthetic fleet (21 days)"
+        },
+        {
+          "key": "mach_e",
+          "label": "Mach-E (recorded)"
+        },
+        {
+          "key": "ev_diag",
+          "label": "EV diagnostics fleet (28 days, cold-snap + faults)"
+        },
+        {
+          "key": "brief5",
+          "label": "Brief 5 demo (21 days, replayed through ingest)"
+        }
+      ],
+      "voice": {
+        "asr": true,
+        "tts": true,
+        "vad": true,
+        "engines": {
+          "asr": "zipformer-en-int8+hotwords (Apache-2.0)+silero-vad-v5 (MIT)",
+          "tts": "matcha-icefall-en_US-ljspeech (MIT)"
+        }
+      },
+      "live": true,
+      "eavr": false,
+      "incidents": true,
+      "security": {
+        "spotlight": true,
+        "audit_chain": true,
+        "persona_rbac": true
+      },
+      "csrf_token": "JqIqqxEUDR5Nj335qP8oFjXCzBlQ7szT",
+      "network_route": true,
+      "build": null
+    },
+    "exercised_endpoints": {
+      "ask_1_ms": 3898.05,
+      "ask_1_mode": "model",
+      "ask_2_ms": 628.8,
+      "ask_2_mode": "model",
+      "tts_ms": 978.69,
+      "tts_wav_bytes": 285342,
+      "asr_ms": 256.7,
+      "asr_text": "what was the average battery temperature on october 15",
+      "service_workbench_ms": 35.95,
+      "service_workbench_ok": true
+    },
+    "per_process_mib": {
+      "llama_server": {
+        "vm_rss_mib": 722.12,
+        "vm_hwm_mib": 754.61
+      },
+      "demo_server_with_voice": {
+        "vm_rss_mib": 493.69,
+        "vm_hwm_mib": 493.69
+      },
+      "benchmark_harness": {
+        "vm_rss_mib": 36.41,
+        "vm_hwm_mib": 36.41
+      }
+    },
+    "stack_summed_vm_rss_mib": 1215.81,
+    "stack_summed_vm_hwm_mib": 1248.3,
+    "cgroup_memory_current_mib": 1195.5,
+    "cgroup_memory_peak_mib": 1231.0,
+    "under_2gib_cap": true,
+    "headroom_to_2gib_mib": 817.0,
+    "board_snapshot": {
+      "clock_mhz": 2400.0,
+      "temp_c": 65.9,
+      "throttled": "0x0"
+    }
+  },
+  "section_2_grammar_overhead_abba": {
+    "design": "ABBA (A1_no_grammar -> B1_grammar_file -> B2_grammar_file -> A2_no_grammar)",
+    "n_items": 40,
+    "without_grammar_file": {
+      "n": 40,
+      "call_exact_n": 40,
+      "call_exact": 1.0,
+      "call_exact_wilson95": [
+        0.9124,
+        1.0
+      ],
+      "wall_ms": {
+        "p50": 1398.97,
+        "p95": 1829.59,
+        "p99": 2197.07,
+        "max": 2198.6,
+        "mean": 1411.78
+      },
+      "under_2s_n": 38,
+      "under_2s_rate": 0.95,
+      "under_2s_wilson95": [
+        0.835,
+        0.9862
+      ],
+      "prompt_ms_p50": 844.29,
+      "prompt_ms_p95": 1057.04,
+      "predicted_ms_p50": 571.72,
+      "predicted_ms_p95": 861.02,
+      "ms_per_tok_p50": 61.32,
+      "ms_per_tok_mean": 56.72,
+      "predicted_n_mean": 10.93
+    },
+    "with_grammar_file": {
+      "n": 40,
+      "call_exact_n": 40,
+      "call_exact": 1.0,
+      "call_exact_wilson95": [
+        0.9124,
+        1.0
+      ],
+      "wall_ms": {
+        "p50": 1581.43,
+        "p95": 2194.33,
+        "p99": 2198.14,
+        "max": 2198.28,
+        "mean": 1637.44
+      },
+      "under_2s_n": 36,
+      "under_2s_rate": 0.9,
+      "under_2s_wilson95": [
+        0.7695,
+        0.9604
+      ],
+      "prompt_ms_p50": 900.64,
+      "prompt_ms_p95": 1118.41,
+      "predicted_ms_p50": 684.46,
+      "predicted_ms_p95": 1072.0,
+      "ms_per_tok_p50": 64.25,
+      "ms_per_tok_mean": 64.03,
+      "predicted_n_mean": 10.93
+    },
+    "paired_delta_grammar_minus_none": {
+      "wall_ms_p50": 14.06,
+      "wall_ms_p95": 622.94,
+      "wall_ms_mean": 225.67,
+      "predicted_ms_p50": 4.58,
+      "predicted_ms_p95": 253.78,
+      "predicted_ms_mean": 86.56,
+      "ms_per_tok_p50": 0.46,
+      "ms_per_tok_mean": 7.31
+    },
+    "byte_identical_raw_n": 40,
+    "blocks": {
+      "A1_no_grammar": {
+        "with_grammar_file": false,
+        "summary": {
+          "n": 20,
+          "call_exact_n": 20,
+          "call_exact": 1.0,
+          "call_exact_wilson95": [
+            0.8389,
+            1.0
+          ],
+          "wall_ms": {
+            "p50": 1214.11,
+            "p95": 1577.05,
+            "p99": 1618.63,
+            "max": 1629.02,
+            "mean": 1225.55
+          },
+          "under_2s_n": 20,
+          "under_2s_rate": 1.0,
+          "under_2s_wilson95": [
+            0.8389,
+            1.0
+          ],
+          "prompt_ms_p50": 591.63,
+          "prompt_ms_p95": 847.67,
+          "predicted_ms_p50": 571.72,
+          "predicted_ms_p95": 817.85,
+          "ms_per_tok_p50": 49.28,
+          "ms_per_tok_mean": 49.79,
+          "predicted_n_mean": 11.7
+        },
+        "board_start": {
+          "clock_mhz": 2400.0,
+          "temp_c": 58.7,
+          "throttled": "0x0"
+        },
+        "board_end": {
+          "clock_mhz": 1500.0,
+          "temp_c": 70.8,
+          "throttled": "0x0"
+        }
+      },
+      "B1_grammar_file": {
+        "with_grammar_file": true,
+        "summary": {
+          "n": 20,
+          "call_exact_n": 20,
+          "call_exact": 1.0,
+          "call_exact_wilson95": [
+            0.8389,
+            1.0
+          ],
+          "wall_ms": {
+            "p50": 1657.82,
+            "p95": 2099.83,
+            "p99": 2178.3,
+            "max": 2197.92,
+            "mean": 1676.75
+          },
+          "under_2s_n": 18,
+          "under_2s_rate": 0.9,
+          "under_2s_wilson95": [
+            0.699,
+            0.9721
+          ],
+          "prompt_ms_p50": 883.32,
+          "prompt_ms_p95": 1029.11,
+          "predicted_ms_p50": 778.36,
+          "predicted_ms_p95": 1072.0,
+          "ms_per_tok_p50": 64.87,
+          "ms_per_tok_mean": 64.5,
+          "predicted_n_mean": 11.7
+        },
+        "board_start": {
+          "clock_mhz": 1500.0,
+          "temp_c": 59.3,
+          "throttled": "0x0"
+        },
+        "board_end": {
+          "clock_mhz": 1500.0,
+          "temp_c": 67.0,
+          "throttled": "0x0"
+        }
+      },
+      "B2_grammar_file": {
+        "with_grammar_file": true,
+        "summary": {
+          "n": 20,
+          "call_exact_n": 20,
+          "call_exact": 1.0,
+          "call_exact_wilson95": [
+            0.8389,
+            1.0
+          ],
+          "wall_ms": {
+            "p50": 1527.64,
+            "p95": 2194.35,
+            "p99": 2197.49,
+            "max": 2198.28,
+            "mean": 1598.14
+          },
+          "under_2s_n": 18,
+          "under_2s_rate": 0.9,
+          "under_2s_wilson95": [
+            0.699,
+            0.9721
+          ],
+          "prompt_ms_p50": 933.59,
+          "prompt_ms_p95": 1120.5,
+          "predicted_ms_p50": 604.68,
+          "predicted_ms_p95": 1069.38,
+          "ms_per_tok_p50": 63.65,
+          "ms_per_tok_mean": 63.56,
+          "predicted_n_mean": 10.15
+        },
+        "board_start": {
+          "clock_mhz": 1500.0,
+          "temp_c": 58.7,
+          "throttled": "0x0"
+        },
+        "board_end": {
+          "clock_mhz": 1500.0,
+          "temp_c": 65.3,
+          "throttled": "0x0"
+        }
+      },
+      "A2_no_grammar": {
+        "with_grammar_file": false,
+        "summary": {
+          "n": 20,
+          "call_exact_n": 20,
+          "call_exact": 1.0,
+          "call_exact_wilson95": [
+            0.8389,
+            1.0
+          ],
+          "wall_ms": {
+            "p50": 1527.61,
+            "p95": 2194.88,
+            "p99": 2197.86,
+            "max": 2198.6,
+            "mean": 1598.0
+          },
+          "under_2s_n": 18,
+          "under_2s_rate": 0.9,
+          "under_2s_wilson95": [
+            0.699,
+            0.9721
+          ],
+          "prompt_ms_p50": 930.82,
+          "prompt_ms_p95": 1120.21,
+          "predicted_ms_p50": 602.06,
+          "predicted_ms_p95": 1070.68,
+          "ms_per_tok_p50": 63.84,
+          "ms_per_tok_mean": 63.64,
+          "predicted_n_mean": 10.15
+        },
+        "board_start": {
+          "clock_mhz": 1500.0,
+          "temp_c": 59.8,
+          "throttled": "0x0"
+        },
+        "board_end": {
+          "clock_mhz": 1500.0,
+          "temp_c": 67.0,
+          "throttled": "0x0"
+        }
+      }
+    }
+  },
+  "section_3_thread_sweep_abba": {
+    "design": "ABBA (A1_t2 -> B1_t1 -> B2_t1 -> A2_t2)",
+    "n_items": 40,
+    "threads_1": {
+      "n": 40,
+      "call_exact_n": 40,
+      "call_exact": 1.0,
+      "call_exact_wilson95": [
+        0.9124,
+        1.0
+      ],
+      "wall_ms": {
+        "p50": 1985.26,
+        "p95": 2934.26,
+        "p99": 3145.53,
+        "max": 3219.83,
+        "mean": 2111.71
+      },
+      "under_2s_n": 20,
+      "under_2s_rate": 0.5,
+      "under_2s_wilson95": [
+        0.352,
+        0.648
+      ],
+      "prompt_ms_p50": 1569.42,
+      "prompt_ms_p95": 1859.01,
+      "predicted_ms_p50": 399.16,
+      "predicted_ms_p95": 1230.01,
+      "ms_per_tok_p50": 79.21,
+      "ms_per_tok_mean": 79.75,
+      "predicted_n_mean": 6.22
+    },
+    "threads_2": {
+      "n": 40,
+      "call_exact_n": 40,
+      "call_exact": 1.0,
+      "call_exact_wilson95": [
+        0.9124,
+        1.0
+      ],
+      "wall_ms": {
+        "p50": 1067.47,
+        "p95": 1695.66,
+        "p99": 1808.21,
+        "max": 1877.15,
+        "mean": 1156.13
+      },
+      "under_2s_n": 40,
+      "under_2s_rate": 1.0,
+      "under_2s_wilson95": [
+        0.9124,
+        1.0
+      ],
+      "prompt_ms_p50": 795.95,
+      "prompt_ms_p95": 955.91,
+      "predicted_ms_p50": 253.83,
+      "predicted_ms_p95": 797.99,
+      "ms_per_tok_p50": 49.17,
+      "ms_per_tok_mean": 50.22,
+      "predicted_n_mean": 6.22
+    },
+    "t2_vs_t1_speedup_p50": 1.86,
+    "t2_vs_t1_speedup_p95": 1.73,
+    "byte_identical_t1_vs_t2_n": 40,
+    "call_exact_identical": true,
+    "winner_threads": 2,
+    "blocks": {
+      "A1_t2": {
+        "threads": 2,
+        "summary": {
+          "n": 20,
+          "call_exact_n": 20,
+          "call_exact": 1.0,
+          "call_exact_wilson95": [
+            0.8389,
+            1.0
+          ],
+          "wall_ms": {
+            "p50": 1166.11,
+            "p95": 1709.21,
+            "p99": 1843.56,
+            "max": 1877.15,
+            "mean": 1241.01
+          },
+          "under_2s_n": 20,
+          "under_2s_rate": 1.0,
+          "under_2s_wilson95": [
+            0.8389,
+            1.0
+          ],
+          "prompt_ms_p50": 844.02,
+          "prompt_ms_p95": 960.21,
+          "predicted_ms_p50": 266.28,
+          "predicted_ms_p95": 799.08,
+          "ms_per_tok_p50": 53.25,
+          "ms_per_tok_mean": 53.96,
+          "predicted_n_mean": 6.6
+        },
+        "board_start": {
+          "clock_mhz": 1600.0,
+          "temp_c": 61.5,
+          "throttled": "0x0"
+        },
+        "board_end": {
+          "clock_mhz": 1600.0,
+          "temp_c": 67.5,
+          "throttled": "0x0"
+        }
+      },
+      "B1_t1": {
+        "threads": 1,
+        "summary": {
+          "n": 20,
+          "call_exact_n": 20,
+          "call_exact": 1.0,
+          "call_exact_wilson95": [
+            0.8389,
+            1.0
+          ],
+          "wall_ms": {
+            "p50": 2084.38,
+            "p95": 2922.27,
+            "p99": 3160.32,
+            "max": 3219.83,
+            "mean": 2184.06
+          },
+          "under_2s_n": 8,
+          "under_2s_rate": 0.4,
+          "under_2s_wilson95": [
+            0.2188,
+            0.6134
+          ],
+          "prompt_ms_p50": 1576.99,
+          "prompt_ms_p95": 1793.51,
+          "predicted_ms_p50": 409.66,
+          "predicted_ms_p95": 1231.09,
+          "ms_per_tok_p50": 81.94,
+          "ms_per_tok_mean": 82.7,
+          "predicted_n_mean": 6.6
+        },
+        "board_start": {
+          "clock_mhz": 1700.0,
+          "temp_c": 61.5,
+          "throttled": "0x0"
+        },
+        "board_end": {
+          "clock_mhz": 1700.0,
+          "temp_c": 62.6,
+          "throttled": "0x0"
+        }
+      },
+      "B2_t1": {
+        "threads": 1,
+        "summary": {
+          "n": 20,
+          "call_exact_n": 20,
+          "call_exact": 1.0,
+          "call_exact_wilson95": [
+            0.8389,
+            1.0
+          ],
+          "wall_ms": {
+            "p50": 1878.02,
+            "p95": 2934.26,
+            "p99": 3010.3,
+            "max": 3029.31,
+            "mean": 2039.35
+          },
+          "under_2s_n": 12,
+          "under_2s_rate": 0.6,
+          "under_2s_wilson95": [
+            0.3866,
+            0.7812
+          ],
+          "prompt_ms_p50": 1569.42,
+          "prompt_ms_p95": 1859.01,
+          "predicted_ms_p50": 386.15,
+          "predicted_ms_p95": 1163.5,
+          "ms_per_tok_p50": 77.23,
+          "ms_per_tok_mean": 76.81,
+          "predicted_n_mean": 5.85
+        },
+        "board_start": {
+          "clock_mhz": 1800.0,
+          "temp_c": 60.9,
+          "throttled": "0x0"
+        },
+        "board_end": {
+          "clock_mhz": 1800.0,
+          "temp_c": 64.2,
+          "throttled": "0x0"
+        }
+      },
+      "A2_t2": {
+        "threads": 2,
+        "summary": {
+          "n": 20,
+          "call_exact_n": 20,
+          "call_exact": 1.0,
+          "call_exact_wilson95": [
+            0.8389,
+            1.0
+          ],
+          "wall_ms": {
+            "p50": 986.93,
+            "p95": 1560.93,
+            "p99": 1668.51,
+            "max": 1695.41,
+            "mean": 1071.25
+          },
+          "under_2s_n": 20,
+          "under_2s_rate": 1.0,
+          "under_2s_wilson95": [
+            0.8389,
+            1.0
+          ],
+          "prompt_ms_p50": 773.27,
+          "prompt_ms_p95": 942.97,
+          "predicted_ms_p50": 229.94,
+          "predicted_ms_p95": 688.49,
+          "ms_per_tok_p50": 45.99,
+          "ms_per_tok_mean": 46.47,
+          "predicted_n_mean": 5.85
+        },
+        "board_start": {
+          "clock_mhz": 1900.0,
+          "temp_c": 64.2,
+          "throttled": "0x0"
+        },
+        "board_end": {
+          "clock_mhz": 1800.0,
+          "temp_c": 70.8,
+          "throttled": "0x0"
+        }
+      }
+    }
+  },
+  "section_4_cache_hit_verification": {
+    "n_total_queries": 24,
+    "cold_first_query": {
+      "seq": 0,
+      "id": "dev-00106",
+      "cache_n": 0,
+      "prompt_n": 309,
+      "prompt_ms": 4995.45,
+      "wall_ms": 5255.63
+    },
+    "warm_queries_n": 23,
+    "warm_cache_hit_n": 23,
+    "warm_cache_hit_rate": 1.0,
+    "warm_mean_cache_n": 272.2,
+    "warm_mean_prompt_n": 38.3,
+    "warm_prompt_ms_p50": 792.59,
+    "warm_prompt_ms_p95": 980.43,
+    "stderr_log_line_count": 7570,
+    "log_pattern_counts": {
+      "restored_context_checkpoint": 0,
+      "new_prompt": 24,
+      "after_context_reuse_n_past_gt0": 23,
+      "kv_cache_reuse_or_n_past": 46,
+      "forcing_full_reprocess": 0,
+      "slot_save_or_restore": 1
+    },
+    "sample_matched_lines": {
+      "new_prompt": [
+        "0.22.449.565 I slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 512, n_keep = 0, task.n_tokens = 309",
+        "0.27.706.207 I slot   operator(): id  0 | task 10 | new prompt, n_ctx_slot = 512, n_keep = 0, task.n_tokens = 312",
+        "0.29.256.634 I slot   operator(): id  0 | task 24 | new prompt, n_ctx_slot = 512, n_keep = 0, task.n_tokens = 312",
+        "0.30.228.699 I slot   operator(): id  0 | task 28 | new prompt, n_ctx_slot = 512, n_keep = 0, task.n_tokens = 310",
+        "0.31.236.442 I slot   operator(): id  0 | task 33 | new prompt, n_ctx_slot = 512, n_keep = 0, task.n_tokens = 308"
+      ],
+      "after_context_reuse_n_past_gt0": [
+        "0.27.706.211 D slot   operator(): id  0 | task 10 | after context reuse, new n_past = 275",
+        "0.29.256.638 D slot   operator(): id  0 | task 24 | after context reuse, new n_past = 272",
+        "0.30.228.703 D slot   operator(): id  0 | task 28 | after context reuse, new n_past = 272",
+        "0.31.236.446 D slot   operator(): id  0 | task 33 | after context reuse, new n_past = 272",
+        "0.32.118.548 D slot   operator(): id  0 | task 37 | after context reuse, new n_past = 272"
+      ],
+      "kv_cache_reuse_or_n_past": [
+        "0.27.706.210 D slot   operator(): id  0 | task 10 | trying to reuse chunks with size > 32, n_past = 275",
+        "0.27.706.211 D slot   operator(): id  0 | task 10 | after context reuse, new n_past = 275",
+        "0.29.256.637 D slot   operator(): id  0 | task 24 | trying to reuse chunks with size > 32, n_past = 272",
+        "0.29.256.638 D slot   operator(): id  0 | task 24 | after context reuse, new n_past = 272",
+        "0.30.228.702 D slot   operator(): id  0 | task 28 | trying to reuse chunks with size > 32, n_past = 272"
+      ],
+      "slot_save_or_restore": [
+        "0.22.390.022 I srv          init: idle slots will be saved to prompt cache upon starting a new task"
+      ]
+    },
+    "sample_slot_prompt_lines": [
+      "0.22.389.996 I srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192",
+      "0.22.449.565 I slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 512, n_keep = 0, task.n_tokens = 309",
+      "0.22.449.572 D slot   operator(): id  0 | task 0 | trying to reuse chunks with size > 32, n_past = 0",
+      "0.22.449.572 D slot   operator(): id  0 | task 0 | after context reuse, new n_past = 0",
+      "0.27.706.207 I slot   operator(): id  0 | task 10 | new prompt, n_ctx_slot = 512, n_keep = 0, task.n_tokens = 312",
+      "0.27.706.210 D slot   operator(): id  0 | task 10 | trying to reuse chunks with size > 32, n_past = 275",
+      "0.27.706.211 D slot   operator(): id  0 | task 10 | after context reuse, new n_past = 275",
+      "0.29.256.634 I slot   operator(): id  0 | task 24 | new prompt, n_ctx_slot = 512, n_keep = 0, task.n_tokens = 312",
+      "0.29.256.637 D slot   operator(): id  0 | task 24 | trying to reuse chunks with size > 32, n_past = 272",
+      "0.29.256.638 D slot   operator(): id  0 | task 24 | after context reuse, new n_past = 272",
+      "0.30.228.699 I slot   operator(): id  0 | task 28 | new prompt, n_ctx_slot = 512, n_keep = 0, task.n_tokens = 310",
+      "0.30.228.702 D slot   operator(): id  0 | task 28 | trying to reuse chunks with size > 32, n_past = 272",
+      "0.30.228.703 D slot   operator(): id  0 | task 28 | after context reuse, new n_past = 272",
+      "0.31.236.442 I slot   operator(): id  0 | task 33 | new prompt, n_ctx_slot = 512, n_keep = 0, task.n_tokens = 308",
+      "0.31.236.445 D slot   operator(): id  0 | task 33 | trying to reuse chunks with size > 32, n_past = 272"
+    ]
+  },
+  "section_5_warm_boot_slot_restore": {
+    "slot_file_mib": 3.54,
+    "slot_save_ms": 2.04,
+    "cold_boot": {
+      "server_boot_to_health_ms": 22135.3,
+      "first_query_ms": 5578.83,
+      "total_boot_to_first_answer_ms": 27714.19,
+      "cache_n": 0,
+      "prompt_n": 309
+    },
+    "warm_boot_with_slot_restore": {
+      "server_boot_to_health_ms": 22225.8,
+      "slot_restore_ok": true,
+      "slot_restore_ms": 2.05,
+      "first_query_ms": 1047.48,
+      "total_boot_to_first_answer_ms": 23275.38,
+      "cache_n": 270,
+      "prompt_n": 39
+    },
+    "first_query_saved_ms": 4531.35,
+    "total_boot_saved_ms": 4438.81,
+    "byte_identical": true
+  },
+  "telemetry": {
+    "governor": "ondemand",
+    "clock_mhz_start": 2400.0,
+    "clock_mhz_min": 1500.0,
+    "clock_mhz_median": 1500.0,
+    "clock_mhz_max": 2400.0,
+    "clock_mhz_end": 1800.0,
+    "temp_c_start": 52.7,
+    "temp_c_max": 73.6,
+    "temp_c_end": 59.3,
+    "throttled_flags": [
+      "0x0"
+    ],
+    "repack": true,
+    "threads": 2,
+    "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p70121-i70122.scope",
+    "memory_current_mib": 31.1,
+    "memory_peak_mib": 1231.0,
+    "memory_max_bytes": 2147483648,
+    "memory_swap_max_bytes": 0,
+    "canonical_cap_verified": true,
+    "run_tier": "canonical_capped_2g_swap0"
+  }
+}

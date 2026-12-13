@@ -1,0 +1,65 @@
+Scope command line contains environment variable, which is not expanded by default for now, but will be expanded by default in the future. Use --expand-environment=yes/no to explicitly control it as needed.
+Running as unit: run-p13399-i13400.scope; invocation ID: 9595353c686d414a8a87e619abbabf41
+{
+  "timestamp_utc": "2026-11-25T09:33:25+00:00",
+  "model_label": "MiniCPM5-1B-Q4_K_M.gguf",
+  "total_questions": 200,
+  "pipeline_live_evaluated": 53,
+  "pipeline_live_passed": 52,
+  "pipeline_live_accuracy": 0.9811,
+  "number_audit_pass": "53/53",
+  "cel_pass": "53/53",
+  "pipeline_p50_ms": 934.9,
+  "by_category": {
+    "abstention_unknown_faults": {
+      "passed": 20,
+      "total": 20
+    },
+    "evidence_retrieval_escalation": {
+      "passed": 25,
+      "total": 25
+    },
+    "genuine_fault_diagnosis": {
+      "passed": 40,
+      "total": 40
+    },
+    "multi_hypothesis_diagnosis": {
+      "passed": 35,
+      "total": 35
+    },
+    "multi_turn_reasoning": {
+      "passed": 10,
+      "total": 10
+    },
+    "natural_language_queries": {
+      "passed": 34,
+      "total": 35
+    },
+    "sensor_corruption_integrity": {
+      "passed": 35,
+      "total": 35
+    }
+  },
+  "pipeline_failures": [
+    {
+      "question_id": "EAVR-GOLD-011",
+      "category": "natural_language_queries",
+      "mode": "pipeline_live",
+      "passed": false,
+      "pred_status": "ok",
+      "pred_family": "signal_daily_mean",
+      "exp_status": "ok",
+      "exp_family": "signal_daily_mean",
+      "bad_nums": [],
+      "total_ms": 2126.7
+    }
+  ]
+}
+CGROUP_PATH=/user.slice/user-1000.slice/user@1000.service/app.slice/run-p13399-i13400.scope
+CGROUP_MEMORY_PEAK_BYTES=889290752
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0

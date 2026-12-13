@@ -1,0 +1,71 @@
+{
+ "answers": {
+  "all_disengagements_count": 6,
+  "distractor_day_2026_10_02": [
+   {
+    "feature": "LKA",
+    "reason": "lane_lines_lost",
+    "speed_kmh": 106.9,
+    "ts": "2026-10-02T10:20:00Z"
+   },
+   {
+    "feature": "ACC",
+    "reason": "sensor_blocked",
+    "speed_kmh": 95.5,
+    "ts": "2026-10-02T15:25:00Z"
+   }
+  ],
+  "reference_ts": "2026-10-04T09:00:00Z",
+  "yesterday_by_reason": {
+   "driver_override": 2,
+   "lane_lines_lost": 1,
+   "sensor_blocked": 1
+  },
+  "yesterday_count": 4,
+  "yesterday_date": "2026-10-03",
+  "yesterday_events": [
+   {
+    "feature": "LKA",
+    "reason": "driver_override",
+    "speed_kmh": 109.1,
+    "ts": "2026-10-03T10:20:00Z"
+   },
+   {
+    "feature": "ACC",
+    "reason": "sensor_blocked",
+    "speed_kmh": 109.8,
+    "ts": "2026-10-03T10:33:00Z"
+   },
+   {
+    "feature": "LKA",
+    "reason": "lane_lines_lost",
+    "speed_kmh": 111.6,
+    "ts": "2026-10-03T10:41:00Z"
+   },
+   {
+    "feature": "ACC",
+    "reason": "driver_override",
+    "speed_kmh": 108.7,
+    "ts": "2026-10-03T15:25:00Z"
+   }
+  ]
+ },
+ "description": "3 days; reference time 2026-10-04 09:00 UTC; yesterday's ADAS disengagements with reasons",
+ "generator": {
+  "days": 3,
+  "emit": {
+   "canfd_period_s": 0.5,
+   "parked_period_s": 600,
+   "vhal_period_s": 1
+  },
+  "engine_version": "scen-engine-v1",
+  "generation_seconds": 0.946,
+  "records": 324139,
+  "seed": 31,
+  "start": "2026-10-01T00:00:00Z",
+  "timeline": "out/adas_disengagements_yesterday.jsonl"
+ },
+ "notes": "Computed from the engine's internal state (noise-free truth), not by re-analysing the timeline. The timeline itself carries sensor noise.",
+ "reference_ts": "2026-10-04T09:00:00Z",
+ "scenario": "adas_disengagements_yesterday"
+}

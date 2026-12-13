@@ -1,0 +1,126 @@
+Running as unit: run-p45522-i45523.scope; invocation ID: 8578f8ffbbe445f79df7dfb3909b71c4
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000d.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000d.
+/project/sherpa-onnx/csrc/offline-tts-matcha-impl.h:TokenizeFromLexicon:1310 OOV word skipped: 'or'
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000d.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000d.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000d.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000d.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000d.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000d.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000d.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-matcha-impl.h:TokenizeFromLexicon:1310 OOV word skipped: 'or'
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000d.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000d.
+/project/sherpa-onnx/csrc/offline-tts-matcha-impl.h:TokenizeFromLexicon:1310 OOV word skipped: 'per'
+/project/sherpa-onnx/csrc/offline-tts-matcha-impl.h:TokenizeFromLexicon:1310 OOV word skipped: 'motorway'
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+0008.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+0008.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000d.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000d.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+0008.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000d.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-matcha-impl.h:TokenizeFromLexicon:1310 OOV word skipped: 'or'
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+0008.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-matcha-impl.h:TokenizeFromLexicon:1310 OOV word skipped: 'per'
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+0008.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+0008.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+0008.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+0008.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000d.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000d.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000d.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000d.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+0008.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000d.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+0008.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000d.
+/project/sherpa-onnx/csrc/offline-tts-matcha-impl.h:TokenizeFromLexicon:1310 OOV word skipped: 'car's'
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000d.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000d.
+  ood-owner_casual-01: vad=3.34 asr=517.51 llm=1344.14 tool=5.1 tts=716.31
+  ood-owner_casual-02: vad=3.67 asr=405.11 llm=1289.37 tool=2.53 tts=585.29
+/project/sherpa-onnx/csrc/offline-tts-matcha-impl.h:TokenizeFromLexicon:1310 OOV word skipped: '('
+  ood-owner_casual-03: vad=3.39 asr=394.78 llm=1138.52 tool=3.11 tts=911.48
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+  ood-owner_casual-04: vad=3.19 asr=287.8 llm=948.92 tool=0.97 tts=758.81
+  ood-owner_casual-05: vad=3.2 asr=369.0 llm=1036.45 tool=0.85 tts=927.48
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+0008.
+  ood-owner_casual-06: vad=3.2 asr=298.19 llm=758.31 tool=3.33 tts=609.55
+/project/sherpa-onnx/csrc/offline-tts-matcha-impl.h:TokenizeFromLexicon:1310 OOV word skipped: 'or'
+  ood-owner_casual-07: vad=3.28 asr=341.63 llm=864.11 tool=1.87 tts=568.49
+  ood-owner_casual-08: vad=3.27 asr=476.55 llm=1383.63 tool=0.43 tts=504.28
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+0008.
+  ood-owner_casual-09: vad=3.36 asr=331.72 llm=963.42 tool=1.76 tts=444.2
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+  ood-owner_casual-10: vad=3.17 asr=345.84 llm=1095.29 tool=0.73 tts=1238.81
+  ood-technician-01: vad=3.54 asr=555.17 llm=1409.56 tool=1.39 tts=673.55
+  ood-technician-02: vad=3.52 asr=502.26 llm=1538.98 tool=0.95 tts=572.06
+  ood-technician-03: vad=2.99 asr=350.92 llm=858.97 tool=0.43 tts=463.81
+  ood-technician-04: vad=3.11 asr=227.89 llm=725.73 tool=0.43 tts=458.77
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+0008.
+  ood-technician-05: vad=3.21 asr=277.04 llm=957.48 tool=1.95 tts=443.91
+  ood-technician-06: vad=3.22 asr=400.47 llm=1315.44 tool=1.75 tts=692.44
+/project/sherpa-onnx/csrc/offline-tts-matcha-impl.h:TokenizeFromLexicon:1310 OOV word skipped: '('
+  ood-technician-07: vad=3.4 asr=385.46 llm=1102.61 tool=1.86 tts=853.72
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+  ood-technician-08: vad=3.19 asr=350.51 llm=1000.8 tool=2.3 tts=1174.7
+  ood-technician-09: vad=3.26 asr=300.67 llm=829.41 tool=0.45 tts=636.43
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+  ood-technician-10: vad=3.18 asr=472.99 llm=1210.07 tool=0.59 tts=1244.52
+  ood-date_formats-01: vad=3.34 asr=610.06 llm=1449.02 tool=1.38 tts=688.95
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+  ood-date_formats-02: vad=3.34 asr=415.56 llm=1110.06 tool=0.77 tts=606.63
+/project/sherpa-onnx/csrc/offline-tts-matcha-impl.h:TokenizeFromLexicon:1310 OOV word skipped: '('
+  ood-date_formats-03: vad=3.14 asr=336.36 llm=1001.48 tool=4.27 tts=844.37
+  ood-date_formats-04: vad=3.2 asr=337.88 llm=800.53 tool=0.0 tts=None
+  ood-date_formats-05: vad=3.48 asr=496.27 llm=1347.01 tool=0.46 tts=713.23
+  ood-date_formats-06: vad=3.17 asr=205.69 llm=931.97 tool=0.47 tts=642.73
+  ood-date_formats-07: vad=3.02 asr=232.92 llm=860.3 tool=0.47 tts=462.49
+  ood-date_formats-08: vad=3.28 asr=302.02 llm=792.86 tool=0.42 tts=458.22
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+0008.
+  ood-date_formats-09: vad=3.16 asr=253.76 llm=829.54 tool=1.72 tts=444.36
+  ood-date_formats-10: vad=3.31 asr=343.29 llm=1106.91 tool=2.74 tts=679.95
+  ood-distractor-01: vad=3.34 asr=443.0 llm=1239.07 tool=2.92 tts=666.71
+  ood-distractor-02: vad=3.32 asr=500.42 llm=1349.16 tool=3.1 tts=757.02
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+  ood-distractor-03: vad=3.65 asr=621.16 llm=1924.71 tool=0.64 tts=1251.95
+/project/sherpa-onnx/csrc/offline-tts-matcha-impl.h:TokenizeFromLexicon:1310 OOV word skipped: '('
+  ood-distractor-04: vad=3.19 asr=510.25 llm=1320.78 tool=3.26 tts=931.87
+  ood-distractor-05: vad=3.21 asr=592.63 llm=1277.21 tool=0.42 tts=508.29
+  ood-distractor-06: vad=3.17 asr=370.83 llm=794.83 tool=0.42 tts=459.38
+  ood-distractor-07: vad=3.3 asr=441.33 llm=1089.54 tool=0.42 tts=636.03
+/project/sherpa-onnx/csrc/offline-tts-matcha-impl.h:TokenizeFromLexicon:1310 OOV word skipped: '('
+  ood-distractor-08: vad=3.12 asr=418.89 llm=1296.13 tool=1.32 tts=847.45
+  ood-distractor-09: vad=3.29 asr=366.92 llm=793.41 tool=0.41 tts=458.95
+/project/sherpa-onnx/csrc/offline-tts-matcha-impl.h:TokenizeFromLexicon:1310 OOV word skipped: 'or'
+  ood-distractor-10: vad=3.71 asr=409.3 llm=863.29 tool=1.53 tts=569.97
+WROTE results/pi5/voice_stages/voice_stage_timing_n40.json

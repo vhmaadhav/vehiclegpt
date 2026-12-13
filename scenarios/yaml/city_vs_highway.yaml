@@ -1,0 +1,17 @@
+# Ten days, four trips a day: two labelled city trips and two labelled highway trips, at a
+# constant ambient and HVAC load so the class difference is the driving, not the weather.
+name: city_vs_highway
+description: labelled trip mix (city and highway) with a known kWh/100 km per class
+seed: 53
+days: 10
+emit: {canfd_period_s: 10, vhal_period_s: 30, parked_period_s: 600}
+templates:
+  city_am: {start: "08:00", segments: [{profile: urban, minutes: 30}]}
+  city_pm: {start: "18:00", segments: [{profile: urban, minutes: 30}]}
+  highway_mid: {start: "13:00", segments: [{profile: highway, minutes: 30, cruise_kmh: [100, 110]}]}
+  highway_pm: {start: "16:30", segments: [{profile: highway, minutes: 30, cruise_kmh: [100, 110]}]}
+phases:
+  - days: [0, 9]
+    ambient_c: [18, 20]
+    hvac_kw: [0.4, 0.5]
+    trips: [city_am, highway_mid, city_pm, highway_pm]

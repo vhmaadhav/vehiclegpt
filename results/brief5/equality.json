@@ -1,0 +1,136 @@
+{
+ "tables": {
+  "samples": {
+   "direct": 2551,
+   "replay": 2551
+  },
+  "events": {
+   "direct": 80,
+   "replay": 82
+  },
+  "trips": {
+   "direct": 61,
+   "replay": 61
+  },
+  "pre_event_frames": {
+   "direct": 108,
+   "replay": 108
+  }
+ },
+ "differences": [
+  "replay adds two SOMEIP_SERVICE_UP offers at the timeline start (the adapters announce services at start)",
+  "DTC freeze frames are quantised by the UDS encoding (about 0.5 C and 0.5 km/h), so they differ slightly",
+  "CAN-FD and VHAL values are quantised by the frame scaling (up to 0.01 units)"
+ ],
+ "samples_max_abs_diff": {
+  "speed_kmh": 0.593,
+  "soc_pct": 0.005,
+  "battery_temp_c": 0.005,
+  "energy_kwh_100km": 0.005,
+  "range_km": 0.0
+ },
+ "samples_ts_mismatch": 0,
+ "samples_mode_mismatch": 0,
+ "events_only_replay": [
+  [
+   1790812800,
+   "SOMEIP_SERVICE_UP",
+   "{\"raw_ref\": \"0x4010 inst=1 OfferService major=1 ttl=16777215\", \"ts\": 1790812800.0, \"unit\": \"\", \"value\": \"BatteryManagement\"}"
+  ],
+  [
+   1790812800,
+   "SOMEIP_SERVICE_UP",
+   "{\"raw_ref\": \"0x4020 inst=1 OfferService major=1 ttl=16777215\", \"ts\": 1790812800.0, \"unit\": \"\", \"value\": \"ChassisControl\"}"
+  ],
+  [
+   1792574400,
+   "DTC_CONFIRMED",
+   "{\"freeze\": {\"ambient_c\": 22.0, \"battery_temp_c\": 28.0, \"soc_pct\": 88.0, \"speed_kmh\": 4.0}, \"raw_ref\": \"status=0x09 testFailed,confirmedDTC\", \"ts\": 1792574400.0, \"unit\": \"\", \"value\": \"U0073\"}"
+  ],
+  [
+   1792574400,
+   "DTC_CONFIRMED",
+   "{\"freeze\": {\"ambient_c\": 22.0, \"battery_temp_c\": 28.0, \"soc_pct\": 88.0, \"speed_kmh\": 4.0}, \"raw_ref\": \"status=0x09 testFailed,confirmedDTC\", \"ts\": 1792574400.0, \"unit\": \"\", \"value\": \"U0100\"}"
+  ],
+  [
+   1792574400,
+   "DTC_CONFIRMED",
+   "{\"freeze\": {\"ambient_c\": 22.0, \"battery_temp_c\": 28.0, \"soc_pct\": 88.0, \"speed_kmh\": 4.0}, \"raw_ref\": \"status=0x09 testFailed,confirmedDTC\", \"ts\": 1792574400.0, \"unit\": \"\", \"value\": \"U0121\"}"
+  ],
+  [
+   1792574400,
+   "DTC_CONFIRMED",
+   "{\"freeze\": {\"ambient_c\": 22.0, \"battery_temp_c\": 28.0, \"soc_pct\": 88.0, \"speed_kmh\": 4.0}, \"raw_ref\": \"status=0x09 testFailed,confirmedDTC\", \"ts\": 1792574400.0, \"unit\": \"\", \"value\": \"U0140\"}"
+  ],
+  [
+   1792574400,
+   "DTC_CONFIRMED",
+   "{\"freeze\": {\"ambient_c\": 22.0, \"battery_temp_c\": 28.0, \"soc_pct\": 88.0, \"speed_kmh\": 4.0}, \"raw_ref\": \"status=0x09 testFailed,confirmedDTC\", \"ts\": 1792574400.0, \"unit\": \"\", \"value\": \"U0155\"}"
+  ],
+  [
+   1792574400,
+   "DTC_CONFIRMED",
+   "{\"freeze\": {\"ambient_c\": 22.0, \"battery_temp_c\": 28.0, \"soc_pct\": 88.0, \"speed_kmh\": 4.0}, \"raw_ref\": \"status=0x09 testFailed,confirmedDTC\", \"ts\": 1792574400.0, \"unit\": \"\", \"value\": \"U0415\"}"
+  ],
+  [
+   1792596926,
+   "DTC_CONFIRMED",
+   "{\"freeze\": {\"ambient_c\": 22.0, \"battery_temp_c\": 52.0, \"soc_pct\": 23.0, \"speed_kmh\": 118.0}, \"raw_ref\": \"status=0x09 testFailed,confirmedDTC\", \"ts\": 1792596926.0, \"unit\": \"\", \"value\": \"P0A80\"}"
+  ]
+ ],
+ "events_only_direct": [
+  [
+   1792574400,
+   "DTC_CONFIRMED",
+   "{\"freeze\": {\"ambient_c\": 22.1, \"battery_temp_c\": 27.78, \"soc_pct\": 87.96, \"speed_kmh\": 3.6}, \"raw_ref\": \"status=0x09 testFailed,confirmedDTC\", \"ts\": 1792574400.0, \"unit\": \"\", \"value\": \"U0073\"}"
+  ],
+  [
+   1792574400,
+   "DTC_CONFIRMED",
+   "{\"freeze\": {\"ambient_c\": 22.1, \"battery_temp_c\": 27.78, \"soc_pct\": 87.96, \"speed_kmh\": 3.6}, \"raw_ref\": \"status=0x09 testFailed,confirmedDTC\", \"ts\": 1792574400.0, \"unit\": \"\", \"value\": \"U0100\"}"
+  ],
+  [
+   1792574400,
+   "DTC_CONFIRMED",
+   "{\"freeze\": {\"ambient_c\": 22.1, \"battery_temp_c\": 27.78, \"soc_pct\": 87.96, \"speed_kmh\": 3.6}, \"raw_ref\": \"status=0x09 testFailed,confirmedDTC\", \"ts\": 1792574400.0, \"unit\": \"\", \"value\": \"U0121\"}"
+  ],
+  [
+   1792574400,
+   "DTC_CONFIRMED",
+   "{\"freeze\": {\"ambient_c\": 22.1, \"battery_temp_c\": 27.78, \"soc_pct\": 87.96, \"speed_kmh\": 3.6}, \"raw_ref\": \"status=0x09 testFailed,confirmedDTC\", \"ts\": 1792574400.0, \"unit\": \"\", \"value\": \"U0140\"}"
+  ],
+  [
+   1792574400,
+   "DTC_CONFIRMED",
+   "{\"freeze\": {\"ambient_c\": 22.1, \"battery_temp_c\": 27.78, \"soc_pct\": 87.96, \"speed_kmh\": 3.6}, \"raw_ref\": \"status=0x09 testFailed,confirmedDTC\", \"ts\": 1792574400.0, \"unit\": \"\", \"value\": \"U0155\"}"
+  ],
+  [
+   1792574400,
+   "DTC_CONFIRMED",
+   "{\"freeze\": {\"ambient_c\": 22.1, \"battery_temp_c\": 27.78, \"soc_pct\": 87.96, \"speed_kmh\": 3.6}, \"raw_ref\": \"status=0x09 testFailed,confirmedDTC\", \"ts\": 1792574400.0, \"unit\": \"\", \"value\": \"U0415\"}"
+  ],
+  [
+   1792596926,
+   "DTC_CONFIRMED",
+   "{\"freeze\": {\"ambient_c\": 22.1, \"battery_temp_c\": 52.32, \"soc_pct\": 22.7, \"speed_kmh\": 117.5}, \"raw_ref\": \"status=0x09 testFailed,confirmedDTC\", \"ts\": 1792596926.0, \"unit\": \"\", \"value\": \"P0A80\"}"
+  ]
+ ],
+ "trips_max_abs_diff": {
+  "start_ts": 0,
+  "duration_s": 0,
+  "mean_energy_kwh_100km": 0.002,
+  "mean_range_km": 0.0,
+  "ambient_temp_c": 0.001
+ },
+ "trip_class_mismatch": 0,
+ "physics_rows_and_sum": {
+  "direct": [
+   312734,
+   14628286.570534
+  ],
+  "replay": [
+   312737,
+   14629567.236
+  ]
+ }
+}

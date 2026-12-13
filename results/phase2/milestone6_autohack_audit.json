@@ -1,0 +1,559 @@
+{
+  "dataset": "AutoHack: A Physically Verified Multi-Bus CAN Dataset (Zenodo 20321379, USENIX VehicleSec '26, CC BY 4.0)",
+  "audited_utc": "2026-11-26T09:18:29.712059+00:00",
+  "dataset_dir": "/data/vehiclegpt_datasets/autohack",
+  "archives": {
+    "Autohack2025_Dataset.zip": {
+      "size_bytes": 309108946,
+      "md5": "78193f5f4927d7799952d35044657dc2",
+      "sha256": "7b6112b98f775e2b66ca3aea229754ab1eb30b11020343a674f4c5723d570a51"
+    },
+    "AutoHack-Benchmark.zip": {
+      "size_bytes": 31481,
+      "md5": "515fa93c5373e1e3e0a5e64581ef8265",
+      "sha256": "8eb8643f120d35fa5c4c49a10baed09a75a21d3941c51886fad1bd748e80cd5f"
+    }
+  },
+  "total_frames_all": 9634097,
+  "train_frames": 6922600,
+  "test_frames": 2711497,
+  "cross_bus_id_overlap_train_non_fuzzing": {
+    "count": 40,
+    "c_p_overlap": 33,
+    "c_b_overlap": 4,
+    "p_b_overlap": 7,
+    "all_three_overlap": 2,
+    "sample_shared_ids": {
+      "0x000": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x040": [
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x043": [
+        "C-CAN",
+        "P-CAN"
+      ],
+      "0x044": [
+        "C-CAN",
+        "P-CAN"
+      ],
+      "0x111": [
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x112": [
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x113": [
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x140": [
+        "C-CAN",
+        "B-CAN"
+      ],
+      "0x153": [
+        "C-CAN",
+        "P-CAN"
+      ],
+      "0x18F": [
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x220": [
+        "C-CAN",
+        "P-CAN"
+      ],
+      "0x260": [
+        "C-CAN",
+        "P-CAN"
+      ],
+      "0x2B0": [
+        "C-CAN",
+        "P-CAN"
+      ],
+      "0x329": [
+        "C-CAN",
+        "P-CAN"
+      ],
+      "0x386": [
+        "C-CAN",
+        "P-CAN"
+      ],
+      "0x387": [
+        "C-CAN",
+        "P-CAN"
+      ],
+      "0x38C": [
+        "C-CAN",
+        "P-CAN"
+      ],
+      "0x391": [
+        "C-CAN",
+        "P-CAN"
+      ],
+      "0x394": [
+        "C-CAN",
+        "P-CAN"
+      ],
+      "0x41E": [
+        "C-CAN",
+        "B-CAN"
+      ],
+      "0x420": [
+        "C-CAN",
+        "P-CAN"
+      ],
+      "0x421": [
+        "C-CAN",
+        "P-CAN"
+      ],
+      "0x436": [
+        "C-CAN",
+        "P-CAN"
+      ],
+      "0x441": [
+        "C-CAN",
+        "P-CAN"
+      ],
+      "0x479": [
+        "C-CAN",
+        "P-CAN"
+      ]
+    }
+  },
+  "cross_bus_id_overlap_train_all_labels": {
+    "count": 2048,
+    "c_p_overlap": 2048,
+    "c_b_overlap": 2048,
+    "p_b_overlap": 2048,
+    "all_three_overlap": 2048,
+    "sample_shared_ids": {
+      "0x000": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x001": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x002": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x003": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x004": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x005": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x006": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x007": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x008": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x009": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x00A": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x00B": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x00C": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x00D": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x00E": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x00F": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x010": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x011": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x012": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x013": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x014": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x015": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x016": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x017": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ],
+      "0x018": [
+        "C-CAN",
+        "P-CAN",
+        "B-CAN"
+      ]
+    }
+  },
+  "spoofing_target_id_split": {
+    "C-CAN": {
+      "train_spoof_ids": [
+        "0x366",
+        "0x390",
+        "0x4F4"
+      ],
+      "test_spoof_ids": [
+        "0x490",
+        "0x50C"
+      ],
+      "intersection": []
+    },
+    "P-CAN": {
+      "train_spoof_ids": [
+        "0x171",
+        "0x374",
+        "0x5CF"
+      ],
+      "test_spoof_ids": [
+        "0x080",
+        "0x2B0"
+      ],
+      "intersection": []
+    },
+    "B-CAN": {
+      "train_spoof_ids": [
+        "0x18E",
+        "0x1BC",
+        "0x510"
+      ],
+      "test_spoof_ids": [
+        "0x012",
+        "0x08C",
+        "0x102",
+        "0x103",
+        "0x107",
+        "0x1C2",
+        "0x560"
+      ],
+      "intersection": []
+    }
+  },
+  "uds_spoofing_subtypes": {
+    "train": {
+      "Spoofing_UDS_B_702_B4": 168,
+      "Spoofing_UDS_B_706_B17": 172,
+      "Spoofing_UDS_B_700_B34": 240,
+      "Spoofing_UDS_Steering_7D4": 74,
+      "Spoofing_UDS_LeftRadar_7B7": 204,
+      "Spoofing_UDS_FrontCam_7C4": 86,
+      "Spoofing_UDS_RightRadar_755": 216,
+      "Spoofing_UDS_P_7E0_B6": 548,
+      "Spoofing_UDS_P_7E0_B4": 339
+    },
+    "test": {
+      "Spoofing_UDS_B_706_B17": 132,
+      "Spoofing_UDS_B_702_B4": 148,
+      "Spoofing_UDS_B_700_B34": 180,
+      "Spoofing_UDS_RightRadar_755": 138,
+      "Spoofing_UDS_LeftRadar_7B7": 192,
+      "Spoofing_UDS_Steering_7D4": 48,
+      "Spoofing_UDS_FrontCam_7C4": 42,
+      "Spoofing_UDS_P_7E0_B4": 168,
+      "Spoofing_UDS_P_7E0_B6": 176
+    }
+  },
+  "benign_train_bus_profiles": {
+    "C-CAN": {
+      "normal_frames": 3927087,
+      "unique_normal_ids": 129,
+      "periodic_ids": 87,
+      "aperiodic_ids": 42,
+      "uds_range_ids": 22,
+      "ids_with_counter_nibble": 18,
+      "rate_p50_fps": 2804.0,
+      "rate_p99_fps": 2945.0
+    },
+    "P-CAN": {
+      "normal_frames": 2530438,
+      "unique_normal_ids": 97,
+      "periodic_ids": 73,
+      "aperiodic_ids": 24,
+      "uds_range_ids": 18,
+      "ids_with_counter_nibble": 14,
+      "rate_p50_fps": 2735.0,
+      "rate_p99_fps": 2877.7
+    },
+    "B-CAN": {
+      "normal_frames": 136245,
+      "unique_normal_ids": 80,
+      "periodic_ids": 34,
+      "aperiodic_ids": 46,
+      "uds_range_ids": 17,
+      "ids_with_counter_nibble": 0,
+      "rate_p50_fps": 279.5,
+      "rate_p99_fps": 412.35
+    }
+  },
+  "splits": {
+    "train": {
+      "canonical_member": "Autohack2025_Dataset/Interface/train/autohack_train_both_interface.csv",
+      "header": "Interface,Timestamp,Arbitration_ID,DLC,Data,Label",
+      "sample_rows": [
+        "C-CAN,0.00104,5E0,3,03 30 20,Normal",
+        "C-CAN,0.00186,394,8,00 00 00 00 FF C3 9A 88,Normal",
+        "C-CAN,0.00204,164,4,00 08 00 AB,Normal"
+      ],
+      "row_alignment": {
+        "both_interface_rows": 6922600,
+        "data_interface_rows": 6922600,
+        "label_interface_rows": 6922600,
+        "aligned": true
+      },
+      "stats": {
+        "total_rows": 6922600,
+        "valid_frames": 6922600,
+        "malformed_rows": 0,
+        "non_monotonic_timestamps": 0,
+        "dlc_mismatches": 0,
+        "invalid_hex_rows": 0
+      },
+      "first_ts": 0.00104,
+      "last_ts": 1400.81922,
+      "duration_s": 1400.8182,
+      "unique_bus_can_id_pairs": 6144,
+      "unique_can_ids_pooled": 2048,
+      "bus_class_counts": {
+        "C-CAN": {
+          "Normal": 3927087,
+          "UDS_Spoofing": 580,
+          "Spoofing": 22088,
+          "DoS": 14419,
+          "Replay": 24123,
+          "Fuzzing": 38191
+        },
+        "P-CAN": {
+          "Normal": 2530438,
+          "UDS_Spoofing": 887,
+          "Spoofing": 23634,
+          "DoS": 34441,
+          "Replay": 25797,
+          "Fuzzing": 39952
+        },
+        "B-CAN": {
+          "Normal": 136245,
+          "UDS_Spoofing": 580,
+          "Spoofing": 12846,
+          "Fuzzing": 57459,
+          "DoS": 28244,
+          "Replay": 5589
+        }
+      },
+      "raw_label_counts": {
+        "Normal": 6593770,
+        "Spoofing_UDS_B_702_B4": 168,
+        "Spoofing_UDS_B_706_B17": 172,
+        "Spoofing_UDS_B_700_B34": 240,
+        "Spoofing": 58568,
+        "Fuzzing": 135602,
+        "DoS": 77104,
+        "Replay": 55509,
+        "Spoofing_UDS_Steering_7D4": 74,
+        "Spoofing_UDS_LeftRadar_7B7": 204,
+        "Spoofing_UDS_FrontCam_7C4": 86,
+        "Spoofing_UDS_RightRadar_755": 216,
+        "Spoofing_UDS_P_7E0_B6": 548,
+        "Spoofing_UDS_P_7E0_B4": 339
+      }
+    },
+    "test": {
+      "canonical_member": "Autohack2025_Dataset/Interface/test/autohack_test_both_interface.csv",
+      "header": "Interface,Timestamp,Arbitration_ID,DLC,Data,Label",
+      "sample_rows": [
+        "C-CAN,0.00059,329,8,40 B2 81 14 12 20 00 14,Normal",
+        "C-CAN,0.00121,441,5,00 63 71 E2 00,Normal",
+        "C-CAN,0.00144,340,8,04 00 00 24 95 01 8F 09,Normal"
+      ],
+      "row_alignment": {
+        "both_interface_rows": 2711497,
+        "data_interface_rows": 2711497,
+        "label_interface_rows": 2711497,
+        "aligned": true
+      },
+      "stats": {
+        "total_rows": 2711497,
+        "valid_frames": 2711497,
+        "malformed_rows": 0,
+        "non_monotonic_timestamps": 0,
+        "dlc_mismatches": 0,
+        "invalid_hex_rows": 0
+      },
+      "first_ts": 0.00059,
+      "last_ts": 583.15111,
+      "duration_s": 583.1505,
+      "unique_bus_can_id_pairs": 6127,
+      "unique_can_ids_pooled": 2048,
+      "bus_class_counts": {
+        "C-CAN": {
+          "Normal": 1634172,
+          "UDS_Spoofing": 420,
+          "Spoofing": 5384,
+          "Replay": 16876,
+          "DoS": 8490,
+          "Fuzzing": 13147
+        },
+        "P-CAN": {
+          "Normal": 843079,
+          "UDS_Spoofing": 344,
+          "DoS": 7647,
+          "Replay": 16746,
+          "Spoofing": 5188,
+          "Fuzzing": 10319
+        },
+        "B-CAN": {
+          "Normal": 79929,
+          "UDS_Spoofing": 460,
+          "Spoofing": 11698,
+          "Replay": 8408,
+          "Fuzzing": 29698,
+          "DoS": 19492
+        }
+      },
+      "raw_label_counts": {
+        "Normal": 2557180,
+        "Spoofing_UDS_B_706_B17": 132,
+        "Spoofing_UDS_B_702_B4": 148,
+        "Spoofing_UDS_B_700_B34": 180,
+        "Spoofing": 22270,
+        "Replay": 42030,
+        "Fuzzing": 53164,
+        "DoS": 35629,
+        "Spoofing_UDS_RightRadar_755": 138,
+        "Spoofing_UDS_LeftRadar_7B7": 192,
+        "Spoofing_UDS_Steering_7D4": 48,
+        "Spoofing_UDS_FrontCam_7C4": 42,
+        "Spoofing_UDS_P_7E0_B4": 168,
+        "Spoofing_UDS_P_7E0_B6": 176
+      }
+    }
+  },
+  "official_38_feature_spec": {
+    "source": "AutoHack-Benchmark.zip :: feature_configuration.txt / preprocess38f.py",
+    "baseline_8": [
+      "CAN_ID",
+      "DLC",
+      "Prev_Interval",
+      "ID_Prev_Interval",
+      "Data_Prev_Interval",
+      "ID_Frequency",
+      "Data_Frequency",
+      "Frequency_diff"
+    ],
+    "payload_bytes_8": [
+      "DATA_0",
+      "DATA_1",
+      "DATA_2",
+      "DATA_3",
+      "DATA_4",
+      "DATA_5",
+      "DATA_6",
+      "DATA_7"
+    ],
+    "payload_stats_15": [
+      "MEAN",
+      "STD",
+      "MIN",
+      "MAX",
+      "MEDIAN",
+      "SKEWNESS",
+      "KURTOSIS",
+      "PERCENTILE_25",
+      "PERCENTILE_75",
+      "PERCENTILE_90",
+      "MAD",
+      "RMS",
+      "ZERO_COUNT",
+      "SUM",
+      "PRODUCT"
+    ],
+    "per_id_rolling_6": [
+      "IAT_MEAN",
+      "IAT_STD",
+      "WINDOW_MEAN",
+      "WINDOW_STD",
+      "WINDOW_MIN",
+      "WINDOW_MAX"
+    ],
+    "entropy_1": [
+      "PAYLOAD_ENTROPY"
+    ]
+  },
+  "secondary_datasets_status": {
+    "can_mirgu_uci_1035": "Archive downloaded from archive.ics.uci.edu (can-mirgu.zip, 520,860,717 bytes) verified corrupt at bytes 0..180,142,147 directly from UCI origin (starts with PK0506 + zeros); seeking intact official mirror before running CAN-MIRGU evaluation."
+  }
+}

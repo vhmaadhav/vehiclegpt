@@ -1,0 +1,46 @@
+{
+  "schema": "vehiclegpt.whatif_tum_holdout.v1",
+  "generated_utc": "2026-12-04T03:11:14.561912+00:00",
+  "dataset": "TUM BMW i3 Battery and Heating Data in Real Driving Cycles (DOI 10.21227/6jr9-5235)",
+  "licence": "CC BY 4.0",
+  "split": "every 3rd trip held out (index % 3 == 2), as bench/eval_tum_i3_attribution.py",
+  "valid_trips_used": 69,
+  "train_trips": 46,
+  "heldout_trips": 23,
+  "model": {
+    "name": "whatif speed model: 20 km/h binned medians blended with VEHICLE_SPEC road-load prior",
+    "prior_strength_trips": 5.0,
+    "ambient_c_model": 7.96,
+    "ambient_term_kwh_100km_per_c": -0.2152,
+    "ambient_term_intercept_kwh_100km": 2.1944,
+    "ambient_source": "median of logged trips",
+    "prediction": "distance-weighted mean over the 1 Hz speed profile (headline); the mean-speed variant is the trip-level input the what-if tool takes"
+  },
+  "heldout_mae_model_kwh_100km": 3.619,
+  "heldout_mae_model_mean_speed_variant_kwh_100km": 1.839,
+  "mean_speed_variant_paired_bootstrap_95ci_mae_delta": [
+    -0.458,
+    0.289
+  ],
+  "mean_speed_variant_significance_label": "directional, not significant",
+  "heldout_mae_ambient_only_baseline_kwh_100km": 1.912,
+  "baseline_temp_only_ridge_coefficients": [
+    20.056,
+    -0.2488
+  ],
+  "mae_delta_model_minus_baseline_kwh_100km": 1.706,
+  "paired_bootstrap_95ci_mae_delta": [
+    0.909,
+    2.611
+  ],
+  "bootstrap": {
+    "n_resamples": 1000,
+    "seed": 42
+  },
+  "significance_label": "significant: model worse than ambient-only baseline",
+  "reference_attribution_baseline_mae_kwh_100km": 1.912,
+  "notes": [
+    "Consumption is measured total (traction plus HVAC) per trip; both predictors target the same quantity.",
+    "The model is fitted on training trips only. The ambient term is a linear OLS on the speed-part residual, so it is a fitted HVAC proxy, not a physics HVAC model (VEHICLE_SPEC has no HVAC coefficient)."
+  ]
+}

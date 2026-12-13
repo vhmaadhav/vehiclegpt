@@ -1,0 +1,229 @@
+[
+ {
+  "root": "WT",
+  "glob": "results/pi5/v2_eval/ood_v1_v1.json",
+  "extract": "passes",
+  "key": "pi_ood_v1_v1|",
+  "hardware": "Raspberry Pi 5, Cortex-A76 (capped, cgroup 2 GiB)",
+  "flags": [
+   "PI"
+  ]
+ },
+ {
+  "root": "WT",
+  "glob": "results/pi5/v2_eval/ood_v1_v2.json",
+  "extract": "passes",
+  "key": "pi_ood_v1_v2|",
+  "hardware": "Raspberry Pi 5, Cortex-A76 (capped, cgroup 2 GiB)",
+  "flags": [
+   "PI"
+  ]
+ },
+ {
+  "root": "WT",
+  "glob": "results/pi5/v2_eval/dev_v2_postfix.json",
+  "extract": "passes",
+  "key": "pi_dev_v2_postfix|",
+  "hardware": "Raspberry Pi 5, Cortex-A76",
+  "flags": [
+   "PI"
+  ]
+ },
+ {
+  "root": "WT",
+  "glob": "results/pi5/v2_eval/robust_v2.json",
+  "extract": "passes",
+  "key": "pi_robust_v2|",
+  "hardware": "Raspberry Pi 5, Cortex-A76",
+  "flags": [
+   "PI"
+  ]
+ },
+ {
+  "root": "WT",
+  "glob": "results/pi5/ood_eval/ood_v1_fastcall_q4_0.json",
+  "extract": "passes",
+  "key": "pi_ood_prefix_fastcall|",
+  "hardware": "Raspberry Pi 5, Cortex-A76 (pre-fix harness)",
+  "flags": [
+   "PI"
+  ]
+ },
+ {
+  "root": "WT",
+  "glob": "results/pi5/ood_eval/ood_v1_sft_old_q4_0.json",
+  "extract": "passes",
+  "key": "pi_ood_sft_old|",
+  "hardware": "Raspberry Pi 5, Cortex-A76",
+  "flags": [
+   "PI"
+  ]
+ },
+ {
+  "root": "WT",
+  "glob": "results/pi5/ood_eval/ood_v1_base_q4_0.json",
+  "extract": "passes",
+  "key": "pi_ood_base|",
+  "hardware": "Raspberry Pi 5, Cortex-A76",
+  "flags": [
+   "PI"
+  ]
+ },
+ {
+  "root": "WT",
+  "glob": "results/pi5/phase_b/b2_qwen3_06b_ood_v1_capped.json",
+  "extract": "passes",
+  "key": "pi_b2_qwen3_06b|",
+  "hardware": "Raspberry Pi 5, Cortex-A76 (capped)",
+  "flags": [
+   "PI"
+  ]
+ },
+ {
+  "root": "WT",
+  "glob": "results/pi5/voice/voice_ood_v1_spoken_en_fastcall_q4_0.json",
+  "extract": "passes",
+  "key": "pi_voice_moonshine_spoken|",
+  "hardware": "Raspberry Pi 5, Cortex-A76 (voice bench)",
+  "flags": [
+   "PI"
+  ]
+ },
+ {
+  "root": "WT",
+  "glob": "results/pi5/voice/voice_sota_zipformer_us_uk_capped.json",
+  "extract": "passes",
+  "key": "pi_voice_zipformer_us_uk|",
+  "hardware": "Raspberry Pi 5, Cortex-A76 (capped 2 GiB, swap 0)",
+  "flags": [
+   "PI"
+  ]
+ },
+ {
+  "root": "WT",
+  "glob": "results/pi5/voice/voice_streaming_e2e_capped.json",
+  "extract": "voice_stream",
+  "key": "pi_voice_stream|",
+  "hardware": "Raspberry Pi 5, Cortex-A76 (capped)",
+  "flags": [
+   "PI",
+   "SYNTHETIC-OOD"
+  ],
+  "opts": {
+   "asr_llm": {
+    "at": "baseline_sequential.asr_plus_llm",
+    "split": "{} (synthetic audio; sequential ASR+LLM)"
+   },
+   "e2e_tts": {
+    "at": "baseline_sequential.e2e_with_full_tts",
+    "split": "{} (synthetic audio; sequential, full Matcha TTS)"
+   },
+   "speculative_ttfa": {
+    "at": "speculative_streaming.ttfa",
+    "split": "{} (synthetic audio; speculative streaming, time to first audio)"
+   }
+  }
+ },
+ {
+  "root": "B",
+  "glob": "edge_matched/pi5*/*/*.matched.json",
+  "extract": "matched",
+  "key": "B:",
+  "hardware": "Raspberry Pi 5, Cortex-A76 (2 pinned cores)",
+  "flags": [
+   "PI"
+  ],
+  "opts": {
+   "cond": "{clock}; governor {gov}; max CPU {clock_thermal_series[max_cpu_c]} C; cgroup cap {memory[cgroup_cap_mib]} MiB, cgroup peak {memory[cgroup_peak_mib]} MiB, VmHWM {memory[vmhwm_mib]} MiB",
+   "split": "{workload[file]} (n={workload[n]}, seeded shuffle, first {workload[n]})",
+   "abstain": "n/a (matched workload has no abstain path; wrong = {})"
+  }
+ },
+ {
+  "root": "B",
+  "glob": "edge_matched/ryzen*/*/*.matched.json",
+  "extract": "matched",
+  "key": "B:",
+  "hardware": "AMD Ryzen AI 7 350, Zen5/Zen5c (not a Pi; desktop-class reference)",
+  "flags": [],
+  "opts": {
+   "cond": "{clock}; governor {gov}; max CPU {clock_thermal_series[max_cpu_c]} C; VmHWM {memory[vmhwm_mib]} MiB; no cgroup cap",
+   "split": "{workload[file]} (n={workload[n]}, seeded shuffle, first {workload[n]})",
+   "abstain": "n/a (matched workload has no abstain path; wrong = {})"
+  }
+ },
+ {
+  "root": "A",
+  "glob": "STREAM_A_FRONTIER_REPORT.json",
+  "extract": "stream_a_gpu",
+  "key": "A:",
+  "hardware": "GPU BF16 (Stream A, research only)",
+  "flags": [
+   "GPU-BF16"
+  ],
+  "opts": {
+   "nhtsa_ev_ood": "real-world NHTSA EV complaints (not synthetic); OOD for train",
+   "carbench_mit": "external CAR-bench (MIT, ACL 2026), 0 train overlap"
+  }
+ },
+ {
+  "root": "A",
+  "glob": "STREAM_A_FRONTIER_REPORT.json",
+  "extract": "stream_a_pi",
+  "key": "A-PI:",
+  "hardware": "Raspberry Pi 5 (Stream A conformal benchmark)",
+  "flags": [
+   "PI",
+   "PI-NOT-SHIPPED",
+   "PI-CANDIDATE"
+  ],
+  "opts": {
+   "cond": "Pi 5 ungated Q4_0; peak RSS {}; clock/cgroup not in row"
+  }
+ },
+ {
+  "root": "WT",
+  "glob": "results/pi5/phase_b/b4_repack_tradeoff_capped.json",
+  "extract": "b4",
+  "key": "pi_b4|",
+  "hardware": "Raspberry Pi 5, Cortex-A76",
+  "flags": [
+   "PI",
+   "PI-NOT-SHIPPED"
+  ]
+ },
+ {
+  "root": "WT",
+  "glob": "results/v4_prod/pi5_q4_v4_1_cert616.json",
+  "extract": "cert616",
+  "key": "pi_cert616|",
+  "hardware": "Raspberry Pi 5, Cortex-A76, 2 pinned cores (live 4-layer cert; SUPERSEDED by the 2026-12-07 hardware-verified rerun, pi5_q4_v4_1_cert616_rerun.json — memory telemetry invalid, issue #5)",
+  "flags": [
+   "SUPERSEDED",
+   "PI",
+   "SHIPPED-V4.1-ON-PI"
+  ]
+ },
+ {
+  "root": "WT",
+  "glob": "results/v4_prod/pi5_q4_v4_1_cert616_rerun.json",
+  "extract": "cert616_rerun",
+  "key": "pi_cert616_rerun|",
+  "hardware": "Raspberry Pi 5, Cortex-A76, 2 pinned cores (live 4-layer cert RERUN, fixed telemetry)",
+  "flags": [
+   "PI",
+   "SHIPPED-V4.1-ON-PI"
+  ]
+ },
+ {
+  "root": "WT",
+  "pending": "Unified shipped-demo Pi 5 run (issue #2) has not been run yet. No numbers until its JSON exists.",
+  "glob": "results/pi5/unified_shipped/*.json",
+  "key": "pi_unified|",
+  "hardware": "Raspberry Pi 5 (unified shipped demo, pending)",
+  "flags": [
+   "PI",
+   "SHIPPED-V4.1-ON-PI"
+  ]
+ }
+]

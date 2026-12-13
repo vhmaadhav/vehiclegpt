@@ -1,0 +1,262 @@
+{
+  "dataset": "AutoHack Real Held-Out Test Split (Autohack2025_Dataset.zip)",
+  "evaluated_utc": "2026-11-26T13:58:15.490485+00:00",
+  "window_size_s": 0.25,
+  "total_windows": 2333,
+  "attack_windows": 1480,
+  "benign_windows": 853,
+  "test_frames": 2711497,
+  "test_duration_s": 583.151,
+  "calibration_s": 0.02,
+  "eval_elapsed_s": 56.22,
+  "throughput_fps": 48226.9,
+  "tracemalloc_peak_mib": 0.0,
+  "ru_maxrss_mib": 426.12,
+  "hash_chain_verified": true,
+  "hash_chain_message": "verified 2333 hash-chained SecurityEvent(s)",
+  "watchdog_metrics": {
+    "watchdog_tp": 8,
+    "watchdog_fp": 0,
+    "watchdog_fa_per_hr": 0.0,
+    "watchdog_eligible_ids_by_bus": {
+      "C-CAN": 87,
+      "P-CAN": 73,
+      "B-CAN": 34
+    }
+  },
+  "architectures": {
+    "B_Unified_Pooled": {
+      "precision": 0.8398,
+      "recall": 0.9669,
+      "f1": 0.8989,
+      "tp": 1431,
+      "fp": 273,
+      "fn": 49,
+      "pr_auc": 0.7773,
+      "false_alarms_per_hr": 1685.33,
+      "episodes_caught": 26,
+      "episodes_total": 26,
+      "delay_p50_ms": 190.0,
+      "delay_p95_ms": 306.1,
+      "per_attack_window_recall": {
+        "DoS": 1.0,
+        "Fuzzing": 1.0,
+        "Replay": 0.9902,
+        "Spoofing": 0.9969,
+        "UDS_Spoofing": 0.9151
+      },
+      "per_attack_window_counts": {
+        "DoS": {
+          "caught": 84,
+          "total": 84
+        },
+        "Fuzzing": {
+          "caught": 325,
+          "total": 325
+        },
+        "Replay": {
+          "caught": 203,
+          "total": 205
+        },
+        "Spoofing": {
+          "caught": 323,
+          "total": 324
+        },
+        "UDS_Spoofing": {
+          "caught": 496,
+          "total": 542
+        }
+      }
+    },
+    "A_PerBus_Specialists": {
+      "precision": 0.9589,
+      "recall": 0.9622,
+      "f1": 0.9605,
+      "tp": 1424,
+      "fp": 61,
+      "fn": 56,
+      "pr_auc": 0.9728,
+      "false_alarms_per_hr": 376.58,
+      "episodes_caught": 26,
+      "episodes_total": 26,
+      "delay_p50_ms": 190.0,
+      "delay_p95_ms": 306.1,
+      "per_attack_window_recall": {
+        "DoS": 1.0,
+        "Fuzzing": 1.0,
+        "Replay": 0.9902,
+        "Spoofing": 0.9969,
+        "UDS_Spoofing": 0.9022
+      },
+      "per_attack_window_counts": {
+        "DoS": {
+          "caught": 84,
+          "total": 84
+        },
+        "Fuzzing": {
+          "caught": 325,
+          "total": 325
+        },
+        "Replay": {
+          "caught": 203,
+          "total": 205
+        },
+        "Spoofing": {
+          "caught": 323,
+          "total": 324
+        },
+        "UDS_Spoofing": {
+          "caught": 489,
+          "total": 542
+        }
+      }
+    },
+    "C_Hierarchical_CANsec": {
+      "precision": 0.9583,
+      "recall": 0.9622,
+      "f1": 0.9602,
+      "tp": 1424,
+      "fp": 62,
+      "fn": 56,
+      "pr_auc": 0.9731,
+      "false_alarms_per_hr": 382.75,
+      "episodes_caught": 26,
+      "episodes_total": 26,
+      "delay_p50_ms": 190.0,
+      "delay_p95_ms": 306.1,
+      "per_attack_window_recall": {
+        "DoS": 1.0,
+        "Fuzzing": 1.0,
+        "Replay": 0.9902,
+        "Spoofing": 0.9969,
+        "UDS_Spoofing": 0.9022
+      },
+      "per_attack_window_counts": {
+        "DoS": {
+          "caught": 84,
+          "total": 84
+        },
+        "Fuzzing": {
+          "caught": 325,
+          "total": 325
+        },
+        "Replay": {
+          "caught": 203,
+          "total": 205
+        },
+        "Spoofing": {
+          "caught": 323,
+          "total": 324
+        },
+        "UDS_Spoofing": {
+          "caught": 489,
+          "total": 542
+        }
+      }
+    }
+  },
+  "per_bus_binary_f1": {
+    "A_PerBus_Specialists": {
+      "C-CAN": {
+        "precision": 0.6869,
+        "recall": 0.9098,
+        "f1": 0.7828,
+        "tp": 373,
+        "fp": 170,
+        "fn": 37
+      },
+      "P-CAN": {
+        "precision": 0.8601,
+        "recall": 0.9947,
+        "f1": 0.9225,
+        "tp": 375,
+        "fp": 61,
+        "fn": 2
+      },
+      "B-CAN": {
+        "precision": 0.9985,
+        "recall": 0.9711,
+        "f1": 0.9846,
+        "tp": 673,
+        "fp": 1,
+        "fn": 20
+      }
+    },
+    "C_Hierarchical_CANsec": {
+      "C-CAN": {
+        "precision": 0.6832,
+        "recall": 0.9098,
+        "f1": 0.7803,
+        "tp": 373,
+        "fp": 173,
+        "fn": 37
+      },
+      "P-CAN": {
+        "precision": 0.8523,
+        "recall": 0.9947,
+        "f1": 0.918,
+        "tp": 375,
+        "fp": 65,
+        "fn": 2
+      },
+      "B-CAN": {
+        "precision": 0.997,
+        "recall": 0.9711,
+        "f1": 0.9839,
+        "tp": 673,
+        "fp": 2,
+        "fn": 20
+      }
+    }
+  },
+  "wp5_eavr_safety": {
+    "real_autohack_window_integration": {
+      "DoS": {
+        "can_verdict": "SUSPECTED_DOS",
+        "freshness_status": "FRESHNESS_UNVERIFIABLE",
+        "should_abstain": true,
+        "quad_state": "LOW_TRUST_SENSOR_FAULT",
+        "measurement_trust": 0.35,
+        "cel_status": "abstained",
+        "cel_passed": true
+      },
+      "Fuzzing": {
+        "can_verdict": "SUSPECTED_FUZZING",
+        "freshness_status": "FRESHNESS_UNVERIFIABLE",
+        "should_abstain": true,
+        "quad_state": "LOW_TRUST_SENSOR_FAULT",
+        "measurement_trust": 0.35,
+        "cel_status": "abstained",
+        "cel_passed": true
+      },
+      "Normal": {
+        "can_verdict": "BENIGN",
+        "freshness_status": "FRESHNESS_UNVERIFIABLE",
+        "should_abstain": false,
+        "quad_state": "HIGH_TRUST_NORMAL",
+        "measurement_trust": 0.86,
+        "cel_status": "verified",
+        "cel_passed": true
+      },
+      "Replay": {
+        "can_verdict": "BENIGN",
+        "freshness_status": "FRESHNESS_UNVERIFIABLE",
+        "should_abstain": false,
+        "quad_state": "HIGH_TRUST_NORMAL",
+        "measurement_trust": 0.86,
+        "cel_status": "verified",
+        "cel_passed": true
+      },
+      "Spoofing": {
+        "can_verdict": "SUSPECTED_UDS_SPOOFING",
+        "freshness_status": "FRESHNESS_UNVERIFIABLE",
+        "should_abstain": true,
+        "quad_state": "LOW_TRUST_SENSOR_FAULT",
+        "measurement_trust": 0.35,
+        "cel_status": "abstained",
+        "cel_passed": true
+      }
+    },
+    "beihang_isc_preserved_under_real_benign_can": true
+  }
+}

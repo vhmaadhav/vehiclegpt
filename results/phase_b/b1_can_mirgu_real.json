@@ -1,0 +1,100 @@
+{
+  "dataset": "CAN-MIRGU (NDSS VehicleSec 2024, sampathrajapaksha/CAN-MIRGU)",
+  "licence": "CC BY 4.0",
+  "cansec_version": "cansec-v1.4",
+  "calibration": {
+    "n_calibration_frames": 184148,
+    "n_profiled_ids": 56,
+    "n_periodic_ids": 39,
+    "n_residual_id_specs": 13,
+    "n_residual_cross_id_edges": 0
+  },
+  "heldout_benign": {
+    "file": "Benign_day1_file1.log",
+    "sha256": "7ace6721ddf51768078b07f4070a954a4daacd4766c720d7328600c51ff3148c",
+    "frames": 184148,
+    "attack_frames": 0,
+    "duration_s": 96.44,
+    "window_s": 1.0,
+    "windows_total": 97,
+    "tp": 0,
+    "fp": 1,
+    "fn": 0,
+    "tn": 96,
+    "precision": 0.0,
+    "recall": null,
+    "fpr": 0.0103,
+    "first_detection_latency_s": null,
+    "reason_counts": {
+      "iat_short": 1
+    },
+    "elapsed_s": 0.79
+  },
+  "attacks": {
+    "Break_and_fog_light_attack.log": {
+      "file": "Break_and_fog_light_attack.log",
+      "sha256": "48335c1717b9934673d9dccb56048acbd52e858e9a0bdbf2590276a17cf8bfe0",
+      "frames": 508148,
+      "attack_frames": 118,
+      "duration_s": 266.01,
+      "window_s": 1.0,
+      "windows_total": 267,
+      "tp": 118,
+      "fp": 0,
+      "fn": 0,
+      "tn": 149,
+      "precision": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "first_detection_latency_s": 0.0,
+      "reason_counts": {
+        "iat_short": 118,
+        "masquerade_residual": 118
+      },
+      "elapsed_s": 2.04
+    },
+    "Break_and_fog_light_masquerade_attack.log": {
+      "file": "Break_and_fog_light_masquerade_attack.log",
+      "sha256": "81466dd0751c1590b01c695e474d1cd0a3ddc4d71a8eef4cea51571c0e7040cb",
+      "frames": 507995,
+      "attack_frames": 118,
+      "duration_s": 266.01,
+      "window_s": 1.0,
+      "windows_total": 267,
+      "tp": 118,
+      "fp": 0,
+      "fn": 0,
+      "tn": 149,
+      "precision": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "first_detection_latency_s": 0.0,
+      "reason_counts": {
+        "masquerade_residual": 118
+      },
+      "elapsed_s": 2.05
+    },
+    "ID_371_suspension_attack.log": {
+      "file": "ID_371_suspension_attack.log",
+      "sha256": "ca96d6cb7880e7bdec6af2b9c5be073568fdd61528e403f4b1677e6ef6a26345",
+      "frames": 591000,
+      "attack_frames": 162387,
+      "duration_s": 314.69,
+      "window_s": 1.0,
+      "windows_total": 315,
+      "tp": 90,
+      "fp": 2,
+      "fn": 0,
+      "tn": 223,
+      "precision": 0.9783,
+      "recall": 1.0,
+      "fpr": 0.0089,
+      "first_detection_latency_s": 0.995,
+      "reason_counts": {
+        "iat_short": 2,
+        "suspension": 90
+      },
+      "elapsed_s": 2.35
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "vehiclegpt.vss_conformance.v1",
+  "vss_version": "6.0",
+  "upstream_repo": "https://github.com/eclipse-kuksa/kuksa-databroker",
+  "upstream_commit": "4394018f018fe7d8ac7569d1a91596f1579501ec",
+  "licences": {
+    "vss_core": "MPL-2.0",
+    "kuksa_databroker": "Apache-2.0"
+  },
+  "source_mode": "/tmp/vss_upstream/data/vss-core/vss_release_6.0.json",
+  "total_signals": 6,
+  "canonical_vss_signals": 4,
+  "canonical_paths_resolved": 4,
+  "canonical_leaf_sensors": 3,
+  "project_local_extensions": 2,
+  "all_canonical_paths_resolved": true,
+  "signals": [
+    {
+      "signal_id": "speed_kmh",
+      "vss_path": "Vehicle.Speed",
+      "local_unit": "km/h",
+      "classification": "canonical_vss_6_0",
+      "vss_found": true,
+      "vss_type": "sensor",
+      "vss_datatype": "float",
+      "vss_unit": "km/h",
+      "unit_conformance": "exact",
+      "note": "canonical unit match",
+      "recommendation": null
+    },
+    {
+      "signal_id": "soc_pct",
+      "vss_path": "Vehicle.Powertrain.TractionBattery.StateOfCharge.Current",
+      "local_unit": "%",
+      "classification": "canonical_vss_6_0",
+      "vss_found": true,
+      "vss_type": "sensor",
+      "vss_datatype": "float",
+      "vss_unit": "percent",
+      "unit_conformance": "exact",
+      "note": "canonical unit match",
+      "recommendation": null
+    },
+    {
+      "signal_id": "battery_temp_c",
+      "vss_path": "Vehicle.Powertrain.TractionBattery.Temperature",
+      "local_unit": "\u00b0C",
+      "classification": "canonical_vss_6_0",
+      "vss_found": true,
+      "vss_type": "branch",
+      "vss_datatype": null,
+      "vss_unit": null,
+      "unit_conformance": "branch_no_unit",
+      "note": "VSS node is a branch; leaf child carries the canonical unit",
+      "recommendation": "Path Vehicle.Powertrain.TractionBattery.Temperature is a VSS 6.0 branch; leaf Vehicle.Powertrain.TractionBattery.Temperature.Average (unit=Celsius) is the concrete sensor node."
+    },
+    {
+      "signal_id": "energy_kwh_100km",
+      "vss_path": "Vehicle.Demo.Energy.ConsumptionPer100km",
+      "local_unit": "kWh/100 km",
+      "classification": "project_local_extension",
+      "vss_found": false,
+      "vss_type": null,
+      "vss_unit": null,
+      "unit_conformance": "extension",
+      "note": "Documented Vehicle.Demo.* extension (outside upstream COVESA VSS 6.0 core)."
+    },
+    {
+      "signal_id": "range_km",
+      "vss_path": "Vehicle.Powertrain.Range",
+      "local_unit": "km",
+      "classification": "canonical_vss_6_0",
+      "vss_found": true,
+      "vss_type": "sensor",
+      "vss_datatype": "uint32",
+      "vss_unit": "m",
+      "unit_conformance": "scaled_metric",
+      "note": "VehicleGPT stores km (0.001x VSS canonical meters)",
+      "recommendation": null
+    },
+    {
+      "signal_id": "compressor_power_w",
+      "vss_path": "Vehicle.Demo.Compressor.Power",
+      "local_unit": "W",
+      "classification": "project_local_extension",
+      "vss_found": false,
+      "vss_type": null,
+      "vss_unit": null,
+      "unit_conformance": "extension",
+      "note": "Documented Vehicle.Demo.* extension (outside upstream COVESA VSS 6.0 core)."
+    }
+  ]
+}

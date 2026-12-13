@@ -1,0 +1,132 @@
+{
+  "file_count": 31,
+  "files": {
+    "bench/eval_fast_call_accuracy.py": {
+      "bytes": 15934,
+      "sha256": "470bc6ff9d4f12c9ee879c8d04a907d3e613e4fa285a926391e0d20e49cdd11a"
+    },
+    "bench/eval_grammar_ablation.py": {
+      "bytes": 7183,
+      "sha256": "d83c8ecff7cce9e1fef43b63f54efa92c9fe45edac3beedd575280bea12950ac"
+    },
+    "bench/eval_voice_ood.py": {
+      "bytes": 16823,
+      "sha256": "db84f5097c3cb1804f2c3b54e9ed1394e70339ab73579de618d048da1776caf5"
+    },
+    "bench/heldout_r2/SCORER_V2_SPEC.md": {
+      "bytes": 20757,
+      "sha256": "9b22fb4c5bc969f3f71699f6788edb830ec7ba2688bd86a2964c273767fadce6"
+    },
+    "bench/heldout_r2/data/overlap_report.json": {
+      "bytes": 30076,
+      "sha256": "2843cae60d493dc638415a766afd856c93f76ac789ce708adf9d09cd35a53f3f"
+    },
+    "bench/heldout_r2/data/questions.jsonl": {
+      "bytes": 46335,
+      "sha256": "3ff96375617e84a7343e928607f7715dea66bcdf8572de684d1dda4139f44b3c"
+    },
+    "bench/heldout_r2/rubric.json": {
+      "bytes": 3455,
+      "sha256": "76e6a72bdda942b126158b4241f1dffa4ed6dd91deb39f4f27a4ff8ff3b6d0ad"
+    },
+    "bench/heldout_r2/score_v2.py": {
+      "bytes": 39513,
+      "sha256": "430a99d402d569518437b0620d547049295f30b7777d6fc89b660340f989082c"
+    },
+    "bench/independent_crosscheck_20.py": {
+      "bytes": 14971,
+      "sha256": "214293afd2536ca3444c881c2e639ac4c22bb81a9297702d9773b7068e2c923c"
+    },
+    "bench/ood_r2/ood_v1.jsonl": {
+      "bytes": 19209,
+      "sha256": "6ef7c0bae6c3cdab702ccb8be1ae18cf9b923dd9222e08aa629ff26f16a6799d"
+    },
+    "bench/ood_r2/ood_v1_spoken_en.jsonl": {
+      "bytes": 17464,
+      "sha256": "19bba96b41da554fafcb4edd47a7d1b8374a864402dc44e4607374e96dee8fd6"
+    },
+    "bench/pi5_canonical_run.py": {
+      "bytes": 19168,
+      "sha256": "d584d881d75df6b993e7be1fcd2e9b9e34ff55a97ff15820b61033b76bc28321"
+    },
+    "bench/pi5_canonical_summary.py": {
+      "bytes": 10461,
+      "sha256": "74adff78b43c25b6e2fa526e9ad6fa7cc2df199b0fe5121a8ce947d285b42171"
+    },
+    "bench/render_spoken_ood.py": {
+      "bytes": 8849,
+      "sha256": "f4698e453c15934ec167d9fd4a33b6beed035ed6e935e1c2c45665aafee597cb"
+    },
+    "bench/run_manifest.py": {
+      "bytes": 12438,
+      "sha256": "9523f3cda4c25367622638f5dfa2bf7bb8ea0e070f036ae172cbf48a5615d3a1"
+    },
+    "demo/brief5/oracle.json": {
+      "bytes": 5239,
+      "sha256": "1cc4b1d87b2e432880bf2549db75148cbd5f8cba39ce0268d416c5fe4873ea31"
+    },
+    "demo/brief5/verdict.py": {
+      "bytes": 8302,
+      "sha256": "cd7b5a29efef6e71e4ee6de477986227742c3a65bec6660078df8e25f668f696"
+    },
+    "docs/r2/MODEL_SHIP_DECISION.md": {
+      "bytes": 4319,
+      "sha256": "eafbf4589edf468ca8013c4493bc03a719384817251e80f3cc8a14576e81d12c"
+    },
+    "scenarios/make_oracles.py": {
+      "bytes": 16406,
+      "sha256": "bc7c6e0c18ca86b7d3af62fd52d2139414a31c88bc1dfd2545cfd7a02f455412"
+    },
+    "scenarios/oracle_check.py": {
+      "bytes": 18135,
+      "sha256": "cb03acf44c46eed9235facbdfeeb1e58577d9a483e1b620ded6cd39731cd9998"
+    },
+    "scenarios/oracles/adas_disengagements_yesterday.json": {
+      "bytes": 1724,
+      "sha256": "90075d5767e63244c293af26d91be660d55a6c2369cbacd4decac17938df7d77"
+    },
+    "scenarios/oracles/battery_overheat.json": {
+      "bytes": 1267,
+      "sha256": "bdaa1307f1d8eb03ca3e7c03d1f80a9736bf3eb24ee147b2decab8ef03e26b72"
+    },
+    "scenarios/oracles/city_vs_highway.json": {
+      "bytes": 1778,
+      "sha256": "43c0f679dc4a623294385db7ddc86ededfd0acde7459ece1064892b489f691ae"
+    },
+    "scenarios/oracles/dtc_storm_someip_outage.json": {
+      "bytes": 1657,
+      "sha256": "a4633b66c8513cc4e4f632acbcd7b629b02f3be9232efe7dd2312026ba0cb249"
+    },
+    "scenarios/oracles/efficiency_drop.json": {
+      "bytes": 1502,
+      "sha256": "ff6b445d449b4b5666a5ed484f636415e3faea0ef43151a645e9ac33c5193886"
+    },
+    "scenarios/oracles/eight_weeks.json": {
+      "bytes": 1631,
+      "sha256": "f5c2340aa9141e64539da5ef08c1a92966f74d91004959f6a7d5e34adf05a3fa"
+    },
+    "scenarios/oracles/esmini_city_highway_mix.json": {
+      "bytes": 863,
+      "sha256": "6cfc12afddafc41c4b86a5f1b5cc5f41cbadfef343c83045a45672d7c629f58a"
+    },
+    "scenarios/oracles/esmini_cut_in_hard_brake.json": {
+      "bytes": 773,
+      "sha256": "c879801cad7e6388561877a1fc512948444ebaf59da138a0137e1e564790247b"
+    },
+    "scenarios/oracles/esmini_lane_departure.json": {
+      "bytes": 769,
+      "sha256": "e1ce9156473d361d7e868ff2ff455ed015b8de78288084b05e37bccca749412a"
+    },
+    "scenarios/oracles/range_drop_2wk.json": {
+      "bytes": 3701,
+      "sha256": "7d8ca161578f16326cf42d563a5a16aacc3c664ef9ac810d2e3646777f42e9fc"
+    },
+    "tests/test_drivesafe_redteam.py": {
+      "bytes": 5466,
+      "sha256": "3c4a94b9fc1ae77b9783e551179448c2c8b83b5b004c897eb52418da6781222c"
+    }
+  },
+  "frozen_utc": "2026-12-04T02:04:57.953291+00:00",
+  "git_sha": "32446682df87eb1e0aebe0f1fd47c341fc2f38ed",
+  "schema": "vehiclegpt.eval_freeze.v1"
+}

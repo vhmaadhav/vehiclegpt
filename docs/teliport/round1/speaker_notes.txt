@@ -1,0 +1,81 @@
+SPEAKER NOTES: Teliport S4, Case Study 5 (VehicleGPT), Round 1. Team Highest in the Room, KPRIET. Maadhav V H (leader), Sachin A S, Nakul T.
+
+WHAT WE PROPOSE
+An in-vehicle assistant that answers natural-language questions about the vehicle's own data with no cloud. It is a hybrid. Deterministic code ingests and stores the data, detects events, segments trips and attributes causes. A small language model (2B parameters or fewer) only translates the question into one tool call. A rule router picks the tool family; the model fills that tool's flat JSON schema under grammar-constrained decoding (llama.cpp). Code validates the call against the signal catalogue, runs parameterised SQL (DuckDB or SQLite), writes the reply from the returned rows, and checks that every number in the reply matches a query result. The model never reads raw data. Each reply shows the query and the data coverage.
+
+ARCHITECTURE (alt text of the diagram)
+Vehicle data sources (CAN, CAN-FD, SOME/IP, Android VHAL, QNX logs, ADAS, diagnostics, camera events) flow through a read-only tap into ingest and storage: a raw ring buffer for 1-3 days, 1-minute rollups for weeks, and a pre-event buffer. Deterministic analytics (thresholds, CUSUM, trip segmentation, cause attribution) run in code. A router and a small model produce one constrained tool call. A validator runs parameterised SQL and checks every number. A local UI (cockpit voice or chat, service-engineer report) shows the answer with its query and data coverage. The safety domain (QNX, safety ECUs) sits on a separate partition or ECU; the AI side has no write path. A CARLA simulation (CARLA -> DBC -> vcan replay with injected faults) gives questions with known answers. Privacy: local only, VIN, location and driver ID pseudonymised, storage encrypted.
+
+WORKED EXAMPLE ON THE SLIDE (a real benchmark record)
+Question signal_before_event-000 from the 200-question set: "What was the average estimated range in the 10 minutes before the first overheating alert on 2026-10-13?" MiniCPM5-1B Q8_0, arm C, 2 CPU cores, 2 GiB cap, produced the gold call (tool signal_before_event; event_type BATTERY_OVERHEAT_WARN; day 2026-10-13; minutes_before 10; signal range_km) in 1.8634 s. Running the tool on the synthetic store (make_dataset.py --seed 42) returns event_time 2026-10-13 18:25 and mean 347.46 km. The reply sentence is a template filled from that result; reply wording is not scored by the benchmark. Source: PR #1 results/ryzen-2g-sachin/raw/MiniCPM5-1B-Q8_0__cpu2_2g.jsonl and bench/vehicle_tools.py.
+
+WHERE THE TIME GOES (MiniCPM5-1B Q8_0, arm C, x86, 2 cores): median 0.374 s prompt processing for 44 tokens and 1.343 s decoding for 47 tokens. Source: PR #1 results/ryzen-prefill.md. Public reports put 1-1.5B models at roughly 5-15 tokens/s generation on a Raspberry Pi 5 (arXiv 2511.07425, Ollama; tinyweights.dev), so the number of tokens the model writes decides latency on ARM. Round 2 therefore cuts output tokens: grammar-forced parts of the JSON are appended without sampling (jump-forward decoding; LMSYS blog "Fast JSON Decoding for Local LLMs with Compressed Finite State Machine", 5 Feb 2024; XGrammar, arXiv 2411.15100), the fixed prompt prefix is cached, and exact-match questions go to rules with no model call. These are plans; their effect on ARM is not measured.
+
+DAY-1 SCOREBOARD (all numbers from the private repo github.com/Sachin0496/vehicle-information-slm, checked 23 Oct 2026)
+These are first-pass numbers from a benchmark built on 22-23 Oct 2026. They are a starting point; the Round 2 plan below targets the known gaps.
+- Setup: synthetic 21-day vehicle store; 200 questions in five families; gold answers computed by running the gold tool call; temperature 0; one deterministic pass. Source: results/METRICS.md section 1.
+- Rules alone: 29.5% correct (GPU set, 200 questions). Hybrid arm C (router + per-tool schema): 72.0% (Bonsai-1.7B Q1_0) to 95.5% (Ternary-Bonsai-2-4B PQ2_0) correct; 100% schema-valid for all seven models. Source: results/summary.md, GPU table, arm C and arm R.
+- GPU quality ceiling: MiniCPM5-2B Q4_K_M 94.5%; Ternary-Bonsai-2-4B PQ2_0 95.5%. Source: results/summary.md.
+- CPU proxy with an enforced budget: AMD Ryzen AI 7 350 (x86-64), 2 physical cores, 2 threads, 2 GiB container memory, no swap, first 50 questions, arm C. MiniCPM5-1B Q8_0: 82% correct, p50 1.737 s, peak 1,436.6 MiB. Qwen3-0.6B Q8_0: 82%, p50 1.985 s, peak 1,201.2 MiB. MiniCPM5-2B Q4_K_M: 92%, p50 3.181 s, peak 2,048.0 MiB (reached the cap; 859 memory-limit events; no OOM kill). Source: PR #1 (branch benchmark/ryzen-2g), results/ryzen-comparison.md and results/ryzen-2g-sachin/FINDINGS.md. PR #1 was open (not merged) when checked.
+- Headroom: the unchanged rule router misroutes 4 of 50 questions, so tool selection is capped at 92% for every model in arm C. Ternary-Bonsai-2-4B PQ2_0 reached 98% with free JSON generation (arm A) at a 5.85 s median. Source: PR #1 FINDINGS.md and ryzen-2g-sachin/summary.md.
+- Earlier run, for context: on Sachin's Intel laptop with 2 threads and no enforced memory cap, no configuration met both >=80% correct and p50 under 2 s (MiniCPM5-1B Q8_0: 82% at 2.12 s). The Ryzen rerun used a different host, so the latency change is not a controlled speed-up. Source: results/summary.md, CPU table; PR #1 ryzen-comparison.md.
+- Labels: synthetic data; x86 proxy, not ARM; one deterministic pass; 50 questions on CPU.
+
+DIFFERENTIATORS (design; not built or measured yet)
+1. Causal attribution for "why" questions: code decomposes a change (for example range) into ambient temperature, HVAC load, speed profile and driving-style terms; the model only explains them.
+2. Pre-event buffer: full-rate frames for N seconds before each warning, so "what happened before the overheating warning" uses real data.
+3. Shows its work: every reply carries the query and the data coverage.
+4. Second user: the same engine exports a service-engineer diagnostic report.
+
+FEASIBILITY AND CONDITIONS
+- Read-only capture: SocketCAN listen-only, passive SOME/IP, VHAL and QNX log reads; the process gets no transmit rights; no write path to safety ECUs. Not yet tested on hardware.
+- Storage arithmetic (our estimate, 300 signals): raw at 10 Hz and 3 bytes per sample is about 0.78 GB/day, kept 1-3 days; 1-minute rollups with 4 values of 8 bytes are about 13.8 MB/day, so six weeks is about 0.58 GB. Source: docs/CASE5_RESEARCH_AND_PLAN.md section 7.1 (branch docs/case5-research-plan).
+- Isolation is argued by design (separate partition or ECU, freedom from interference). It is not safety-certified.
+- Scalability: the same llama.cpp + GGUF stack runs on a Raspberry Pi, an ARM VM (QEMU, Graviton) or a vehicle HPC; model size changes with the tier.
+
+RISKS AND LIMITS (kept in the notes; removed from the slide at the team's request)
+- Not yet measured on the target ARM board.
+- The meaning of "~2 GB" (host RAM or application budget) is not confirmed. Our 2 GiB cap covers the application container, not a full operating system.
+- The 2B model reaches the 2 GiB cap.
+- Synthetic data; one run per configuration; 50 questions on CPU.
+- An earlier CPU assertion failure of Ternary-Bonsai-2-2B PQ2_0 did not reproduce on the Ryzen rerun; the cause is not established.
+
+ROUND 2 PLAN
+1. Measure the top three configurations on the target ARM board: all 200 questions, prompt processing and decoding separately, memory with the data layer running.
+2. Build causal attribution and the pre-event buffer; add them to the benchmark as new question families.
+3. Replace the rule router with a paraphrase-trained classifier (keeps the rules as fallback); test a stable system prompt to avoid the large prompt reprocessing seen on hybrid models (PR #1 ryzen-prefill.md).
+Target, not a result: >=90% correct with p50 under 2 s on ARM.
+
+OUR TEAM (shown on the slide as a team; no individual names. Checked 23 Oct 2026 against both members' GitHub accounts)
+- SEMICON India Hackathon 2026, Applied Materials track (Drift-Sense: locate a reference pattern in a SEM search frame under unknown pose, report calibrated confidence, decline when the target is absent): 1st runner-up, Rs 75,000. Evidence: github.com/vhmaadhav/semicon-driftsense (commits by vhmaadhav, nakultt, Sachin0496); vhmaadhav/DriftSense description "runner up in semicon hackathon 2026 - applied materials track"; Sachin0496 profile; press of 20 Sep 2026 naming a KPR Institute team among runners-up; i4c.in problem statement page. The team's IRIS 27 notes record the affiliation from the i4C finalists page as KPR Institute of Engineering and Technology and the team name "Highest in the Room".
+- The Great Agent Hackathon by Freshworks, Track 1 (CrisisCrew): 1st prize per the Sachin0496 profile; crisiscrew repo commits by Sachin0496 and nakultt. No organiser results page found.
+- Finalists: Snapdragon Multiverse (Sachin0496 profile); iQOO Hackathon, Chennai (Sachin0496/IQOO_Finals commits by nakultt and Sachin0496; vhmaadhav/mouna-spike pre-event spike); Caterpillar Tech Challenge, top 80 of 7,500+ teams (Sachin0496 profile; vhmaadhav/caterpillar-tech-challenge-2026).
+- On-device work: PunarGati (Hexagon NPU pose via ONNX Runtime QNN plus a local llama.cpp LLM on Windows on Arm; Sachin0496/punargati); Mouna (offline lip-to-speech on a phone NPU; IQOO_Finals, mouna-spike); int8 quantisation and NPU benchmarking of small models (vhmaadhav/quantization-lab; vhmaadhav/embeddinggemma-mobile-benchmark, EmbeddingGemma 2 on Snapdragon via Qualcomm AI Hub, in progress).
+- Not used: Avanzare 2nd prize (no trace found); Health-a-thon and Schneider Yuva Yodha (participation, not results); neka-rt and DepthShift (early stage).
+
+SPOKEN REPLIES (optional output layer; from the team's TTS research, docs/TTS-RESEARCH.md, 23 Oct 2026)
+- The verified, templated reply text appears on screen first; offline TTS then speaks it, streamed sentence by sentence. Free model output is never spoken.
+- Engine: Matcha-TTS (MIT) on Sherpa-ONNX (Apache-2.0), real-time factor 0.56 on a Raspberry Pi 4 with 2 threads, 71 MB model. Piper is slightly faster (0.48) but its runtime is GPL-3.0; eSpeak NG (GPL) is the small fallback; Kokoro (3.9) is too slow for two cores.
+- Speech adds roughly one second before the first audio, so time-to-first-audio is measured separately from the text latency. With speech on, the 1B Q4 model is the memory-safe choice inside 2 GB.
+- The brief asks for user interaction design and understandable explanations; it does not require speech.
+
+ARCHITECTURE CHOICES (checked 23 Oct 2026; design, not yet built)
+- Standard signal names: COVESA Vehicle Signal Specification (VSS). Read through the Eclipse KUKSA databroker, whose access tokens carry per-signal scopes (read, actuate, provide, create); the assistant gets read scope only. Sources: KUKSA databroker user guide (github.com/eclipse-kuksa/kuksa-databroker, doc/user_guide.md); OSTIF KUKSA audit report, 2024.
+- Silent CAN tap: SocketCAN with CAN_CTRLMODE_LISTENONLY ("ip link set canX type can listen-only on"). The controller sends no ACK and does not transmit; since a 2022 kernel patch, can_dropped_invalid_skb() discards transmit buffers in listen-only mode. Source: LKML "can: dev: drop tx skb if in listen only mode" (May 2022). Hardware support varies by controller.
+- Own VM: the AI runs as a non-safety guest on a safety-certified hypervisor, e.g. QNX Hypervisor for Safety (pre-certified by TUV Rheinland to ISO 26262 ASIL D per the vendor; QNX Hypervisor 8.0 for Safety press release, 2026), with vCPUs pinned to dedicated cores. The guest is not certified; freedom from interference is argued, not proven.
+- Arm kernels: llama.cpp's CPU backend includes Arm KleidiAI micro-kernels (SME2, i8mm, dotprod), build flag GGML_CPU_KLEIDIAI=ON. Arm reports faster time-to-first-token (vendor claim, Cortex-X925). Sources: learn.arm.com KleidiAI learning paths; llama.cpp docs/build.md.
+- Storage: SQLite in WAL mode for rollups (atomic commits across power loss); the pre-event ring buffer is flushed to disk when an event fires.
+- Scaling: the same containers and GGUF models run on a Raspberry Pi 5, an Arm VM (QEMU, AWS Graviton) or a vehicle HPC; the model size changes with the tier.
+
+FIT AND PRECEDENTS (checked 23 Oct 2026)
+- Cerence CaLLM Edge: an embedded small language model that runs fully on Arm chipsets without cloud connectivity (Cerence and Arm, June 2025, edgeir.com); shown on several chipsets at CES 2026 (Cerence press release). Public material describes voice-first assistant features; it does not describe questions over the vehicle's logged history.
+- CAN-QA (Chen, Deevi, Gungor, Rosing; arXiv 2604.24935, ICCCN 2026): 33,128 QA pairs over CAN traffic windows; LLMs capture surface statistics but struggle with temporal reasoning and multi-condition inference. This supports keeping the model away from raw data.
+- Constrained decoding removes structural failures in small LLMs but leaves a semantic gap (arXiv 2609.23742, 2026). Our benchmark shows the same: 100% valid JSON, with wrong-signal errors as the main argument error. Hence the validator against the signal catalogue.
+- Tata Elxsi and Autolink signed an MoU at CES 2026 on SDV work (cockpit applications, ADAS algorithms, middleware). Source: tataelxsi.com press release, 7 Jan 2026.
+- Tata Elxsi and JSW Motors announced the JNEXT engineering hub in Pune (connected vehicle platform, OTA, AI analytics). Source: tataelxsi.com press release, Apr 2026.
+- Tata Elxsi launched DevStudio.ai (multi-agent, ASPICE-aligned; cloud or air-gapped on-premise) on 5 Mar 2026. Source: tataelxsi.com press release.
+- Intel and ModelBest showed an on-device in-vehicle agent at Auto Shanghai 2025 that works offline and performs multi-step app actions. Source: Intel newsroom. It does not describe questions over the vehicle's logged history.
+- Bosch Engineering and AWS: hybrid assistant; simple requests on the edge, complex ones in the cloud. Source: AWS guidance and Bosch engineering pages.
+- GM: Gemini-based assistant in 2026 over the air; GM has not said what runs on board. Source: TechCrunch (22 Oct 2025), S&P AutoTechInsight (May 2026).
+- We found no public 2025-2026 deployment that answers questions over a vehicle's own logged history fully offline (Cerence CaLLM Edge and Intel + ModelBest run offline but are described for voice control and app actions). This gap is supported by our searches; it is not proven.
+This is a student proposal. It claims no Tata Elxsi affiliation, sponsorship or endorsement, and no Tata Elxsi product of this kind.

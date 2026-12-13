@@ -1,0 +1,325 @@
+{
+  "model": "openbmb/MiniCPM5-1B",
+  "recipe": "LoRA r=16 alpha=32 dropout=0.05 all-linear lr=2e-4 cosine 2 epochs",
+  "splits": {
+    "dev_base": {
+      "overall": {
+        "n": 300,
+        "call_exact": 0.1433,
+        "tool_acc": 0.1633,
+        "verifier_pass": 0.38,
+        "silent_wrong": 0.3533
+      },
+      "by_variant": {
+        "asr": {
+          "n": 19,
+          "call_exact": 0.0526,
+          "tool_acc": 0.0526,
+          "verifier_pass": 0.6842,
+          "silent_wrong": 0.6842
+        },
+        "dm_date": {
+          "n": 4,
+          "call_exact": 0.5,
+          "tool_acc": 0.5,
+          "verifier_pass": 0.5,
+          "silent_wrong": 0.0
+        },
+        "hinglish": {
+          "n": 6,
+          "call_exact": 0.0,
+          "tool_acc": 0.0,
+          "verifier_pass": 0.6667,
+          "silent_wrong": 0.6667
+        },
+        "indian_english": {
+          "n": 16,
+          "call_exact": 0.0625,
+          "tool_acc": 0.0625,
+          "verifier_pass": 0.875,
+          "silent_wrong": 0.8125
+        },
+        "plain": {
+          "n": 52,
+          "call_exact": 0.0769,
+          "tool_acc": 0.0769,
+          "verifier_pass": 0.6346,
+          "silent_wrong": 0.5962
+        },
+        "public_bench": {
+          "n": 200,
+          "call_exact": 0.175,
+          "tool_acc": 0.205,
+          "verifier_pass": 0.23,
+          "silent_wrong": 0.215
+        },
+        "units": {
+          "n": 3,
+          "call_exact": 0.0,
+          "tool_acc": 0.0,
+          "verifier_pass": 0.6667,
+          "silent_wrong": 0.6667
+        }
+      },
+      "missing": 0
+    },
+    "dev_ep1": {
+      "overall": {
+        "n": 300,
+        "call_exact": 0.9933,
+        "tool_acc": 1.0,
+        "verifier_pass": 0.7933,
+        "silent_wrong": 0.0067
+      },
+      "by_variant": {
+        "asr": {
+          "n": 19,
+          "call_exact": 1.0,
+          "tool_acc": 1.0,
+          "verifier_pass": 0.8947,
+          "silent_wrong": 0.0
+        },
+        "dm_date": {
+          "n": 4,
+          "call_exact": 1.0,
+          "tool_acc": 1.0,
+          "verifier_pass": 1.0,
+          "silent_wrong": 0.0
+        },
+        "hinglish": {
+          "n": 6,
+          "call_exact": 1.0,
+          "tool_acc": 1.0,
+          "verifier_pass": 1.0,
+          "silent_wrong": 0.0
+        },
+        "indian_english": {
+          "n": 16,
+          "call_exact": 1.0,
+          "tool_acc": 1.0,
+          "verifier_pass": 0.875,
+          "silent_wrong": 0.0
+        },
+        "plain": {
+          "n": 52,
+          "call_exact": 0.9615,
+          "tool_acc": 1.0,
+          "verifier_pass": 0.8654,
+          "silent_wrong": 0.0385
+        },
+        "public_bench": {
+          "n": 200,
+          "call_exact": 1.0,
+          "tool_acc": 1.0,
+          "verifier_pass": 0.75,
+          "silent_wrong": 0.0
+        },
+        "units": {
+          "n": 3,
+          "call_exact": 1.0,
+          "tool_acc": 1.0,
+          "verifier_pass": 0.6667,
+          "silent_wrong": 0.0
+        }
+      },
+      "missing": 0
+    },
+    "dev_ep2": {
+      "overall": {
+        "n": 300,
+        "call_exact": 0.9967,
+        "tool_acc": 1.0,
+        "verifier_pass": 0.8433,
+        "silent_wrong": 0.0033
+      },
+      "by_variant": {
+        "asr": {
+          "n": 19,
+          "call_exact": 1.0,
+          "tool_acc": 1.0,
+          "verifier_pass": 0.8947,
+          "silent_wrong": 0.0
+        },
+        "dm_date": {
+          "n": 4,
+          "call_exact": 1.0,
+          "tool_acc": 1.0,
+          "verifier_pass": 1.0,
+          "silent_wrong": 0.0
+        },
+        "hinglish": {
+          "n": 6,
+          "call_exact": 1.0,
+          "tool_acc": 1.0,
+          "verifier_pass": 0.8333,
+          "silent_wrong": 0.0
+        },
+        "indian_english": {
+          "n": 16,
+          "call_exact": 1.0,
+          "tool_acc": 1.0,
+          "verifier_pass": 0.875,
+          "silent_wrong": 0.0
+        },
+        "plain": {
+          "n": 52,
+          "call_exact": 0.9808,
+          "tool_acc": 1.0,
+          "verifier_pass": 0.9038,
+          "silent_wrong": 0.0192
+        },
+        "public_bench": {
+          "n": 200,
+          "call_exact": 1.0,
+          "tool_acc": 1.0,
+          "verifier_pass": 0.815,
+          "silent_wrong": 0.0
+        },
+        "units": {
+          "n": 3,
+          "call_exact": 1.0,
+          "tool_acc": 1.0,
+          "verifier_pass": 1.0,
+          "silent_wrong": 0.0
+        }
+      },
+      "missing": 0
+    },
+    "robust_base": {
+      "overall": {
+        "n": 466,
+        "call_exact": 0.1481,
+        "tool_acc": 0.1545,
+        "verifier_pass": 0.2339,
+        "silent_wrong": 0.2253
+      },
+      "by_variant": {
+        "asr": {
+          "n": 60,
+          "call_exact": 0.2167,
+          "tool_acc": 0.2333,
+          "verifier_pass": 0.1833,
+          "silent_wrong": 0.1833
+        },
+        "dm_date": {
+          "n": 60,
+          "call_exact": 0.1333,
+          "tool_acc": 0.1333,
+          "verifier_pass": 0.1167,
+          "silent_wrong": 0.1167
+        },
+        "hinglish": {
+          "n": 60,
+          "call_exact": 0.0,
+          "tool_acc": 0.0,
+          "verifier_pass": 0.35,
+          "silent_wrong": 0.35
+        },
+        "indian_english": {
+          "n": 60,
+          "call_exact": 0.1667,
+          "tool_acc": 0.1667,
+          "verifier_pass": 0.3667,
+          "silent_wrong": 0.35
+        },
+        "paraphrase": {
+          "n": 120,
+          "call_exact": 0.15,
+          "tool_acc": 0.15,
+          "verifier_pass": 0.1917,
+          "silent_wrong": 0.175
+        },
+        "seed": {
+          "n": 60,
+          "call_exact": 0.2333,
+          "tool_acc": 0.2667,
+          "verifier_pass": 0.2333,
+          "silent_wrong": 0.2333
+        },
+        "time12": {
+          "n": 12,
+          "call_exact": 0.0,
+          "tool_acc": 0.0,
+          "verifier_pass": 0.4167,
+          "silent_wrong": 0.4167
+        },
+        "units": {
+          "n": 34,
+          "call_exact": 0.1765,
+          "tool_acc": 0.1765,
+          "verifier_pass": 0.1765,
+          "silent_wrong": 0.1471
+        }
+      },
+      "missing": 0
+    },
+    "robust_ep2": {
+      "overall": {
+        "n": 466,
+        "call_exact": 1.0,
+        "tool_acc": 1.0,
+        "verifier_pass": 0.809,
+        "silent_wrong": 0.0
+      },
+      "by_variant": {
+        "asr": {
+          "n": 60,
+          "call_exact": 1.0,
+          "tool_acc": 1.0,
+          "verifier_pass": 0.75,
+          "silent_wrong": 0.0
+        },
+        "dm_date": {
+          "n": 60,
+          "call_exact": 1.0,
+          "tool_acc": 1.0,
+          "verifier_pass": 0.8167,
+          "silent_wrong": 0.0
+        },
+        "hinglish": {
+          "n": 60,
+          "call_exact": 1.0,
+          "tool_acc": 1.0,
+          "verifier_pass": 0.8833,
+          "silent_wrong": 0.0
+        },
+        "indian_english": {
+          "n": 60,
+          "call_exact": 1.0,
+          "tool_acc": 1.0,
+          "verifier_pass": 0.8167,
+          "silent_wrong": 0.0
+        },
+        "paraphrase": {
+          "n": 120,
+          "call_exact": 1.0,
+          "tool_acc": 1.0,
+          "verifier_pass": 0.8083,
+          "silent_wrong": 0.0
+        },
+        "seed": {
+          "n": 60,
+          "call_exact": 1.0,
+          "tool_acc": 1.0,
+          "verifier_pass": 0.8,
+          "silent_wrong": 0.0
+        },
+        "time12": {
+          "n": 12,
+          "call_exact": 1.0,
+          "tool_acc": 1.0,
+          "verifier_pass": 0.3333,
+          "silent_wrong": 0.0
+        },
+        "units": {
+          "n": 34,
+          "call_exact": 1.0,
+          "tool_acc": 1.0,
+          "verifier_pass": 0.9412,
+          "silent_wrong": 0.0
+        }
+      },
+      "missing": 0
+    }
+  }
+}

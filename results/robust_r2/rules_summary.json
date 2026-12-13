@@ -1,0 +1,813 @@
+{
+  "mode": "rules",
+  "threads": null,
+  "n": 476,
+  "pipeline": {
+    "use_trained_router": true,
+    "use_vss_retriever": true
+  },
+  "code_sha256_start": {
+    "demo/pipeline.py": "54017c172ad9",
+    "demo/intent_router.py": "b5101ac60ea5",
+    "demo/llm.py": "81fefd1cddf9"
+  },
+  "code_sha256_end": {
+    "demo/pipeline.py": "54017c172ad9",
+    "demo/intent_router.py": "b5101ac60ea5",
+    "demo/llm.py": "81fefd1cddf9"
+  },
+  "code_changed_during_run": false,
+  "table": {
+    "seed": {
+      "n": 60,
+      "route_acc": 100.0,
+      "slot_acc": 100.0,
+      "answer_acc": 100.0,
+      "abstain": 0.0,
+      "wrong_silent": 0.0,
+      "route_model": 0.0,
+      "route_rules": 100.0,
+      "route_none": 0.0
+    },
+    "paraphrase": {
+      "n": 120,
+      "route_acc": 100.0,
+      "slot_acc": 100.0,
+      "answer_acc": 100.0,
+      "abstain": 0.0,
+      "wrong_silent": 0.0,
+      "route_model": 0.0,
+      "route_rules": 100.0,
+      "route_none": 0.0
+    },
+    "indian_english": {
+      "n": 60,
+      "route_acc": 80.0,
+      "slot_acc": 88.3,
+      "answer_acc": 70.0,
+      "abstain": 26.7,
+      "wrong_silent": 3.3,
+      "route_model": 0.0,
+      "route_rules": 100.0,
+      "route_none": 0.0
+    },
+    "hinglish": {
+      "n": 60,
+      "route_acc": 60.0,
+      "slot_acc": 80.0,
+      "answer_acc": 60.0,
+      "abstain": 0.0,
+      "wrong_silent": 40.0,
+      "route_model": 0.0,
+      "route_rules": 100.0,
+      "route_none": 0.0
+    },
+    "asr": {
+      "n": 60,
+      "route_acc": 100.0,
+      "slot_acc": 18.3,
+      "answer_acc": 18.3,
+      "abstain": 36.7,
+      "wrong_silent": 45.0,
+      "route_model": 0.0,
+      "route_rules": 70.0,
+      "route_none": 30.0
+    },
+    "dm_date": {
+      "n": 60,
+      "route_acc": 100.0,
+      "slot_acc": 0.0,
+      "answer_acc": 0.0,
+      "abstain": 60.0,
+      "wrong_silent": 40.0,
+      "route_model": 0.0,
+      "route_rules": 40.0,
+      "route_none": 60.0
+    },
+    "units": {
+      "n": 34,
+      "route_acc": 100.0,
+      "slot_acc": 100.0,
+      "answer_acc": 0.0,
+      "abstain": 0.0,
+      "wrong_silent": 100.0,
+      "route_model": 0.0,
+      "route_rules": 100.0,
+      "route_none": 0.0
+    },
+    "time12": {
+      "n": 12,
+      "route_acc": 100.0,
+      "slot_acc": 100.0,
+      "answer_acc": 100.0,
+      "abstain": 0.0,
+      "wrong_silent": 0.0,
+      "route_model": 0.0,
+      "route_rules": 100.0,
+      "route_none": 0.0
+    },
+    "multi_turn_t2": {
+      "n": 10,
+      "route_acc": 100.0,
+      "slot_acc": 0.0,
+      "answer_acc": 0.0,
+      "abstain": 100.0,
+      "wrong_silent": 0.0,
+      "route_model": 0.0,
+      "route_rules": 0.0,
+      "route_none": 100.0
+    }
+  },
+  "seed_answer_acc_by_family": {
+    "compare_modes": 100.0,
+    "find_events": 100.0,
+    "largest_daily_drop": 100.0,
+    "signal_before_event": 100.0,
+    "signal_daily_mean": 100.0
+  },
+  "model_ms_median": null,
+  "model_ms_max": null,
+  "top_failure_patterns": [
+    {
+      "count": 12,
+      "vtype": "dm_date",
+      "stage": "abstain",
+      "family": "signal_daily_mean",
+      "route": "none",
+      "example": {
+        "question": "Give me the day-by-day average speed from 12/10/2026 to 16/10/2026.",
+        "gold_tool": "signal_daily_mean",
+        "gold_args": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-12",
+          "end_day": "2026-10-16"
+        },
+        "got_tool": "signal_daily_mean",
+        "got_args": {},
+        "status": "unsupported",
+        "path": {
+          "kind": "none"
+        },
+        "spoken": "Give the dates, for example 2026-10-03 to 2026-10-07 (ISO format)."
+      }
+    },
+    {
+      "count": 12,
+      "vtype": "hinglish",
+      "stage": "route",
+      "family": "largest_daily_drop",
+      "route": "rules",
+      "example": {
+        "question": "2026-10-08 se 2026-10-10 ke beech state of charge sabse zyada kab gira?",
+        "gold_tool": "largest_daily_drop",
+        "gold_args": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-08",
+          "end_day": "2026-10-10"
+        },
+        "got_tool": "signal_daily_mean",
+        "got_args": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-08",
+          "end_day": "2026-10-10"
+        },
+        "status": "ok",
+        "path": {
+          "kind": "rules",
+          "fast_path": "single_mention",
+          "route_source": "trained_ridge",
+          "route_confidence": 0.4419
+        },
+        "spoken": "The daily average battery state of charge ranged from 79.1 % on 8 Oct to 87.4 % on 9 Oct, over 3 days. Synthetic data: figures use logged driving samples only."
+      }
+    },
+    {
+      "count": 12,
+      "vtype": "dm_date",
+      "stage": "slots",
+      "family": "largest_daily_drop",
+      "route": "rules",
+      "example": {
+        "question": "Which day from 08/10/2026 to 10/10/2026 saw the sharpest fall in state of charge?",
+        "gold_tool": "largest_daily_drop",
+        "gold_args": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-08",
+          "end_day": "2026-10-10"
+        },
+        "got_tool": "largest_daily_drop",
+        "got_args": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-01",
+          "end_day": "2026-10-21"
+        },
+        "status": "ok",
+        "path": {
+          "kind": "rules",
+          "fast_path": "single_mention",
+          "window_default": "full logged period",
+          "route_source": "trained_ridge",
+          "route_confidence": 0.5748
+        },
+        "spoken": "Battery state of charge fell most on 8 Oct, by 10.3 % from the day before. Synthetic data: figures use logged driving samples only."
+      }
+    },
+    {
+      "count": 12,
+      "vtype": "dm_date",
+      "stage": "abstain",
+      "family": "find_events",
+      "route": "none",
+      "example": {
+        "question": "Were there any ADAS disengagement between 15/10/2026 and 21/10/2026? List them.",
+        "gold_tool": "find_events",
+        "gold_args": {
+          "event_type": "ADAS_DISENGAGE",
+          "start_day": "2026-10-15",
+          "end_day": "2026-10-21"
+        },
+        "got_tool": "find_events",
+        "got_args": {},
+        "status": "unsupported",
+        "path": {
+          "kind": "none"
+        },
+        "spoken": "Give the dates, for example 2026-10-03 to 2026-10-07 (ISO format)."
+      }
+    },
+    {
+      "count": 12,
+      "vtype": "hinglish",
+      "stage": "route",
+      "family": "signal_before_event",
+      "route": "rules",
+      "example": {
+        "question": "2026-10-18 ko ADAS disengagement se pehle 15 minute ka average speed average kitna tha?",
+        "gold_tool": "signal_before_event",
+        "gold_args": {
+          "event_type": "ADAS_DISENGAGE",
+          "day": "2026-10-18",
+          "minutes_before": 15,
+          "signal": "speed_kmh"
+        },
+        "got_tool": "find_events",
+        "got_args": {
+          "event_type": "ADAS_DISENGAGE",
+          "start_day": "2026-10-18",
+          "end_day": "2026-10-18"
+        },
+        "status": "ok",
+        "path": {
+          "kind": "rules",
+          "event_type_source": "rule",
+          "route_source": "rules_fallback",
+          "route_confidence": 0.3337
+        },
+        "spoken": "One ADAS driver takeover, at 18 Oct 2026 12:50. Synthetic data: figures use logged driving samples only."
+      }
+    },
+    {
+      "count": 12,
+      "vtype": "dm_date",
+      "stage": "abstain",
+      "family": "signal_before_event",
+      "route": "none",
+      "example": {
+        "question": "In the 15 minutes ahead of the first ADAS disengagement on 18/10/2026, what was the average average speed?",
+        "gold_tool": "signal_before_event",
+        "gold_args": {
+          "event_type": "ADAS_DISENGAGE",
+          "day": "2026-10-18",
+          "minutes_before": 15,
+          "signal": "speed_kmh"
+        },
+        "got_tool": "signal_before_event",
+        "got_args": {},
+        "status": "unsupported",
+        "path": {
+          "kind": "none"
+        },
+        "spoken": "Give the dates, for example 2026-10-03 to 2026-10-07 (ISO format)."
+      }
+    },
+    {
+      "count": 12,
+      "vtype": "dm_date",
+      "stage": "slots",
+      "family": "compare_modes",
+      "route": "rules",
+      "example": {
+        "question": "How does energy consumption compare between city and highway trips from 17/10/2026 to 21/10/2026?",
+        "gold_tool": "compare_modes",
+        "gold_args": {
+          "signal": "energy_kwh_100km",
+          "start_day": "2026-10-17",
+          "end_day": "2026-10-21"
+        },
+        "got_tool": "compare_modes",
+        "got_args": {
+          "signal": "energy_kwh_100km",
+          "start_day": "2026-10-01",
+          "end_day": "2026-10-21"
+        },
+        "status": "ok",
+        "path": {
+          "kind": "rules",
+          "fast_path": "single_mention",
+          "window_default": "full logged period",
+          "route_source": "trained_ridge",
+          "route_confidence": 0.7327
+        },
+        "spoken": "Average energy consumption: 14.2 kWh/100 km in city driving and 19.3 kWh/100 km on highway trips. Synthetic data: figures use logged driving samples only."
+      }
+    },
+    {
+      "count": 10,
+      "vtype": "indian_english",
+      "stage": "abstain",
+      "family": "largest_daily_drop",
+      "route": "rules",
+      "example": {
+        "question": "What is the state of charge dropping, why? Which day was the biggest fall between 2026-10-08 and 2026-10-10?",
+        "gold_tool": "largest_daily_drop",
+        "gold_args": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-08",
+          "end_day": "2026-10-10"
+        },
+        "got_tool": "explain_change",
+        "got_args": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-08",
+          "end_day": "2026-10-10"
+        },
+        "status": "unsupported",
+        "path": {
+          "kind": "rules",
+          "route_source": "diag_rule"
+        },
+        "spoken": "Causal attribution explains driving range and energy consumption changes only."
+      }
+    },
+    {
+      "count": 10,
+      "vtype": "units",
+      "stage": "value",
+      "family": "signal_before_event",
+      "route": "rules",
+      "example": {
+        "question": "In the 15 minutes ahead of the first ADAS disengagement on 2026-10-18, what was the average average speed, in mph?",
+        "gold_tool": "signal_before_event",
+        "gold_args": {
+          "event_type": "ADAS_DISENGAGE",
+          "day": "2026-10-18",
+          "minutes_before": 15,
+          "signal": "speed_kmh"
+        },
+        "got_tool": "signal_before_event",
+        "got_args": {
+          "event_type": "ADAS_DISENGAGE",
+          "day": "2026-10-18",
+          "minutes_before": 15,
+          "signal": "speed_kmh"
+        },
+        "status": "ok",
+        "path": {
+          "kind": "rules",
+          "fast_path": "single_mention",
+          "event_type_source": "rule",
+          "route_source": "trained_ridge",
+          "route_confidence": 0.6066
+        },
+        "spoken": "The mean vehicle speed in the 15 minutes before the first ADAS driver takeover on 18 Oct 2026 was 95 km/h. Synthetic data: figures use logged driving samples on"
+      }
+    },
+    {
+      "count": 10,
+      "vtype": "units",
+      "stage": "value",
+      "family": "compare_modes",
+      "route": "rules",
+      "example": {
+        "question": "How does energy consumption compare between city and highway trips from 2026-10-17 to 2026-10-21, in kWh per 100 miles?",
+        "gold_tool": "compare_modes",
+        "gold_args": {
+          "signal": "energy_kwh_100km",
+          "start_day": "2026-10-17",
+          "end_day": "2026-10-21"
+        },
+        "got_tool": "compare_modes",
+        "got_args": {
+          "signal": "energy_kwh_100km",
+          "start_day": "2026-10-17",
+          "end_day": "2026-10-21"
+        },
+        "status": "ok",
+        "path": {
+          "kind": "rules",
+          "fast_path": "single_mention",
+          "route_source": "trained_ridge",
+          "route_confidence": 0.709
+        },
+        "spoken": "Average energy consumption: 14.6 kWh/100 km in city driving and 19.9 kWh/100 km on highway trips. Synthetic data: figures use logged driving samples only."
+      }
+    },
+    {
+      "count": 9,
+      "vtype": "asr",
+      "stage": "slots",
+      "family": "largest_daily_drop",
+      "route": "rules",
+      "example": {
+        "question": "which day between 2026 10 08 and 2026 10 10 had the biggest battery level decline",
+        "gold_tool": "largest_daily_drop",
+        "gold_args": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-08",
+          "end_day": "2026-10-10"
+        },
+        "got_tool": "largest_daily_drop",
+        "got_args": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-01",
+          "end_day": "2026-10-21"
+        },
+        "status": "ok",
+        "path": {
+          "kind": "rules",
+          "fast_path": "single_mention",
+          "window_default": "full logged period",
+          "route_source": "trained_ridge",
+          "route_confidence": 0.6781
+        },
+        "spoken": "Battery state of charge fell most on 8 Oct, by 10.3 % from the day before. Synthetic data: figures use logged driving samples only."
+      }
+    },
+    {
+      "count": 7,
+      "vtype": "units",
+      "stage": "value",
+      "family": "signal_daily_mean",
+      "route": "rules",
+      "example": {
+        "question": "Give me the day-by-day average speed from 2026-10-12 to 2026-10-16, in mph?",
+        "gold_tool": "signal_daily_mean",
+        "gold_args": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-12",
+          "end_day": "2026-10-16"
+        },
+        "got_tool": "signal_daily_mean",
+        "got_args": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-12",
+          "end_day": "2026-10-16"
+        },
+        "status": "ok",
+        "path": {
+          "kind": "rules",
+          "fast_path": "single_mention",
+          "route_source": "trained_ridge",
+          "route_confidence": 0.5735,
+          "answer_shape": "per_day"
+        },
+        "spoken": "Daily average vehicle speed, every day in the range (5 days): 12 Oct 2026: 56 km/h; 13 Oct 2026: 28 km/h; 14 Oct 2026: 57 km/h; 15 Oct 2026: 28 km/h; 16 Oct 202"
+      }
+    },
+    {
+      "count": 7,
+      "vtype": "units",
+      "stage": "value",
+      "family": "largest_daily_drop",
+      "route": "rules",
+      "example": {
+        "question": "Which day from 2026-10-15 to 2026-10-17 saw the sharpest fall in energy consumption, in kWh per 100 miles?",
+        "gold_tool": "largest_daily_drop",
+        "gold_args": {
+          "signal": "energy_kwh_100km",
+          "start_day": "2026-10-15",
+          "end_day": "2026-10-17"
+        },
+        "got_tool": "largest_daily_drop",
+        "got_args": {
+          "signal": "energy_kwh_100km",
+          "start_day": "2026-10-15",
+          "end_day": "2026-10-17"
+        },
+        "status": "ok",
+        "path": {
+          "kind": "rules",
+          "fast_path": "single_mention",
+          "route_source": "trained_ridge",
+          "route_confidence": 0.553
+        },
+        "spoken": "Energy consumption fell most on 17 Oct, by 2.1 kWh/100 km from the day before. Synthetic data: figures use logged driving samples only."
+      }
+    },
+    {
+      "count": 7,
+      "vtype": "asr",
+      "stage": "abstain",
+      "family": "signal_before_event",
+      "route": "none",
+      "example": {
+        "question": "what was average speed in the fifteen minutes before the first driver takeovers from adas on 2026 10 18",
+        "gold_tool": "signal_before_event",
+        "gold_args": {
+          "event_type": "ADAS_DISENGAGE",
+          "day": "2026-10-18",
+          "minutes_before": 15,
+          "signal": "speed_kmh"
+        },
+        "got_tool": "signal_before_event",
+        "got_args": {},
+        "status": "unsupported",
+        "path": {
+          "kind": "none"
+        },
+        "spoken": "Give the dates, for example 2026-10-03 to 2026-10-07 (ISO format)."
+      }
+    },
+    {
+      "count": 7,
+      "vtype": "asr",
+      "stage": "slots",
+      "family": "compare_modes",
+      "route": "rules",
+      "example": {
+        "question": "compare energy usage per 100 km between city and highway driving from 2026 10 17 too 2026-10-21",
+        "gold_tool": "compare_modes",
+        "gold_args": {
+          "signal": "energy_kwh_100km",
+          "start_day": "2026-10-17",
+          "end_day": "2026-10-21"
+        },
+        "got_tool": "compare_modes",
+        "got_args": {
+          "signal": "energy_kwh_100km",
+          "start_day": "2026-10-21",
+          "end_day": "2026-10-21"
+        },
+        "status": "ok",
+        "path": {
+          "kind": "rules",
+          "fast_path": "single_mention",
+          "route_source": "trained_ridge",
+          "route_confidence": 0.6979
+        },
+        "spoken": "Average energy consumption: 14.7 kWh/100 km in city driving and no highway samples on highway trips. Synthetic data: figures use logged driving samples only."
+      }
+    },
+    {
+      "count": 6,
+      "vtype": "asr",
+      "stage": "slots",
+      "family": "signal_daily_mean",
+      "route": "rules",
+      "example": {
+        "question": "give me the day-wise battery level from 2026-10-08 through 2026 10 14",
+        "gold_tool": "signal_daily_mean",
+        "gold_args": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-08",
+          "end_day": "2026-10-14"
+        },
+        "got_tool": "signal_daily_mean",
+        "got_args": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-08",
+          "end_day": "2026-10-08"
+        },
+        "status": "ok",
+        "path": {
+          "kind": "rules",
+          "fast_path": "single_mention",
+          "route_source": "trained_ridge",
+          "route_confidence": 0.4362
+        },
+        "spoken": "Battery state of charge averaged 79.1 % on 8 Oct 2026. Synthetic data: figures use logged driving samples only."
+      }
+    },
+    {
+      "count": 6,
+      "vtype": "multi_turn_t2",
+      "stage": "abstain",
+      "family": "signal_daily_mean",
+      "route": "none",
+      "example": {
+        "question": "and the same for battery temperature?",
+        "gold_tool": "signal_daily_mean",
+        "gold_args": {
+          "signal": "battery_temp_c",
+          "start_day": "2026-10-20",
+          "end_day": "2026-10-21"
+        },
+        "got_tool": "signal_daily_mean",
+        "got_args": {},
+        "status": "unsupported",
+        "path": {
+          "kind": "none"
+        },
+        "spoken": "Give the dates, for example 2026-10-03 to 2026-10-07 (ISO format)."
+      }
+    },
+    {
+      "count": 5,
+      "vtype": "asr",
+      "stage": "abstain",
+      "family": "find_events",
+      "route": "none",
+      "example": {
+        "question": "list every driver takeovers from adas that happened from 2026 10 15 too 2026 10 21",
+        "gold_tool": "find_events",
+        "gold_args": {
+          "event_type": "ADAS_DISENGAGE",
+          "start_day": "2026-10-15",
+          "end_day": "2026-10-21"
+        },
+        "got_tool": "find_events",
+        "got_args": {},
+        "status": "unsupported",
+        "path": {
+          "kind": "none"
+        },
+        "spoken": "Give the dates, for example 2026-10-03 to 2026-10-07 (ISO format)."
+      }
+    },
+    {
+      "count": 5,
+      "vtype": "asr",
+      "stage": "slots",
+      "family": "find_events",
+      "route": "rules",
+      "example": {
+        "question": "list every overheating alert that happened from 2026-10-02 too 2026 10 10",
+        "gold_tool": "find_events",
+        "gold_args": {
+          "event_type": "BATTERY_OVERHEAT_WARN",
+          "start_day": "2026-10-02",
+          "end_day": "2026-10-10"
+        },
+        "got_tool": "find_events",
+        "got_args": {
+          "event_type": "BATTERY_OVERHEAT_WARN",
+          "start_day": "2026-10-02",
+          "end_day": "2026-10-02"
+        },
+        "status": "ok",
+        "path": {
+          "kind": "rules",
+          "event_type_source": "rule",
+          "route_source": "trained_ridge",
+          "route_confidence": 0.7587,
+          "list_requested": true
+        },
+        "spoken": "No battery overheating warnings in this window. Synthetic data: figures use logged driving samples only."
+      }
+    },
+    {
+      "count": 5,
+      "vtype": "indian_english",
+      "stage": "abstain",
+      "family": "signal_before_event",
+      "route": "rules",
+      "example": {
+        "question": "Kindly tell the average mileage for last 10 minutes only, before the overheating warning on 2026-10-13, please.",
+        "gold_tool": "signal_before_event",
+        "gold_args": {
+          "event_type": "BATTERY_OVERHEAT_WARN",
+          "day": "2026-10-13",
+          "minutes_before": 10,
+          "signal": "range_km"
+        },
+        "got_tool": "signal_before_event",
+        "got_args": {},
+        "status": "unsupported",
+        "path": {
+          "kind": "rules"
+        },
+        "spoken": "Name a signal, for example battery temperature, state of charge, speed, estimated range, energy consumption or compressor power."
+      }
+    },
+    {
+      "count": 4,
+      "vtype": "asr",
+      "stage": "abstain",
+      "family": "signal_daily_mean",
+      "route": "none",
+      "example": {
+        "question": "show me the speed k m h trend from 2026 10 12 too 2026 10 16 day by day",
+        "gold_tool": "signal_daily_mean",
+        "gold_args": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-12",
+          "end_day": "2026-10-16"
+        },
+        "got_tool": "signal_daily_mean",
+        "got_args": {},
+        "status": "unsupported",
+        "path": {
+          "kind": "none"
+        },
+        "spoken": "Give the dates, for example 2026-10-03 to 2026-10-07 (ISO format)."
+      }
+    },
+    {
+      "count": 2,
+      "vtype": "asr",
+      "stage": "abstain",
+      "family": "signal_daily_mean",
+      "route": "rules",
+      "example": {
+        "question": "give me the day-wise s o c from 2026-10-20 through 2026-10-21",
+        "gold_tool": "signal_daily_mean",
+        "gold_args": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-20",
+          "end_day": "2026-10-21"
+        },
+        "got_tool": "signal_daily_mean",
+        "got_args": {},
+        "status": "unsupported",
+        "path": {
+          "kind": "rules"
+        },
+        "spoken": "Name a signal, for example battery temperature, state of charge, speed, estimated range, energy consumption or compressor power."
+      }
+    },
+    {
+      "count": 2,
+      "vtype": "indian_english",
+      "stage": "route",
+      "family": "largest_daily_drop",
+      "route": "rules",
+      "example": {
+        "question": "What is the energy consumption dropping, why? Which day was the biggest fall between 2026-10-15 and 2026-10-17?",
+        "gold_tool": "largest_daily_drop",
+        "gold_args": {
+          "signal": "energy_kwh_100km",
+          "start_day": "2026-10-15",
+          "end_day": "2026-10-17"
+        },
+        "got_tool": "explain_change",
+        "got_args": {
+          "signal": "energy_kwh_100km",
+          "start_day": "2026-10-15",
+          "end_day": "2026-10-17"
+        },
+        "status": "ok",
+        "path": {
+          "kind": "rules",
+          "route_source": "diag_rule"
+        },
+        "spoken": "Average energy consumption rose by 0.1 kWh/100 km. Before (1 Oct to 14 Oct 2026, 35 trips): 15.1 kWh/100 km. After (15 Oct to 17 Oct 2026, 7 trips): 15.2 kWh/10"
+      }
+    },
+    {
+      "count": 2,
+      "vtype": "multi_turn_t2",
+      "stage": "abstain",
+      "family": "find_events",
+      "route": "none",
+      "example": {
+        "question": "and the same for ADAS disengagement?",
+        "gold_tool": "find_events",
+        "gold_args": {
+          "event_type": "ADAS_DISENGAGE",
+          "start_day": "2026-10-10",
+          "end_day": "2026-10-16"
+        },
+        "got_tool": "find_events",
+        "got_args": {},
+        "status": "unsupported",
+        "path": {
+          "kind": "none"
+        },
+        "spoken": "Give the dates, for example 2026-10-03 to 2026-10-07 (ISO format)."
+      }
+    },
+    {
+      "count": 2,
+      "vtype": "multi_turn_t2",
+      "stage": "abstain",
+      "family": "compare_modes",
+      "route": "none",
+      "example": {
+        "question": "and how does that compare for city versus highway?",
+        "gold_tool": "compare_modes",
+        "gold_args": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-08",
+          "end_day": "2026-10-14"
+        },
+        "got_tool": "compare_modes",
+        "got_args": {},
+        "status": "unsupported",
+        "path": {
+          "kind": "none"
+        },
+        "spoken": "Give the dates, for example 2026-10-03 to 2026-10-07 (ISO format)."
+      }
+    }
+  ]
+}

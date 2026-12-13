@@ -1,0 +1,49 @@
+target-version = "py311"
+line-length = 100
+preview = false
+
+[lint]
+# Explicit list: never rely on zero-config defaults (see v0.16 note above).
+select = [
+  "E", "W", "F", "I", "N", "UP", "B", "C4", "SIM", "RET", "PIE",
+  "ARG",      # unused arguments [K]
+  "ANN",      # annotations, incl. ANN401 Any [K]
+  "BLE",      # blind except (BLE001) [F]
+  "TRY",      # tryceratops: TRY300/TRY203/TRY400 [K]
+  "S",        # bandit: S110 try-except-pass [K]
+  "B006", "B008",   # mutable/call defaults (in B) [K]
+  "T20",      # print (T201) [K]
+  "ERA",      # commented-out code (ERA001) [K]
+  "PLR",      # PLR0911/0912/0913/0915, PLR2004 magic values [F]
+  "PLW",      # PLW0603 global, PLW2901 loop var overwrite [K]
+  "C90",      # C901 mccabe [F]
+  "FBT",      # boolean positional args [K]
+  "PGH",      # blanket type: ignore / noqa [K]
+  "RUF100",   # unused noqa [K]
+  "RSE", "PT", "PERF", "TC", "PYI",
+]
+ignore = [
+  "S603",     # subprocess with argv list: the rule cannot tell safe argv from unsafe; we never use shell=True (S602/S604 stay on)
+  "PLR2004",  # magic value: revisit if too noisy [K]
+]
+# Do not add broad ignores; each ignore is an allowed failure class.
+
+[lint.mccabe]
+max-complexity = 10                  # C901 [F]
+
+[lint.pylint]
+max-args = 5                         # PLR0913 [F]
+max-branches = 12                    # PLR0912 [F]
+max-returns = 6                      # PLR0911 [F]
+max-statements = 50                  # PLR0915 [F]
+max-nested-blocks = 3                # PLR1702 [F: setting exists; value K]
+max-positional-args = 5              # PLR0917 [F: setting exists; value K]
+
+[lint.per-file-ignores]
+"**/tests/**" = ["PT018", "S101", "ANN", "ARG", "PLR2004"]   # assert + fixtures are fine in tests [K]
+
+[lint.flake8-annotations]
+mypy-init-return = true              # ANN204 for __init__ return [K]
+
+[format]
+quote-style = "double"

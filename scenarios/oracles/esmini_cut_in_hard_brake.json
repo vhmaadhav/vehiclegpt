@@ -1,0 +1,49 @@
+{
+ "duration_s": 40.05,
+ "energy_by_phase": {
+  "highway": {
+   "distance_km": 0.4825,
+   "energy_kwh": 0.02355,
+   "kwh_per_100km": 4.881,
+   "seconds": 40
+  }
+ },
+ "events": {
+  "COLLISION": {
+   "count": 0,
+   "speed_kmh": [],
+   "t_s": []
+  },
+  "HARD_BRAKE": {
+   "count": 1,
+   "speed_kmh": [
+    98.748
+   ],
+   "t_s": [
+    10.8
+   ]
+  },
+  "LANE_DEPARTURE": {
+   "count": 0,
+   "speed_kmh": [],
+   "t_s": []
+  }
+ },
+ "final": {
+  "pack_temp_c": 25.082,
+  "range_km": 419.133,
+  "soc_pct": 89.969
+ },
+ "samples": 802,
+ "scenario": "cut_in_hard_brake",
+ "source": {
+  "bridge": "esmini-bridge-v1",
+  "fixed_timestep_s": 0.05,
+  "simulator": "esmini",
+  "version": "v3.12.1",
+  "xosc": "cut_in_hard_brake.xosc"
+ },
+ "thresholds": {
+  "hard_brake_decel_ms2": 6.0
+ }
+}

@@ -1,0 +1,167 @@
+Scope command line contains environment variable, which is not expanded by default for now, but will be expanded by default in the future. Use --expand-environment=yes/no to explicitly control it as needed.
+Running as unit: run-p3302-i3303.scope; invocation ID: 96681e06fb9144ef9ca4ad701d2965df
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000d.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+0008.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+0008.
+/project/sherpa-onnx/csrc/offline-tts-frontend.cc:PiperPhonemesToIdsMatcha:162 Skip unknown phonemes. Unicode codepoint: \U+000a.
+{
+  "result": "PASS",
+  "model": "MiniCPM5-1B-Q4_K_M.gguf",
+  "ctx": 1024,
+  "load_mode": "dio",
+  "batch_size": 256,
+  "eavr_enabled": true,
+  "threads": 2,
+  "voice_threads": 2,
+  "llm_boot_s": 26.04,
+  "voice_boot_s": 12.43,
+  "voice_engines": {
+    "asr": "moonshine-tiny-en-int8 (MIT)",
+    "tts": "matcha-icefall-en_US-ljspeech (MIT)"
+  },
+  "loopback_only": true,
+  "ask_checks": [
+    {
+      "label": "cold_llm_battery_level",
+      "status": "ok",
+      "path": "model",
+      "wall_ms": 3747.4,
+      "model_ms": 3543.9,
+      "query_ms": 72.4,
+      "cel_passed": true,
+      "qsig_score": 1.0
+    },
+    {
+      "label": "warm_llm_compare_modes",
+      "status": "ok",
+      "path": "model",
+      "wall_ms": 3198.7,
+      "model_ms": 3144.9,
+      "query_ms": 50.7,
+      "cel_passed": true,
+      "qsig_score": 1.0
+    },
+    {
+      "label": "warm_llm_subday_2h",
+      "status": "ok",
+      "path": "model",
+      "wall_ms": 2683.4,
+      "model_ms": 2662.5,
+      "query_ms": 17.4,
+      "cel_passed": true,
+      "qsig_score": 1.0
+    },
+    {
+      "label": "warm_explain_change",
+      "status": "ok",
+      "path": "rules",
+      "wall_ms": 480.0,
+      "model_ms": 0.0,
+      "query_ms": 473.3,
+      "cel_passed": true,
+      "qsig_score": 1.0
+    },
+    {
+      "label": "warm_mache_refusal",
+      "status": "signal_unavailable",
+      "path": "model",
+      "wall_ms": 2727.6,
+      "model_ms": 2724.1,
+      "query_ms": 0.9,
+      "cel_passed": true,
+      "qsig_score": null
+    }
+  ],
+  "eavr_checks": {
+    "scenes_verified": 5,
+    "all_cel_passed": true,
+    "scene_results": [
+      {
+        "scene_id": "beihang_isc_real",
+        "provenance": "REAL OBSERVED TELEMETRY",
+        "quad_state": "HIGH_TRUST_FAULT",
+        "top_hypothesis": "cell_imbalance_internal_fault",
+        "entropy_bits": 0.3094,
+        "cel_passed": true,
+        "wall_ms": 1.55
+      },
+      {
+        "scene_id": "tum_kelvin_corrupt",
+        "provenance": "SEEDED CORRUPTION ON REAL TELEMETRY",
+        "quad_state": "LOW_TRUST_SENSOR_FAULT",
+        "top_hypothesis": "sensor_corruption",
+        "entropy_bits": 0.0116,
+        "cel_passed": true,
+        "wall_ms": 1.28
+      },
+      {
+        "scene_id": "thermal_hvac_multihyp",
+        "provenance": "SEEDED REPLAY",
+        "quad_state": "HIGH_TRUST_FAULT",
+        "top_hypothesis": "unknown_unexplained",
+        "entropy_bits": 1.9924,
+        "cel_passed": true,
+        "wall_ms": 1.38
+      },
+      {
+        "scene_id": "ev_diag_per_sqlite",
+        "provenance": "LOCAL SQLITE TELEMETRY",
+        "quad_state": "LOW_TRUST_INVESTIGATE",
+        "top_hypothesis": "sensor_corruption",
+        "entropy_bits": 0.1391,
+        "cel_passed": true,
+        "wall_ms": 50.92
+      },
+      {
+        "scene_id": "sparse_open_set",
+        "provenance": "SEEDED REPLAY",
+        "quad_state": "LOW_TRUST_SENSOR_FAULT",
+        "top_hypothesis": "sensor_corruption",
+        "entropy_bits": 0.1806,
+        "cel_passed": true,
+        "wall_ms": 1.04
+      }
+    ],
+    "scene3_step2_reveal": {
+      "top_hypothesis": "cooling_system_abnormality",
+      "top_confidence": 0.9736,
+      "entropy_bits": 0.2258,
+      "cel_passed": true
+    }
+  },
+  "voice_roundtrip": {
+    "command": "What was the daily average battery level between 2026-10-03 and 2026-10-07?",
+    "asr_text": "What was the daily average battery level between October 3, 2026 and October 7, 2026?",
+    "asr_wall_ms": 471.9,
+    "ask_wall_ms": 1172.9,
+    "ask_status": "ok",
+    "ask_signal": "soc_pct",
+    "cel_passed": true,
+    "tts_wall_ms": 2522.2,
+    "tts_ttfa_ms": 1774.8,
+    "e2e_asr_ask_tts_ms": 4167.1,
+    "ans_wav_bytes": 738748
+  },
+  "python_peak_rss_mb": 564.4,
+  "cgroup_memory": {
+    "cgroup_dir": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p3302-i3303.scope",
+    "peak_bytes": 1426784256,
+    "peak_mib": 1360.7,
+    "current_mib": 1351.5,
+    "stat": {
+      "anon_mib": 1342.5,
+      "file_mib": 5.3,
+      "kernel_mib": 2.1
+    },
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  }
+}
+RESULT PASS: full co-resident stack verified (LLM + SQLite + Q-SIG + CEL + Voice + Live + Report)

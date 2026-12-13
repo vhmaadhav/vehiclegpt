@@ -1,0 +1,331 @@
+{
+  "segment": "C",
+  "rlog": "../data/C/rlog.zst",
+  "duration_s": 59.99,
+  "event_types": {
+    "can": 5999,
+    "pandaStates": 600,
+    "carParams": 1
+  },
+  "can_frames_by_src_all_ids": {
+    "130": 184331,
+    "0": 184331,
+    "128": 32760,
+    "1": 67838,
+    "2": 33061
+  },
+  "watched_frames_by_message_bus": {
+    "Battery_Traction_1_FD1|0": 6000,
+    "Battery_Traction_1_FD1|130": 6000,
+    "BrakeSysFeatures|0": 3004,
+    "BrakeSysFeatures|130": 3004,
+    "EngBrakeData|130": 3000,
+    "EngBrakeData|0": 3000,
+    "Battery_Traction_4_FD1|130": 600,
+    "Battery_Traction_4_FD1|0": 600,
+    "AC_Compressor_Data_FD1|0": 600,
+    "AC_Compressor_Data_FD1|130": 600,
+    "ACCDATA_3|2": 600,
+    "ACCDATA_3|128": 300,
+    "MtrTrac_Data2_FD1|0": 60,
+    "MtrTrac_Data2_FD1|130": 60
+  },
+  "decode_errors": {},
+  "preferred_bus": {
+    "Battery_Traction_4_FD1": 0,
+    "Battery_Traction_1_FD1": 0,
+    "MtrTrac_Data2_FD1": 0,
+    "AC_Compressor_Data_FD1": 0,
+    "BrakeSysFeatures": 0,
+    "EngBrakeData": 0,
+    "ACCDATA_3": 2
+  },
+  "signals": {
+    "Battery_Traction_4_FD1.BattTracSoc2_Pc_Actl": {
+      "message": "Battery_Traction_4_FD1",
+      "frame_id": "0x24c",
+      "bus_used": 0,
+      "other_buses_samples": {
+        "130": 600
+      },
+      "unit": "%",
+      "dbc_min": 0,
+      "dbc_max": 163.81,
+      "samples": 600,
+      "first_t_s": 0.0298,
+      "last_t_s": 59.9288,
+      "sentinel_or_choice_strings": {},
+      "numeric_samples": 600,
+      "min": 79.5,
+      "median": 79.69,
+      "max": 79.85000000000001,
+      "n_unique_numeric": 36,
+      "out_of_dbc_range": 0,
+      "constant": false,
+      "frac_equal_min": 0.01,
+      "flags": []
+    },
+    "Battery_Traction_4_FD1.BattTrac_Te_Actl": {
+      "message": "Battery_Traction_4_FD1",
+      "frame_id": "0x24c",
+      "bus_used": 0,
+      "other_buses_samples": {
+        "130": 600
+      },
+      "unit": "degC",
+      "dbc_min": -50,
+      "dbc_max": 460.5,
+      "samples": 600,
+      "first_t_s": 0.0298,
+      "last_t_s": 59.9288,
+      "sentinel_or_choice_strings": {},
+      "numeric_samples": 600,
+      "min": 27.0,
+      "median": 27.0,
+      "max": 27.0,
+      "n_unique_numeric": 1,
+      "out_of_dbc_range": 0,
+      "constant": true,
+      "frac_equal_min": 1.0,
+      "flags": [
+        "constant"
+      ]
+    },
+    "Battery_Traction_1_FD1.BattTrac_I_Actl": {
+      "message": "Battery_Traction_1_FD1",
+      "frame_id": "0x7a",
+      "bus_used": 0,
+      "other_buses_samples": {
+        "130": 6000
+      },
+      "unit": "Amps",
+      "dbc_min": -750,
+      "dbc_max": 888.25,
+      "samples": 6000,
+      "first_t_s": 0.0,
+      "last_t_s": 59.9897,
+      "sentinel_or_choice_strings": {},
+      "numeric_samples": 6000,
+      "min": -750.0,
+      "median": -750.0,
+      "max": -750.0,
+      "n_unique_numeric": 1,
+      "out_of_dbc_range": 0,
+      "constant": true,
+      "frac_equal_min": 1.0,
+      "flags": [
+        "constant"
+      ]
+    },
+    "Battery_Traction_1_FD1.BattTrac_U_Actl": {
+      "message": "Battery_Traction_1_FD1",
+      "frame_id": "0x7a",
+      "bus_used": 0,
+      "other_buses_samples": {
+        "130": 6000
+      },
+      "unit": "Volts",
+      "dbc_min": 0,
+      "dbc_max": 510.5,
+      "samples": 6000,
+      "first_t_s": 0.0,
+      "last_t_s": 59.9897,
+      "sentinel_or_choice_strings": {},
+      "numeric_samples": 6000,
+      "min": 376.5,
+      "median": 379.0,
+      "max": 380.5,
+      "n_unique_numeric": 9,
+      "out_of_dbc_range": 0,
+      "constant": false,
+      "frac_equal_min": 0.5095,
+      "flags": []
+    },
+    "MtrTrac_Data2_FD1.VehElRnge_L_Dsply": {
+      "message": "MtrTrac_Data2_FD1",
+      "frame_id": "0x442",
+      "bus_used": 0,
+      "other_buses_samples": {
+        "130": 60
+      },
+      "unit": "kilometer",
+      "dbc_min": 0,
+      "dbc_max": 409.3,
+      "samples": 60,
+      "first_t_s": 0.5804,
+      "last_t_s": 59.5892,
+      "sentinel_or_choice_strings": {},
+      "numeric_samples": 60,
+      "min": 406.40000000000003,
+      "median": 408.0,
+      "max": 409.3,
+      "n_unique_numeric": 3,
+      "out_of_dbc_range": 0,
+      "constant": false,
+      "frac_equal_min": 0.3,
+      "flags": []
+    },
+    "AC_Compressor_Data_FD1.ElCmpr_Pw_Actl": {
+      "message": "AC_Compressor_Data_FD1",
+      "frame_id": "0x411",
+      "bus_used": 0,
+      "other_buses_samples": {
+        "130": 600
+      },
+      "unit": "watts",
+      "dbc_min": 0,
+      "dbc_max": 10160,
+      "samples": 600,
+      "first_t_s": 0.0496,
+      "last_t_s": 59.9498,
+      "sentinel_or_choice_strings": {},
+      "numeric_samples": 600,
+      "min": 360.0,
+      "median": 360.0,
+      "max": 400.0,
+      "n_unique_numeric": 2,
+      "out_of_dbc_range": 0,
+      "constant": false,
+      "frac_equal_min": 0.325,
+      "flags": []
+    },
+    "BrakeSysFeatures.Veh_V_ActlBrk": {
+      "message": "BrakeSysFeatures",
+      "frame_id": "0x415",
+      "bus_used": 0,
+      "other_buses_samples": {
+        "130": 3004
+      },
+      "unit": "kph",
+      "dbc_min": 0,
+      "dbc_max": 655.35,
+      "samples": 3004,
+      "first_t_s": 0.0,
+      "last_t_s": 59.9897,
+      "sentinel_or_choice_strings": {},
+      "numeric_samples": 3004,
+      "min": 105.68,
+      "median": 109.11,
+      "max": 111.49000000000001,
+      "n_unique_numeric": 477,
+      "out_of_dbc_range": 0,
+      "constant": false,
+      "frac_equal_min": 0.0063249001331557924,
+      "flags": []
+    },
+    "EngBrakeData.CcStat_D_Actl": {
+      "message": "EngBrakeData",
+      "frame_id": "0x165",
+      "bus_used": 0,
+      "other_buses_samples": {
+        "130": 3000
+      },
+      "unit": "SED",
+      "dbc_min": 0,
+      "dbc_max": 7,
+      "samples": 3000,
+      "first_t_s": 0.01,
+      "last_t_s": 59.9897,
+      "sentinel_or_choice_strings": {
+        "Active": 3000
+      },
+      "numeric_samples": 0,
+      "transitions": [
+        {
+          "t_s": 0.01,
+          "value": "Active"
+        }
+      ],
+      "value_counts": {
+        "Active": 3000
+      },
+      "value_counts_per_bus": {
+        "130": {
+          "Active": 3000
+        },
+        "0": {
+          "Active": 3000
+        }
+      },
+      "flags": [
+        "sentinel_or_choice_strings_present"
+      ]
+    },
+    "ACCDATA_3.Tja_D_Stat": {
+      "message": "ACCDATA_3",
+      "frame_id": "0x18a",
+      "bus_used": 2,
+      "other_buses_samples": {
+        "128": 300
+      },
+      "unit": "SED",
+      "dbc_min": 0,
+      "dbc_max": 7,
+      "samples": 600,
+      "first_t_s": 0.1392,
+      "last_t_s": 59.9897,
+      "sentinel_or_choice_strings": {
+        "Off": 600
+      },
+      "numeric_samples": 0,
+      "transitions": [
+        {
+          "t_s": 0.1392,
+          "value": "Off"
+        }
+      ],
+      "value_counts": {
+        "Off": 600
+      },
+      "value_counts_per_bus": {
+        "2": {
+          "Off": 600
+        },
+        "128": {
+          "Active": 300
+        }
+      },
+      "flags": [
+        "sentinel_or_choice_strings_present"
+      ]
+    },
+    "ACCDATA_3.AccWarn_D_Dsply": {
+      "message": "ACCDATA_3",
+      "frame_id": "0x18a",
+      "bus_used": 2,
+      "other_buses_samples": {
+        "128": 300
+      },
+      "unit": "SED",
+      "dbc_min": 0,
+      "dbc_max": 3,
+      "samples": 600,
+      "first_t_s": 0.1392,
+      "last_t_s": 59.9897,
+      "sentinel_or_choice_strings": {
+        "No_Warning": 600
+      },
+      "numeric_samples": 0,
+      "transitions": [
+        {
+          "t_s": 0.1392,
+          "value": "No_Warning"
+        }
+      ],
+      "value_counts": {
+        "No_Warning": 600
+      },
+      "value_counts_per_bus": {
+        "2": {
+          "No_Warning": 600
+        },
+        "128": {
+          "No_Warning": 300
+        }
+      },
+      "flags": [
+        "sentinel_or_choice_strings_present"
+      ]
+    }
+  }
+}

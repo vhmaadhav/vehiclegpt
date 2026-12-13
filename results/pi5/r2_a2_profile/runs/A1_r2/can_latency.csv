@@ -1,0 +1,17 @@
+kind,session_id,question,op_incident_id,n_incidents,wall_ms,llm_ms,error,clock_before_hz,temp_before_c,thr_before,clock_after_hz,temp_after_c,thr_after,answer_source,llm_used
+replay,flagship_concurrent_cooling_tamper,,OPINC-44561d7ef1,1,104.7,0.0,,1700021120,64.8,0,1700014464,64.2,0,,
+ask,flagship_concurrent_cooling_tamper,What is the next recommended physical inspection?,OPINC-44561d7ef1,1,8868.4,8863.7,,1700017792,64.8,0,1700021120,66.4,0,deterministic_cel_verified,False
+ask,flagship_concurrent_cooling_tamper,Is the cooling degradation confirmed by independent physical channels?,OPINC-44561d7ef1,1,9850.1,9845.1,,1700017792,64.8,0,1700017792,66.4,0,minicpm5_cel_numeric_verified,True
+replay,normal_driving,,,0,19.8,0.0,,1700027648,65.3,0,1700017792,65.9,0,,
+replay,cyber_temp_spoofing,,OPINC-cfbdd5619f,1,20.2,0.0,,1700021120,64.8,0,1700024448,64.8,0,,
+ask,cyber_temp_spoofing,What is the next recommended physical inspection?,OPINC-cfbdd5619f,1,4755.4,4751.1,,1700014464,65.9,0,1700021120,66.4,0,deterministic_cel_verified,False
+ask,cyber_temp_spoofing,Is the cooling degradation confirmed by independent physical channels?,OPINC-cfbdd5619f,1,5559.5,5555.7,,1700024448,65.3,0,1700014464,66.4,0,deterministic_cel_verified,False
+replay,physical_cooling_fault,,OPINC-7e330bf612,1,20.6,0.0,,1700024448,65.3,0,1700014464,65.9,0,,
+ask,physical_cooling_fault,What is the next recommended physical inspection?,OPINC-7e330bf612,1,5490.9,5486.5,,1700021120,65.9,0,1700017792,66.4,0,deterministic_cel_verified,False
+ask,physical_cooling_fault,Is the cooling degradation confirmed by independent physical channels?,OPINC-7e330bf612,1,9570.1,9565.1,,1700024448,64.8,0,1700024448,65.3,0,minicpm5_cel_numeric_verified,True
+replay,insufficient_evidence_dropout,,OPINC-e97112c7a1,1,20.0,0.0,,1700014464,66.4,0,1700024448,66.4,0,,
+ask,insufficient_evidence_dropout,What is the next recommended physical inspection?,OPINC-e97112c7a1,1,5046.6,5042.4,,1700021120,65.3,0,1700014464,66.4,0,deterministic_cel_verified,False
+ask,insufficient_evidence_dropout,Is the cooling degradation confirmed by independent physical channels?,OPINC-e97112c7a1,1,5960.8,5956.4,,1700024448,65.3,0,1700017792,66.4,0,deterministic_cel_verified,False
+replay,multi_incident_vehicle,,OPINC-1db6e26ad4,2,30.7,0.0,,1700024448,66.4,0,1700011264,66.4,0,,
+ask,multi_incident_vehicle,What is the next recommended physical inspection?,OPINC-1db6e26ad4,2,7032.9,7028.2,,1700021120,66.4,0,1700021120,67.0,0,deterministic_cel_verified,False
+ask,multi_incident_vehicle,Is the cooling degradation confirmed by independent physical channels?,OPINC-1db6e26ad4,2,5324.6,5319.5,,1700024448,66.4,0,1700021120,68.6,0,minicpm5_cel_numeric_verified,True

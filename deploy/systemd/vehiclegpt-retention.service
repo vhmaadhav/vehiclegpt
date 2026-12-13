@@ -1,0 +1,15 @@
+[Unit]
+Description=VehicleGPT retention rollup (1-min aggregates kept 8 weeks; raw samples purged after 7 days)
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/vehiclegpt-iso
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 -m privacy.retention --db %h/vehiclegpt-iso/data/store.sqlite
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/vehiclegpt-iso/data
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX

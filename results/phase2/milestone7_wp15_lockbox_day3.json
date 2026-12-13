@@ -1,0 +1,109 @@
+{
+  "evaluated_utc": "2026-11-26T14:48:04.729644+00:00",
+  "lockbox_file": "Benign_day3_file1.log",
+  "calibration_file": "Benign_day1_file1.log",
+  "frames": 9807445,
+  "windows": 20684,
+  "duration_s": 5170.88,
+  "duration_hr": 1.4364,
+  "fp_windows": 3,
+  "window_fa_per_hr": 2.09,
+  "episodes_0_5s": 3,
+  "incident_fa_per_hr_0_5s": 2.09,
+  "episodes_5_0s": 2,
+  "incident_fa_per_hr_5_0s": 1.39,
+  "watchdog_fp": 0,
+  "watchdog_fa_per_hr": 0.0,
+  "calibration_s": 129.32,
+  "eval_s": 92.81,
+  "sample_fps": [
+    {
+      "window_idx": 13369,
+      "t0": 1684240383.003355,
+      "t1": 1684240383.248034,
+      "rel_t_s": 3342.165,
+      "frame_count": 466,
+      "bus_fps": 1904.5,
+      "verdict": "SUSPECTED_SPOOFING",
+      "confidence": 0.95,
+      "freshness_status": "FRESHNESS_UNVERIFIABLE",
+      "firing_detectors": [
+        "p_can_timing_payload_monitor"
+      ],
+      "cue_categories": [
+        "bus_payload_hamming_spike"
+      ],
+      "raw_cues": [
+        "[p_can_timing_payload_monitor] P-CAN payload Hamming spike (6 jumps)"
+      ],
+      "affected_buses": [
+        "can0"
+      ],
+      "affected_can_ids": [
+        "0x251",
+        "0x340"
+      ]
+    },
+    {
+      "window_idx": 20504,
+      "t0": 1684242166.753414,
+      "t1": 1684242166.998985,
+      "rel_t_s": 5125.915,
+      "frame_count": 264,
+      "bus_fps": 1075.0,
+      "verdict": "SUSPECTED_REPLAY",
+      "confidence": 0.95,
+      "freshness_status": "STATISTICAL_REPLAY_SUSPECTED",
+      "firing_detectors": [
+        "freshness_verifier",
+        "p_can_timing_payload_monitor"
+      ],
+      "cue_categories": [
+        "bus_periodic_cadence_collision",
+        "freshness_beat_collision"
+      ],
+      "raw_cues": [
+        "[p_can_timing_payload_monitor] P-CAN periodic inter-arrival collision (5 short-dt frames)",
+        "[freshness_verifier] periodic timing beat collision (6 double-interval hits vs ECU cadence)"
+      ],
+      "affected_buses": [
+        "can0"
+      ],
+      "affected_can_ids": [
+        "0x412",
+        "0x541",
+        "0x559"
+      ]
+    },
+    {
+      "window_idx": 20512,
+      "t0": 1684242168.753575,
+      "t1": 1684242168.999093,
+      "rel_t_s": 5127.915,
+      "frame_count": 159,
+      "bus_fps": 647.6,
+      "verdict": "SUSPECTED_REPLAY",
+      "confidence": 0.77,
+      "freshness_status": "STATISTICAL_REPLAY_SUSPECTED",
+      "firing_detectors": [
+        "freshness_verifier",
+        "p_can_timing_payload_monitor"
+      ],
+      "cue_categories": [
+        "bus_counter_discontinuity",
+        "freshness_counter_discontinuity"
+      ],
+      "raw_cues": [
+        "[p_can_timing_payload_monitor] P-CAN counter discontinuity (2 jumps)",
+        "[freshness_verifier] rolling counter rollback/discontinuity (2 steps)"
+      ],
+      "affected_buses": [
+        "can0"
+      ],
+      "affected_can_ids": [
+        "0x2B0",
+        "0x381"
+      ]
+    }
+  ]
+}

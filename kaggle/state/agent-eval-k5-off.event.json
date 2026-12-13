@@ -1,0 +1,12 @@
+{
+  "complete": true,
+  "expected_job": "agent-eval-k5-off",
+  "expected_sha": "1c7fd49",
+  "events": [
+    {
+      "id": "JPTYb7BPb6DY",
+      "time": 1795966216,
+      "message": "dtg custom 1c7fd49 exit=0 runtime=1423.4s job=agent-eval-k5-off"
+    }
+  ]
+}

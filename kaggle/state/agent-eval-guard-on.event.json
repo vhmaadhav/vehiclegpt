@@ -1,0 +1,12 @@
+{
+  "complete": true,
+  "expected_job": "agent-eval-guard-on",
+  "expected_sha": "06804a1",
+  "events": [
+    {
+      "id": "OaZnBItZmKET",
+      "time": 1795964445,
+      "message": "dtg custom 06804a1 exit=0 runtime=5599.5s job=agent-eval-guard-on"
+    }
+  ]
+}

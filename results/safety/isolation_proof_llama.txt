@@ -1,0 +1,170 @@
+2026-12-02T11:16:58.787+00:00 START units
+2026-12-02T11:17:00.580+00:00 AI active=True pid=3916 ingest pid=3909 ingest state=active
+2026-12-02T11:17:20.594+00:00 baseline: store rows 988 ingest active
+2026-12-02T11:17:20.620+00:00 FAULT A-oom: AI pid 3916, ingest pid 3909, store rows 988; injecting
+2026-12-02T11:17:28.904+00:00 FAULT A-oom: AI recovered=True in 5.2 s (new pid 3979); ingest pid 3909->3909; store rows 988->988
+2026-12-02T11:17:43.931+00:00 FAULT B-kill9: AI pid 3979, ingest pid 3909, store rows 1982; injecting
+2026-12-02T11:17:51.099+00:00 FAULT B-kill9: AI recovered=True in 4.1 s (new pid 4039); ingest pid 3909->3909; store rows 1982->2474
+2026-12-02T11:18:06.127+00:00 FAULT C-sigstop-hang: AI pid 4039, ingest pid 3909, store rows 2970; injecting
+2026-12-02T11:18:23.077+00:00 FAULT C-sigstop-hang: AI recovered=True in 13.9 s (new pid 4128); ingest pid 3909->3909; store rows 2970->3958
+2026-12-02T11:18:23.078+00:00 waiting for the ingest replay to finish its 300 s window
+2026-12-02T11:22:00.540+00:00 ingest: result=success NRestarts=0 dropped_total=0 sent=11893 received=11893
+
+JSON
+{
+  "faults": [
+    {
+      "ai_pid_after": 3979,
+      "ai_pid_before": 3916,
+      "ai_probe_after_restart": "AF_UNIX=OPENED AF_INET=DENIED AF_CAN_RAW=DENIED AF_PACKET=DENIED",
+      "ai_recovered": true,
+      "ai_recovery_s": 5.2,
+      "ai_restarts_total": "1",
+      "fault": "A-oom",
+      "ingest_pid_after": 3909,
+      "ingest_pid_before": 3909,
+      "journal": [
+        "2026-12-02T16:47:20+05:30 pi5 systemd[3868]: vehiclegpt-ai.service: Sent signal SIGUSR1 to main process 3916 (python3) on client request.",
+        "2026-12-02T16:47:20+05:30 pi5 systemd[3868]: vehiclegpt-ai.service: Sending signal SIGUSR1 to process 3918 (llama-server) on client request.",
+        "2026-12-02T16:47:21+05:30 pi5 python3[3916]: oom-test: allocating 2.5 GiB",
+        "2026-12-02T16:47:21+05:30 pi5 python3[3916]: oom-test: 0 GiB touched",
+        "2026-12-02T16:47:21+05:30 pi5 python3[3916]: oom-test: 0 GiB touched",
+        "2026-12-02T16:47:21+05:30 pi5 python3[3916]: oom-test: 0 GiB touched",
+        "2026-12-02T16:47:21+05:30 pi5 python3[3916]: oom-test: 1 GiB touched",
+        "2026-12-02T16:47:21+05:30 pi5 python3[3916]: oom-test: 1 GiB touched",
+        "2026-12-02T16:47:21+05:30 pi5 python3[3916]: oom-test: 1 GiB touched",
+        "2026-12-02T16:47:21+05:30 pi5 python3[3916]: oom-test: 1 GiB touched",
+        "2026-12-02T16:47:21+05:30 pi5 systemd[3868]: vehiclegpt-ai.service: A process of this unit has been killed by the OOM killer.",
+        "2026-12-02T16:47:21+05:30 pi5 systemd[3868]: vehiclegpt-ai.service: Main process exited, code=killed, status=9/KILL",
+        "2026-12-02T16:47:21+05:30 pi5 systemd[3868]: vehiclegpt-ai.service: Failed with result 'oom-kill'.",
+        "2026-12-02T16:47:21+05:30 pi5 systemd[3868]: vehiclegpt-ai.service: Consumed 2.535s CPU time, 2G memory peak.",
+        "2026-12-02T16:47:23+05:30 pi5 systemd[3868]: vehiclegpt-ai.service: Scheduled restart job, restart counter is at 1.",
+        "2026-12-02T16:47:25+05:30 pi5 systemd[3868]: Started vehiclegpt-ai.service - VehicleGPT AI partition (real llama-server over AF_UNIX, no CAN, no IP, bounded memory/CPU).",
+        "2026-12-02T16:47:25+05:30 pi5 python3[3979]: ai-worker: heartbeat llama_pid=3981 store_signal_rows=988",
+        "2026-12-02T16:47:27+05:30 pi5 python3[3979]: ai-worker: heartbeat llama_pid=3981 store_signal_rows=988"
+      ],
+      "since_utc": "2026-12-02T11:17:20.620+00:00",
+      "store_rows_after": 988,
+      "store_rows_before": 988
+    },
+    {
+      "ai_pid_after": 4039,
+      "ai_pid_before": 3979,
+      "ai_probe_after_restart": "AF_UNIX=OPENED AF_INET=DENIED AF_CAN_RAW=DENIED AF_PACKET=DENIED",
+      "ai_recovered": true,
+      "ai_recovery_s": 4.13,
+      "ai_restarts_total": "2",
+      "fault": "B-kill9",
+      "ingest_pid_after": 3909,
+      "ingest_pid_before": 3909,
+      "journal": [
+        "2026-12-02T16:47:43+05:30 pi5 systemd[3868]: vehiclegpt-ai.service: Main process exited, code=killed, status=9/KILL",
+        "2026-12-02T16:47:44+05:30 pi5 systemd[3868]: vehiclegpt-ai.service: Failed with result 'signal'.",
+        "2026-12-02T16:47:44+05:30 pi5 systemd[3868]: vehiclegpt-ai.service: Consumed 2.025s CPU time, 607.6M memory peak.",
+        "2026-12-02T16:47:46+05:30 pi5 systemd[3868]: vehiclegpt-ai.service: Scheduled restart job, restart counter is at 2.",
+        "2026-12-02T16:47:47+05:30 pi5 systemd[3868]: Started vehiclegpt-ai.service - VehicleGPT AI partition (real llama-server over AF_UNIX, no CAN, no IP, bounded memory/CPU).",
+        "2026-12-02T16:47:47+05:30 pi5 python3[4039]: ai-worker: heartbeat llama_pid=4041 store_signal_rows=1982",
+        "2026-12-02T16:47:49+05:30 pi5 python3[4039]: ai-worker: heartbeat llama_pid=4041 store_signal_rows=1982"
+      ],
+      "since_utc": "2026-12-02T11:17:43.931+00:00",
+      "store_rows_after": 2474,
+      "store_rows_before": 1982
+    },
+    {
+      "ai_pid_after": 4128,
+      "ai_pid_before": 4039,
+      "ai_probe_after_restart": "AF_UNIX=OPENED AF_INET=DENIED AF_CAN_RAW=DENIED AF_PACKET=DENIED",
+      "ai_recovered": true,
+      "ai_recovery_s": 13.93,
+      "ai_restarts_total": "3",
+      "fault": "C-sigstop-hang",
+      "ingest_pid_after": 3909,
+      "ingest_pid_before": 3909,
+      "journal": [
+        "2026-12-02T16:48:15+05:30 pi5 systemd[3868]: vehiclegpt-ai.service: Watchdog timeout (limit 10s)!",
+        "2026-12-02T16:48:15+05:30 pi5 systemd[3868]: vehiclegpt-ai.service: Killing process 4039 (python3) with signal SIGABRT.",
+        "2026-12-02T16:48:15+05:30 pi5 systemd[3868]: vehiclegpt-ai.service: Killing process 4041 (llama-server) with signal SIGABRT.",
+        "2026-12-02T16:48:15+05:30 pi5 systemd[3868]: vehiclegpt-ai.service: Main process exited, code=killed, status=6/ABRT",
+        "2026-12-02T16:48:15+05:30 pi5 systemd[3868]: vehiclegpt-ai.service: Failed with result 'watchdog'.",
+        "2026-12-02T16:48:15+05:30 pi5 systemd[3868]: vehiclegpt-ai.service: Consumed 1.955s CPU time, 609M memory peak.",
+        "2026-12-02T16:48:17+05:30 pi5 systemd[3868]: vehiclegpt-ai.service: Scheduled restart job, restart counter is at 3.",
+        "2026-12-02T16:48:19+05:30 pi5 systemd[3868]: Started vehiclegpt-ai.service - VehicleGPT AI partition (real llama-server over AF_UNIX, no CAN, no IP, bounded memory/CPU).",
+        "2026-12-02T16:48:19+05:30 pi5 python3[4128]: ai-worker: heartbeat llama_pid=4130 store_signal_rows=3464",
+        "2026-12-02T16:48:21+05:30 pi5 python3[4128]: ai-worker: heartbeat llama_pid=4130 store_signal_rows=3958"
+      ],
+      "since_utc": "2026-12-02T11:18:06.127+00:00",
+      "store_rows_after": 3958,
+      "store_rows_before": 2970
+    }
+  ],
+  "summary": {
+    "ingest_nrestarts": "0",
+    "ingest_report": {
+      "decode_errors": null,
+      "dropped_total": 0,
+      "frames_or_units_received": 11893,
+      "frames_or_units_sent": 11893,
+      "normalised_total": 14567,
+      "per_protocol": {
+        "adas": {
+          "decode_errors": 0,
+          "dropped": 0,
+          "normalised": 60,
+          "received": 30,
+          "sent": 30
+        },
+        "camera": {
+          "decode_errors": 0,
+          "dropped": 0,
+          "normalised": 20,
+          "received": 20,
+          "sent": 20
+        },
+        "can_fd": {
+          "decode_errors": 0,
+          "dropped": 0,
+          "normalised": 12020,
+          "received": 9015,
+          "sent": 9015
+        },
+        "qnx": {
+          "decode_errors": 0,
+          "dropped": 0,
+          "normalised": 20,
+          "received": 121,
+          "sent": 121
+        },
+        "someip": {
+          "decode_errors": 0,
+          "dropped": 0,
+          "normalised": 562,
+          "received": 822,
+          "sent": 822
+        },
+        "uds": {
+          "decode_errors": 0,
+          "dropped": 0,
+          "normalised": 50,
+          "received": 50,
+          "sent": 50
+        },
+        "vhal": {
+          "decode_errors": 0,
+          "dropped": 0,
+          "normalised": 1835,
+          "received": 1835,
+          "sent": 1835
+        }
+      },
+      "stop": "duration reached",
+      "store_write": {
+        "events": 142,
+        "signals": 14425,
+        "skipped_non_numeric": 0
+      },
+      "transport_can": "vcan",
+      "wall_s": 300.51
+    },
+    "ingest_result": "success"
+  }
+}

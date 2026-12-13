@@ -1,0 +1,340 @@
+{
+  "schema": "vehiclegpt.aug_dev_miss_classification.v1",
+  "source_json": "results/pi5/v2_eval/aug_dev_v2_postfix.json",
+  "n_total": 177,
+  "n_misses": 18,
+  "counts_by_category": {
+    "benchmark_generator_unit_mismatch": 14,
+    "model_wrong": 4
+  },
+  "tool_and_slot_exact_rate": 0.9774,
+  "call_exact_raw": 0.8983,
+  "call_exact_excluding_generator_unit_bug": 0.9774,
+  "conclusion": "0/18 misses are runtime pipeline bugs. 14/18 are benchmark-generator unit-mismatch artefacts in train/build_weak_slice_aug.py ('{m} minutes' text paired with window_s=m seconds); 4/18 are genuine model-wrong Hinglish explain_change->largest_daily_drop confusions. fast_call.py intentionally preserved without hacking minutes->seconds.",
+  "misses": [
+    {
+      "id": "aug-distractor-pre_event_replay-979234709ff2",
+      "vtype": "distractor",
+      "category": "benchmark_generator_unit_mismatch",
+      "gold_tool": "pre_event_replay",
+      "gold_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-12",
+        "window_s": 120
+      },
+      "pred_tool": "pre_event_replay",
+      "pred_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-12",
+        "window_s": 3600
+      },
+      "detail": "train/build_weak_slice_aug.py formatted pre_event_replay questions with '{m} minutes' while setting gold_args.window_s=120 (seconds); fast_call.py correctly converted minutes->seconds and clamped to 3600 s. Not a runtime pipeline bug."
+    },
+    {
+      "id": "aug-distractor-pre_event_replay-ed078ba4b368",
+      "vtype": "distractor",
+      "category": "benchmark_generator_unit_mismatch",
+      "gold_tool": "pre_event_replay",
+      "gold_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-13",
+        "window_s": 180
+      },
+      "pred_tool": "pre_event_replay",
+      "pred_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-13",
+        "window_s": 3600
+      },
+      "detail": "train/build_weak_slice_aug.py formatted pre_event_replay questions with '{m} minutes' while setting gold_args.window_s=180 (seconds); fast_call.py correctly converted minutes->seconds and clamped to 3600 s. Not a runtime pipeline bug."
+    },
+    {
+      "id": "aug-distractor-pre_event_replay-91376d9ff207",
+      "vtype": "distractor",
+      "category": "benchmark_generator_unit_mismatch",
+      "gold_tool": "pre_event_replay",
+      "gold_args": {
+        "event_type": "CRUISE_STATE_CHANGE",
+        "day": "2026-10-11",
+        "window_s": 180
+      },
+      "pred_tool": "pre_event_replay",
+      "pred_args": {
+        "event_type": "CRUISE_STATE_CHANGE",
+        "day": "2026-10-11",
+        "window_s": 3600
+      },
+      "detail": "train/build_weak_slice_aug.py formatted pre_event_replay questions with '{m} minutes' while setting gold_args.window_s=180 (seconds); fast_call.py correctly converted minutes->seconds and clamped to 3600 s. Not a runtime pipeline bug."
+    },
+    {
+      "id": "aug-distractor-pre_event_replay-db15201edebb",
+      "vtype": "distractor",
+      "category": "benchmark_generator_unit_mismatch",
+      "gold_tool": "pre_event_replay",
+      "gold_args": {
+        "event_type": "CRUISE_STATE_CHANGE",
+        "day": "2026-10-10",
+        "window_s": 60
+      },
+      "pred_tool": "pre_event_replay",
+      "pred_args": {
+        "event_type": "CRUISE_STATE_CHANGE",
+        "day": "2026-10-10",
+        "window_s": 3600
+      },
+      "detail": "train/build_weak_slice_aug.py formatted pre_event_replay questions with '{m} minutes' while setting gold_args.window_s=60 (seconds); fast_call.py correctly converted minutes->seconds and clamped to 3600 s. Not a runtime pipeline bug."
+    },
+    {
+      "id": "aug-hinglish-explain_change-995973edb823",
+      "vtype": "hinglish",
+      "category": "model_wrong",
+      "gold_tool": "explain_change",
+      "gold_args": {
+        "signal": "energy_kwh_100km",
+        "start_day": "2026-10-11",
+        "end_day": "2026-10-17"
+      },
+      "pred_tool": "largest_daily_drop",
+      "pred_args": {
+        "signal": "energy_kwh_100km",
+        "start_day": "2026-10-11",
+        "end_day": "2026-10-17"
+      },
+      "detail": "Model emitted largest_daily_drop instead of explain_change on Hinglish paraphrase."
+    },
+    {
+      "id": "aug-hinglish-explain_change-51600ad33d30",
+      "vtype": "hinglish",
+      "category": "model_wrong",
+      "gold_tool": "explain_change",
+      "gold_args": {
+        "signal": "energy_kwh_100km",
+        "start_day": "2026-10-03",
+        "end_day": "2026-10-13"
+      },
+      "pred_tool": "largest_daily_drop",
+      "pred_args": {
+        "signal": "energy_kwh_100km",
+        "start_day": "2026-10-03",
+        "end_day": "2026-10-13"
+      },
+      "detail": "Model emitted largest_daily_drop instead of explain_change on Hinglish paraphrase."
+    },
+    {
+      "id": "aug-hinglish-explain_change-74e0fcf77701",
+      "vtype": "hinglish",
+      "category": "model_wrong",
+      "gold_tool": "explain_change",
+      "gold_args": {
+        "signal": "energy_kwh_100km",
+        "start_day": "2026-10-20",
+        "end_day": "2026-10-20"
+      },
+      "pred_tool": "largest_daily_drop",
+      "pred_args": {
+        "signal": "energy_kwh_100km",
+        "start_day": "2026-10-20",
+        "end_day": "2026-10-20"
+      },
+      "detail": "Model emitted largest_daily_drop instead of explain_change on Hinglish paraphrase."
+    },
+    {
+      "id": "aug-hinglish-explain_change-5da24f188299",
+      "vtype": "hinglish",
+      "category": "model_wrong",
+      "gold_tool": "explain_change",
+      "gold_args": {
+        "signal": "range_km",
+        "start_day": "2026-10-18",
+        "end_day": "2026-10-20"
+      },
+      "pred_tool": "largest_daily_drop",
+      "pred_args": {
+        "signal": "range_km",
+        "start_day": "2026-10-18",
+        "end_day": "2026-10-20"
+      },
+      "detail": "Model emitted largest_daily_drop instead of explain_change on Hinglish paraphrase."
+    },
+    {
+      "id": "aug-hinglish-pre_event_replay-69ec439d4784",
+      "vtype": "hinglish",
+      "category": "benchmark_generator_unit_mismatch",
+      "gold_tool": "pre_event_replay",
+      "gold_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-12",
+        "window_s": 120
+      },
+      "pred_tool": "pre_event_replay",
+      "pred_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-12",
+        "window_s": 3600
+      },
+      "detail": "train/build_weak_slice_aug.py formatted pre_event_replay questions with '{m} minutes' while setting gold_args.window_s=120 (seconds); fast_call.py correctly converted minutes->seconds and clamped to 3600 s. Not a runtime pipeline bug."
+    },
+    {
+      "id": "aug-hinglish-pre_event_replay-a52d50b6544c",
+      "vtype": "hinglish",
+      "category": "benchmark_generator_unit_mismatch",
+      "gold_tool": "pre_event_replay",
+      "gold_args": {
+        "event_type": "CRUISE_STATE_CHANGE",
+        "day": "2026-10-04",
+        "window_s": 180
+      },
+      "pred_tool": "pre_event_replay",
+      "pred_args": {
+        "event_type": "CRUISE_STATE_CHANGE",
+        "day": "2026-10-04",
+        "window_s": 3600
+      },
+      "detail": "train/build_weak_slice_aug.py formatted pre_event_replay questions with '{m} minutes' while setting gold_args.window_s=180 (seconds); fast_call.py correctly converted minutes->seconds and clamped to 3600 s. Not a runtime pipeline bug."
+    },
+    {
+      "id": "aug-hinglish-pre_event_replay-91833f7b6b2b",
+      "vtype": "hinglish",
+      "category": "benchmark_generator_unit_mismatch",
+      "gold_tool": "pre_event_replay",
+      "gold_args": {
+        "event_type": "CRUISE_STATE_CHANGE",
+        "day": "2026-10-16",
+        "window_s": 60
+      },
+      "pred_tool": "pre_event_replay",
+      "pred_args": {
+        "event_type": "CRUISE_STATE_CHANGE",
+        "day": "2026-10-16",
+        "window_s": 3600
+      },
+      "detail": "train/build_weak_slice_aug.py formatted pre_event_replay questions with '{m} minutes' while setting gold_args.window_s=60 (seconds); fast_call.py correctly converted minutes->seconds and clamped to 3600 s. Not a runtime pipeline bug."
+    },
+    {
+      "id": "aug-hinglish-pre_event_replay-79b9d0a4cd9e",
+      "vtype": "hinglish",
+      "category": "benchmark_generator_unit_mismatch",
+      "gold_tool": "pre_event_replay",
+      "gold_args": {
+        "event_type": "CRUISE_STATE_CHANGE",
+        "day": "2026-10-10",
+        "window_s": 180
+      },
+      "pred_tool": "pre_event_replay",
+      "pred_args": {
+        "event_type": "CRUISE_STATE_CHANGE",
+        "day": "2026-10-10",
+        "window_s": 3600
+      },
+      "detail": "train/build_weak_slice_aug.py formatted pre_event_replay questions with '{m} minutes' while setting gold_args.window_s=180 (seconds); fast_call.py correctly converted minutes->seconds and clamped to 3600 s. Not a runtime pipeline bug."
+    },
+    {
+      "id": "aug-technician-pre_event_replay-7ce715ec8276",
+      "vtype": "technician",
+      "category": "benchmark_generator_unit_mismatch",
+      "gold_tool": "pre_event_replay",
+      "gold_args": {
+        "event_type": "CRUISE_STATE_CHANGE",
+        "day": "2026-10-16",
+        "window_s": 120
+      },
+      "pred_tool": "pre_event_replay",
+      "pred_args": {
+        "event_type": "CRUISE_STATE_CHANGE",
+        "day": "2026-10-16",
+        "window_s": 3600
+      },
+      "detail": "train/build_weak_slice_aug.py formatted pre_event_replay questions with '{m} minutes' while setting gold_args.window_s=120 (seconds); fast_call.py correctly converted minutes->seconds and clamped to 3600 s. Not a runtime pipeline bug."
+    },
+    {
+      "id": "aug-technician-pre_event_replay-99420c3a2224",
+      "vtype": "technician",
+      "category": "benchmark_generator_unit_mismatch",
+      "gold_tool": "pre_event_replay",
+      "gold_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-05",
+        "window_s": 180
+      },
+      "pred_tool": "pre_event_replay",
+      "pred_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-05",
+        "window_s": 3600
+      },
+      "detail": "train/build_weak_slice_aug.py formatted pre_event_replay questions with '{m} minutes' while setting gold_args.window_s=180 (seconds); fast_call.py correctly converted minutes->seconds and clamped to 3600 s. Not a runtime pipeline bug."
+    },
+    {
+      "id": "aug-technician-pre_event_replay-8b5b99185881",
+      "vtype": "technician",
+      "category": "benchmark_generator_unit_mismatch",
+      "gold_tool": "pre_event_replay",
+      "gold_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-11",
+        "window_s": 180
+      },
+      "pred_tool": "pre_event_replay",
+      "pred_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-11",
+        "window_s": 3600
+      },
+      "detail": "train/build_weak_slice_aug.py formatted pre_event_replay questions with '{m} minutes' while setting gold_args.window_s=180 (seconds); fast_call.py correctly converted minutes->seconds and clamped to 3600 s. Not a runtime pipeline bug."
+    },
+    {
+      "id": "aug-technician-pre_event_replay-05b8b7df7539",
+      "vtype": "technician",
+      "category": "benchmark_generator_unit_mismatch",
+      "gold_tool": "pre_event_replay",
+      "gold_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-08",
+        "window_s": 60
+      },
+      "pred_tool": "pre_event_replay",
+      "pred_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-08",
+        "window_s": 3600
+      },
+      "detail": "train/build_weak_slice_aug.py formatted pre_event_replay questions with '{m} minutes' while setting gold_args.window_s=60 (seconds); fast_call.py correctly converted minutes->seconds and clamped to 3600 s. Not a runtime pipeline bug."
+    },
+    {
+      "id": "aug-technician-pre_event_replay-8bc0b42e272b",
+      "vtype": "technician",
+      "category": "benchmark_generator_unit_mismatch",
+      "gold_tool": "pre_event_replay",
+      "gold_args": {
+        "event_type": "CRUISE_STATE_CHANGE",
+        "day": "2026-10-16",
+        "window_s": 60
+      },
+      "pred_tool": "pre_event_replay",
+      "pred_args": {
+        "event_type": "CRUISE_STATE_CHANGE",
+        "day": "2026-10-16",
+        "window_s": 3600
+      },
+      "detail": "train/build_weak_slice_aug.py formatted pre_event_replay questions with '{m} minutes' while setting gold_args.window_s=60 (seconds); fast_call.py correctly converted minutes->seconds and clamped to 3600 s. Not a runtime pipeline bug."
+    },
+    {
+      "id": "aug-technician-pre_event_replay-c5210e0378c8",
+      "vtype": "technician",
+      "category": "benchmark_generator_unit_mismatch",
+      "gold_tool": "pre_event_replay",
+      "gold_args": {
+        "event_type": "CRUISE_STATE_CHANGE",
+        "day": "2026-10-01",
+        "window_s": 120
+      },
+      "pred_tool": "pre_event_replay",
+      "pred_args": {
+        "event_type": "CRUISE_STATE_CHANGE",
+        "day": "2026-10-01",
+        "window_s": 3600
+      },
+      "detail": "train/build_weak_slice_aug.py formatted pre_event_replay questions with '{m} minutes' while setting gold_args.window_s=120 (seconds); fast_call.py correctly converted minutes->seconds and clamped to 3600 s. Not a runtime pipeline bug."
+    }
+  ]
+}

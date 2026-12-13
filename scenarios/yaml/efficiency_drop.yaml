@@ -1,0 +1,39 @@
+# Ten days of ordinary driving. Day 6 (2026-10-07): a tyre leaks from 2.5 to 1.8 bar between
+# 06:30 and 07:00 (C0750 set below 2.0 bar), the day has a 7 m/s headwind and a 115-120 km/h
+# highway run. The leak persists, so later days stay worse but day 6 is the largest jump.
+name: efficiency_drop
+description: 10 days; day 6 has a tyre-pressure loss, headwind and high-speed highway
+seed: 23
+days: 10
+emit: {canfd_period_s: 5, vhal_period_s: 10, parked_period_s: 600}
+templates:
+  am_commute: {start: "07:45", segments: [{profile: urban, minutes: 30}]}
+  pm_commute: {start: "18:15", segments: [{profile: urban, minutes: 30}]}
+  midday_highway:
+    start: "12:30"
+    segments:
+      - {profile: urban, minutes: 6}
+      - {profile: highway, minutes: 40, cruise_kmh: [95, 105]}
+  fast_highway:
+    start: "12:30"
+    segments:
+      - {profile: urban, minutes: 6}
+      - {profile: highway, minutes: 40, cruise_kmh: [115, 120]}
+phases:
+  - days: [0, 5]
+    ambient_c: [17, 21]
+    hvac_kw: [0.3, 0.6]
+    headwind_ms: [0, 0]
+    trips: [am_commute, midday_highway, pm_commute]
+  - days: [6, 6]
+    ambient_c: [17, 19]
+    hvac_kw: [0.4, 0.6]
+    headwind_ms: [7, 7]
+    trips: [am_commute, fast_highway, pm_commute]
+  - days: [7, 9]
+    ambient_c: [17, 21]
+    hvac_kw: [0.3, 0.6]
+    headwind_ms: [0, 0]
+    trips: [am_commute, midday_highway, pm_commute]
+faults:
+  - {type: tyre_leak, day: 6, time: "06:30", ramp_min: 30, from_bar: 2.5, to_bar: 1.8}

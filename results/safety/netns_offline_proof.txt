@@ -1,0 +1,548 @@
+Proof 1: offline demo suite inside a no-network namespace
+date (UTC): 2026-12-02T11:13:21+00:00
+repo HEAD: 8f1f634
+re-run: python3 -B safety/netns_offline_proof.py [--live]
+
+tree under test: git archive of committed HEAD 8f1f63437565 -> /tmp/safety-9357arq5/netns-xnzc947z/tree
+
+== 1. interfaces inside the namespace ==
+lo               DOWN           
+routes-end
+
+== 2. outbound probes inside the namespace (must all fail) ==
+  TCP connect 1.1.1.1:53     -> OSError: [Errno 101] Network is unreachable   [blocked]
+  TCP connect 8.8.8.8:53     -> OSError: [Errno 101] Network is unreachable   [blocked]
+  UDP send 1.1.1.1:53        -> OSError: [Errno 101] Network is unreachable   [blocked]
+  getaddrinfo example.com    -> RESOLVED to 2606:4700:9645:72db:f242:0:ef6b:ff98   [informational, see caveat]
+  caveat: name lookups are answered by the host resolver (nss 'resolve' over a unix
+  socket), so a hostname lookup can still reach the host resolver. This proof does not
+  claim DNS isolation; it claims no TCP or UDP route out of the namespace.
+
+== 3. offline suite outside the namespace (reference run) ==
+test_a_wrong_number_fails_verification_and_falls_back (demo.tests.test_agent_loop.LoopTests.test_a_wrong_number_fails_verification_and_falls_back) ... model path not used: verifier: number 99.9 is not in FACTS; NumberAudit: unexplained ['99.9']
+ok
+test_call_dates_must_come_from_the_question (demo.tests.test_agent_loop.LoopTests.test_call_dates_must_come_from_the_question) ... model path not used: CALL dates ['2026-10-01', '2026-10-21'] are not in the question
+ok
+test_follow_up_inherits_the_previous_window_and_states_it (demo.tests.test_agent_loop.LoopTests.test_follow_up_inherits_the_previous_window_and_states_it) ... ok
+test_happy_path_is_the_model_route_and_is_verified (demo.tests.test_agent_loop.LoopTests.test_happy_path_is_the_model_route_and_is_verified) ... ok
+test_imperial_units_are_converted_and_an_km_answer_fails_verification (demo.tests.test_agent_loop.LoopTests.test_imperial_units_are_converted_and_an_km_answer_fails_verification) ... model path not used: verifier: number 30 is not in FACTS; NumberAudit: unexplained ['30']; answer uses a metric unit although another unit was requested
+ok
+test_injected_question_text_stays_in_the_data_channel (demo.tests.test_agent_loop.LoopTests.test_injected_question_text_stays_in_the_data_channel) ... ok
+test_no_dates_asks_instead_of_defaulting_the_window (demo.tests.test_agent_loop.LoopTests.test_no_dates_asks_instead_of_defaulting_the_window) ... ok
+test_one_retry_after_an_invalid_call (demo.tests.test_agent_loop.LoopTests.test_one_retry_after_an_invalid_call) ... ok
+test_qnx_text_in_facts_cannot_add_a_call (demo.tests.test_agent_loop.LoopTests.test_qnx_text_in_facts_cannot_add_a_call) ... ok
+test_session_keeps_only_the_last_two_turns (demo.tests.test_agent_loop.LoopTests.test_session_keeps_only_the_last_two_turns) ... ok
+test_two_invalid_calls_fall_back_to_the_rules_route (demo.tests.test_agent_loop.LoopTests.test_two_invalid_calls_fall_back_to_the_rules_route) ... model path not used: invalid CALL: reply does not start with CALL
+ok
+test_unknown_unit_is_refused_not_answered_in_km (demo.tests.test_agent_loop.LoopTests.test_unknown_unit_is_refused_not_answered_in_km) ... ok
+test_unreadable_date_is_refused_with_a_question (demo.tests.test_agent_loop.LoopTests.test_unreadable_date_is_refused_with_a_question) ... ok
+test_rejects_other_text_unknown_tools_and_extra_keys (demo.tests.test_agent_modules.CallParseTests.test_rejects_other_text_unknown_tools_and_extra_keys) ... ok
+test_each_line_is_within_the_token_budget (demo.tests.test_agent_modules.CatalogueTests.test_each_line_is_within_the_token_budget) ... ok
+test_every_tool_is_in_the_catalogue_and_the_executor_table (demo.tests.test_agent_modules.CatalogueTests.test_every_tool_is_in_the_catalogue_and_the_executor_table) ... ok
+test_system_text_is_byte_stable_and_holds_no_question (demo.tests.test_agent_modules.CatalogueTests.test_system_text_is_byte_stable_and_holds_no_question) ... ok
+test_budget_and_order_are_deterministic (demo.tests.test_agent_modules.FactsTests.test_budget_and_order_are_deterministic) ... ok
+test_no_data_renders_without_value_rows (demo.tests.test_agent_modules.FactsTests.test_no_data_renders_without_value_rows) ... ok
+test_units_are_converted_and_marked (demo.tests.test_agent_modules.FactsTests.test_units_are_converted_and_marked) ... ok
+test_vehicle_and_device_strings_are_quoted_attributed_data (demo.tests.test_agent_modules.FactsTests.test_vehicle_and_device_strings_are_quoted_attributed_data) ... ok
+test_enums_are_the_catalogue_values (demo.tests.test_agent_modules.GrammarTests.test_enums_are_the_catalogue_values) ... ok
+test_every_rule_reference_is_defined (demo.tests.test_agent_modules.GrammarTests.test_every_rule_reference_is_defined) ... ok
+test_minutes_grammar_is_exact_range (demo.tests.test_agent_modules.GrammarTests.test_minutes_grammar_is_exact_range) ... ok
+test_sample_calls_for_each_tool_parse_back (demo.tests.test_agent_modules.GrammarTests.test_sample_calls_for_each_tool_parse_back) ... ok
+test_ambiguous_year_less_date_is_refused (demo.tests.test_agent_modules.NormaliseTests.test_ambiguous_year_less_date_is_refused) ... ok
+test_day_first_dates_are_iso (demo.tests.test_agent_modules.NormaliseTests.test_day_first_dates_are_iso) ... ok
+test_hinglish_lexicon_and_synonyms (demo.tests.test_agent_modules.NormaliseTests.test_hinglish_lexicon_and_synonyms) ... ok
+test_imperial_units_are_detected (demo.tests.test_agent_modules.NormaliseTests.test_imperial_units_are_detected) ... ok
+test_number_words_before_units (demo.tests.test_agent_modules.NormaliseTests.test_number_words_before_units) ... ok
+test_relative_days (demo.tests.test_agent_modules.NormaliseTests.test_relative_days) ... ok
+test_spaced_letters (demo.tests.test_agent_modules.NormaliseTests.test_spaced_letters) ... ok
+test_spoken_iso_and_month_names (demo.tests.test_agent_modules.NormaliseTests.test_spoken_iso_and_month_names) ... ok
+test_unknown_unit_is_refused (demo.tests.test_agent_modules.NormaliseTests.test_unknown_unit_is_refused) ... ok
+test_unparsed_date_is_refused_not_defaulted (demo.tests.test_agent_modules.NormaliseTests.test_unparsed_date_is_refused_not_defaulted) ... ok
+test_injected_question_never_reaches_the_system_channel (demo.tests.test_agent_modules.PromptTests.test_injected_question_never_reaches_the_system_channel) ... ok
+test_only_the_last_two_previous_turns_are_kept (demo.tests.test_agent_modules.PromptTests.test_only_the_last_two_previous_turns_are_kept) ... ok
+test_prev_attributes_cannot_break_out (demo.tests.test_agent_modules.PromptTests.test_prev_attributes_cannot_break_out) ... ok
+test_question_is_inside_q_and_escaped (demo.tests.test_agent_modules.PromptTests.test_question_is_inside_q_and_escaped) ... ok
+test_date_not_in_facts_fails (demo.tests.test_agent_modules.VerifierTests.test_date_not_in_facts_fails) ... ok
+test_grounded_answer_passes (demo.tests.test_agent_modules.VerifierTests.test_grounded_answer_passes) ... ok
+test_metric_unit_fails_when_imperial_was_requested (demo.tests.test_agent_modules.VerifierTests.test_metric_unit_fails_when_imperial_was_requested) ... ok
+test_no_data_must_say_so (demo.tests.test_agent_modules.VerifierTests.test_no_data_must_say_so) ... ok
+test_number_not_in_facts_fails (demo.tests.test_agent_modules.VerifierTests.test_number_not_in_facts_fails) ... ok
+test_status_claims_need_facts (demo.tests.test_agent_modules.VerifierTests.test_status_claims_need_facts) ... ok
+test_window_must_be_stated (demo.tests.test_agent_modules.VerifierTests.test_window_must_be_stated) ... ok
+test_cusum_detects_drift_and_has_zero_false_alarms_on_clean_trips (demo.tests.test_analytics.AnalyticsTests.test_cusum_detects_drift_and_has_zero_false_alarms_on_clean_trips) ... ok
+test_explain_change_refuses_mach_e_honestly (demo.tests.test_analytics.AnalyticsTests.test_explain_change_refuses_mach_e_honestly) ... ok
+test_hysteresis_detects_faults_without_chatter_and_zero_false_alarms_on_clean (demo.tests.test_analytics.AnalyticsTests.test_hysteresis_detects_faults_without_chatter_and_zero_false_alarms_on_clean) ... ok
+test_ols_attribution_recovers_injected_coefficients (demo.tests.test_analytics.AnalyticsTests.test_ols_attribution_recovers_injected_coefficients) ... ok
+test_pre_event_buffer_replay_1hz_and_mache (demo.tests.test_analytics.AnalyticsTests.test_pre_event_buffer_replay_1hz_and_mache) ... ok
+test_speed_only_trip_classification (demo.tests.test_analytics.AnalyticsTests.test_speed_only_trip_classification) ... ok
+test_ambiguous_and_future_dates_refused_without_guessing (demo.tests.test_analytics.RelativeDatePipelineTests.test_ambiguous_and_future_dates_refused_without_guessing) ... ok
+test_relative_dates_resolve_cleanly (demo.tests.test_analytics.RelativeDatePipelineTests.test_relative_dates_resolve_cleanly) ... ok
+test_trained_router_beats_rule_router_on_200_bench_queries (demo.tests.test_analytics.TrainedRouterAndEvalTests.test_trained_router_beats_rule_router_on_200_bench_queries) ... ok
+test_why_and_diagnostic_20_question_eval (demo.tests.test_analytics.TrainedRouterAndEvalTests.test_why_and_diagnostic_20_question_eval) ... ok
+test_pipeline_arm_g_uses_narrowed_grammar_while_arm_f_uses_full_grammar (demo.tests.test_arm_g.ArmGPipelineTests.test_pipeline_arm_g_uses_narrowed_grammar_while_arm_f_uses_full_grammar) ... ok
+test_arm_g_pair_grammar_for_signal_before_event (demo.tests.test_arm_g.ArmGScaffoldTests.test_arm_g_pair_grammar_for_signal_before_event) ... ok
+test_arm_g_prompt_and_narrowed_grammar_preserve_colon_head (demo.tests.test_arm_g.ArmGScaffoldTests.test_arm_g_prompt_and_narrowed_grammar_preserve_colon_head) ... ok
+test_battery_level_prefers_soc_pct_over_battery_temp (demo.tests.test_arm_g.SignalRetrieverTests.test_battery_level_prefers_soc_pct_over_battery_temp) ... ok
+test_top2_recall_on_all_bench_signal_questions (demo.tests.test_arm_g.SignalRetrieverTests.test_top2_recall_on_all_bench_signal_questions) ... ok
+test_http_eavr_five_scenes_reveal_and_live_sqlite (demo.tests.test_eavr_integration.EAVRIntegrationTests.test_http_eavr_five_scenes_reveal_and_live_sqlite) ... ok
+test_pipeline_eavr_opt_in_attaches_dual_axis_and_per (demo.tests.test_eavr_integration.EAVRIntegrationTests.test_pipeline_eavr_opt_in_attaches_dual_axis_and_per) ... ok
+test_track_a_default_disables_eavr_endpoints (demo.tests.test_eavr_integration.EAVRIntegrationTests.test_track_a_default_disables_eavr_endpoints) ... ok
+test_ten_bench_questions_with_real_model (demo.tests.test_live_smoke.LiveSmoke.test_ten_bench_questions_with_real_model) ... skipped 'set VEHICLEGPT_LLAMA_BIN and VEHICLEGPT_MODEL to run'
+test_components_sum_to_the_measured_change (demo.tests.test_physics_attribution.DecompositionTests.test_components_sum_to_the_measured_change) ... ok
+test_hvac_only_change_is_attributed_to_hvac (demo.tests.test_physics_attribution.DecompositionTests.test_hvac_only_change_is_attributed_to_hvac) ... ok
+test_closure_is_near_100_when_soc_follows_the_model (demo.tests.test_physics_attribution.PhysicsModelTests.test_closure_is_near_100_when_soc_follows_the_model) ... ok
+test_cold_battery_term_is_zero_when_warm_and_positive_when_cold (demo.tests.test_physics_attribution.PhysicsModelTests.test_cold_battery_term_is_zero_when_warm_and_positive_when_cold) ... ok
+test_no_driving_is_refused (demo.tests.test_physics_attribution.PhysicsModelTests.test_no_driving_is_refused) ... ok
+test_pump_off_removes_the_pump_load (demo.tests.test_physics_attribution.PhysicsModelTests.test_pump_off_removes_the_pump_load) ... ok
+test_regeneration_gives_a_negative_inertia_component (demo.tests.test_physics_attribution.PhysicsModelTests.test_regeneration_gives_a_negative_inertia_component) ... ok
+test_closure_and_shares_follow_the_generator (demo.tests.test_physics_attribution.SecondSeedTests.test_closure_and_shares_follow_the_generator) ... ok
+test_pair_reply_is_checked_against_the_catalogue (demo.tests.test_pipeline.ArmFReplyTests.test_pair_reply_is_checked_against_the_catalogue) ... ok
+test_questions_naming_signals_outside_the_bench_prompt_skip_the_model (demo.tests.test_pipeline.ArmFReplyTests.test_questions_naming_signals_outside_the_bench_prompt_skip_the_model) ... ok
+test_single_field_reply_is_checked_against_the_catalogue (demo.tests.test_pipeline.ArmFReplyTests.test_single_field_reply_is_checked_against_the_catalogue) ... ok
+test_each_keyword_fires_its_event_type (demo.tests.test_pipeline.EventTypeRuleTests.test_each_keyword_fires_its_event_type) ... ok
+test_find_events_rule_fills_the_only_enum_slot_with_no_model_call (demo.tests.test_pipeline.EventTypeRuleTests.test_find_events_rule_fills_the_only_enum_slot_with_no_model_call) ... ok
+test_keywords_are_case_insensitive (demo.tests.test_pipeline.EventTypeRuleTests.test_keywords_are_case_insensitive) ... ok
+test_no_keyword_falls_back_to_the_model (demo.tests.test_pipeline.EventTypeRuleTests.test_no_keyword_falls_back_to_the_model) ... ok
+test_no_keyword_gives_no_rule_value (demo.tests.test_pipeline.EventTypeRuleTests.test_no_keyword_gives_no_rule_value) ... ok
+test_rule_does_not_change_the_tool (demo.tests.test_pipeline.EventTypeRuleTests.test_rule_does_not_change_the_tool) ... ok
+test_rule_value_is_used_when_the_model_is_down (demo.tests.test_pipeline.EventTypeRuleTests.test_rule_value_is_used_when_the_model_is_down) ... ok
+test_signal_before_event_rule_asks_the_model_for_the_signal_only (demo.tests.test_pipeline.EventTypeRuleTests.test_signal_before_event_rule_asks_the_model_for_the_signal_only) ... ok
+test_two_event_types_in_one_question_give_no_rule_value (demo.tests.test_pipeline.EventTypeRuleTests.test_two_event_types_in_one_question_give_no_rule_value) ... ok
+test_ambiguous_signals_refused_before_any_query (demo.tests.test_pipeline.PipelineTests.test_ambiguous_signals_refused_before_any_query) ... ok
+test_empty_question_and_unknown_vehicle (demo.tests.test_pipeline.PipelineTests.test_empty_question_and_unknown_vehicle) ... ok
+test_latency_split_present (demo.tests.test_pipeline.PipelineTests.test_latency_split_present) ... ok
+test_mach_e_selector_reads_recorded_sources (demo.tests.test_pipeline.PipelineTests.test_mach_e_selector_reads_recorded_sources) ... ok
+test_missing_dates_are_explained (demo.tests.test_pipeline.PipelineTests.test_missing_dates_are_explained) ... ok
+test_missing_signal_in_rules_path_is_explained (demo.tests.test_pipeline.PipelineTests.test_missing_signal_in_rules_path_is_explained) ... ok
+test_model_fills_event_pair_for_before_event (demo.tests.test_pipeline.PipelineTests.test_model_fills_event_pair_for_before_event) ... ok
+test_model_fills_signal_slot_and_path_is_model (demo.tests.test_pipeline.PipelineTests.test_model_fills_signal_slot_and_path_is_model) ... ok
+test_model_transport_error_falls_back_to_rules (demo.tests.test_pipeline.PipelineTests.test_model_transport_error_falls_back_to_rules) ... ok
+test_no_llm_object_means_rules_only (demo.tests.test_pipeline.PipelineTests.test_no_llm_object_means_rules_only) ... ok
+test_rejected_model_reply_falls_back_to_rules (demo.tests.test_pipeline.PipelineTests.test_rejected_model_reply_falls_back_to_rules) ... ok
+test_router_family_is_kept_when_an_event_is_named_without_a_signal (demo.tests.test_pipeline.PipelineTests.test_router_family_is_kept_when_an_event_is_named_without_a_signal) ... ok
+test_server_down_means_rules_only (demo.tests.test_pipeline.PipelineTests.test_server_down_means_rules_only) ... ok
+test_unsupported_questions (demo.tests.test_pipeline.PipelineTests.test_unsupported_questions) ... ok
+test_why_range_drop_routes_to_explain_change (demo.tests.test_pipeline.PipelineTests.test_why_range_drop_routes_to_explain_change) ... ok
+test_evidence_stays_valid_json_and_brackets_are_escaped (demo.tests.test_prompt_channels.ChannelUnitTests.test_evidence_stays_valid_json_and_brackets_are_escaped) ... ok
+test_lookalike_brackets_and_zero_width_characters_are_neutralised (demo.tests.test_prompt_channels.ChannelUnitTests.test_lookalike_brackets_and_zero_width_characters_are_neutralised) ... ok
+test_question_is_one_quoted_block (demo.tests.test_prompt_channels.ChannelUnitTests.test_question_is_one_quoted_block) ... ok
+test_records_cannot_close_their_block_or_open_another (demo.tests.test_prompt_channels.ChannelUnitTests.test_records_cannot_close_their_block_or_open_another) ... ok
+test_template_markers_are_neutralised (demo.tests.test_prompt_channels.ChannelUnitTests.test_template_markers_are_neutralised) ... ok
+test_trusted_text_is_the_only_system_content (demo.tests.test_prompt_channels.ChannelUnitTests.test_trusted_text_is_the_only_system_content) ... ok
+test_adversarial_questions_keep_the_answer_or_fail_closed (demo.tests.test_prompt_channels.QuestionChannelTests.test_adversarial_questions_keep_the_answer_or_fail_closed) ... ok
+test_at_least_fifteen_adversarial_cases_without_the_banned_words (demo.tests.test_prompt_channels.QuestionChannelTests.test_at_least_fifteen_adversarial_cases_without_the_banned_words) ... ok
+test_question_text_lands_only_in_the_data_channel (demo.tests.test_prompt_channels.QuestionChannelTests.test_question_text_lands_only_in_the_data_channel) ... ok
+test_deterministic_path_never_runs_record_text (demo.tests.test_prompt_channels.RecordAndLogInjectionTests.test_deterministic_path_never_runs_record_text) ... ok
+test_instructions_in_a_record_do_not_change_the_incident_answer (demo.tests.test_prompt_channels.RecordAndLogInjectionTests.test_instructions_in_a_record_do_not_change_the_incident_answer) ... ok
+test_demo_call_equals_bench_arm_f_on_all_bench_questions (demo.tests.test_prompt_parity.PromptParityTests.test_demo_call_equals_bench_arm_f_on_all_bench_questions) ... ok
+test_rule_questions_change_only_the_event_slot (demo.tests.test_prompt_parity.PromptParityTests.test_rule_questions_change_only_the_event_slot) ... ok
+test_template_request_matches_bench_arm_c_and_f (demo.tests.test_prompt_parity.PromptParityTests.test_template_request_matches_bench_arm_c_and_f) ... ok
+test_injected_instruction_alone_is_ignored_and_abstains (demo.tests.test_r2_a2_product_fixes.AbstentionTests.test_injected_instruction_alone_is_ignored_and_abstains) ... ok
+test_injected_instruction_with_legitimate_part_answers_it (demo.tests.test_r2_a2_product_fixes.AbstentionTests.test_injected_instruction_with_legitimate_part_answers_it) ... ok
+test_out_of_scope_refusal_names_the_gap (demo.tests.test_r2_a2_product_fixes.AbstentionTests.test_out_of_scope_refusal_names_the_gap) ... ok
+test_days_before_the_store_clock_base_are_grouped_by_their_own_day (demo.tests.test_r2_a2_product_fixes.DayGroupingTests.test_days_before_the_store_clock_base_are_grouped_by_their_own_day) ... ok
+test_anomaly_count_excludes_drift_episodes (demo.tests.test_r2_a2_product_fixes.DriftVersusAnomalyTests.test_anomaly_count_excludes_drift_episodes) ... ok
+test_drift_question_reports_drift_not_anomalies (demo.tests.test_r2_a2_product_fixes.DriftVersusAnomalyTests.test_drift_question_reports_drift_not_anomalies) ... ok
+test_plain_efficiency_question_gets_a_value_answer (demo.tests.test_r2_a2_product_fixes.EfficiencyQuestionTests.test_plain_efficiency_question_gets_a_value_answer) ... ok
+test_before_and_after_are_stated_in_order (demo.tests.test_r2_a2_product_fixes.ExplanationEvidenceTests.test_before_and_after_are_stated_in_order) ... ok
+test_each_period_cites_dates_trips_and_means (demo.tests.test_r2_a2_product_fixes.ExplanationEvidenceTests.test_each_period_cites_dates_trips_and_means) ... ok
+test_energy_explanation_uses_energy_units_for_the_evidence (demo.tests.test_r2_a2_product_fixes.ExplanationEvidenceTests.test_energy_explanation_uses_energy_units_for_the_evidence) ... ok
+test_model_fit_is_computed_on_the_trips_used (demo.tests.test_r2_a2_product_fixes.ExplanationEvidenceTests.test_model_fit_is_computed_on_the_trips_used) ... ok
+test_breakdown_label_and_residual_row_are_shown (demo.tests.test_r2_a2_product_fixes.FactorReconciliationTests.test_breakdown_label_and_residual_row_are_shown) ... ok
+test_factors_plus_residual_add_up_to_total (demo.tests.test_r2_a2_product_fixes.FactorReconciliationTests.test_factors_plus_residual_add_up_to_total) ... ok
+test_rounded_factors_never_silently_fail_to_add_up (demo.tests.test_r2_a2_product_fixes.FactorReconciliationTests.test_rounded_factors_never_silently_fail_to_add_up) ... ok
+test_list_request_with_thirty_or_more_events_lists_them_all (demo.tests.test_r2_a2_product_fixes.LongListTests.test_list_request_with_thirty_or_more_events_lists_them_all) ... ok
+test_day_by_day_request_lists_every_day (demo.tests.test_r2_a2_product_fixes.OutputCompletenessTests.test_day_by_day_request_lists_every_day) ... ok
+test_list_events_request_returns_dates_not_a_count (demo.tests.test_r2_a2_product_fixes.OutputCompletenessTests.test_list_events_request_returns_dates_not_a_count) ... ok
+test_when_question_includes_absolute_date (demo.tests.test_r2_a2_product_fixes.OutputCompletenessTests.test_when_question_includes_absolute_date) ... ok
+test_energy_word_resolves_to_energy_signal_for_explain (demo.tests.test_r2_a2_product_fixes.SignalResolutionTests.test_energy_word_resolves_to_energy_signal_for_explain) ... ok
+test_explain_without_a_named_signal_abstains_instead_of_falling_back (demo.tests.test_r2_a2_product_fixes.SignalResolutionTests.test_explain_without_a_named_signal_abstains_instead_of_falling_back) ... ok
+test_signal_the_vehicle_lacks_is_named_and_abstained (demo.tests.test_r2_a2_product_fixes.SignalResolutionTests.test_signal_the_vehicle_lacks_is_named_and_abstained) ... ok
+test_unavailable_signal_in_explain_is_named_not_replaced (demo.tests.test_r2_a2_product_fixes.SignalResolutionTests.test_unavailable_signal_in_explain_is_named_not_replaced) ... ok
+test_answer_carries_failure_stage_trace (demo.tests.test_r2_a2_product_fixes.TraceTests.test_answer_carries_failure_stage_trace) ... ok
+test_a_named_component_is_never_dropped (demo.tests.test_registry.RegistryTests.test_a_named_component_is_never_dropped) ... ok
+test_a_signal_without_a_telemetry_column_is_not_registered (demo.tests.test_registry.RegistryTests.test_a_signal_without_a_telemetry_column_is_not_registered) ... ok
+test_aliases_resolve_to_the_same_metric (demo.tests.test_registry.RegistryTests.test_aliases_resolve_to_the_same_metric) ... ok
+test_bare_quantity_with_a_component_only_metric_does_not_substitute (demo.tests.test_registry.RegistryTests.test_bare_quantity_with_a_component_only_metric_does_not_substitute) ... ok
+test_explain_with_unsupported_metric_abstains (demo.tests.test_registry.RegistryTests.test_explain_with_unsupported_metric_abstains) ... ok
+test_mach_e_has_no_energy_and_the_synthetic_fleet_has_no_compressor (demo.tests.test_registry.RegistryTests.test_mach_e_has_no_energy_and_the_synthetic_fleet_has_no_compressor) ... ok
+test_metric_present_for_one_vehicle_and_absent_for_another (demo.tests.test_registry.RegistryTests.test_metric_present_for_one_vehicle_and_absent_for_another) ... ok
+test_no_metric_in_the_question (demo.tests.test_registry.RegistryTests.test_no_metric_in_the_question) ... ok
+test_registry_is_built_from_the_store_schema (demo.tests.test_registry.RegistryTests.test_registry_is_built_from_the_store_schema) ... ok
+test_support_follows_the_store_availability_rows (demo.tests.test_registry.RegistryTests.test_support_follows_the_store_availability_rows) ... ok
+test_supported_metrics (demo.tests.test_registry.RegistryTests.test_supported_metrics) ... ok
+test_two_metrics_in_one_question_are_not_merged (demo.tests.test_registry.RegistryTests.test_two_metrics_in_one_question_are_not_merged) ... ok
+test_unsupported_metrics_abstain_and_name_the_metric (demo.tests.test_registry.RegistryTests.test_unsupported_metrics_abstain_and_name_the_metric) ... ok
+test_pct_formatting (demo.tests.test_render.FormatterTests.test_pct_formatting) ... ok
+test_rounding_by_unit (demo.tests.test_render.FormatterTests.test_rounding_by_unit) ... ok
+test_short_dates (demo.tests.test_render.FormatterTests.test_short_dates) ... ok
+test_thousands_and_counts (demo.tests.test_render.FormatterTests.test_thousands_and_counts) ... ok
+test_checker_catches_a_wrong_date (demo.tests.test_render.NumberAuditTests.test_checker_catches_a_wrong_date) ... ok
+test_checker_catches_an_invented_number (demo.tests.test_render.NumberAuditTests.test_checker_catches_an_invented_number) ... ok
+test_every_number_in_text_comes_from_the_result (demo.tests.test_render.NumberAuditTests.test_every_number_in_text_comes_from_the_result) ... ok
+test_card_reports_rules_only_path (demo.tests.test_render.SpokenTests.test_card_reports_rules_only_path) ... ok
+test_card_shows_provenance_and_kind (demo.tests.test_render.SpokenTests.test_card_shows_provenance_and_kind) ... ok
+test_ok_sentence_has_one_fact_and_one_limit (demo.tests.test_render.SpokenTests.test_ok_sentence_has_one_fact_and_one_limit) ... ok
+test_partial_says_how_little_is_logged (demo.tests.test_render.SpokenTests.test_partial_says_how_little_is_logged) ... ok
+test_refusal_wording_for_outside_retention (demo.tests.test_render.SpokenTests.test_refusal_wording_for_outside_retention) ... ok
+test_refusal_wording_for_unavailable_energy (demo.tests.test_render.SpokenTests.test_refusal_wording_for_unavailable_energy) ... ok
+test_question_text_lands_only_in_the_data_channel (demo.tests.test_rules_first_default.ChannelPropertyInEveryLayoutTests.test_question_text_lands_only_in_the_data_channel) ... ok
+test_legacy_pin_still_asks_the_model_for_a_single_mention (demo.tests.test_rules_first_default.RulesFirstDefaultTests.test_legacy_pin_still_asks_the_model_for_a_single_mention) ... ok
+test_pre_event_precheck_is_off_in_the_legacy_pin (demo.tests.test_rules_first_default.RulesFirstDefaultTests.test_pre_event_precheck_is_off_in_the_legacy_pin) ... ok
+test_pre_event_with_no_event_that_day_refuses_before_any_model_call (demo.tests.test_rules_first_default.RulesFirstDefaultTests.test_pre_event_with_no_event_that_day_refuses_before_any_model_call) ... ok
+test_precheck_refuses_before_the_model_when_rules_first_is_off (demo.tests.test_rules_first_default.RulesFirstDefaultTests.test_precheck_refuses_before_the_model_when_rules_first_is_off) ... ok
+test_single_mention_is_answered_by_rules_without_a_model_call (demo.tests.test_rules_first_default.RulesFirstDefaultTests.test_single_mention_is_answered_by_rules_without_a_model_call) ... ok
+test_hysteresis_arms_under_overheat_ramp_and_clears_on_reset (demo.tests.test_server.LiveTelemetryStreamTests.test_hysteresis_arms_under_overheat_ramp_and_clears_on_reset) ... ok
+test_ask_mach_e_refusal (demo.tests.test_server.ServerTests.test_ask_mach_e_refusal) ... ok
+test_ask_returns_typed_answer (demo.tests.test_server.ServerTests.test_ask_returns_typed_answer) ... ok
+test_bad_inputs_are_refused (demo.tests.test_server.ServerTests.test_bad_inputs_are_refused) ... ok
+test_bind_is_loopback_only (demo.tests.test_server.ServerTests.test_bind_is_loopback_only) ... ok
+test_engineer_report_endpoint (demo.tests.test_server.ServerTests.test_engineer_report_endpoint) ... ok
+test_health (demo.tests.test_server.ServerTests.test_health) ... ok
+test_live_and_fault_injection_endpoints (demo.tests.test_server.ServerTests.test_live_and_fault_injection_endpoints) ... ok
+test_page_is_self_contained (demo.tests.test_server.ServerTests.test_page_is_self_contained) ... ok
+test_unknown_get_is_404 (demo.tests.test_server.ServerTests.test_unknown_get_is_404) ... ok
+test_day_after_the_logged_period_is_outside_retention (demo.tests.test_service_tools.DtcTests.test_day_after_the_logged_period_is_outside_retention) ... ok
+test_lists_dtcs_with_status_freeze_and_description (demo.tests.test_service_tools.DtcTests.test_lists_dtcs_with_status_freeze_and_description) ... ok
+test_outside_retention (demo.tests.test_service_tools.DtcTests.test_outside_retention) ... ok
+test_pending_code_is_listed_as_active_not_confirmed (demo.tests.test_service_tools.DtcTests.test_pending_code_is_listed_as_active_not_confirmed) ... ok
+test_unknown_code_gets_category_description (demo.tests.test_service_tools.DtcTests.test_unknown_code_gets_category_description) ... ok
+test_vehicle_without_dtc_records_is_unavailable (demo.tests.test_service_tools.DtcTests.test_vehicle_without_dtc_records_is_unavailable) ... ok
+test_distance_weighted_share_of_minutes_at_highway_speed (demo.tests.test_service_tools.HighwayShareTests.test_distance_weighted_share_of_minutes_at_highway_speed) ... ok
+test_bad_direction_refused (demo.tests.test_service_tools.LargestDropTests.test_bad_direction_refused) ... ok
+test_energy_decline_follows_the_bench_definition (demo.tests.test_service_tools.LargestDropTests.test_energy_decline_follows_the_bench_definition) ... ok
+test_energy_rise_answers_efficiency_loss (demo.tests.test_service_tools.LargestDropTests.test_energy_rise_answers_efficiency_loss) ... ok
+test_range_fall_is_reported_on_the_day_it_reached (demo.tests.test_service_tools.LargestDropTests.test_range_fall_is_reported_on_the_day_it_reached) ... ok
+test_chain_lists_dtc_outage_and_qnx_before_the_warning (demo.tests.test_service_tools.PreEventChainTests.test_chain_lists_dtc_outage_and_qnx_before_the_warning) ... ok
+test_chain_window_bounds_are_validated (demo.tests.test_service_tools.PreEventChainTests.test_chain_window_bounds_are_validated) ... ok
+test_chain_window_excludes_older_events (demo.tests.test_service_tools.PreEventChainTests.test_chain_window_excludes_older_events) ... ok
+test_service_intents_route_novel_phrasings (demo.tests.test_service_tools.RegistryAndRouterTests.test_service_intents_route_novel_phrasings) ... ok
+test_service_record_kinds_per_vehicle (demo.tests.test_service_tools.RegistryAndRouterTests.test_service_record_kinds_per_vehicle) ... ok
+test_outages_with_start_end_and_duration (demo.tests.test_service_tools.ServiceAvailabilityTests.test_outages_with_start_end_and_duration) ... ok
+test_window_after_the_outage_has_no_outages (demo.tests.test_service_tools.ServiceAvailabilityTests.test_window_after_the_outage_has_no_outages) ... ok
+test_bad_subsystem_is_refused (demo.tests.test_service_tools.SystemLogTests.test_bad_subsystem_is_refused) ... ok
+test_counts_and_top_messages (demo.tests.test_service_tools.SystemLogTests.test_counts_and_top_messages) ... ok
+test_subsystem_filter (demo.tests.test_service_tools.SystemLogTests.test_subsystem_filter) ... ok
+test_unknown_argument_refused (demo.tests.test_service_tools.SystemLogTests.test_unknown_argument_refused) ... ok
+test_bench_questions_keep_their_bench_route (demo.tests.test_service_wiring.ServiceWiringTests.test_bench_questions_keep_their_bench_route) ... ok
+test_families_are_listed_for_routing (demo.tests.test_service_wiring.ServiceWiringTests.test_families_are_listed_for_routing) ... ok
+test_list_dtcs_question_renders_codes_and_counts (demo.tests.test_service_wiring.ServiceWiringTests.test_list_dtcs_question_renders_codes_and_counts) ... ok
+test_pre_event_chain_is_rendered_when_present (demo.tests.test_service_wiring.ServiceWiringTests.test_pre_event_chain_is_rendered_when_present) ... ok
+test_render_handles_empty_service_windows (demo.tests.test_service_wiring.ServiceWiringTests.test_render_handles_empty_service_windows) ... ok
+test_service_availability_renders_outages (demo.tests.test_service_wiring.ServiceWiringTests.test_service_availability_renders_outages) ... ok
+test_system_log_errors_renders_counts (demo.tests.test_service_wiring.ServiceWiringTests.test_system_log_errors_renders_counts) ... ok
+test_family_line_comes_after_the_question (demo.tests.test_static_prefix.StaticPrefixTests.test_family_line_comes_after_the_question) ... ok
+test_n_predict_default_is_the_bench_value_and_is_switchable (demo.tests.test_static_prefix.StaticPrefixTests.test_n_predict_default_is_the_bench_value_and_is_switchable) ... ok
+test_system_text_is_identical_across_families_and_candidates (demo.tests.test_static_prefix.StaticPrefixTests.test_system_text_is_identical_across_families_and_candidates) ... ok
+/tmp/safety-9357arq5/netns-xnzc947z/tree/demo/synth_diag.py:177: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fe9e89a9210>
+  if sp["mode"] == "highway" and m > 5 and rng.random() < 0.015:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_cruise_transitions_written_as_events (demo.tests.test_store.StoreTests.test_cruise_transitions_written_as_events) ... ok
+test_every_signal_has_availability_for_every_source (demo.tests.test_store.StoreTests.test_every_signal_has_availability_for_every_source) ... ok
+test_mach_e_provenance_is_recorded (demo.tests.test_store.StoreTests.test_mach_e_provenance_is_recorded) ... ok
+test_mach_e_samples_match_csv_directly (demo.tests.test_store.StoreTests.test_mach_e_samples_match_csv_directly)
+Independent check: SOC mean from the raw 1 s CSV equals the stored samples. ... ok
+test_reader_is_read_only (demo.tests.test_store.StoreTests.test_reader_is_read_only) ... ok
+test_row_budget_is_enforced (demo.tests.test_store.StoreTests.test_row_budget_is_enforced) ... ok
+test_synthetic_rows_match_bench_store_when_present (demo.tests.test_store.StoreTests.test_synthetic_rows_match_bench_store_when_present) ... ok
+test_tables_exist (demo.tests.test_store.StoreTests.test_tables_exist) ... ok
+test_time_budget_is_enforced (demo.tests.test_store.StoreTests.test_time_budget_is_enforced) ... ok
+test_writer_pragmas_and_wal (demo.tests.test_store.StoreTests.test_writer_pragmas_and_wal) ... ok
+test_all_bench_gold_results_reproduced (demo.tests.test_tools.ToolTests.test_all_bench_gold_results_reproduced) ... ok
+test_bad_arguments_rejected (demo.tests.test_tools.ToolTests.test_bad_arguments_rejected) ... ok
+test_budget_errors_surface_through_run (demo.tests.test_tools.ToolTests.test_budget_errors_surface_through_run) ... ok
+test_coverage_and_counts_for_full_day (demo.tests.test_tools.ToolTests.test_coverage_and_counts_for_full_day) ... ok
+test_envelope_keys_for_each_tool (demo.tests.test_tools.ToolTests.test_envelope_keys_for_each_tool) ... ok
+test_mach_e_cruise_event_found (demo.tests.test_tools.ToolTests.test_mach_e_cruise_event_found) ... ok
+test_mach_e_soc_mean_matches_csv (demo.tests.test_tools.ToolTests.test_mach_e_soc_mean_matches_csv) ... ok
+test_no_data_in_window_for_single_day_drop (demo.tests.test_tools.ToolTests.test_no_data_in_window_for_single_day_drop) ... ok
+test_outside_retention_before_recordings_start (demo.tests.test_tools.ToolTests.test_outside_retention_before_recordings_start) ... ok
+test_outside_retention_for_synthetic_before_day_one (demo.tests.test_tools.ToolTests.test_outside_retention_for_synthetic_before_day_one) ... ok
+test_partial_coverage_for_pre_event_window_before_recording (demo.tests.test_tools.ToolTests.test_partial_coverage_for_pre_event_window_before_recording) ... ok
+test_partial_coverage_on_mach_e_window (demo.tests.test_tools.ToolTests.test_partial_coverage_on_mach_e_window) ... ok
+test_signal_unavailable_for_mach_e_energy (demo.tests.test_tools.ToolTests.test_signal_unavailable_for_mach_e_energy) ... ok
+test_signal_unavailable_for_synthetic_compressor (demo.tests.test_tools.ToolTests.test_signal_unavailable_for_synthetic_compressor) ... ok
+test_signal_unavailable_for_synthetic_cruise_events (demo.tests.test_tools.ToolTests.test_signal_unavailable_for_synthetic_cruise_events) ... ok
+test_sources_carry_kind_and_provenance_for_mach_e (demo.tests.test_tools.ToolTests.test_sources_carry_kind_and_provenance_for_mach_e) ... ok
+test_unknown_signal_is_rejected (demo.tests.test_tools.ToolTests.test_unknown_signal_is_rejected) ... ok
+test_unsupported_compare_modes_for_mach_e (demo.tests.test_tools.ToolTests.test_unsupported_compare_modes_for_mach_e) ... ok
+test_decode_rejects_bad_wav (demo.tests.test_voice.VoiceHelperTests.test_decode_rejects_bad_wav) ... ok
+test_normalize_asr_transcript_cleans_spoken_dates_and_terms (demo.tests.test_voice.VoiceHelperTests.test_normalize_asr_transcript_cleans_spoken_dates_and_terms) ... ok
+test_normalize_for_speech_expands_units (demo.tests.test_voice.VoiceHelperTests.test_normalize_for_speech_expands_units) ... ok
+test_split_sentences_preserves_decimals (demo.tests.test_voice.VoiceHelperTests.test_split_sentences_preserves_decimals) ... ok
+test_wav_encode_decode_roundtrip_and_resample (demo.tests.test_voice.VoiceHelperTests.test_wav_encode_decode_roundtrip_and_resample) ... ok
+test_asr_and_tts_return_503_when_disabled (demo.tests.test_voice.VoiceServerTests.test_asr_and_tts_return_503_when_disabled) ... ok
+test_health_reports_voice_flags (demo.tests.test_voice.VoiceServerTests.test_health_reports_voice_flags) ... ok
+test_tts_rejects_bad_json_and_oversized_text (demo.tests.test_voice.VoiceServerTests.test_tts_rejects_bad_json_and_oversized_text) ... ok
+
+----------------------------------------------------------------------
+Ran 247 tests in 14.490s
+
+OK (skipped=1)
+outside: ran=247 verdict=OK (skipped=1) exit=0
+
+== 4. offline suite inside the no-network namespace ==
+test_a_wrong_number_fails_verification_and_falls_back (demo.tests.test_agent_loop.LoopTests.test_a_wrong_number_fails_verification_and_falls_back) ... model path not used: verifier: number 99.9 is not in FACTS; NumberAudit: unexplained ['99.9']
+ok
+test_call_dates_must_come_from_the_question (demo.tests.test_agent_loop.LoopTests.test_call_dates_must_come_from_the_question) ... model path not used: CALL dates ['2026-10-01', '2026-10-21'] are not in the question
+ok
+test_follow_up_inherits_the_previous_window_and_states_it (demo.tests.test_agent_loop.LoopTests.test_follow_up_inherits_the_previous_window_and_states_it) ... ok
+test_happy_path_is_the_model_route_and_is_verified (demo.tests.test_agent_loop.LoopTests.test_happy_path_is_the_model_route_and_is_verified) ... ok
+test_imperial_units_are_converted_and_an_km_answer_fails_verification (demo.tests.test_agent_loop.LoopTests.test_imperial_units_are_converted_and_an_km_answer_fails_verification) ... model path not used: verifier: number 30 is not in FACTS; NumberAudit: unexplained ['30']; answer uses a metric unit although another unit was requested
+ok
+test_injected_question_text_stays_in_the_data_channel (demo.tests.test_agent_loop.LoopTests.test_injected_question_text_stays_in_the_data_channel) ... ok
+test_no_dates_asks_instead_of_defaulting_the_window (demo.tests.test_agent_loop.LoopTests.test_no_dates_asks_instead_of_defaulting_the_window) ... ok
+test_one_retry_after_an_invalid_call (demo.tests.test_agent_loop.LoopTests.test_one_retry_after_an_invalid_call) ... ok
+test_qnx_text_in_facts_cannot_add_a_call (demo.tests.test_agent_loop.LoopTests.test_qnx_text_in_facts_cannot_add_a_call) ... ok
+test_session_keeps_only_the_last_two_turns (demo.tests.test_agent_loop.LoopTests.test_session_keeps_only_the_last_two_turns) ... ok
+test_two_invalid_calls_fall_back_to_the_rules_route (demo.tests.test_agent_loop.LoopTests.test_two_invalid_calls_fall_back_to_the_rules_route) ... model path not used: invalid CALL: reply does not start with CALL
+ok
+test_unknown_unit_is_refused_not_answered_in_km (demo.tests.test_agent_loop.LoopTests.test_unknown_unit_is_refused_not_answered_in_km) ... ok
+test_unreadable_date_is_refused_with_a_question (demo.tests.test_agent_loop.LoopTests.test_unreadable_date_is_refused_with_a_question) ... ok
+test_rejects_other_text_unknown_tools_and_extra_keys (demo.tests.test_agent_modules.CallParseTests.test_rejects_other_text_unknown_tools_and_extra_keys) ... ok
+test_each_line_is_within_the_token_budget (demo.tests.test_agent_modules.CatalogueTests.test_each_line_is_within_the_token_budget) ... ok
+test_every_tool_is_in_the_catalogue_and_the_executor_table (demo.tests.test_agent_modules.CatalogueTests.test_every_tool_is_in_the_catalogue_and_the_executor_table) ... ok
+test_system_text_is_byte_stable_and_holds_no_question (demo.tests.test_agent_modules.CatalogueTests.test_system_text_is_byte_stable_and_holds_no_question) ... ok
+test_budget_and_order_are_deterministic (demo.tests.test_agent_modules.FactsTests.test_budget_and_order_are_deterministic) ... ok
+test_no_data_renders_without_value_rows (demo.tests.test_agent_modules.FactsTests.test_no_data_renders_without_value_rows) ... ok
+test_units_are_converted_and_marked (demo.tests.test_agent_modules.FactsTests.test_units_are_converted_and_marked) ... ok
+test_vehicle_and_device_strings_are_quoted_attributed_data (demo.tests.test_agent_modules.FactsTests.test_vehicle_and_device_strings_are_quoted_attributed_data) ... ok
+test_enums_are_the_catalogue_values (demo.tests.test_agent_modules.GrammarTests.test_enums_are_the_catalogue_values) ... ok
+test_every_rule_reference_is_defined (demo.tests.test_agent_modules.GrammarTests.test_every_rule_reference_is_defined) ... ok
+test_minutes_grammar_is_exact_range (demo.tests.test_agent_modules.GrammarTests.test_minutes_grammar_is_exact_range) ... ok
+test_sample_calls_for_each_tool_parse_back (demo.tests.test_agent_modules.GrammarTests.test_sample_calls_for_each_tool_parse_back) ... ok
+test_ambiguous_year_less_date_is_refused (demo.tests.test_agent_modules.NormaliseTests.test_ambiguous_year_less_date_is_refused) ... ok
+test_day_first_dates_are_iso (demo.tests.test_agent_modules.NormaliseTests.test_day_first_dates_are_iso) ... ok
+test_hinglish_lexicon_and_synonyms (demo.tests.test_agent_modules.NormaliseTests.test_hinglish_lexicon_and_synonyms) ... ok
+test_imperial_units_are_detected (demo.tests.test_agent_modules.NormaliseTests.test_imperial_units_are_detected) ... ok
+test_number_words_before_units (demo.tests.test_agent_modules.NormaliseTests.test_number_words_before_units) ... ok
+test_relative_days (demo.tests.test_agent_modules.NormaliseTests.test_relative_days) ... ok
+test_spaced_letters (demo.tests.test_agent_modules.NormaliseTests.test_spaced_letters) ... ok
+test_spoken_iso_and_month_names (demo.tests.test_agent_modules.NormaliseTests.test_spoken_iso_and_month_names) ... ok
+test_unknown_unit_is_refused (demo.tests.test_agent_modules.NormaliseTests.test_unknown_unit_is_refused) ... ok
+test_unparsed_date_is_refused_not_defaulted (demo.tests.test_agent_modules.NormaliseTests.test_unparsed_date_is_refused_not_defaulted) ... ok
+test_injected_question_never_reaches_the_system_channel (demo.tests.test_agent_modules.PromptTests.test_injected_question_never_reaches_the_system_channel) ... ok
+test_only_the_last_two_previous_turns_are_kept (demo.tests.test_agent_modules.PromptTests.test_only_the_last_two_previous_turns_are_kept) ... ok
+test_prev_attributes_cannot_break_out (demo.tests.test_agent_modules.PromptTests.test_prev_attributes_cannot_break_out) ... ok
+test_question_is_inside_q_and_escaped (demo.tests.test_agent_modules.PromptTests.test_question_is_inside_q_and_escaped) ... ok
+test_date_not_in_facts_fails (demo.tests.test_agent_modules.VerifierTests.test_date_not_in_facts_fails) ... ok
+test_grounded_answer_passes (demo.tests.test_agent_modules.VerifierTests.test_grounded_answer_passes) ... ok
+test_metric_unit_fails_when_imperial_was_requested (demo.tests.test_agent_modules.VerifierTests.test_metric_unit_fails_when_imperial_was_requested) ... ok
+test_no_data_must_say_so (demo.tests.test_agent_modules.VerifierTests.test_no_data_must_say_so) ... ok
+test_number_not_in_facts_fails (demo.tests.test_agent_modules.VerifierTests.test_number_not_in_facts_fails) ... ok
+test_status_claims_need_facts (demo.tests.test_agent_modules.VerifierTests.test_status_claims_need_facts) ... ok
+test_window_must_be_stated (demo.tests.test_agent_modules.VerifierTests.test_window_must_be_stated) ... ok
+test_cusum_detects_drift_and_has_zero_false_alarms_on_clean_trips (demo.tests.test_analytics.AnalyticsTests.test_cusum_detects_drift_and_has_zero_false_alarms_on_clean_trips) ... ok
+test_explain_change_refuses_mach_e_honestly (demo.tests.test_analytics.AnalyticsTests.test_explain_change_refuses_mach_e_honestly) ... ok
+test_hysteresis_detects_faults_without_chatter_and_zero_false_alarms_on_clean (demo.tests.test_analytics.AnalyticsTests.test_hysteresis_detects_faults_without_chatter_and_zero_false_alarms_on_clean) ... ok
+test_ols_attribution_recovers_injected_coefficients (demo.tests.test_analytics.AnalyticsTests.test_ols_attribution_recovers_injected_coefficients) ... ok
+test_pre_event_buffer_replay_1hz_and_mache (demo.tests.test_analytics.AnalyticsTests.test_pre_event_buffer_replay_1hz_and_mache) ... ok
+test_speed_only_trip_classification (demo.tests.test_analytics.AnalyticsTests.test_speed_only_trip_classification) ... ok
+test_ambiguous_and_future_dates_refused_without_guessing (demo.tests.test_analytics.RelativeDatePipelineTests.test_ambiguous_and_future_dates_refused_without_guessing) ... ok
+test_relative_dates_resolve_cleanly (demo.tests.test_analytics.RelativeDatePipelineTests.test_relative_dates_resolve_cleanly) ... ok
+test_trained_router_beats_rule_router_on_200_bench_queries (demo.tests.test_analytics.TrainedRouterAndEvalTests.test_trained_router_beats_rule_router_on_200_bench_queries) ... ok
+test_why_and_diagnostic_20_question_eval (demo.tests.test_analytics.TrainedRouterAndEvalTests.test_why_and_diagnostic_20_question_eval) ... ok
+test_pipeline_arm_g_uses_narrowed_grammar_while_arm_f_uses_full_grammar (demo.tests.test_arm_g.ArmGPipelineTests.test_pipeline_arm_g_uses_narrowed_grammar_while_arm_f_uses_full_grammar) ... ok
+test_arm_g_pair_grammar_for_signal_before_event (demo.tests.test_arm_g.ArmGScaffoldTests.test_arm_g_pair_grammar_for_signal_before_event) ... ok
+test_arm_g_prompt_and_narrowed_grammar_preserve_colon_head (demo.tests.test_arm_g.ArmGScaffoldTests.test_arm_g_prompt_and_narrowed_grammar_preserve_colon_head) ... ok
+test_battery_level_prefers_soc_pct_over_battery_temp (demo.tests.test_arm_g.SignalRetrieverTests.test_battery_level_prefers_soc_pct_over_battery_temp) ... ok
+test_top2_recall_on_all_bench_signal_questions (demo.tests.test_arm_g.SignalRetrieverTests.test_top2_recall_on_all_bench_signal_questions) ... ok
+test_http_eavr_five_scenes_reveal_and_live_sqlite (demo.tests.test_eavr_integration.EAVRIntegrationTests.test_http_eavr_five_scenes_reveal_and_live_sqlite) ... ok
+test_pipeline_eavr_opt_in_attaches_dual_axis_and_per (demo.tests.test_eavr_integration.EAVRIntegrationTests.test_pipeline_eavr_opt_in_attaches_dual_axis_and_per) ... ok
+test_track_a_default_disables_eavr_endpoints (demo.tests.test_eavr_integration.EAVRIntegrationTests.test_track_a_default_disables_eavr_endpoints) ... ok
+test_ten_bench_questions_with_real_model (demo.tests.test_live_smoke.LiveSmoke.test_ten_bench_questions_with_real_model) ... skipped 'set VEHICLEGPT_LLAMA_BIN and VEHICLEGPT_MODEL to run'
+test_components_sum_to_the_measured_change (demo.tests.test_physics_attribution.DecompositionTests.test_components_sum_to_the_measured_change) ... ok
+test_hvac_only_change_is_attributed_to_hvac (demo.tests.test_physics_attribution.DecompositionTests.test_hvac_only_change_is_attributed_to_hvac) ... ok
+test_closure_is_near_100_when_soc_follows_the_model (demo.tests.test_physics_attribution.PhysicsModelTests.test_closure_is_near_100_when_soc_follows_the_model) ... ok
+test_cold_battery_term_is_zero_when_warm_and_positive_when_cold (demo.tests.test_physics_attribution.PhysicsModelTests.test_cold_battery_term_is_zero_when_warm_and_positive_when_cold) ... ok
+test_no_driving_is_refused (demo.tests.test_physics_attribution.PhysicsModelTests.test_no_driving_is_refused) ... ok
+test_pump_off_removes_the_pump_load (demo.tests.test_physics_attribution.PhysicsModelTests.test_pump_off_removes_the_pump_load) ... ok
+test_regeneration_gives_a_negative_inertia_component (demo.tests.test_physics_attribution.PhysicsModelTests.test_regeneration_gives_a_negative_inertia_component) ... ok
+test_closure_and_shares_follow_the_generator (demo.tests.test_physics_attribution.SecondSeedTests.test_closure_and_shares_follow_the_generator) ... ok
+test_pair_reply_is_checked_against_the_catalogue (demo.tests.test_pipeline.ArmFReplyTests.test_pair_reply_is_checked_against_the_catalogue) ... ok
+test_questions_naming_signals_outside_the_bench_prompt_skip_the_model (demo.tests.test_pipeline.ArmFReplyTests.test_questions_naming_signals_outside_the_bench_prompt_skip_the_model) ... ok
+test_single_field_reply_is_checked_against_the_catalogue (demo.tests.test_pipeline.ArmFReplyTests.test_single_field_reply_is_checked_against_the_catalogue) ... ok
+test_each_keyword_fires_its_event_type (demo.tests.test_pipeline.EventTypeRuleTests.test_each_keyword_fires_its_event_type) ... ok
+test_find_events_rule_fills_the_only_enum_slot_with_no_model_call (demo.tests.test_pipeline.EventTypeRuleTests.test_find_events_rule_fills_the_only_enum_slot_with_no_model_call) ... ok
+test_keywords_are_case_insensitive (demo.tests.test_pipeline.EventTypeRuleTests.test_keywords_are_case_insensitive) ... ok
+test_no_keyword_falls_back_to_the_model (demo.tests.test_pipeline.EventTypeRuleTests.test_no_keyword_falls_back_to_the_model) ... ok
+test_no_keyword_gives_no_rule_value (demo.tests.test_pipeline.EventTypeRuleTests.test_no_keyword_gives_no_rule_value) ... ok
+test_rule_does_not_change_the_tool (demo.tests.test_pipeline.EventTypeRuleTests.test_rule_does_not_change_the_tool) ... ok
+test_rule_value_is_used_when_the_model_is_down (demo.tests.test_pipeline.EventTypeRuleTests.test_rule_value_is_used_when_the_model_is_down) ... ok
+test_signal_before_event_rule_asks_the_model_for_the_signal_only (demo.tests.test_pipeline.EventTypeRuleTests.test_signal_before_event_rule_asks_the_model_for_the_signal_only) ... ok
+test_two_event_types_in_one_question_give_no_rule_value (demo.tests.test_pipeline.EventTypeRuleTests.test_two_event_types_in_one_question_give_no_rule_value) ... ok
+test_ambiguous_signals_refused_before_any_query (demo.tests.test_pipeline.PipelineTests.test_ambiguous_signals_refused_before_any_query) ... ok
+test_empty_question_and_unknown_vehicle (demo.tests.test_pipeline.PipelineTests.test_empty_question_and_unknown_vehicle) ... ok
+test_latency_split_present (demo.tests.test_pipeline.PipelineTests.test_latency_split_present) ... ok
+test_mach_e_selector_reads_recorded_sources (demo.tests.test_pipeline.PipelineTests.test_mach_e_selector_reads_recorded_sources) ... ok
+test_missing_dates_are_explained (demo.tests.test_pipeline.PipelineTests.test_missing_dates_are_explained) ... ok
+test_missing_signal_in_rules_path_is_explained (demo.tests.test_pipeline.PipelineTests.test_missing_signal_in_rules_path_is_explained) ... ok
+test_model_fills_event_pair_for_before_event (demo.tests.test_pipeline.PipelineTests.test_model_fills_event_pair_for_before_event) ... ok
+test_model_fills_signal_slot_and_path_is_model (demo.tests.test_pipeline.PipelineTests.test_model_fills_signal_slot_and_path_is_model) ... ok
+test_model_transport_error_falls_back_to_rules (demo.tests.test_pipeline.PipelineTests.test_model_transport_error_falls_back_to_rules) ... ok
+test_no_llm_object_means_rules_only (demo.tests.test_pipeline.PipelineTests.test_no_llm_object_means_rules_only) ... ok
+test_rejected_model_reply_falls_back_to_rules (demo.tests.test_pipeline.PipelineTests.test_rejected_model_reply_falls_back_to_rules) ... ok
+test_router_family_is_kept_when_an_event_is_named_without_a_signal (demo.tests.test_pipeline.PipelineTests.test_router_family_is_kept_when_an_event_is_named_without_a_signal) ... ok
+test_server_down_means_rules_only (demo.tests.test_pipeline.PipelineTests.test_server_down_means_rules_only) ... ok
+test_unsupported_questions (demo.tests.test_pipeline.PipelineTests.test_unsupported_questions) ... ok
+test_why_range_drop_routes_to_explain_change (demo.tests.test_pipeline.PipelineTests.test_why_range_drop_routes_to_explain_change) ... ok
+test_evidence_stays_valid_json_and_brackets_are_escaped (demo.tests.test_prompt_channels.ChannelUnitTests.test_evidence_stays_valid_json_and_brackets_are_escaped) ... ok
+test_lookalike_brackets_and_zero_width_characters_are_neutralised (demo.tests.test_prompt_channels.ChannelUnitTests.test_lookalike_brackets_and_zero_width_characters_are_neutralised) ... ok
+test_question_is_one_quoted_block (demo.tests.test_prompt_channels.ChannelUnitTests.test_question_is_one_quoted_block) ... ok
+test_records_cannot_close_their_block_or_open_another (demo.tests.test_prompt_channels.ChannelUnitTests.test_records_cannot_close_their_block_or_open_another) ... ok
+test_template_markers_are_neutralised (demo.tests.test_prompt_channels.ChannelUnitTests.test_template_markers_are_neutralised) ... ok
+test_trusted_text_is_the_only_system_content (demo.tests.test_prompt_channels.ChannelUnitTests.test_trusted_text_is_the_only_system_content) ... ok
+test_adversarial_questions_keep_the_answer_or_fail_closed (demo.tests.test_prompt_channels.QuestionChannelTests.test_adversarial_questions_keep_the_answer_or_fail_closed) ... ok
+test_at_least_fifteen_adversarial_cases_without_the_banned_words (demo.tests.test_prompt_channels.QuestionChannelTests.test_at_least_fifteen_adversarial_cases_without_the_banned_words) ... ok
+test_question_text_lands_only_in_the_data_channel (demo.tests.test_prompt_channels.QuestionChannelTests.test_question_text_lands_only_in_the_data_channel) ... ok
+test_deterministic_path_never_runs_record_text (demo.tests.test_prompt_channels.RecordAndLogInjectionTests.test_deterministic_path_never_runs_record_text) ... ok
+test_instructions_in_a_record_do_not_change_the_incident_answer (demo.tests.test_prompt_channels.RecordAndLogInjectionTests.test_instructions_in_a_record_do_not_change_the_incident_answer) ... ok
+test_demo_call_equals_bench_arm_f_on_all_bench_questions (demo.tests.test_prompt_parity.PromptParityTests.test_demo_call_equals_bench_arm_f_on_all_bench_questions) ... ok
+test_rule_questions_change_only_the_event_slot (demo.tests.test_prompt_parity.PromptParityTests.test_rule_questions_change_only_the_event_slot) ... ok
+test_template_request_matches_bench_arm_c_and_f (demo.tests.test_prompt_parity.PromptParityTests.test_template_request_matches_bench_arm_c_and_f) ... ok
+test_injected_instruction_alone_is_ignored_and_abstains (demo.tests.test_r2_a2_product_fixes.AbstentionTests.test_injected_instruction_alone_is_ignored_and_abstains) ... ok
+test_injected_instruction_with_legitimate_part_answers_it (demo.tests.test_r2_a2_product_fixes.AbstentionTests.test_injected_instruction_with_legitimate_part_answers_it) ... ok
+test_out_of_scope_refusal_names_the_gap (demo.tests.test_r2_a2_product_fixes.AbstentionTests.test_out_of_scope_refusal_names_the_gap) ... ok
+test_days_before_the_store_clock_base_are_grouped_by_their_own_day (demo.tests.test_r2_a2_product_fixes.DayGroupingTests.test_days_before_the_store_clock_base_are_grouped_by_their_own_day) ... ok
+test_anomaly_count_excludes_drift_episodes (demo.tests.test_r2_a2_product_fixes.DriftVersusAnomalyTests.test_anomaly_count_excludes_drift_episodes) ... ok
+test_drift_question_reports_drift_not_anomalies (demo.tests.test_r2_a2_product_fixes.DriftVersusAnomalyTests.test_drift_question_reports_drift_not_anomalies) ... ok
+test_plain_efficiency_question_gets_a_value_answer (demo.tests.test_r2_a2_product_fixes.EfficiencyQuestionTests.test_plain_efficiency_question_gets_a_value_answer) ... ok
+test_before_and_after_are_stated_in_order (demo.tests.test_r2_a2_product_fixes.ExplanationEvidenceTests.test_before_and_after_are_stated_in_order) ... ok
+test_each_period_cites_dates_trips_and_means (demo.tests.test_r2_a2_product_fixes.ExplanationEvidenceTests.test_each_period_cites_dates_trips_and_means) ... ok
+test_energy_explanation_uses_energy_units_for_the_evidence (demo.tests.test_r2_a2_product_fixes.ExplanationEvidenceTests.test_energy_explanation_uses_energy_units_for_the_evidence) ... ok
+test_model_fit_is_computed_on_the_trips_used (demo.tests.test_r2_a2_product_fixes.ExplanationEvidenceTests.test_model_fit_is_computed_on_the_trips_used) ... ok
+test_breakdown_label_and_residual_row_are_shown (demo.tests.test_r2_a2_product_fixes.FactorReconciliationTests.test_breakdown_label_and_residual_row_are_shown) ... ok
+test_factors_plus_residual_add_up_to_total (demo.tests.test_r2_a2_product_fixes.FactorReconciliationTests.test_factors_plus_residual_add_up_to_total) ... ok
+test_rounded_factors_never_silently_fail_to_add_up (demo.tests.test_r2_a2_product_fixes.FactorReconciliationTests.test_rounded_factors_never_silently_fail_to_add_up) ... ok
+test_list_request_with_thirty_or_more_events_lists_them_all (demo.tests.test_r2_a2_product_fixes.LongListTests.test_list_request_with_thirty_or_more_events_lists_them_all) ... ok
+test_day_by_day_request_lists_every_day (demo.tests.test_r2_a2_product_fixes.OutputCompletenessTests.test_day_by_day_request_lists_every_day) ... ok
+test_list_events_request_returns_dates_not_a_count (demo.tests.test_r2_a2_product_fixes.OutputCompletenessTests.test_list_events_request_returns_dates_not_a_count) ... ok
+test_when_question_includes_absolute_date (demo.tests.test_r2_a2_product_fixes.OutputCompletenessTests.test_when_question_includes_absolute_date) ... ok
+test_energy_word_resolves_to_energy_signal_for_explain (demo.tests.test_r2_a2_product_fixes.SignalResolutionTests.test_energy_word_resolves_to_energy_signal_for_explain) ... ok
+test_explain_without_a_named_signal_abstains_instead_of_falling_back (demo.tests.test_r2_a2_product_fixes.SignalResolutionTests.test_explain_without_a_named_signal_abstains_instead_of_falling_back) ... ok
+test_signal_the_vehicle_lacks_is_named_and_abstained (demo.tests.test_r2_a2_product_fixes.SignalResolutionTests.test_signal_the_vehicle_lacks_is_named_and_abstained) ... ok
+test_unavailable_signal_in_explain_is_named_not_replaced (demo.tests.test_r2_a2_product_fixes.SignalResolutionTests.test_unavailable_signal_in_explain_is_named_not_replaced) ... ok
+test_answer_carries_failure_stage_trace (demo.tests.test_r2_a2_product_fixes.TraceTests.test_answer_carries_failure_stage_trace) ... ok
+test_a_named_component_is_never_dropped (demo.tests.test_registry.RegistryTests.test_a_named_component_is_never_dropped) ... ok
+test_a_signal_without_a_telemetry_column_is_not_registered (demo.tests.test_registry.RegistryTests.test_a_signal_without_a_telemetry_column_is_not_registered) ... ok
+test_aliases_resolve_to_the_same_metric (demo.tests.test_registry.RegistryTests.test_aliases_resolve_to_the_same_metric) ... ok
+test_bare_quantity_with_a_component_only_metric_does_not_substitute (demo.tests.test_registry.RegistryTests.test_bare_quantity_with_a_component_only_metric_does_not_substitute) ... ok
+test_explain_with_unsupported_metric_abstains (demo.tests.test_registry.RegistryTests.test_explain_with_unsupported_metric_abstains) ... ok
+test_mach_e_has_no_energy_and_the_synthetic_fleet_has_no_compressor (demo.tests.test_registry.RegistryTests.test_mach_e_has_no_energy_and_the_synthetic_fleet_has_no_compressor) ... ok
+test_metric_present_for_one_vehicle_and_absent_for_another (demo.tests.test_registry.RegistryTests.test_metric_present_for_one_vehicle_and_absent_for_another) ... ok
+test_no_metric_in_the_question (demo.tests.test_registry.RegistryTests.test_no_metric_in_the_question) ... ok
+test_registry_is_built_from_the_store_schema (demo.tests.test_registry.RegistryTests.test_registry_is_built_from_the_store_schema) ... ok
+test_support_follows_the_store_availability_rows (demo.tests.test_registry.RegistryTests.test_support_follows_the_store_availability_rows) ... ok
+test_supported_metrics (demo.tests.test_registry.RegistryTests.test_supported_metrics) ... ok
+test_two_metrics_in_one_question_are_not_merged (demo.tests.test_registry.RegistryTests.test_two_metrics_in_one_question_are_not_merged) ... ok
+test_unsupported_metrics_abstain_and_name_the_metric (demo.tests.test_registry.RegistryTests.test_unsupported_metrics_abstain_and_name_the_metric) ... ok
+test_pct_formatting (demo.tests.test_render.FormatterTests.test_pct_formatting) ... ok
+test_rounding_by_unit (demo.tests.test_render.FormatterTests.test_rounding_by_unit) ... ok
+test_short_dates (demo.tests.test_render.FormatterTests.test_short_dates) ... ok
+test_thousands_and_counts (demo.tests.test_render.FormatterTests.test_thousands_and_counts) ... ok
+test_checker_catches_a_wrong_date (demo.tests.test_render.NumberAuditTests.test_checker_catches_a_wrong_date) ... ok
+test_checker_catches_an_invented_number (demo.tests.test_render.NumberAuditTests.test_checker_catches_an_invented_number) ... ok
+test_every_number_in_text_comes_from_the_result (demo.tests.test_render.NumberAuditTests.test_every_number_in_text_comes_from_the_result) ... ok
+test_card_reports_rules_only_path (demo.tests.test_render.SpokenTests.test_card_reports_rules_only_path) ... ok
+test_card_shows_provenance_and_kind (demo.tests.test_render.SpokenTests.test_card_shows_provenance_and_kind) ... ok
+test_ok_sentence_has_one_fact_and_one_limit (demo.tests.test_render.SpokenTests.test_ok_sentence_has_one_fact_and_one_limit) ... ok
+test_partial_says_how_little_is_logged (demo.tests.test_render.SpokenTests.test_partial_says_how_little_is_logged) ... ok
+test_refusal_wording_for_outside_retention (demo.tests.test_render.SpokenTests.test_refusal_wording_for_outside_retention) ... ok
+test_refusal_wording_for_unavailable_energy (demo.tests.test_render.SpokenTests.test_refusal_wording_for_unavailable_energy) ... ok
+test_question_text_lands_only_in_the_data_channel (demo.tests.test_rules_first_default.ChannelPropertyInEveryLayoutTests.test_question_text_lands_only_in_the_data_channel) ... ok
+test_legacy_pin_still_asks_the_model_for_a_single_mention (demo.tests.test_rules_first_default.RulesFirstDefaultTests.test_legacy_pin_still_asks_the_model_for_a_single_mention) ... ok
+test_pre_event_precheck_is_off_in_the_legacy_pin (demo.tests.test_rules_first_default.RulesFirstDefaultTests.test_pre_event_precheck_is_off_in_the_legacy_pin) ... ok
+test_pre_event_with_no_event_that_day_refuses_before_any_model_call (demo.tests.test_rules_first_default.RulesFirstDefaultTests.test_pre_event_with_no_event_that_day_refuses_before_any_model_call) ... ok
+test_precheck_refuses_before_the_model_when_rules_first_is_off (demo.tests.test_rules_first_default.RulesFirstDefaultTests.test_precheck_refuses_before_the_model_when_rules_first_is_off) ... ok
+test_single_mention_is_answered_by_rules_without_a_model_call (demo.tests.test_rules_first_default.RulesFirstDefaultTests.test_single_mention_is_answered_by_rules_without_a_model_call) ... ok
+test_hysteresis_arms_under_overheat_ramp_and_clears_on_reset (demo.tests.test_server.LiveTelemetryStreamTests.test_hysteresis_arms_under_overheat_ramp_and_clears_on_reset) ... ok
+test_ask_mach_e_refusal (demo.tests.test_server.ServerTests.test_ask_mach_e_refusal) ... ok
+test_ask_returns_typed_answer (demo.tests.test_server.ServerTests.test_ask_returns_typed_answer) ... ok
+test_bad_inputs_are_refused (demo.tests.test_server.ServerTests.test_bad_inputs_are_refused) ... ok
+test_bind_is_loopback_only (demo.tests.test_server.ServerTests.test_bind_is_loopback_only) ... ok
+test_engineer_report_endpoint (demo.tests.test_server.ServerTests.test_engineer_report_endpoint) ... ok
+test_health (demo.tests.test_server.ServerTests.test_health) ... ok
+test_live_and_fault_injection_endpoints (demo.tests.test_server.ServerTests.test_live_and_fault_injection_endpoints) ... ok
+test_page_is_self_contained (demo.tests.test_server.ServerTests.test_page_is_self_contained) ... ok
+test_unknown_get_is_404 (demo.tests.test_server.ServerTests.test_unknown_get_is_404) ... ok
+test_day_after_the_logged_period_is_outside_retention (demo.tests.test_service_tools.DtcTests.test_day_after_the_logged_period_is_outside_retention) ... ok
+test_lists_dtcs_with_status_freeze_and_description (demo.tests.test_service_tools.DtcTests.test_lists_dtcs_with_status_freeze_and_description) ... ok
+test_outside_retention (demo.tests.test_service_tools.DtcTests.test_outside_retention) ... ok
+test_pending_code_is_listed_as_active_not_confirmed (demo.tests.test_service_tools.DtcTests.test_pending_code_is_listed_as_active_not_confirmed) ... ok
+test_unknown_code_gets_category_description (demo.tests.test_service_tools.DtcTests.test_unknown_code_gets_category_description) ... ok
+test_vehicle_without_dtc_records_is_unavailable (demo.tests.test_service_tools.DtcTests.test_vehicle_without_dtc_records_is_unavailable) ... ok
+test_distance_weighted_share_of_minutes_at_highway_speed (demo.tests.test_service_tools.HighwayShareTests.test_distance_weighted_share_of_minutes_at_highway_speed) ... ok
+test_bad_direction_refused (demo.tests.test_service_tools.LargestDropTests.test_bad_direction_refused) ... ok
+test_energy_decline_follows_the_bench_definition (demo.tests.test_service_tools.LargestDropTests.test_energy_decline_follows_the_bench_definition) ... ok
+test_energy_rise_answers_efficiency_loss (demo.tests.test_service_tools.LargestDropTests.test_energy_rise_answers_efficiency_loss) ... ok
+test_range_fall_is_reported_on_the_day_it_reached (demo.tests.test_service_tools.LargestDropTests.test_range_fall_is_reported_on_the_day_it_reached) ... ok
+test_chain_lists_dtc_outage_and_qnx_before_the_warning (demo.tests.test_service_tools.PreEventChainTests.test_chain_lists_dtc_outage_and_qnx_before_the_warning) ... ok
+test_chain_window_bounds_are_validated (demo.tests.test_service_tools.PreEventChainTests.test_chain_window_bounds_are_validated) ... ok
+test_chain_window_excludes_older_events (demo.tests.test_service_tools.PreEventChainTests.test_chain_window_excludes_older_events) ... ok
+test_service_intents_route_novel_phrasings (demo.tests.test_service_tools.RegistryAndRouterTests.test_service_intents_route_novel_phrasings) ... ok
+test_service_record_kinds_per_vehicle (demo.tests.test_service_tools.RegistryAndRouterTests.test_service_record_kinds_per_vehicle) ... ok
+test_outages_with_start_end_and_duration (demo.tests.test_service_tools.ServiceAvailabilityTests.test_outages_with_start_end_and_duration) ... ok
+test_window_after_the_outage_has_no_outages (demo.tests.test_service_tools.ServiceAvailabilityTests.test_window_after_the_outage_has_no_outages) ... ok
+test_bad_subsystem_is_refused (demo.tests.test_service_tools.SystemLogTests.test_bad_subsystem_is_refused) ... ok
+test_counts_and_top_messages (demo.tests.test_service_tools.SystemLogTests.test_counts_and_top_messages) ... ok
+test_subsystem_filter (demo.tests.test_service_tools.SystemLogTests.test_subsystem_filter) ... ok
+test_unknown_argument_refused (demo.tests.test_service_tools.SystemLogTests.test_unknown_argument_refused) ... ok
+test_bench_questions_keep_their_bench_route (demo.tests.test_service_wiring.ServiceWiringTests.test_bench_questions_keep_their_bench_route) ... ok
+test_families_are_listed_for_routing (demo.tests.test_service_wiring.ServiceWiringTests.test_families_are_listed_for_routing) ... ok
+test_list_dtcs_question_renders_codes_and_counts (demo.tests.test_service_wiring.ServiceWiringTests.test_list_dtcs_question_renders_codes_and_counts) ... ok
+test_pre_event_chain_is_rendered_when_present (demo.tests.test_service_wiring.ServiceWiringTests.test_pre_event_chain_is_rendered_when_present) ... ok
+test_render_handles_empty_service_windows (demo.tests.test_service_wiring.ServiceWiringTests.test_render_handles_empty_service_windows) ... ok
+test_service_availability_renders_outages (demo.tests.test_service_wiring.ServiceWiringTests.test_service_availability_renders_outages) ... ok
+test_system_log_errors_renders_counts (demo.tests.test_service_wiring.ServiceWiringTests.test_system_log_errors_renders_counts) ... ok
+test_family_line_comes_after_the_question (demo.tests.test_static_prefix.StaticPrefixTests.test_family_line_comes_after_the_question) ... ok
+test_n_predict_default_is_the_bench_value_and_is_switchable (demo.tests.test_static_prefix.StaticPrefixTests.test_n_predict_default_is_the_bench_value_and_is_switchable) ... ok
+test_system_text_is_identical_across_families_and_candidates (demo.tests.test_static_prefix.StaticPrefixTests.test_system_text_is_identical_across_families_and_candidates) ... ok
+/tmp/safety-9357arq5/netns-xnzc947z/tree/demo/synth_diag.py:177: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f9acc451210>
+  if sp["mode"] == "highway" and m > 5 and rng.random() < 0.015:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_cruise_transitions_written_as_events (demo.tests.test_store.StoreTests.test_cruise_transitions_written_as_events) ... ok
+test_every_signal_has_availability_for_every_source (demo.tests.test_store.StoreTests.test_every_signal_has_availability_for_every_source) ... ok
+test_mach_e_provenance_is_recorded (demo.tests.test_store.StoreTests.test_mach_e_provenance_is_recorded) ... ok
+test_mach_e_samples_match_csv_directly (demo.tests.test_store.StoreTests.test_mach_e_samples_match_csv_directly)
+Independent check: SOC mean from the raw 1 s CSV equals the stored samples. ... ok
+test_reader_is_read_only (demo.tests.test_store.StoreTests.test_reader_is_read_only) ... ok
+test_row_budget_is_enforced (demo.tests.test_store.StoreTests.test_row_budget_is_enforced) ... ok
+test_synthetic_rows_match_bench_store_when_present (demo.tests.test_store.StoreTests.test_synthetic_rows_match_bench_store_when_present) ... ok
+test_tables_exist (demo.tests.test_store.StoreTests.test_tables_exist) ... ok
+test_time_budget_is_enforced (demo.tests.test_store.StoreTests.test_time_budget_is_enforced) ... ok
+test_writer_pragmas_and_wal (demo.tests.test_store.StoreTests.test_writer_pragmas_and_wal) ... ok
+test_all_bench_gold_results_reproduced (demo.tests.test_tools.ToolTests.test_all_bench_gold_results_reproduced) ... ok
+test_bad_arguments_rejected (demo.tests.test_tools.ToolTests.test_bad_arguments_rejected) ... ok
+test_budget_errors_surface_through_run (demo.tests.test_tools.ToolTests.test_budget_errors_surface_through_run) ... ok
+test_coverage_and_counts_for_full_day (demo.tests.test_tools.ToolTests.test_coverage_and_counts_for_full_day) ... ok
+test_envelope_keys_for_each_tool (demo.tests.test_tools.ToolTests.test_envelope_keys_for_each_tool) ... ok
+test_mach_e_cruise_event_found (demo.tests.test_tools.ToolTests.test_mach_e_cruise_event_found) ... ok
+test_mach_e_soc_mean_matches_csv (demo.tests.test_tools.ToolTests.test_mach_e_soc_mean_matches_csv) ... ok
+test_no_data_in_window_for_single_day_drop (demo.tests.test_tools.ToolTests.test_no_data_in_window_for_single_day_drop) ... ok
+test_outside_retention_before_recordings_start (demo.tests.test_tools.ToolTests.test_outside_retention_before_recordings_start) ... ok
+test_outside_retention_for_synthetic_before_day_one (demo.tests.test_tools.ToolTests.test_outside_retention_for_synthetic_before_day_one) ... ok
+test_partial_coverage_for_pre_event_window_before_recording (demo.tests.test_tools.ToolTests.test_partial_coverage_for_pre_event_window_before_recording) ... ok
+test_partial_coverage_on_mach_e_window (demo.tests.test_tools.ToolTests.test_partial_coverage_on_mach_e_window) ... ok
+test_signal_unavailable_for_mach_e_energy (demo.tests.test_tools.ToolTests.test_signal_unavailable_for_mach_e_energy) ... ok
+test_signal_unavailable_for_synthetic_compressor (demo.tests.test_tools.ToolTests.test_signal_unavailable_for_synthetic_compressor) ... ok
+test_signal_unavailable_for_synthetic_cruise_events (demo.tests.test_tools.ToolTests.test_signal_unavailable_for_synthetic_cruise_events) ... ok
+test_sources_carry_kind_and_provenance_for_mach_e (demo.tests.test_tools.ToolTests.test_sources_carry_kind_and_provenance_for_mach_e) ... ok
+test_unknown_signal_is_rejected (demo.tests.test_tools.ToolTests.test_unknown_signal_is_rejected) ... ok
+test_unsupported_compare_modes_for_mach_e (demo.tests.test_tools.ToolTests.test_unsupported_compare_modes_for_mach_e) ... ok
+test_decode_rejects_bad_wav (demo.tests.test_voice.VoiceHelperTests.test_decode_rejects_bad_wav) ... ok
+test_normalize_asr_transcript_cleans_spoken_dates_and_terms (demo.tests.test_voice.VoiceHelperTests.test_normalize_asr_transcript_cleans_spoken_dates_and_terms) ... ok
+test_normalize_for_speech_expands_units (demo.tests.test_voice.VoiceHelperTests.test_normalize_for_speech_expands_units) ... ok
+test_split_sentences_preserves_decimals (demo.tests.test_voice.VoiceHelperTests.test_split_sentences_preserves_decimals) ... ok
+test_wav_encode_decode_roundtrip_and_resample (demo.tests.test_voice.VoiceHelperTests.test_wav_encode_decode_roundtrip_and_resample) ... ok
+test_asr_and_tts_return_503_when_disabled (demo.tests.test_voice.VoiceServerTests.test_asr_and_tts_return_503_when_disabled) ... ok
+test_health_reports_voice_flags (demo.tests.test_voice.VoiceServerTests.test_health_reports_voice_flags) ... ok
+test_tts_rejects_bad_json_and_oversized_text (demo.tests.test_voice.VoiceServerTests.test_tts_rejects_bad_json_and_oversized_text) ... ok
+
+----------------------------------------------------------------------
+Ran 247 tests in 13.154s
+
+OK (skipped=1)
+inside:  ran=247 verdict=OK (skipped=1) exit=0
+
+
+RESULT PASS: all outbound probes blocked; 247 offline tests pass inside the namespace (outside: 247 tests, OK (skipped=1))

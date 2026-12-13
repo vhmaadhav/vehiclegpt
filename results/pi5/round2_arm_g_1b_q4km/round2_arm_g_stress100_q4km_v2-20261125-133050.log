@@ -1,0 +1,23 @@
+Scope command line contains environment variable, which is not expanded by default for now, but will be expanded by default in the future. Use --expand-environment=yes/no to explicitly control it as needed.
+Running as unit: run-p7831-i7832.scope; invocation ID: f08c42df04f24bc7a20eec90793a323c
+{
+  "n": 100,
+  "overall_correct": 100,
+  "answerable_correct": "80/80",
+  "true_refusal_rate": "20/20",
+  "false_refusal_rate": "0/80",
+  "number_audit_pass": "100/100",
+  "by_category": {
+    "paraphrases": "30/30",
+    "dates_spoken": "20/20",
+    "diagnostics": "20/20",
+    "refusals": "20/20",
+    "provenance_partial": "10/10"
+  },
+  "total_ms_p50": 560.0,
+  "total_ms_p95": 4011.0
+}
+SCOPE_RC 0
+cat: '/sys/fs/cgroup0::/user.slice/user-1000.slice/user@1000.service/app.slice/run-p7831-i7832.scope/memory.peak': No such file or directory
+PEAK_BYTES 
+cat: '/sys/fs/cgroup0::/user.slice/user-1000.slice/user@1000.service/app.slice/run-p7831-i7832.scope/memory.events': No such file or directory

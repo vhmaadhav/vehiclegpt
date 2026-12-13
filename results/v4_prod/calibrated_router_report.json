@@ -1,0 +1,113 @@
+{
+  "schema": "vehiclegpt.calibrated_fast_router.v1",
+  "calibration": {
+    "min_confidence": 0.35,
+    "min_margin": 0.05,
+    "min_raw_score": 0.15,
+    "dev_n": 328,
+    "dev_bypass_count": 65,
+    "dev_bypass_rate": 0.1982,
+    "dev_wrong_accept_count": 0
+  },
+  "split_evaluations": [
+    {
+      "split": "dev_clean",
+      "n": 328,
+      "bypass_count": 64,
+      "bypass_rate": 0.1951,
+      "bypass_exact_count": 64,
+      "bypass_wrong_count": 0,
+      "bypass_precision": 1.0,
+      "router_p50_ms": 0.667,
+      "router_p95_ms": 1.287,
+      "projected_pi5_mix_p50_ms": 1353.87,
+      "projected_pi5_mix_p95_ms": 1772.94
+    },
+    {
+      "split": "audit_holdout",
+      "n": 256,
+      "bypass_count": 47,
+      "bypass_rate": 0.1836,
+      "bypass_exact_count": 47,
+      "bypass_wrong_count": 0,
+      "bypass_precision": 1.0,
+      "router_p50_ms": 0.706,
+      "router_p95_ms": 1.176,
+      "projected_pi5_mix_p50_ms": 1353.87,
+      "projected_pi5_mix_p95_ms": 1772.94
+    },
+    {
+      "split": "queries_200_routine",
+      "n": 200,
+      "bypass_count": 149,
+      "bypass_rate": 0.745,
+      "bypass_exact_count": 149,
+      "bypass_wrong_count": 0,
+      "bypass_precision": 1.0,
+      "router_p50_ms": 0.947,
+      "router_p95_ms": 1.307,
+      "projected_pi5_mix_p50_ms": 4.564,
+      "projected_pi5_mix_p95_ms": 1772.94
+    },
+    {
+      "split": "carbench_mit",
+      "n": 75,
+      "bypass_count": 0,
+      "bypass_rate": 0.0,
+      "bypass_exact_count": 0,
+      "bypass_wrong_count": 0,
+      "bypass_precision": null,
+      "router_p50_ms": 0.003,
+      "router_p95_ms": 0.377,
+      "projected_pi5_mix_p50_ms": 1353.87,
+      "projected_pi5_mix_p95_ms": 1772.94
+    },
+    {
+      "split": "nhtsa_ev_ood_v2",
+      "n": 160,
+      "bypass_count": 0,
+      "bypass_rate": 0.0,
+      "bypass_exact_count": 0,
+      "bypass_wrong_count": 0,
+      "bypass_precision": null,
+      "router_p50_ms": 0.001,
+      "router_p95_ms": 0.001,
+      "projected_pi5_mix_p50_ms": 1353.87,
+      "projected_pi5_mix_p95_ms": 1772.94
+    },
+    {
+      "split": "ood_v1_synthetic",
+      "n": 60,
+      "bypass_count": 11,
+      "bypass_rate": 0.1833,
+      "bypass_exact_count": 11,
+      "bypass_wrong_count": 0,
+      "bypass_precision": 1.0,
+      "router_p50_ms": 0.609,
+      "router_p95_ms": 1.046,
+      "projected_pi5_mix_p50_ms": 1353.87,
+      "projected_pi5_mix_p95_ms": 1772.94
+    }
+  ],
+  "second_look_smoke": [
+    {
+      "final_call": "CLARIFY signal_ambiguous",
+      "action": "second_look_clarify_ambiguous",
+      "top1_valid": true,
+      "top2_valid": true
+    },
+    {
+      "final_call": "ABSTAIN outside_retention",
+      "action": "second_look_promoted_top2",
+      "top1_valid": false,
+      "top2_valid": true,
+      "top1_reject_reason": "outside_retention"
+    },
+    {
+      "final_call": "signal_daily_mean battery_temp_c",
+      "action": "keep_top1",
+      "top1_valid": null,
+      "top2_valid": null
+    }
+  ]
+}

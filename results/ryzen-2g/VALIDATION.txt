@@ -1,0 +1,6 @@
+Qwen2.5-0.5B-Instruct-Q4_K_M PASS
+Qwen3-0.6B-Q8_0 PASS
+SmolLM2-360M-Instruct-Q8_0 PASS
+LFM2-350M-Q4_K_M PASS
+LFM2-1.2B-Q4_K_M PASS
+PASS: 5 models, 1000 records; scoring recomputed; checksums verified; hard 2 GiB, zero swap, zero OOM

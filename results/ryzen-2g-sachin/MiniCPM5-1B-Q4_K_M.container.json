@@ -1,0 +1,20 @@
+{
+  "state": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-10-22T17:22:50.831104793Z",
+    "FinishedAt": "2026-10-22T17:30:56.025969975Z"
+  },
+  "oom_killed": false,
+  "memory": 2147483648,
+  "memory_swap": 2147483648,
+  "cpuset": "0,1",
+  "image": "sha256:4cfd5657a05e699f6e8f6fc2fe66207c24df6fba9c108fef1e69a250ae344788"
+}

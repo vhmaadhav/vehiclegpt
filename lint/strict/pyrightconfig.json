@@ -1,0 +1,21 @@
+{
+  "typeCheckingMode": "all",
+  "pythonVersion": "3.11",
+  "reportAny": "error",
+  "reportExplicitAny": "error",
+  "reportUnknownMemberType": "error",
+  "reportUnknownArgumentType": "error",
+  "reportUnknownVariableType": "error",
+  "reportUnknownParameterType": "error",
+  "reportImplicitOverride": "none",
+  "reportUnusedCallResult": "none",
+  "executionEnvironments": [
+    {
+      "root": "../.."
+    }
+  ],
+  "ignore": [
+    "../../carbench/native/sft_modal.py",
+    "../../carbench/tests"
+  ]
+}

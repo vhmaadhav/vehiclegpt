@@ -1,0 +1,49 @@
+{
+ "candidates": 17300,
+ "drop_bench_exact": 0,
+ "drop_robust_exact": 982,
+ "drop_robust_8gram": 3941,
+ "drop_heldout_exact": 0,
+ "drop_heldout_8gram": 39,
+ "drop_dup": 1851,
+ "train_kept": 4000,
+ "train_by_target": {
+  "call_answer": 3687,
+  "refuse_nocall": 33,
+  "call_nodata_answer": 159,
+  "clarify_nocall": 121
+ },
+ "train_variant_counts": {
+  "asr": 549,
+  "clarify_date": 66,
+  "clarify_unit": 55,
+  "dm_date": 315,
+  "followup": 577,
+  "hinglish": 175,
+  "indian_english": 592,
+  "nodata": 159,
+  "plain": 1372,
+  "refuse": 33,
+  "units": 107
+ },
+ "train_tool_counts": {
+  "signal_daily_mean": 661,
+  "largest_daily_drop": 368,
+  "find_events": 492,
+  "signal_before_event": 514,
+  "compare_modes": 284,
+  "explain_change": 305,
+  "pre_event_replay": 296,
+  "list_anomalies": 213,
+  "trip_summary": 165,
+  "list_dtcs": 215,
+  "service_availability": 167,
+  "system_log_errors": 166
+ },
+ "dev_bench": 200,
+ "dev_synth": 100,
+ "dev_total": 300,
+ "dev_bench_seed_ids_for_robust_eval": 60,
+ "heldout_questions_compared": 200,
+ "robust_variants_compared": 476
+}

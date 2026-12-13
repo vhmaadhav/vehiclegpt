@@ -1,0 +1,72 @@
+{
+  "schema": "vehiclegpt.run_manifest.v1",
+  "generated_utc": "2026-12-04T02:26:51.500447+00:00",
+  "git_sha": "f6075e8cde245f15b1e2ff2b2e4e61035f255340",
+  "binary": {
+    "path": null,
+    "build": null,
+    "sha256": null,
+    "help_sha256": null
+  },
+  "gguf": {
+    "name": null,
+    "bytes": null,
+    "sha256": null
+  },
+  "adapter_sha256": null,
+  "grammar_sha256": null,
+  "dataset": {
+    "path": "demo/data/vehicle_demo.sqlite",
+    "sha256": "603dc4773c009036361c509784b1a92c32c61f97daec86f3e31a261ceb0922af"
+  },
+  "harness": {
+    "path": "demo/service_features.py",
+    "sha256": "663180325804a83559226a651d59186252eaba8038b3b1da351c21c789e18e34"
+  },
+  "host": {
+    "kernel": "Linux-6.18.50+rpt-rpi-2712-aarch64-with-glibc2.41",
+    "machine": "aarch64",
+    "firmware": "2026/05/26 16:01:25 \nCopyright (c) 2012 Broadcom\nversion 086b83e3 (release) (embedded)",
+    "cpu_mask": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cgroup_cap": {
+      "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p4317-i4318.scope",
+      "memory_max_bytes": 2147483648,
+      "memory_swap_max_bytes": 0,
+      "current_mib": 24.9,
+      "peak_mib": 25.5,
+      "canonical_cap_verified": true
+    },
+    "swap": {
+      "proc_swaps_lines": [
+        "/dev/zram0                              partition\t2097136\t\t0\t\t100"
+      ],
+      "host_swap_devices": 1
+    },
+    "governor": "ondemand",
+    "clock_mhz": {
+      "start": 2400.0,
+      "min": null,
+      "median": null,
+      "max": null,
+      "end": 2400.0
+    },
+    "throttled_flags": [
+      "0x0"
+    ],
+    "repack": null,
+    "threads": null,
+    "ambient_c": null,
+    "cooler": "none"
+  },
+  "extra": {
+    "endpoint": "/api/service/workbench",
+    "n_uncached": 15,
+    "n_cached": 50,
+    "peak_rss_mib": 33.44
+  }
+}

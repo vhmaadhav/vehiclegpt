@@ -1,0 +1,52 @@
+{
+  "schema": "vehiclegpt.v4_sft_manifest.v1",
+  "dry_run": true,
+  "config": {
+    "model_id": "Qwen/Qwen3-0.6B",
+    "mode": "sft",
+    "epochs": 2,
+    "effective_batch": 32,
+    "micro_batch": 8,
+    "lr": 0.0002,
+    "warmup_ratio": 0.03,
+    "max_len": 512,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "seed": 42,
+    "max_steps": null,
+    "gpu_hourly_usd": 1.25,
+    "max_cost_usd": 60.0,
+    "enable_thinking": false,
+    "quants": [
+      "Q4_0",
+      "Q4_K_M",
+      "Q8_0"
+    ]
+  },
+  "train_rows": 1890,
+  "dev_rows": 343,
+  "mask_verified_rows": 1890,
+  "bad_rows": 0,
+  "schedule": {
+    "n_examples": 1890,
+    "effective_batch": 32,
+    "micro_batch": 8,
+    "grad_accum": 4,
+    "steps_per_epoch": 60,
+    "planned_steps": 120,
+    "warmup_steps": 4,
+    "estimated_cost_usd": 0.1875,
+    "within_cap": true
+  },
+  "lora_target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "llama_cpp_pin": "184862801a8747ca9fc0a84501419581aa9d37aa"
+}

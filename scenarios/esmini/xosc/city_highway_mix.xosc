@@ -1,0 +1,659 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- City-then-highway mix, about 10 minutes at a 0.05 s fixed step. Structure adapted from esmini's
+     SpeedAction examples (resources/xosc/cut-in_simple.xosc, Mozilla Public License 2.0, see
+     scenarios/esmini/LICENSE.esmini). The ego runs alone on xodr/straight_15km.xodr (straight_3000m
+     with a 15 km length). Phases are labels only: 0-300 s "urban" = speed steps between 0 and 50 km/h
+     with full stops (no junctions or traffic lights on this road); 300-600 s "highway" = 100-120 km/h
+     cruise with speed changes. Every change is a linear speed action with a fixed rate. -->
+<OpenSCENARIO>
+   <FileHeader revMajor="1" revMinor="1" date="2026-11-29T10:00:00" description="City then highway mix, 10 min, ego only" author="scenarios/esmini"/>
+   <ParameterDeclarations/>
+   <CatalogLocations/>
+   <RoadNetwork>
+      <LogicFile filepath="../xodr/straight_15km.xodr"/>
+   </RoadNetwork>
+   <Entities>
+      <ScenarioObject name="Ego">
+         <Vehicle name="car_white" vehicleCategory="car">
+            <ParameterDeclarations/>
+            <BoundingBox>
+               <Center x="1.46" y="0.0" z="0.77"/>
+               <Dimensions width="2.04" length="5.04" height="1.49"/>
+            </BoundingBox>
+            <Performance maxSpeed="69.4" maxDeceleration="10.0" maxAcceleration="5.0"/>
+            <Axles>
+               <FrontAxle maxSteering="0.5" wheelDiameter="0.8" trackWidth="1.68" positionX="2.98" positionZ="0.4"/>
+               <RearAxle maxSteering="0.0" wheelDiameter="0.8" trackWidth="1.68" positionX="0.0" positionZ="0.4"/>
+            </Axles>
+            <Properties/>
+         </Vehicle>
+      </ScenarioObject>
+   </Entities>
+   <Storyboard>
+      <Init>
+         <Actions>
+            <Private entityRef="Ego">
+               <PrivateAction>
+                  <LongitudinalAction>
+                     <SpeedAction>
+                        <SpeedActionDynamics dynamicsShape="step" dynamicsDimension="time" value="0.0"/>
+                        <SpeedActionTarget>
+                           <AbsoluteTargetSpeed value="0.0"/>
+                        </SpeedActionTarget>
+                     </SpeedAction>
+                  </LongitudinalAction>
+               </PrivateAction>
+               <PrivateAction>
+                  <TeleportAction>
+                     <Position>
+                        <LanePosition roadId="1" laneId="-1" offset="0" s="50"/>
+                     </Position>
+                  </TeleportAction>
+               </PrivateAction>
+            </Private>
+         </Actions>
+      </Init>
+      <Story name="DriveCycleStory">
+         <Act name="DriveCycleAct">
+            <ManeuverGroup maximumExecutionCount="1" name="DriveCycleGroup">
+               <Actors selectTriggeringEntities="false">
+                  <EntityRef entityRef="Ego"/>
+               </Actors>               <Maneuver name="urban_00_to_50kmh">
+                  <Event name="SpeedChange_00" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="SpeedAction_00">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="1.5"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="13.8889"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="StartAt_00" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="0.5" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>               <Maneuver name="urban_01_to_0kmh">
+                  <Event name="SpeedChange_01" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="SpeedAction_01">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="2.0"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="0.0000"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="StartAt_01" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="30" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>               <Maneuver name="urban_02_to_30kmh">
+                  <Event name="SpeedChange_02" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="SpeedAction_02">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="1.5"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="8.3333"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="StartAt_02" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="45" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>               <Maneuver name="urban_03_to_0kmh">
+                  <Event name="SpeedChange_03" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="SpeedAction_03">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="2.0"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="0.0000"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="StartAt_03" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="65" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>               <Maneuver name="urban_04_to_50kmh">
+                  <Event name="SpeedChange_04" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="SpeedAction_04">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="1.5"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="13.8889"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="StartAt_04" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="80" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>               <Maneuver name="urban_05_to_0kmh">
+                  <Event name="SpeedChange_05" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="SpeedAction_05">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="2.0"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="0.0000"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="StartAt_05" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="110" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>               <Maneuver name="urban_06_to_40kmh">
+                  <Event name="SpeedChange_06" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="SpeedAction_06">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="1.5"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="11.1111"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="StartAt_06" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="125" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>               <Maneuver name="urban_07_to_0kmh">
+                  <Event name="SpeedChange_07" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="SpeedAction_07">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="2.0"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="0.0000"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="StartAt_07" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="150" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>               <Maneuver name="urban_08_to_50kmh">
+                  <Event name="SpeedChange_08" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="SpeedAction_08">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="1.5"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="13.8889"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="StartAt_08" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="165" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>               <Maneuver name="urban_09_to_20kmh">
+                  <Event name="SpeedChange_09" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="SpeedAction_09">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="2.0"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="5.5556"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="StartAt_09" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="190" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>               <Maneuver name="urban_10_to_0kmh">
+                  <Event name="SpeedChange_10" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="SpeedAction_10">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="2.0"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="0.0000"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="StartAt_10" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="200" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>               <Maneuver name="urban_11_to_50kmh">
+                  <Event name="SpeedChange_11" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="SpeedAction_11">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="1.5"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="13.8889"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="StartAt_11" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="215" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>               <Maneuver name="urban_12_to_30kmh">
+                  <Event name="SpeedChange_12" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="SpeedAction_12">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="2.0"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="8.3333"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="StartAt_12" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="240" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>               <Maneuver name="urban_13_to_0kmh">
+                  <Event name="SpeedChange_13" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="SpeedAction_13">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="2.0"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="0.0000"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="StartAt_13" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="262" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>               <Maneuver name="urban_14_to_50kmh">
+                  <Event name="SpeedChange_14" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="SpeedAction_14">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="1.5"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="13.8889"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="StartAt_14" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="280" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>               <Maneuver name="highway_15_to_100kmh">
+                  <Event name="SpeedChange_15" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="SpeedAction_15">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="1.5"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="27.7778"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="StartAt_15" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="300" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>               <Maneuver name="highway_16_to_120kmh">
+                  <Event name="SpeedChange_16" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="SpeedAction_16">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="1.0"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="33.3333"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="StartAt_16" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="330" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>               <Maneuver name="highway_17_to_100kmh">
+                  <Event name="SpeedChange_17" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="SpeedAction_17">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="1.0"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="27.7778"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="StartAt_17" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="360" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>               <Maneuver name="highway_18_to_110kmh">
+                  <Event name="SpeedChange_18" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="SpeedAction_18">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="1.0"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="30.5556"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="StartAt_18" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="400" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>               <Maneuver name="highway_19_to_120kmh">
+                  <Event name="SpeedChange_19" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="SpeedAction_19">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="1.0"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="33.3333"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="StartAt_19" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="430" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>               <Maneuver name="highway_20_to_100kmh">
+                  <Event name="SpeedChange_20" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="SpeedAction_20">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="1.0"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="27.7778"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="StartAt_20" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="470" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>               <Maneuver name="highway_21_to_115kmh">
+                  <Event name="SpeedChange_21" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="SpeedAction_21">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="1.0"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="31.9444"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="StartAt_21" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="500" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>               <Maneuver name="highway_22_to_120kmh">
+                  <Event name="SpeedChange_22" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="SpeedAction_22">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="1.0"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="33.3333"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="StartAt_22" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="540" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>               <Maneuver name="highway_23_to_100kmh">
+                  <Event name="SpeedChange_23" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="SpeedAction_23">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="1.0"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="27.7778"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="StartAt_23" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="575" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>            </ManeuverGroup>
+            <StartTrigger>
+               <ConditionGroup>
+                  <Condition name="ActStart" delay="0" conditionEdge="rising">
+                     <ByValueCondition>
+                        <SimulationTimeCondition value="0.0" rule="greaterThan"/>
+                     </ByValueCondition>
+                  </Condition>
+               </ConditionGroup>
+            </StartTrigger>
+         </Act>
+      </Story>
+      <StopTrigger>
+         <ConditionGroup>
+            <Condition name="EndOfRun" delay="0" conditionEdge="rising">
+               <ByValueCondition>
+                  <SimulationTimeCondition value="600.0" rule="greaterThan"/>
+               </ByValueCondition>
+            </Condition>
+         </ConditionGroup>
+      </StopTrigger>
+   </Storyboard>
+</OpenSCENARIO>

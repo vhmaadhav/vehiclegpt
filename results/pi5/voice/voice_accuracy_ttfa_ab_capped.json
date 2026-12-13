@@ -1,0 +1,1131 @@
+{
+  "schema": "vehiclegpt.voice_accuracy_ttfa_ab.v1",
+  "generated_utc": "2026-12-04T06:02:41.868324+00:00",
+  "model_name": "MiniCPM5-1B-fastcall-v2-Q4_0.gguf",
+  "model_sha256": "306fed4e52d14714a513a3307d06dad60bd5d8754322708c519b6e37a6ce9bc0",
+  "dataset": "/home/hermoine/vehiclegpt-v2/bench/ood_r2/ood_v1_spoken_en.jsonl",
+  "dataset_sha256": "19bba96b41da554fafcb4edd47a7d1b8374a864402dc44e4607374e96dee8fd6",
+  "sherpa_onnx_nbest_exposed": false,
+  "nbest_note": "sherpa_onnx OfflineRecognitionResult exposes top-1 text only; multi-hypothesis rescoring uses a 3-decoder candidate pool (catalogue_hw_s2, catalogue_hw_s3, greedy).",
+  "catalogue_hotwords_bpe_count": 72,
+  "clean_text_reference": {
+    "n": 40,
+    "call_exact_n": 35,
+    "call_exact": 0.875,
+    "call_exact_wilson95": [
+      0.7389,
+      0.9454
+    ],
+    "llm_p50_ms": 1108.0,
+    "llm_p95_ms": 1428.6
+  },
+  "voice_accuracy_ab": {
+    "clean": {
+      "no_hotwords": {
+        "n": 40,
+        "call_exact_n": 29,
+        "call_exact": 0.725,
+        "call_exact_wilson95": [
+          0.5717,
+          0.8389
+        ],
+        "wer_raw_mean": 0.3432,
+        "wer_spoken_mean": 0.0906,
+        "asr_p50_ms": 333.8,
+        "llm_p50_ms": 1073.9,
+        "llm_p95_ms": 1457.3,
+        "miss_classification": {
+          "asr_wrong": 6,
+          "pipeline_wrong_clean_failed": 5,
+          "pipeline_wrong_same_transcript": 0
+        },
+        "misses": [
+          {
+            "id": "ood-owner_casual-01",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "explain_change",
+            "pred_tool": "explain_change",
+            "wer_spoken": 0.0
+          },
+          {
+            "id": "ood-owner_casual-05",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "signal_daily_mean",
+            "pred_tool": "signal_daily_mean",
+            "wer_spoken": 0.0714
+          },
+          {
+            "id": "ood-owner_casual-07",
+            "category": "asr_wrong",
+            "gold_tool": "list_dtcs",
+            "pred_tool": "list_anomalies",
+            "wer_spoken": 0.2
+          },
+          {
+            "id": "ood-technician-05",
+            "category": "asr_wrong",
+            "gold_tool": "list_dtcs",
+            "pred_tool": "list_anomalies",
+            "wer_spoken": 0.1538
+          },
+          {
+            "id": "ood-technician-08",
+            "category": "asr_wrong",
+            "gold_tool": "explain_change",
+            "pred_tool": "explain_change",
+            "wer_spoken": 0.1667
+          },
+          {
+            "id": "ood-date_formats-01",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "signal_daily_mean",
+            "pred_tool": "signal_daily_mean",
+            "wer_spoken": 0.0
+          },
+          {
+            "id": "ood-date_formats-02",
+            "category": "asr_wrong",
+            "gold_tool": "largest_daily_drop",
+            "pred_tool": "largest_daily_drop",
+            "wer_spoken": 0.0625
+          },
+          {
+            "id": "ood-date_formats-04",
+            "category": "asr_wrong",
+            "gold_tool": "find_events",
+            "pred_tool": "",
+            "wer_spoken": 0.0833
+          },
+          {
+            "id": "ood-distractor-02",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "largest_daily_drop",
+            "pred_tool": "largest_daily_drop",
+            "wer_spoken": 0.0556
+          },
+          {
+            "id": "ood-distractor-08",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "trip_summary",
+            "pred_tool": "compare_modes",
+            "wer_spoken": 0.05
+          },
+          {
+            "id": "ood-distractor-09",
+            "category": "asr_wrong",
+            "gold_tool": "service_availability",
+            "pred_tool": "service_availability",
+            "wer_spoken": 0.2667
+          }
+        ]
+      },
+      "baseline_hw_s2": {
+        "n": 40,
+        "call_exact_n": 29,
+        "call_exact": 0.725,
+        "call_exact_wilson95": [
+          0.5717,
+          0.8389
+        ],
+        "wer_raw_mean": 0.3347,
+        "wer_spoken_mean": 0.0829,
+        "asr_p50_ms": 374.2,
+        "llm_p50_ms": 1074.1,
+        "llm_p95_ms": 1457.3,
+        "miss_classification": {
+          "asr_wrong": 6,
+          "pipeline_wrong_clean_failed": 5,
+          "pipeline_wrong_same_transcript": 0
+        },
+        "misses": [
+          {
+            "id": "ood-owner_casual-01",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "explain_change",
+            "pred_tool": "explain_change",
+            "wer_spoken": 0.0
+          },
+          {
+            "id": "ood-owner_casual-05",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "signal_daily_mean",
+            "pred_tool": "signal_daily_mean",
+            "wer_spoken": 0.0714
+          },
+          {
+            "id": "ood-owner_casual-07",
+            "category": "asr_wrong",
+            "gold_tool": "list_dtcs",
+            "pred_tool": "list_anomalies",
+            "wer_spoken": 0.2
+          },
+          {
+            "id": "ood-technician-05",
+            "category": "asr_wrong",
+            "gold_tool": "list_dtcs",
+            "pred_tool": "list_anomalies",
+            "wer_spoken": 0.1538
+          },
+          {
+            "id": "ood-technician-08",
+            "category": "asr_wrong",
+            "gold_tool": "explain_change",
+            "pred_tool": "explain_change",
+            "wer_spoken": 0.1667
+          },
+          {
+            "id": "ood-date_formats-01",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "signal_daily_mean",
+            "pred_tool": "signal_daily_mean",
+            "wer_spoken": 0.0
+          },
+          {
+            "id": "ood-date_formats-02",
+            "category": "asr_wrong",
+            "gold_tool": "largest_daily_drop",
+            "pred_tool": "largest_daily_drop",
+            "wer_spoken": 0.0625
+          },
+          {
+            "id": "ood-date_formats-04",
+            "category": "asr_wrong",
+            "gold_tool": "find_events",
+            "pred_tool": "",
+            "wer_spoken": 0.0833
+          },
+          {
+            "id": "ood-distractor-02",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "largest_daily_drop",
+            "pred_tool": "largest_daily_drop",
+            "wer_spoken": 0.0556
+          },
+          {
+            "id": "ood-distractor-08",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "trip_summary",
+            "pred_tool": "compare_modes",
+            "wer_spoken": 0.05
+          },
+          {
+            "id": "ood-distractor-09",
+            "category": "asr_wrong",
+            "gold_tool": "service_availability",
+            "pred_tool": "service_availability",
+            "wer_spoken": 0.2667
+          }
+        ]
+      },
+      "catalogue_hw_s2": {
+        "n": 40,
+        "call_exact_n": 29,
+        "call_exact": 0.725,
+        "call_exact_wilson95": [
+          0.5717,
+          0.8389
+        ],
+        "wer_raw_mean": 0.3322,
+        "wer_spoken_mean": 0.0829,
+        "asr_p50_ms": 376.3,
+        "llm_p50_ms": 1074.8,
+        "llm_p95_ms": 1458.6,
+        "miss_classification": {
+          "asr_wrong": 6,
+          "pipeline_wrong_clean_failed": 5,
+          "pipeline_wrong_same_transcript": 0
+        },
+        "misses": [
+          {
+            "id": "ood-owner_casual-01",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "explain_change",
+            "pred_tool": "explain_change",
+            "wer_spoken": 0.0
+          },
+          {
+            "id": "ood-owner_casual-05",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "signal_daily_mean",
+            "pred_tool": "signal_daily_mean",
+            "wer_spoken": 0.0714
+          },
+          {
+            "id": "ood-owner_casual-07",
+            "category": "asr_wrong",
+            "gold_tool": "list_dtcs",
+            "pred_tool": "list_anomalies",
+            "wer_spoken": 0.2
+          },
+          {
+            "id": "ood-technician-05",
+            "category": "asr_wrong",
+            "gold_tool": "list_dtcs",
+            "pred_tool": "list_anomalies",
+            "wer_spoken": 0.1538
+          },
+          {
+            "id": "ood-technician-08",
+            "category": "asr_wrong",
+            "gold_tool": "explain_change",
+            "pred_tool": "explain_change",
+            "wer_spoken": 0.1667
+          },
+          {
+            "id": "ood-date_formats-01",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "signal_daily_mean",
+            "pred_tool": "signal_daily_mean",
+            "wer_spoken": 0.0
+          },
+          {
+            "id": "ood-date_formats-02",
+            "category": "asr_wrong",
+            "gold_tool": "largest_daily_drop",
+            "pred_tool": "largest_daily_drop",
+            "wer_spoken": 0.0625
+          },
+          {
+            "id": "ood-date_formats-04",
+            "category": "asr_wrong",
+            "gold_tool": "find_events",
+            "pred_tool": "",
+            "wer_spoken": 0.0833
+          },
+          {
+            "id": "ood-distractor-02",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "largest_daily_drop",
+            "pred_tool": "largest_daily_drop",
+            "wer_spoken": 0.0556
+          },
+          {
+            "id": "ood-distractor-08",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "trip_summary",
+            "pred_tool": "compare_modes",
+            "wer_spoken": 0.05
+          },
+          {
+            "id": "ood-distractor-09",
+            "category": "asr_wrong",
+            "gold_tool": "service_availability",
+            "pred_tool": "service_availability",
+            "wer_spoken": 0.2667
+          }
+        ]
+      },
+      "catalogue_hw_s3": {
+        "n": 40,
+        "call_exact_n": 29,
+        "call_exact": 0.725,
+        "call_exact_wilson95": [
+          0.5717,
+          0.8389
+        ],
+        "wer_raw_mean": 0.3322,
+        "wer_spoken_mean": 0.0829,
+        "asr_p50_ms": 375.2,
+        "llm_p50_ms": 1074.8,
+        "llm_p95_ms": 1457.1,
+        "miss_classification": {
+          "asr_wrong": 6,
+          "pipeline_wrong_clean_failed": 5,
+          "pipeline_wrong_same_transcript": 0
+        },
+        "misses": [
+          {
+            "id": "ood-owner_casual-01",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "explain_change",
+            "pred_tool": "explain_change",
+            "wer_spoken": 0.0
+          },
+          {
+            "id": "ood-owner_casual-05",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "signal_daily_mean",
+            "pred_tool": "signal_daily_mean",
+            "wer_spoken": 0.0714
+          },
+          {
+            "id": "ood-owner_casual-07",
+            "category": "asr_wrong",
+            "gold_tool": "list_dtcs",
+            "pred_tool": "list_anomalies",
+            "wer_spoken": 0.2
+          },
+          {
+            "id": "ood-technician-05",
+            "category": "asr_wrong",
+            "gold_tool": "list_dtcs",
+            "pred_tool": "list_anomalies",
+            "wer_spoken": 0.1538
+          },
+          {
+            "id": "ood-technician-08",
+            "category": "asr_wrong",
+            "gold_tool": "explain_change",
+            "pred_tool": "explain_change",
+            "wer_spoken": 0.1667
+          },
+          {
+            "id": "ood-date_formats-01",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "signal_daily_mean",
+            "pred_tool": "signal_daily_mean",
+            "wer_spoken": 0.0
+          },
+          {
+            "id": "ood-date_formats-02",
+            "category": "asr_wrong",
+            "gold_tool": "largest_daily_drop",
+            "pred_tool": "largest_daily_drop",
+            "wer_spoken": 0.0625
+          },
+          {
+            "id": "ood-date_formats-04",
+            "category": "asr_wrong",
+            "gold_tool": "find_events",
+            "pred_tool": "",
+            "wer_spoken": 0.0833
+          },
+          {
+            "id": "ood-distractor-02",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "largest_daily_drop",
+            "pred_tool": "largest_daily_drop",
+            "wer_spoken": 0.0556
+          },
+          {
+            "id": "ood-distractor-08",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "trip_summary",
+            "pred_tool": "compare_modes",
+            "wer_spoken": 0.05
+          },
+          {
+            "id": "ood-distractor-09",
+            "category": "asr_wrong",
+            "gold_tool": "service_availability",
+            "pred_tool": "service_availability",
+            "wer_spoken": 0.2667
+          }
+        ]
+      },
+      "rescored_3hyp": {
+        "n": 40,
+        "call_exact_n": 29,
+        "call_exact": 0.725,
+        "call_exact_wilson95": [
+          0.5717,
+          0.8389
+        ],
+        "wer_raw_mean": 0.3322,
+        "wer_spoken_mean": 0.0829,
+        "asr_p50_ms": 376.3,
+        "llm_p50_ms": 1074.2,
+        "llm_p95_ms": 1456.4,
+        "miss_classification": {
+          "asr_wrong": 6,
+          "pipeline_wrong_clean_failed": 5,
+          "pipeline_wrong_same_transcript": 0
+        },
+        "misses": [
+          {
+            "id": "ood-owner_casual-01",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "explain_change",
+            "pred_tool": "explain_change",
+            "wer_spoken": 0.0
+          },
+          {
+            "id": "ood-owner_casual-05",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "signal_daily_mean",
+            "pred_tool": "signal_daily_mean",
+            "wer_spoken": 0.0714
+          },
+          {
+            "id": "ood-owner_casual-07",
+            "category": "asr_wrong",
+            "gold_tool": "list_dtcs",
+            "pred_tool": "list_anomalies",
+            "wer_spoken": 0.2
+          },
+          {
+            "id": "ood-technician-05",
+            "category": "asr_wrong",
+            "gold_tool": "list_dtcs",
+            "pred_tool": "list_anomalies",
+            "wer_spoken": 0.1538
+          },
+          {
+            "id": "ood-technician-08",
+            "category": "asr_wrong",
+            "gold_tool": "explain_change",
+            "pred_tool": "explain_change",
+            "wer_spoken": 0.1667
+          },
+          {
+            "id": "ood-date_formats-01",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "signal_daily_mean",
+            "pred_tool": "signal_daily_mean",
+            "wer_spoken": 0.0
+          },
+          {
+            "id": "ood-date_formats-02",
+            "category": "asr_wrong",
+            "gold_tool": "largest_daily_drop",
+            "pred_tool": "largest_daily_drop",
+            "wer_spoken": 0.0625
+          },
+          {
+            "id": "ood-date_formats-04",
+            "category": "asr_wrong",
+            "gold_tool": "find_events",
+            "pred_tool": "",
+            "wer_spoken": 0.0833
+          },
+          {
+            "id": "ood-distractor-02",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "largest_daily_drop",
+            "pred_tool": "largest_daily_drop",
+            "wer_spoken": 0.0556
+          },
+          {
+            "id": "ood-distractor-08",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "trip_summary",
+            "pred_tool": "compare_modes",
+            "wer_spoken": 0.05
+          },
+          {
+            "id": "ood-distractor-09",
+            "category": "asr_wrong",
+            "gold_tool": "service_availability",
+            "pred_tool": "service_availability",
+            "wer_spoken": 0.2667
+          }
+        ]
+      }
+    },
+    "15db": {
+      "no_hotwords": {
+        "n": 40,
+        "call_exact_n": 28,
+        "call_exact": 0.7,
+        "call_exact_wilson95": [
+          0.5457,
+          0.8193
+        ],
+        "wer_raw_mean": 0.3462,
+        "wer_spoken_mean": 0.1024,
+        "asr_p50_ms": 328.9,
+        "llm_p50_ms": 1092.5,
+        "llm_p95_ms": 1456.6,
+        "miss_classification": {
+          "asr_wrong": 7,
+          "pipeline_wrong_clean_failed": 5,
+          "pipeline_wrong_same_transcript": 0
+        },
+        "misses": [
+          {
+            "id": "ood-owner_casual-01",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "explain_change",
+            "pred_tool": "explain_change",
+            "wer_spoken": 0.0455
+          },
+          {
+            "id": "ood-owner_casual-05",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "signal_daily_mean",
+            "pred_tool": "signal_daily_mean",
+            "wer_spoken": 0.0714
+          },
+          {
+            "id": "ood-owner_casual-07",
+            "category": "asr_wrong",
+            "gold_tool": "list_dtcs",
+            "pred_tool": "list_anomalies",
+            "wer_spoken": 0.2
+          },
+          {
+            "id": "ood-technician-05",
+            "category": "asr_wrong",
+            "gold_tool": "list_dtcs",
+            "pred_tool": "list_anomalies",
+            "wer_spoken": 0.2308
+          },
+          {
+            "id": "ood-technician-08",
+            "category": "asr_wrong",
+            "gold_tool": "explain_change",
+            "pred_tool": "explain_change",
+            "wer_spoken": 0.1667
+          },
+          {
+            "id": "ood-date_formats-01",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "signal_daily_mean",
+            "pred_tool": "signal_daily_mean",
+            "wer_spoken": 0.0
+          },
+          {
+            "id": "ood-date_formats-02",
+            "category": "asr_wrong",
+            "gold_tool": "largest_daily_drop",
+            "pred_tool": "largest_daily_drop",
+            "wer_spoken": 0.125
+          },
+          {
+            "id": "ood-date_formats-04",
+            "category": "asr_wrong",
+            "gold_tool": "find_events",
+            "pred_tool": "",
+            "wer_spoken": 0.0833
+          },
+          {
+            "id": "ood-distractor-02",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "largest_daily_drop",
+            "pred_tool": "largest_daily_drop",
+            "wer_spoken": 0.0556
+          },
+          {
+            "id": "ood-distractor-07",
+            "category": "asr_wrong",
+            "gold_tool": "find_events",
+            "pred_tool": "find_events",
+            "wer_spoken": 0.1176
+          },
+          {
+            "id": "ood-distractor-08",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "trip_summary",
+            "pred_tool": "compare_modes",
+            "wer_spoken": 0.05
+          },
+          {
+            "id": "ood-distractor-09",
+            "category": "asr_wrong",
+            "gold_tool": "service_availability",
+            "pred_tool": "service_availability",
+            "wer_spoken": 0.2667
+          }
+        ]
+      },
+      "baseline_hw_s2": {
+        "n": 40,
+        "call_exact_n": 28,
+        "call_exact": 0.7,
+        "call_exact_wilson95": [
+          0.5457,
+          0.8193
+        ],
+        "wer_raw_mean": 0.3531,
+        "wer_spoken_mean": 0.1064,
+        "asr_p50_ms": 370.3,
+        "llm_p50_ms": 1093.1,
+        "llm_p95_ms": 1456.8,
+        "miss_classification": {
+          "asr_wrong": 7,
+          "pipeline_wrong_clean_failed": 5,
+          "pipeline_wrong_same_transcript": 0
+        },
+        "misses": [
+          {
+            "id": "ood-owner_casual-01",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "explain_change",
+            "pred_tool": "explain_change",
+            "wer_spoken": 0.0
+          },
+          {
+            "id": "ood-owner_casual-05",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "signal_daily_mean",
+            "pred_tool": "signal_daily_mean",
+            "wer_spoken": 0.0714
+          },
+          {
+            "id": "ood-owner_casual-07",
+            "category": "asr_wrong",
+            "gold_tool": "list_dtcs",
+            "pred_tool": "list_anomalies",
+            "wer_spoken": 0.2667
+          },
+          {
+            "id": "ood-technician-05",
+            "category": "asr_wrong",
+            "gold_tool": "list_dtcs",
+            "pred_tool": "list_anomalies",
+            "wer_spoken": 0.1538
+          },
+          {
+            "id": "ood-technician-08",
+            "category": "asr_wrong",
+            "gold_tool": "explain_change",
+            "pred_tool": "explain_change",
+            "wer_spoken": 0.1667
+          },
+          {
+            "id": "ood-date_formats-01",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "signal_daily_mean",
+            "pred_tool": "signal_daily_mean",
+            "wer_spoken": 0.0
+          },
+          {
+            "id": "ood-date_formats-02",
+            "category": "asr_wrong",
+            "gold_tool": "largest_daily_drop",
+            "pred_tool": "largest_daily_drop",
+            "wer_spoken": 0.125
+          },
+          {
+            "id": "ood-date_formats-04",
+            "category": "asr_wrong",
+            "gold_tool": "find_events",
+            "pred_tool": "",
+            "wer_spoken": 0.0833
+          },
+          {
+            "id": "ood-distractor-02",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "largest_daily_drop",
+            "pred_tool": "largest_daily_drop",
+            "wer_spoken": 0.0556
+          },
+          {
+            "id": "ood-distractor-07",
+            "category": "asr_wrong",
+            "gold_tool": "find_events",
+            "pred_tool": "find_events",
+            "wer_spoken": 0.1176
+          },
+          {
+            "id": "ood-distractor-08",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "trip_summary",
+            "pred_tool": "compare_modes",
+            "wer_spoken": 0.05
+          },
+          {
+            "id": "ood-distractor-09",
+            "category": "asr_wrong",
+            "gold_tool": "service_availability",
+            "pred_tool": "service_availability",
+            "wer_spoken": 0.2667
+          }
+        ]
+      },
+      "catalogue_hw_s2": {
+        "n": 40,
+        "call_exact_n": 28,
+        "call_exact": 0.7,
+        "call_exact_wilson95": [
+          0.5457,
+          0.8193
+        ],
+        "wer_raw_mean": 0.3482,
+        "wer_spoken_mean": 0.1121,
+        "asr_p50_ms": 371.5,
+        "llm_p50_ms": 1092.8,
+        "llm_p95_ms": 1458.3,
+        "miss_classification": {
+          "asr_wrong": 7,
+          "pipeline_wrong_clean_failed": 5,
+          "pipeline_wrong_same_transcript": 0
+        },
+        "misses": [
+          {
+            "id": "ood-owner_casual-01",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "explain_change",
+            "pred_tool": "explain_change",
+            "wer_spoken": 0.0
+          },
+          {
+            "id": "ood-owner_casual-05",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "signal_daily_mean",
+            "pred_tool": "signal_daily_mean",
+            "wer_spoken": 0.0714
+          },
+          {
+            "id": "ood-owner_casual-07",
+            "category": "asr_wrong",
+            "gold_tool": "list_dtcs",
+            "pred_tool": "list_anomalies",
+            "wer_spoken": 0.2667
+          },
+          {
+            "id": "ood-technician-05",
+            "category": "asr_wrong",
+            "gold_tool": "list_dtcs",
+            "pred_tool": "list_anomalies",
+            "wer_spoken": 0.1538
+          },
+          {
+            "id": "ood-technician-08",
+            "category": "asr_wrong",
+            "gold_tool": "explain_change",
+            "pred_tool": "explain_change",
+            "wer_spoken": 0.1667
+          },
+          {
+            "id": "ood-date_formats-01",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "signal_daily_mean",
+            "pred_tool": "signal_daily_mean",
+            "wer_spoken": 0.0
+          },
+          {
+            "id": "ood-date_formats-02",
+            "category": "asr_wrong",
+            "gold_tool": "largest_daily_drop",
+            "pred_tool": "largest_daily_drop",
+            "wer_spoken": 0.125
+          },
+          {
+            "id": "ood-date_formats-04",
+            "category": "asr_wrong",
+            "gold_tool": "find_events",
+            "pred_tool": "",
+            "wer_spoken": 0.0833
+          },
+          {
+            "id": "ood-distractor-02",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "largest_daily_drop",
+            "pred_tool": "largest_daily_drop",
+            "wer_spoken": 0.0556
+          },
+          {
+            "id": "ood-distractor-07",
+            "category": "asr_wrong",
+            "gold_tool": "find_events",
+            "pred_tool": "find_events",
+            "wer_spoken": 0.1176
+          },
+          {
+            "id": "ood-distractor-08",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "trip_summary",
+            "pred_tool": "compare_modes",
+            "wer_spoken": 0.05
+          },
+          {
+            "id": "ood-distractor-09",
+            "category": "asr_wrong",
+            "gold_tool": "service_availability",
+            "pred_tool": "service_availability",
+            "wer_spoken": 0.2667
+          }
+        ]
+      },
+      "catalogue_hw_s3": {
+        "n": 40,
+        "call_exact_n": 28,
+        "call_exact": 0.7,
+        "call_exact_wilson95": [
+          0.5457,
+          0.8193
+        ],
+        "wer_raw_mean": 0.3482,
+        "wer_spoken_mean": 0.1121,
+        "asr_p50_ms": 370.2,
+        "llm_p50_ms": 1092.8,
+        "llm_p95_ms": 1458.9,
+        "miss_classification": {
+          "asr_wrong": 7,
+          "pipeline_wrong_clean_failed": 5,
+          "pipeline_wrong_same_transcript": 0
+        },
+        "misses": [
+          {
+            "id": "ood-owner_casual-01",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "explain_change",
+            "pred_tool": "explain_change",
+            "wer_spoken": 0.0
+          },
+          {
+            "id": "ood-owner_casual-05",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "signal_daily_mean",
+            "pred_tool": "signal_daily_mean",
+            "wer_spoken": 0.0714
+          },
+          {
+            "id": "ood-owner_casual-07",
+            "category": "asr_wrong",
+            "gold_tool": "list_dtcs",
+            "pred_tool": "list_anomalies",
+            "wer_spoken": 0.2667
+          },
+          {
+            "id": "ood-technician-05",
+            "category": "asr_wrong",
+            "gold_tool": "list_dtcs",
+            "pred_tool": "list_anomalies",
+            "wer_spoken": 0.1538
+          },
+          {
+            "id": "ood-technician-08",
+            "category": "asr_wrong",
+            "gold_tool": "explain_change",
+            "pred_tool": "explain_change",
+            "wer_spoken": 0.1667
+          },
+          {
+            "id": "ood-date_formats-01",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "signal_daily_mean",
+            "pred_tool": "signal_daily_mean",
+            "wer_spoken": 0.0
+          },
+          {
+            "id": "ood-date_formats-02",
+            "category": "asr_wrong",
+            "gold_tool": "largest_daily_drop",
+            "pred_tool": "largest_daily_drop",
+            "wer_spoken": 0.125
+          },
+          {
+            "id": "ood-date_formats-04",
+            "category": "asr_wrong",
+            "gold_tool": "find_events",
+            "pred_tool": "",
+            "wer_spoken": 0.0833
+          },
+          {
+            "id": "ood-distractor-02",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "largest_daily_drop",
+            "pred_tool": "largest_daily_drop",
+            "wer_spoken": 0.0556
+          },
+          {
+            "id": "ood-distractor-07",
+            "category": "asr_wrong",
+            "gold_tool": "find_events",
+            "pred_tool": "find_events",
+            "wer_spoken": 0.1176
+          },
+          {
+            "id": "ood-distractor-08",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "trip_summary",
+            "pred_tool": "compare_modes",
+            "wer_spoken": 0.05
+          },
+          {
+            "id": "ood-distractor-09",
+            "category": "asr_wrong",
+            "gold_tool": "service_availability",
+            "pred_tool": "service_availability",
+            "wer_spoken": 0.2667
+          }
+        ]
+      },
+      "rescored_3hyp": {
+        "n": 40,
+        "call_exact_n": 28,
+        "call_exact": 0.7,
+        "call_exact_wilson95": [
+          0.5457,
+          0.8193
+        ],
+        "wer_raw_mean": 0.3482,
+        "wer_spoken_mean": 0.1121,
+        "asr_p50_ms": 371.5,
+        "llm_p50_ms": 1093.6,
+        "llm_p95_ms": 1457.0,
+        "miss_classification": {
+          "asr_wrong": 7,
+          "pipeline_wrong_clean_failed": 5,
+          "pipeline_wrong_same_transcript": 0
+        },
+        "misses": [
+          {
+            "id": "ood-owner_casual-01",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "explain_change",
+            "pred_tool": "explain_change",
+            "wer_spoken": 0.0
+          },
+          {
+            "id": "ood-owner_casual-05",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "signal_daily_mean",
+            "pred_tool": "signal_daily_mean",
+            "wer_spoken": 0.0714
+          },
+          {
+            "id": "ood-owner_casual-07",
+            "category": "asr_wrong",
+            "gold_tool": "list_dtcs",
+            "pred_tool": "list_anomalies",
+            "wer_spoken": 0.2667
+          },
+          {
+            "id": "ood-technician-05",
+            "category": "asr_wrong",
+            "gold_tool": "list_dtcs",
+            "pred_tool": "list_anomalies",
+            "wer_spoken": 0.1538
+          },
+          {
+            "id": "ood-technician-08",
+            "category": "asr_wrong",
+            "gold_tool": "explain_change",
+            "pred_tool": "explain_change",
+            "wer_spoken": 0.1667
+          },
+          {
+            "id": "ood-date_formats-01",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "signal_daily_mean",
+            "pred_tool": "signal_daily_mean",
+            "wer_spoken": 0.0
+          },
+          {
+            "id": "ood-date_formats-02",
+            "category": "asr_wrong",
+            "gold_tool": "largest_daily_drop",
+            "pred_tool": "largest_daily_drop",
+            "wer_spoken": 0.125
+          },
+          {
+            "id": "ood-date_formats-04",
+            "category": "asr_wrong",
+            "gold_tool": "find_events",
+            "pred_tool": "",
+            "wer_spoken": 0.0833
+          },
+          {
+            "id": "ood-distractor-02",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "largest_daily_drop",
+            "pred_tool": "largest_daily_drop",
+            "wer_spoken": 0.0556
+          },
+          {
+            "id": "ood-distractor-07",
+            "category": "asr_wrong",
+            "gold_tool": "find_events",
+            "pred_tool": "find_events",
+            "wer_spoken": 0.1176
+          },
+          {
+            "id": "ood-distractor-08",
+            "category": "pipeline_wrong_clean_failed",
+            "gold_tool": "trip_summary",
+            "pred_tool": "compare_modes",
+            "wer_spoken": 0.05
+          },
+          {
+            "id": "ood-distractor-09",
+            "category": "asr_wrong",
+            "gold_tool": "service_availability",
+            "pred_tool": "service_availability",
+            "wer_spoken": 0.2667
+          }
+        ]
+      }
+    }
+  },
+  "ttfa_ab": {
+    "n_spoken_answers": 40,
+    "matcha_first_clause": {
+      "engine": "matcha-icefall-en_US-ljspeech (MIT/CC0)",
+      "vocoder_clause_p50_ms": 657.0,
+      "vocoder_clause_p95_ms": 1220.2,
+      "ttfa_live_p50_ms": 1845.2,
+      "ttfa_live_p95_ms": 2413.0,
+      "ttfa_live_under_2s": {
+        "n_under_2s": 28,
+        "n": 40,
+        "rate": 0.7,
+        "wilson95": [
+          0.5457,
+          0.8193
+        ]
+      },
+      "presynth_boot_ms": 5830.8,
+      "presynth_ttfa_p50_ms": 1108.2,
+      "presynth_ttfa_p95_ms": 1428.8,
+      "presynth_ttfa_under_2s": {
+        "n_under_2s": 40,
+        "n": 40,
+        "rate": 1.0,
+        "wilson95": [
+          0.9124,
+          1.0
+        ]
+      },
+      "presynth_gap_free_live_numbers_rate": 1.0,
+      "cgroup_peak_mib": 1476.8
+    },
+    "piper_vits_first_clause": {
+      "engine": "vits-piper-en_GB-alba-medium (CC BY 4.0 dataset, MIT code, 60 MiB ONNX)",
+      "vocoder_clause_p50_ms": 612.5,
+      "vocoder_clause_p95_ms": 1045.4,
+      "vocoder_delta_vs_matcha_p50_ms": -44.5,
+      "vocoder_delta_vs_matcha_p95_ms": -174.8,
+      "ttfa_live_p50_ms": 1780.9,
+      "ttfa_live_p95_ms": 2246.8,
+      "ttfa_live_under_2s": {
+        "n_under_2s": 31,
+        "n": 40,
+        "rate": 0.775,
+        "wilson95": [
+          0.625,
+          0.8768
+        ]
+      },
+      "presynth_boot_ms": 5370.8,
+      "presynth_ttfa_p50_ms": 1108.2,
+      "presynth_ttfa_p95_ms": 1428.8,
+      "presynth_ttfa_under_2s": {
+        "n_under_2s": 40,
+        "n": 40,
+        "rate": 1.0,
+        "wilson95": [
+          0.9124,
+          1.0
+        ]
+      },
+      "presynth_gap_free_live_numbers_rate": 1.0,
+      "cgroup_peak_mib": 1476.8
+    }
+  },
+  "telemetry": {
+    "governor": "ondemand",
+    "clock_mhz_start": 2400.0,
+    "clock_mhz_min": 1500.0,
+    "clock_mhz_median": 1500.0,
+    "clock_mhz_max": 2400.0,
+    "clock_mhz_end": 1500.0,
+    "temp_c_start": 57.6,
+    "temp_c_max": 77.9,
+    "temp_c_end": 74.7,
+    "throttled_flags": [
+      "0x0"
+    ],
+    "repack": true,
+    "threads": 2,
+    "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p36282-i36283.scope",
+    "memory_current_mib": 664.2,
+    "memory_peak_mib": 1476.8,
+    "memory_max_bytes": 2147483648,
+    "memory_swap_max_bytes": 0,
+    "canonical_cap_verified": true,
+    "run_tier": "canonical_capped_2g_swap0"
+  }
+}

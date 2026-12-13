@@ -1,0 +1,139 @@
+{
+  "schema": "vehiclegpt.grammar_overhead_warm.v1",
+  "generated_utc": "2026-12-04T04:59:27.064792+00:00",
+  "method": "pre_warmed_prompt_paired_predicted_ms_abba_on_minus_off",
+  "n": 15,
+  "p50_ms": 0.51,
+  "p95_ms": 3.02,
+  "mean_ms": 0.6,
+  "samples": [
+    {
+      "id": "dev-00106",
+      "n_tok": 8,
+      "grammar_on_predicted_ms": 549.39,
+      "grammar_off_predicted_ms": 553.26,
+      "diff_ms": -3.87
+    },
+    {
+      "id": "dev-00239",
+      "n_tok": 16,
+      "grammar_on_predicted_ms": 1175.52,
+      "grammar_off_predicted_ms": 1175.65,
+      "diff_ms": -0.14
+    },
+    {
+      "id": "dev-00037",
+      "n_tok": 9,
+      "grammar_on_predicted_ms": 629.1,
+      "grammar_off_predicted_ms": 626.31,
+      "diff_ms": 2.79
+    },
+    {
+      "id": "dev-00089",
+      "n_tok": 7,
+      "grammar_on_predicted_ms": 469.92,
+      "grammar_off_predicted_ms": 469.7,
+      "diff_ms": 0.21
+    },
+    {
+      "id": "dev-00032",
+      "n_tok": 12,
+      "grammar_on_predicted_ms": 863.71,
+      "grammar_off_predicted_ms": 863.17,
+      "diff_ms": 0.54
+    },
+    {
+      "id": "dev-00250",
+      "n_tok": 8,
+      "grammar_on_predicted_ms": 549.54,
+      "grammar_off_predicted_ms": 549.03,
+      "diff_ms": 0.51
+    },
+    {
+      "id": "dev-00192",
+      "n_tok": 17,
+      "grammar_on_predicted_ms": 1256.62,
+      "grammar_off_predicted_ms": 1254.78,
+      "diff_ms": 1.84
+    },
+    {
+      "id": "dev-00120",
+      "n_tok": 12,
+      "grammar_on_predicted_ms": 862.63,
+      "grammar_off_predicted_ms": 862.47,
+      "diff_ms": 0.16
+    },
+    {
+      "id": "dev-00019",
+      "n_tok": 10,
+      "grammar_on_predicted_ms": 705.53,
+      "grammar_off_predicted_ms": 706.32,
+      "diff_ms": -0.78
+    },
+    {
+      "id": "dev-00225",
+      "n_tok": 11,
+      "grammar_on_predicted_ms": 784.05,
+      "grammar_off_predicted_ms": 783.82,
+      "diff_ms": 0.23
+    },
+    {
+      "id": "dev-00024",
+      "n_tok": 16,
+      "grammar_on_predicted_ms": 1178.31,
+      "grammar_off_predicted_ms": 1174.76,
+      "diff_ms": 3.55
+    },
+    {
+      "id": "dev-00295",
+      "n_tok": 13,
+      "grammar_on_predicted_ms": 941.7,
+      "grammar_off_predicted_ms": 941.94,
+      "diff_ms": -0.24
+    },
+    {
+      "id": "dev-00103",
+      "n_tok": 12,
+      "grammar_on_predicted_ms": 863.22,
+      "grammar_off_predicted_ms": 861.97,
+      "diff_ms": 1.25
+    },
+    {
+      "id": "dev-00220",
+      "n_tok": 14,
+      "grammar_on_predicted_ms": 1020.2,
+      "grammar_off_predicted_ms": 1019.28,
+      "diff_ms": 0.91
+    },
+    {
+      "id": "dev-00205",
+      "n_tok": 13,
+      "grammar_on_predicted_ms": 942.83,
+      "grammar_off_predicted_ms": 940.85,
+      "diff_ms": 1.98
+    }
+  ],
+  "telemetry": {
+    "governor": "ondemand",
+    "clock_mhz_start": 1500.0,
+    "clock_mhz_min": 1500.0,
+    "clock_mhz_median": 1500.0,
+    "clock_mhz_max": 1500.0,
+    "clock_mhz_end": 1500.0,
+    "temp_c_start": 65.9,
+    "temp_c_max": 80.7,
+    "temp_c_end": 76.8,
+    "throttled_flags": [
+      "0x0"
+    ],
+    "repack": true,
+    "threads": 2,
+    "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p23756-i23757.scope",
+    "memory_current_mib": 27.5,
+    "memory_peak_mib": 778.5,
+    "memory_max_bytes": 2147483648,
+    "memory_swap_max_bytes": 0,
+    "canonical_cap_verified": true,
+    "run_tier": "canonical_capped_2g_swap0"
+  }
+}

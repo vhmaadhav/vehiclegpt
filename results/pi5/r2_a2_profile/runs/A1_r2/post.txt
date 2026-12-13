@@ -1,0 +1,1 @@
+post: temp=67.0'C | throttled=0x0 | frequency(0)=1700021120

@@ -1,0 +1,66 @@
+{
+ "schema": "vehiclegpt.pi5.sherpa_ys_probs_probe.v1",
+ "ts_utc": "2026-12-07T09:10:59Z",
+ "note": "Non-destructive capability probe only. No human recordings were run.",
+ "pythonpath": "/home/hermoine/vehiclegpt/voice/site-packages",
+ "sherpa_onnx_version": "2.0.3",
+ "has_offline_recognizer": true,
+ "has_online_recognizer": true,
+ "result_classes": {
+  "OfflineRecognizerResult": {
+   "exists": false,
+   "ys_probs": false,
+   "attributes": []
+  },
+  "OnlineRecognizerResult": {
+   "exists": false,
+   "ys_probs": false,
+   "attributes": []
+  }
+ },
+ "ys_probs_supported": false,
+ "test_wavs_found": [
+  "/home/hermoine/vehiclegpt/voice/models/sherpa-onnx-moonshine-tiny-en-int8/test_wavs/0.wav",
+  "/home/hermoine/vehiclegpt/voice/models/sherpa-onnx-moonshine-tiny-en-int8/test_wavs/1.wav",
+  "/home/hermoine/vehiclegpt/voice/models/sherpa-onnx-moonshine-tiny-en-int8/test_wavs/8k.wav",
+  "/home/hermoine/vehiclegpt/voice/models/sherpa-onnx-zipformer-en-2023-06-26/test_wavs/0.wav",
+  "/home/hermoine/vehiclegpt/voice/models/sherpa-onnx-zipformer-en-2023-06-26/test_wavs/8k.wav"
+ ],
+ "wav_test": "not run (probe is attribute-level)",
+ "offline_wav_test": {
+  "recognized_text": "AFTER EARLY NIGHTFALL THE YELLOW LAMPS WOULD LIGHT UP HERE AND THERE THE SQUALID QUARTER OF THE BROTHELS",
+  "result_attributes": [
+   "durations",
+   "emotion",
+   "event",
+   "lang",
+   "segment_durations",
+   "segment_texts",
+   "segment_timestamps",
+   "text",
+   "timestamps",
+   "tokens",
+   "words",
+   "ys_log_probs"
+  ],
+  "ys_probs_present": false,
+  "ys_probs_value_type": null,
+  "ys_probs_len": null,
+  "ys_probs_nonempty_floats": false,
+  "ys_probs_sample": null,
+  "ys_log_probs_check": {
+   "ys_log_probs_type": "list",
+   "ys_log_probs_len": 39,
+   "ys_log_probs_nonempty_floats": true,
+   "ys_log_probs_sample": [
+    -0.0,
+    -0.0051,
+    -0.41,
+    -0.0289,
+    -0.0116
+   ],
+   "conclusion": "sherpa-onnx 2.0.3 exposes per-token ys_log_probs (NOT ys_probs); ASR confidence for the human-voice eval can be derived as exp/logsumexp over ys_log_probs. No human recordings were run."
+  }
+ },
+ "offline_wav_test_env": "rakshak-bench/.venv python 3.13.5 + numpy 2.5.4 + PYTHONPATH voice/site-packages (sherpa_onnx 2.0.3)"
+}

@@ -1,0 +1,60 @@
+{
+  "started_utc": "2026-10-22T16:51:50.348860+00:00",
+  "finished_utc": "2026-10-22T16:56:48.529139+00:00",
+  "returncode": 0,
+  "command": [
+    "/usr/local/bin/python",
+    "bench/run_eval.py",
+    "--model",
+    "models/SmolLM2-360M-Instruct-Q8_0.gguf",
+    "--binary",
+    "bin/cpu/llama-b11819/llama-server",
+    "--label",
+    "SmolLM2-360M-Instruct-Q8_0",
+    "--config",
+    "cpu2_2g",
+    "--threads",
+    "2",
+    "--batch-threads",
+    "2",
+    "--ctx",
+    "4096",
+    "--ngl",
+    "0",
+    "--no-mmap",
+    "--port",
+    "8090",
+    "--arms",
+    "A,B,C,R",
+    "--limit",
+    "50",
+    "--out",
+    "results/ryzen-2g/raw/SmolLM2-360M-Instruct-Q8_0__cpu2_2g.jsonl",
+    "--logdir",
+    "results/ryzen-2g/logs"
+  ],
+  "architecture": "x86_64",
+  "affinity": [
+    0,
+    1
+  ],
+  "before": {
+    "memory.max": "2147483648",
+    "memory.swap.max": "0",
+    "memory.peak": "16678912",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "cpuset.cpus.effective": "0-1"
+  },
+  "after": {
+    "memory.max": "2147483648",
+    "memory.swap.max": "0",
+    "memory.peak": "786571264",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "cpuset.cpus.effective": "0-1"
+  },
+  "model_sha256": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201",
+  "dataset_sha256": {
+    "data/vehicle.sqlite": "3935baaa22f6550379e2a87694a27b7a18a3905311d9963606444281f16cd10c",
+    "data/queries.jsonl": "9644e314b675b8b786c2abe3dcf280f6c876840cc2a3d92e9228eb9dbda9adb3"
+  }
+}

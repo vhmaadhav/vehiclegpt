@@ -1,0 +1,24 @@
+session=flagship_concurrent_cooling_tamper q=Is the cooling degradation confirmed by independent physical channels? wall_ms_in_timed_run=9853.7
+         4234 function calls (4070 primitive calls) in 5.332 seconds
+
+   Ordered by: cumulative time
+   List reduced from 269 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    5.332    5.332 /home/hermoine/r2_profile/A2/cyber_physical/product.py:379(ask_about_incident)
+        3    0.000    0.000    5.327    1.776 /usr/lib/python3.13/urllib/request.py:138(urlopen)
+        3    0.000    0.000    5.327    1.776 /usr/lib/python3.13/urllib/request.py:470(open)
+        3    0.000    0.000    5.326    1.775 /usr/lib/python3.13/urllib/request.py:499(_open)
+        6    0.000    0.000    5.326    0.888 /usr/lib/python3.13/urllib/request.py:459(_call_chain)
+        3    0.000    0.000    5.326    1.775 /usr/lib/python3.13/urllib/request.py:1347(http_open)
+        3    0.000    0.000    5.326    1.775 /usr/lib/python3.13/urllib/request.py:1278(do_open)
+        2    0.000    0.000    5.326    2.663 /home/hermoine/r2_profile/A2/demo/llm.py:48(_post)
+        3    0.000    0.000    5.325    1.775 /usr/lib/python3.13/http/client.py:1415(getresponse)
+        3    0.000    0.000    5.325    1.775 /usr/lib/python3.13/http/client.py:329(begin)
+        3    0.000    0.000    5.324    1.775 /usr/lib/python3.13/http/client.py:296(_read_status)
+       21    0.000    0.000    5.324    0.254 {method 'readline' of '_io.BufferedReader' objects}
+        3    0.000    0.000    5.324    1.775 /usr/lib/python3.13/socket.py:706(readinto)
+        3    5.324    1.775    5.324    1.775 {method 'recv_into' of '_socket.socket' objects}
+        1    0.000    0.000    5.324    5.324 /home/hermoine/r2_profile/driver.py:186(_timed_complete)
+
+

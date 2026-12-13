@@ -1,0 +1,37 @@
+{
+  "adapter_sha256": null,
+  "binary": {
+    "build": null,
+    "help_sha256": null,
+    "path": null,
+    "sha256": null
+  },
+  "dataset": {
+    "path": "temp:ota_ab_rollback_proof (A/B slots on a temp root)",
+    "sha256": null
+  },
+  "extra": {
+    "cases_passed": 10,
+    "cases_total": 10,
+    "llm_involved": false,
+    "stage": "r2_part_b_ota_ab_rollback_proof"
+  },
+  "generated_utc": "2026-12-04T07:45:08.235983+00:00",
+  "gguf": {
+    "bytes": 1048576,
+    "name": "dummy 1 MiB GGUF (magic-only, never loaded)",
+    "sha256": null
+  },
+  "git_sha": "7e2add992aed80839af7593f1c34dbe543c5df0a",
+  "grammar_sha256": null,
+  "harness": {
+    "path": "/home/maadhav/Documents/Development/vsl-wt-resil/safety/ota_proof.py",
+    "sha256": "c1752be83aaaa821add8faa1b970e1472c1d08614d3a59254adec1503ed63300"
+  },
+  "host": {
+    "cgroup_cap": "not captured (x86 laptop run; Pi 5 cap telemetry n/a)",
+    "kernel": "Linux 7.2.15-4-omarchy",
+    "machine": "x86_64"
+  },
+  "schema": "vehiclegpt.run_manifest.v1"
+}

@@ -1,0 +1,279 @@
+/*
+ * Tailwind v4 entry: all design tokens live here. Web fonts are loaded from
+ * src/routes/__root.tsx so Lightning CSS never resolves remote imports.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: calc(var(--radius) - 1px);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  --radius-4xl: var(--radius);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-ember: var(--ember);
+  --color-cyan: var(--cyan);
+  --color-panel: var(--panel);
+  --color-dash: var(--dash);
+  --color-dash-foreground: var(--dash-foreground);
+  --color-dash-muted: var(--dash-muted);
+  --color-lamp: var(--lamp);
+  --color-alloy: var(--alloy);
+  --color-volt: var(--volt);
+  --color-volt-ink: var(--volt-ink);
+  --color-vehicle-paint: var(--vehicle-paint);
+  --color-vehicle-glass: var(--vehicle-glass);
+  --color-vehicle-trim: var(--vehicle-trim);
+  --shadow-soft: var(--shadow-soft);
+  --shadow-lift: var(--shadow-lift);
+  --font-display: "Inter Tight", ui-sans-serif, sans-serif;
+  --font-sans: "Inter Tight", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --radius: 1.25rem;
+  --background: oklch(0.972 0.004 85);
+  --foreground: oklch(0.21 0.006 260);
+  --card: oklch(0.995 0.002 85);
+  --card-foreground: oklch(0.21 0.006 260);
+  --popover: oklch(0.995 0.002 85);
+  --popover-foreground: oklch(0.21 0.006 260);
+  --primary: oklch(0.21 0.006 260);
+  --primary-foreground: oklch(0.98 0.003 85);
+  --secondary: oklch(0.945 0.004 85);
+  --secondary-foreground: oklch(0.21 0.006 260);
+  --muted: oklch(0.945 0.004 85);
+  --muted-foreground: oklch(0.52 0.008 260);
+  --accent: oklch(0.93 0.19 118);
+  --accent-foreground: oklch(0.21 0.006 260);
+  --destructive: oklch(0.6 0.18 27);
+  --destructive-foreground: oklch(0.98 0.003 85);
+  --border: oklch(0.9 0.004 85);
+  --input: oklch(0.9 0.004 85);
+  --ring: oklch(0.21 0.006 260);
+  --chart-1: oklch(0.21 0.006 260);
+  --chart-2: oklch(0.6 0.18 27);
+  --chart-3: oklch(0.62 0.01 260);
+  --chart-4: oklch(0.8 0.006 260);
+  --chart-5: oklch(0.93 0.19 118);
+  --volt: oklch(0.93 0.19 118);
+  --volt-ink: oklch(0.52 0.13 125);
+  --ember: oklch(0.6 0.18 27);
+  --cyan: oklch(0.42 0.025 250);
+  --panel: oklch(0.945 0.004 85);
+  --dash: oklch(0.945 0.004 85);
+  --dash-foreground: oklch(0.21 0.006 260);
+  --dash-muted: oklch(0.52 0.008 260);
+  --lamp: oklch(0.93 0.19 118);
+  --alloy: oklch(0.8 0.006 260);
+  --vehicle-paint: oklch(0.3 0.022 255);
+  --vehicle-glass: oklch(0.19 0.014 260);
+  --vehicle-trim: oklch(0.16 0.008 260);
+  --studio-light: oklch(0.99 0.003 85);
+  --sidebar: oklch(0.21 0.006 260);
+  --sidebar-foreground: oklch(0.98 0.003 85);
+  --sidebar-primary: oklch(0.93 0.19 118);
+  --sidebar-primary-foreground: oklch(0.21 0.006 260);
+  --sidebar-accent: oklch(0.3 0.006 260);
+  --sidebar-accent-foreground: oklch(0.98 0.003 85);
+  --sidebar-border: oklch(0.32 0.006 260);
+  --sidebar-ring: oklch(0.93 0.19 118);
+  --shadow-soft: 0 1px 2px oklch(0.21 0.006 260 / 0.04), 0 12px 40px -16px oklch(0.21 0.006 260 / 0.14);
+  --shadow-lift: 0 2px 4px oklch(0.21 0.006 260 / 0.04), 0 28px 70px -30px oklch(0.21 0.006 260 / 0.22);
+}
+
+.dark {
+  --background: oklch(0.165 0.004 260);
+  --foreground: oklch(0.96 0.003 85);
+  --card: oklch(0.205 0.005 260);
+  --card-foreground: oklch(0.96 0.003 85);
+  --popover: oklch(0.205 0.005 260);
+  --popover-foreground: oklch(0.96 0.003 85);
+  --primary: oklch(0.96 0.003 85);
+  --primary-foreground: oklch(0.165 0.004 260);
+  --secondary: oklch(0.25 0.005 260);
+  --secondary-foreground: oklch(0.96 0.003 85);
+  --muted: oklch(0.25 0.005 260);
+  --muted-foreground: oklch(0.66 0.008 260);
+  --border: oklch(0.29 0.005 260);
+  --input: oklch(0.29 0.005 260);
+  --ring: oklch(0.93 0.19 118);
+  --chart-1: oklch(0.96 0.003 85);
+  --chart-3: oklch(0.6 0.01 260);
+  --chart-4: oklch(0.4 0.006 260);
+  --volt-ink: oklch(0.93 0.19 118);
+  --cyan: oklch(0.8 0.02 250);
+  --panel: oklch(0.25 0.005 260);
+  --dash: oklch(0.205 0.005 260);
+  --dash-foreground: oklch(0.96 0.003 85);
+  --alloy: oklch(0.45 0.006 260);
+  --vehicle-paint: oklch(0.72 0.018 255);
+  --vehicle-glass: oklch(0.12 0.012 260);
+  --vehicle-trim: oklch(0.1 0.006 260);
+  --studio-light: oklch(0.98 0.004 85);
+  --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.3), 0 16px 48px -20px oklch(0 0 0 / 0.6);
+  --shadow-lift: 0 2px 4px oklch(0 0 0 / 0.24), 0 28px 70px -30px oklch(0 0 0 / 0.7);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    transition: background-color .4s ease, color .4s ease;
+  }
+  ::selection { background: var(--volt); color: var(--accent-foreground); }
+  button, a, input { -webkit-tap-highlight-color: transparent; }
+}
+
+@utility glow-cyan { filter: none; }
+@utility glow-ember { filter: none; }
+@utility text-glow { text-shadow: none; }
+@utility hairline-grid {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--foreground) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--foreground) 8%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+@utility paper-grid {
+  background: radial-gradient(ellipse 80% 70% at 50% 60%, var(--card), var(--background));
+}
+@utility cluster-housing { box-shadow: var(--shadow-soft); }
+@utility roadbook-shadow { box-shadow: var(--shadow-soft); }
+@utility hud-vignette {
+  background: radial-gradient(ellipse 72% 72% at 50% 46%, transparent 55%, color-mix(in oklab, var(--background) 60%, transparent) 100%);
+}
+
+@utility dash-fascia {
+  background-color: var(--dash);
+  background-image:
+    radial-gradient(color-mix(in oklab, var(--dash-foreground) 7%, transparent) 1px, transparent 1.5px),
+    linear-gradient(180deg, color-mix(in oklab, var(--dash-foreground) 6%, transparent), transparent 40%, color-mix(in oklab, var(--dash) 80%, var(--foreground)) 100%);
+  background-size: 5px 5px, 100% 100%;
+  box-shadow: inset 0 2px 0 color-mix(in oklab, var(--dash-foreground) 12%, transparent), inset 0 -18px 40px color-mix(in oklab, var(--dash) 60%, black);
+}
+@utility alloy-plate {
+  background-color: var(--alloy);
+  background-image: repeating-linear-gradient(90deg, color-mix(in oklab, var(--dash-foreground) 25%, transparent) 0 1px, transparent 1px 3px), linear-gradient(180deg, color-mix(in oklab, var(--dash-foreground) 50%, var(--alloy)), var(--alloy) 50%, color-mix(in oklab, var(--alloy) 70%, var(--dash)));
+}
+@utility dial-bezel {
+  background: radial-gradient(circle at 50% 50%, var(--dash) 0 62%, transparent 62.5%), conic-gradient(from 200deg, var(--alloy), color-mix(in oklab, var(--alloy) 40%, var(--dash)), var(--dash-foreground), color-mix(in oklab, var(--alloy) 40%, var(--dash)), var(--alloy));
+  box-shadow: 0 6px 18px color-mix(in oklab, black 55%, transparent), inset 0 0 0 1px color-mix(in oklab, black 50%, transparent);
+}
+@utility dymo {
+  background-color: var(--foreground);
+  color: var(--dash-foreground);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--dash-foreground) 20%, transparent), 0 1px 0 color-mix(in oklab, black 40%, transparent);
+}
+@utility lamp-on {
+  background: radial-gradient(circle at 40% 35%, color-mix(in oklab, var(--lamp) 40%, white), var(--lamp) 45%, color-mix(in oklab, var(--lamp) 60%, var(--ember)));
+  box-shadow: 0 0 14px color-mix(in oklab, var(--lamp) 70%, transparent), inset 0 -2px 3px color-mix(in oklab, var(--ember) 50%, transparent);
+}
+@utility lamp-red {
+  background: radial-gradient(circle at 40% 35%, color-mix(in oklab, var(--ember) 40%, white), var(--ember) 50%, color-mix(in oklab, var(--ember) 60%, black));
+  box-shadow: 0 0 14px color-mix(in oklab, var(--ember) 75%, transparent);
+}
+@utility lamp-off {
+  background: radial-gradient(circle at 40% 35%, color-mix(in oklab, var(--dash-muted) 45%, var(--dash)), var(--dash));
+  box-shadow: inset 0 1px 2px color-mix(in oklab, black 60%, transparent);
+}
+@utility matrix-screen {
+  background-color: color-mix(in oklab, var(--dash) 70%, black);
+  background-image: radial-gradient(color-mix(in oklab, var(--lamp) 9%, transparent) 0.8px, transparent 1px);
+  background-size: 3px 3px;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, black 60%, transparent), inset 0 8px 24px color-mix(in oklab, black 60%, transparent);
+}
+@utility screw {
+  background: radial-gradient(circle at 35% 30%, var(--dash-foreground), var(--alloy) 40%, color-mix(in oklab, var(--alloy) 40%, var(--dash)));
+  box-shadow: 0 1px 1px color-mix(in oklab, black 60%, transparent);
+}
+@keyframes flicker { 0%,8% { opacity: 0 } 9% { opacity: 1 } 12% { opacity: .2 } 15%,100% { opacity: 1 } }
+@keyframes slot-out { from { transform: translateY(-100%); clip-path: inset(0 0 100% 0); } to { transform: none; clip-path: inset(0); } }
+.animate-flicker { animation: flicker 1.2s linear both; }
+.animate-slot { animation: slot-out .7s cubic-bezier(.2,.8,.2,1) both; }
+.text-lamp-glow { text-shadow: 0 0 8px color-mix(in oklab, var(--lamp) 60%, transparent); }
+
+@keyframes needle-sweep { 0% { transform: rotate(-135deg); } 60% { transform: rotate(135deg); } 100% { transform: rotate(var(--to)); } }
+@keyframes orb-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes blink { 50% { opacity: .2; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes scan { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.animate-rise { animation: rise .45s cubic-bezier(.2,.7,.2,1) both; }
+.animate-blink { animation: blink 1s steps(2) infinite; }
+.animate-spin-slow { animation: spin-slow 2.4s linear infinite; }
+.animate-orb { animation: orb-pulse 1.4s ease-in-out infinite; }
+.animate-scan { animation: scan 2.8s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+@keyframes vu { from { transform: translateX(-50%) rotate(-40deg); } to { transform: translateX(-50%) rotate(35deg); } }
+
+@utility hairline { border: 1px solid var(--color-border); }
+@utility tnum { font-variant-numeric: tabular-nums; font-feature-settings: "tnum", "zero"; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.animate-fade-up { animation: fade-up .6s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes breathe { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+.animate-breathe { animation: breathe 2.4s ease-in-out infinite; }
+
+@utility cabin-studio {
+  background:
+    radial-gradient(ellipse 68% 54% at 52% 47%, color-mix(in oklab, var(--foreground) 4%, transparent), transparent 72%),
+    linear-gradient(145deg, color-mix(in oklab, var(--card) 96%, var(--foreground)), var(--card) 48%, color-mix(in oklab, var(--background) 70%, var(--card)));
+}
+
+@keyframes cabin-enter {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.cabin-enter { animation: cabin-enter .9s cubic-bezier(.16,1,.3,1) both; }
+.cabin-enter-delay { animation: cabin-enter .9s .12s cubic-bezier(.16,1,.3,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cabin-enter, .cabin-enter-delay { animation: none; }
+}

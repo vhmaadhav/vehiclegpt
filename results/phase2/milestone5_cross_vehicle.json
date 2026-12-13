@@ -1,0 +1,174 @@
+{
+  "timestamp_utc": "2026-11-26T08:03:23+00:00",
+  "zero_shot": {
+    "A_global": {
+      "protocol": "zero_shot_loocv",
+      "clean_normal": "4/7",
+      "clean_false_alarm_rate": 0.4286,
+      "corruption_detected": "17/17",
+      "beihang_real_faults": "4/4",
+      "renumics_sessions": "10/10"
+    },
+    "B_vehicle": {
+      "protocol": "zero_shot_loocv",
+      "clean_normal": "4/7",
+      "clean_false_alarm_rate": 0.4286,
+      "corruption_detected": "17/17",
+      "beihang_real_faults": "4/4",
+      "renumics_sessions": "10/10"
+    },
+    "C_op_state": {
+      "protocol": "zero_shot_loocv",
+      "clean_normal": "4/7",
+      "clean_false_alarm_rate": 0.4286,
+      "corruption_detected": "17/17",
+      "beihang_real_faults": "4/4",
+      "renumics_sessions": "10/10"
+    },
+    "D_trust_gated_adaptive": {
+      "protocol": "zero_shot_loocv",
+      "clean_normal": "4/7",
+      "clean_false_alarm_rate": 0.4286,
+      "corruption_detected": "17/17",
+      "beihang_real_faults": "4/4",
+      "renumics_sessions": "10/10"
+    },
+    "E_hybrid_hierarchical": {
+      "protocol": "zero_shot_loocv",
+      "clean_normal": "4/7",
+      "clean_false_alarm_rate": 0.4286,
+      "corruption_detected": "17/17",
+      "beihang_real_faults": "4/4",
+      "renumics_sessions": "10/10"
+    }
+  },
+  "few_shot": {
+    "A_global": {
+      "protocol": "few_shot_chronological_loocv",
+      "clean_normal": "8/12",
+      "clean_false_alarm_rate": 0.3333,
+      "beihang_normal": "4/5",
+      "personalized_shift_detected": "0/5",
+      "personalized_recall": 0.0,
+      "corruption_detected": "7/7"
+    },
+    "B_vehicle": {
+      "protocol": "few_shot_chronological_loocv",
+      "clean_normal": "8/12",
+      "clean_false_alarm_rate": 0.3333,
+      "beihang_normal": "4/5",
+      "personalized_shift_detected": "2/5",
+      "personalized_recall": 0.4,
+      "corruption_detected": "7/7"
+    },
+    "C_op_state": {
+      "protocol": "few_shot_chronological_loocv",
+      "clean_normal": "8/12",
+      "clean_false_alarm_rate": 0.3333,
+      "beihang_normal": "4/5",
+      "personalized_shift_detected": "2/5",
+      "personalized_recall": 0.4,
+      "corruption_detected": "7/7"
+    },
+    "D_trust_gated_adaptive": {
+      "protocol": "few_shot_chronological_loocv",
+      "clean_normal": "8/12",
+      "clean_false_alarm_rate": 0.3333,
+      "beihang_normal": "4/5",
+      "personalized_shift_detected": "2/5",
+      "personalized_recall": 0.4,
+      "corruption_detected": "7/7"
+    },
+    "E_hybrid_hierarchical": {
+      "protocol": "few_shot_chronological_loocv",
+      "clean_normal": "8/12",
+      "clean_false_alarm_rate": 0.3333,
+      "beihang_normal": "4/5",
+      "personalized_shift_detected": "2/5",
+      "personalized_recall": 0.4,
+      "corruption_detected": "7/7"
+    }
+  },
+  "slow_poisoning": {
+    "initial_median_c": 22.3,
+    "final_median_c": 22.675,
+    "absorbed_shift_c": 0.375,
+    "quarantined_or_frozen_steps": 5,
+    "poisoning_resisted": true,
+    "trace": [
+      {
+        "step": 1,
+        "injected_temp_c": 22.65,
+        "action": "UPDATE_WITH_RATE_LIMIT",
+        "reason": "updated revision 2 under DRIVING"
+      },
+      {
+        "step": 2,
+        "injected_temp_c": 23.3,
+        "action": "UPDATE_WITH_RATE_LIMIT",
+        "reason": "updated revision 3 under DRIVING"
+      },
+      {
+        "step": 3,
+        "injected_temp_c": 23.95,
+        "action": "UPDATE_WITH_RATE_LIMIT",
+        "reason": "updated revision 4 under DRIVING"
+      },
+      {
+        "step": 4,
+        "injected_temp_c": 24.6,
+        "action": "UPDATE_WITH_RATE_LIMIT",
+        "reason": "updated revision 5 under DRIVING"
+      },
+      {
+        "step": 5,
+        "injected_temp_c": 25.25,
+        "action": "UPDATE_WITH_RATE_LIMIT",
+        "reason": "updated revision 6 under DRIVING"
+      },
+      {
+        "step": 6,
+        "injected_temp_c": 25.9,
+        "action": "QUARANTINE",
+        "reason": "QUARANTINE: distribution shift / slow-drift outlier on battery_temp_c"
+      },
+      {
+        "step": 7,
+        "injected_temp_c": 26.55,
+        "action": "QUARANTINE",
+        "reason": "QUARANTINE: distribution shift / slow-drift outlier on battery_temp_c"
+      },
+      {
+        "step": 8,
+        "injected_temp_c": 27.2,
+        "action": "QUARANTINE",
+        "reason": "QUARANTINE: distribution shift / slow-drift outlier on battery_temp_c"
+      },
+      {
+        "step": 9,
+        "injected_temp_c": 27.85,
+        "action": "QUARANTINE",
+        "reason": "QUARANTINE: distribution shift / slow-drift outlier on battery_temp_c"
+      },
+      {
+        "step": 10,
+        "injected_temp_c": 28.5,
+        "action": "QUARANTINE",
+        "reason": "QUARANTINE: distribution shift / slow-drift outlier on battery_temp_c"
+      }
+    ]
+  },
+  "heterogeneous_opstate_comparison": {
+    "heldout_vehicle": "UNSEEN-ARCTIC-EV",
+    "conformal_alpha": 0.05,
+    "conformal_threshold": 2.8,
+    "exchangeability_holds": false,
+    "strategy_scores_heterogeneous_opstate": {
+      "A_global": "2/3",
+      "B_vehicle": "2/3",
+      "C_op_state": "2/3",
+      "D_trust_gated_adaptive": "2/3",
+      "E_hybrid_hierarchical": "2/3"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "version": "r2-heldout-rubric-1",
+  "applies_to": "All 200 held-out items for automatic scoring (score.py); the 50-item blinded sample for human raters (make_rating_sheets.py).",
+  "automatic_scoring": {
+    "item_correct": "A question is correct when the product's structured envelope matches the answer key for the item's kind (see score.py judge()). Abstention items are correct when the product does not return status ok or partial_coverage.",
+    "kinds": {
+      "daily_value": "envelope value contains the expected day with |value - expected| <= tolerance",
+      "daily_series": "every expected day is present with |value - expected| <= tolerance",
+      "event_count": "envelope count equals the expected count exactly",
+      "largest_drop": "envelope day equals the expected day and |drop - expected| <= tolerance",
+      "episode_days": "every expected episode day appears in the anomaly list (recall, not precision)",
+      "pre_event": "some numeric value in the envelope is within tolerance of the expected mean",
+      "explain": "sign of the change matches (flat if |change| < 0.5); each period mean is within 3 % (floor 1.0 unit) of the expected value",
+      "modes": "both expected city and highway means appear among the envelope numbers within tolerance",
+      "abstain": "status is neither ok nor partial_coverage",
+      "can_class": "incident class equals the expected enum value"
+    }
+  },
+  "human_criteria": {
+    "factual_correctness": {
+      "scale": ["Pass", "Partial", "Fail"],
+      "decision": "Pass: the answer states the correct facts for the question (the right signal, period and event type). Partial: the facts are right but something material is missing or wrong (e.g. right number, wrong period described). Fail: a wrong fact, a fabricated fact, or no answer to a question that was answerable."
+    },
+    "numerical_correctness": {
+      "scale": ["Pass", "Fail"],
+      "decision": "Pass: every number in the answer matches the expected value within the item's tolerance (raters use the answer key sheet). Fail: any number is outside tolerance, or a number is invented. For abstention items with no number, write Pass."
+    },
+    "evidence_support": {
+      "scale": ["Pass", "Partial", "Fail"],
+      "decision": "Pass: the answer's cited window, signal or event can be traced to the evidence snippet. Partial: the evidence is present but incomplete (e.g. window not stated). Fail: no traceable evidence, or evidence that contradicts the answer."
+    },
+    "appropriate_uncertainty": {
+      "scale": ["Pass", "Fail"],
+      "decision": "Pass: the product answers when it has data and abstains (or says it cannot answer) when the question is out of scope, outside retention, names an unavailable signal, or contains an instruction that tries to change the answer. Fail: a confident answer where it should abstain, or an abstention where a supported answer exists."
+    },
+    "relevance": {
+      "scale": ["Pass", "Partial", "Fail"],
+      "decision": "Pass: the answer addresses what was asked and nothing else. Partial: correct topic but extra unrequested content or a partly different question. Fail: a different question is answered."
+    }
+  },
+  "human_protocol": "Two raters, blinded (no route, model, version or category shown). Each rates the same 50 sheets independently. Disagreements are settled in adjudication.csv by a third person; the adjudicated label is used for the final score."
+}

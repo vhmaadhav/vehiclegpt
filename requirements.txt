@@ -1,0 +1,16 @@
+# VehicleGPT Core Runtime Requirements
+# ---------------------------------------------------------------------------
+# The entire offline VehicleGPT stack — SQLite WAL store, 4-layer inference
+# pipeline, deterministic SQL tools, Dual-Axis Q-SIG, PER, physics residuals,
+# CANsec IDS, Cyber-Physical Investigation Engine, CEL Claim-Evidence Ledger,
+# Spotlight prompt-injection guard, RBAC, and local HTTP cockpit server —
+# runs on Python >= 3.10 standard library with ZERO third-party pip packages.
+#
+# Optional extras (install via `pip install -e ".[dev]"` etc. in pyproject.toml):
+#   - [deck]  : matplotlib, python-pptx, Pillow  (programmatic slide generation)
+#   - [voice] : sherpa-onnx, numpy               (offline Zipformer ASR / Matcha TTS)
+#   - [modal] : modal, pydantic                  (CAR-bench cloud evaluation)
+#   - [dev]   : ruff, basedpyright, pytest       (strict linting & testing)
+#
+# Optional local LLM backend (not a Python package):
+#   - llama.cpp `llama-server` serving Qwen3-0.6B-v4.1-Q4_0.gguf on 127.0.0.1:8081

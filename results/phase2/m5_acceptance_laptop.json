@@ -1,0 +1,35 @@
+{
+  "result": "PASS",
+  "unseen_vehicle_id": "UNFAMILIAR-EDGE-EV-01",
+  "initial_cal_state": "PROVISIONAL",
+  "persistence_sha256": "508102e8b4d3f0686e57f25181eb4957f4ba401d3f2530c73d2130c8dd7cb3ef",
+  "subprocess_reload_verified": true,
+  "temporal_final_state": "CONFIRMED_EVIDENCE",
+  "temporal_path": [
+    "WATCH",
+    "INVESTIGATE",
+    "SUSPECTED_FAULT",
+    "CONFIRMED_EVIDENCE",
+    "CONFIRMED_EVIDENCE",
+    "CONFIRMED_EVIDENCE",
+    "CONFIRMED_EVIDENCE",
+    "CONFIRMED_EVIDENCE",
+    "CONFIRMED_EVIDENCE"
+  ],
+  "before_reveal": {
+    "outcome": "UNKNOWN_CONDITION",
+    "nbe_recommended": "cell_temp_spread_c"
+  },
+  "after_reveal": {
+    "outcome": "KNOWN_FAULT",
+    "top_hypothesis": "cooling_system_abnormality",
+    "confidence": 0.9492
+  },
+  "cel_passed": true,
+  "poison_blocked_action": "QUARANTINE",
+  "rollback_ok": true,
+  "latency_p50_ms": 4.075,
+  "latency_p95_ms": 4.636,
+  "tracemalloc_peak_mib": 0.379,
+  "ru_maxrss_mib": 41.02
+}

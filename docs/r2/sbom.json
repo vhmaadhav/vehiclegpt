@@ -1,0 +1,251 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "license": "GPL-2",
+      "name": "apparmor",
+      "type": "library",
+      "version": "4.1.8"
+    },
+    {
+      "license": "LGPLv2+",
+      "name": "btrfsutil",
+      "type": "library",
+      "version": "7.1"
+    },
+    {
+      "license": "MPL-2.0",
+      "name": "certifi",
+      "type": "library",
+      "version": "2026.10.19"
+    },
+    {
+      "license": "MIT",
+      "name": "charset-normalizer",
+      "type": "library",
+      "version": "3.5.1"
+    },
+    {
+      "license": "see-package-metadata",
+      "name": "colorama",
+      "type": "library",
+      "version": "0.4.6"
+    },
+    {
+      "license": "see-package-metadata",
+      "name": "cupshelpers",
+      "type": "library",
+      "version": "1.0"
+    },
+    {
+      "license": "see-package-metadata",
+      "name": "dbus-python",
+      "type": "library",
+      "version": "1.5.0"
+    },
+    {
+      "license": "MIT",
+      "name": "docopt",
+      "type": "library",
+      "version": "0.6.2"
+    },
+    {
+      "license": "BSD",
+      "name": "fastjsonschema",
+      "type": "library",
+      "version": "2.21.2"
+    },
+    {
+      "license": "see-package-metadata",
+      "name": "idna",
+      "type": "library",
+      "version": "3.20"
+    },
+    {
+      "license": "MIT",
+      "name": "lark",
+      "type": "library",
+      "version": "1.3.1"
+    },
+    {
+      "license": "see-package-metadata",
+      "name": "legacy-cgi",
+      "type": "library",
+      "version": "2.6.4"
+    },
+    {
+      "license": "see-package-metadata",
+      "name": "LibAppArmor",
+      "type": "library",
+      "version": "4.1.8"
+    },
+    {
+      "license": "Apache-2.0 with LLVM exception",
+      "name": "lit",
+      "type": "library",
+      "version": "23.1.3.dev0"
+    },
+    {
+      "license": "see-package-metadata",
+      "name": "nftables",
+      "type": "library",
+      "version": "0.1"
+    },
+    {
+      "license": "see-package-metadata",
+      "name": "numpy",
+      "type": "library",
+      "version": "2.5.4"
+    },
+    {
+      "license": "Apache License 2.0",
+      "name": "OpenCC",
+      "type": "library",
+      "version": "1.4.1"
+    },
+    {
+      "license": "Apache 2.0 License",
+      "name": "OpenTimelineIO",
+      "type": "library",
+      "version": "0.18.1"
+    },
+    {
+      "license": "see-package-metadata",
+      "name": "packaging",
+      "type": "library",
+      "version": "26.3"
+    },
+    {
+      "license": "GPLv2",
+      "name": "perf",
+      "type": "library",
+      "version": "0.1"
+    },
+    {
+      "license": "see-package-metadata",
+      "name": "poetry-core",
+      "type": "library",
+      "version": "2.5.0"
+    },
+    {
+      "license": "BSD or GPLv2+",
+      "name": "pwquality",
+      "type": "library",
+      "version": "1.4.5"
+    },
+    {
+      "license": "MIT",
+      "name": "pyaaf2",
+      "type": "library",
+      "version": "1.7.1"
+    },
+    {
+      "license": "LGPL-2.1-only OR MPL-1.1",
+      "name": "pycairo",
+      "type": "library",
+      "version": "1.29.2"
+    },
+    {
+      "license": "GPLv2+",
+      "name": "pycups",
+      "type": "library",
+      "version": "2.0.4"
+    },
+    {
+      "license": "see-package-metadata",
+      "name": "PyGObject",
+      "type": "library",
+      "version": "3.58.1"
+    },
+    {
+      "license": "see-package-metadata",
+      "name": "pyxdg",
+      "type": "library",
+      "version": "0.28"
+    },
+    {
+      "license": "MIT",
+      "name": "PyYAML",
+      "type": "library",
+      "version": "6.0.3"
+    },
+    {
+      "license": "Apache-2.0",
+      "name": "requests",
+      "type": "library",
+      "version": "2.34.2"
+    },
+    {
+      "license": "MPL-2.0",
+      "name": "shtab",
+      "type": "library",
+      "version": "1.12.1"
+    },
+    {
+      "license": "GPLv2",
+      "name": "smbus",
+      "type": "library",
+      "version": "1.1"
+    },
+    {
+      "license": "Dual license: Apache or Proprietary",
+      "name": "TBB",
+      "type": "library",
+      "version": "2023.1.0"
+    },
+    {
+      "license": "see-package-metadata",
+      "name": "termcolor",
+      "type": "library",
+      "version": "3.3.0"
+    },
+    {
+      "license": "see-package-metadata",
+      "name": "tldr",
+      "type": "library",
+      "version": "3.4.4"
+    },
+    {
+      "license": "see-package-metadata",
+      "name": "typing_extensions",
+      "type": "library",
+      "version": "4.16.0"
+    },
+    {
+      "license": "see-package-metadata",
+      "name": "udiskie",
+      "type": "library",
+      "version": "2.7.0"
+    },
+    {
+      "license": "GPL-3",
+      "name": "ufw",
+      "type": "library",
+      "version": "0.36.2"
+    },
+    {
+      "license": "see-package-metadata",
+      "name": "urllib3",
+      "type": "library",
+      "version": "2.8.0"
+    },
+    {
+      "license": "see-package-metadata",
+      "name": "VapourSynth",
+      "type": "library",
+      "version": "80"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "name": "VehicleGPT",
+      "type": "application",
+      "version": "r2-edge"
+    },
+    "platform": "Linux-7.2.15-4-omarchy-x86_64-with-glibc2.44",
+    "python_version": "3.14.8",
+    "timestamp": "2026-12-03T02:43:05.526909+00:00"
+  },
+  "specVersion": "1.5",
+  "version": 1
+}

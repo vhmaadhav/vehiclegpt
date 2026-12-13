@@ -1,0 +1,50 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: BMS VCU
+
+BO_ 768 BMS_Status: 64 BMS
+ SG_ pack_soc : 0|16@1+ (0.01,0) [0|100] "%" VCU
+ SG_ pack_temp : 16|16@1+ (0.01,-40) [-40|120] "degC" VCU
+ SG_ pack_voltage : 32|16@1+ (0.1,0) [0|1000] "V" VCU
+ SG_ pack_current : 48|16@1- (0.1,0) [-3000|3000] "A" VCU
+ SG_ cell_temp_01 : 64|8@1+ (1,-40) [-40|85] "degC" VCU
+ SG_ cell_temp_02 : 72|8@1+ (1,-40) [-40|85] "degC" VCU
+ SG_ cell_temp_03 : 80|8@1+ (1,-40) [-40|85] "degC" VCU
+ SG_ cell_temp_04 : 88|8@1+ (1,-40) [-40|85] "degC" VCU
+ SG_ cell_temp_05 : 96|8@1+ (1,-40) [-40|85] "degC" VCU
+ SG_ cell_temp_06 : 104|8@1+ (1,-40) [-40|85] "degC" VCU
+ SG_ cell_temp_07 : 112|8@1+ (1,-40) [-40|85] "degC" VCU
+ SG_ cell_temp_08 : 120|8@1+ (1,-40) [-40|85] "degC" VCU
+ SG_ cell_temp_09 : 128|8@1+ (1,-40) [-40|85] "degC" VCU
+ SG_ cell_temp_10 : 136|8@1+ (1,-40) [-40|85] "degC" VCU
+ SG_ cell_temp_11 : 144|8@1+ (1,-40) [-40|85] "degC" VCU
+ SG_ cell_temp_12 : 152|8@1+ (1,-40) [-40|85] "degC" VCU
+ SG_ cell_temp_13 : 160|8@1+ (1,-40) [-40|85] "degC" VCU
+ SG_ cell_temp_14 : 168|8@1+ (1,-40) [-40|85] "degC" VCU
+ SG_ cell_temp_15 : 176|8@1+ (1,-40) [-40|85] "degC" VCU
+ SG_ cell_temp_16 : 184|8@1+ (1,-40) [-40|85] "degC" VCU
+
+BO_ 784 PT_Vehicle: 16 PT
+ SG_ vehicle_speed : 0|16@1+ (0.01,0) [0|300] "km/h" VCU
+ SG_ motor_torque : 16|16@1- (0.1,0) [-3000|3000] "Nm" VCU
+
+BO_ 800 VCU_Dynamics: 8 VCU
+ SG_ accel_long : 0|16@1- (0.001,0) [-20|20] "m/s^2" BMS
+ SG_ steer_angle : 16|16@1- (0.1,0) [-780|780] "deg" BMS
+ SG_ accel_pedal : 32|8@1+ (0.4,0) [0|100] "%" BMS
+ SG_ brake_pedal : 40|8@1+ (0.4,0) [0|100] "%" BMS
+
+BO_ 816 BMS_Energy: 8 BMS
+ SG_ hvac_power : 0|16@1+ (1,0) [0|20000] "W" VCU
+ SG_ energy_consumption : 16|16@1+ (0.01,0) [0|600] "kWh/100km" VCU
+
+BA_DEF_ BO_ "CANFD_BRS" INT 0 1;
+BA_DEF_DEF_ "CANFD_BRS" 0;
+BA_ "CANFD_BRS" BO_ 768 1;
+BA_ "CANFD_BRS" BO_ 784 1;
+BA_ "CANFD_BRS" BO_ 800 1;
+BA_ "CANFD_BRS" BO_ 816 1;

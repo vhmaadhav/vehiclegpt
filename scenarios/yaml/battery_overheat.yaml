@@ -1,0 +1,21 @@
+# One hot day (24 C). A 120 km/h highway climb at 6 % grade. At 15:08 the coolant pump SOME/IP
+# service (BatteryManagement) stops offering, so pack cooling falls to the natural rate. The
+# pack heats, sets BMS DTC P0A80 at 52 C held for 30 s, and warns at 55 C.
+name: battery_overheat
+description: highway climb, coolant pump service down, pack temperature ramp, BMS DTC, overheat warning
+seed: 41
+days: 1
+emit: {canfd_period_s: 0.1, vhal_period_s: 1, parked_period_s: 600}
+templates:
+  climb_run:
+    start: "15:00"
+    segments:
+      - {profile: highway, minutes: 5, cruise_kmh: [118, 120]}
+      - {profile: climb, minutes: 35, cruise_kmh: [118, 120], grade_pct: 6}
+phases:
+  - days: [0, 0]
+    ambient_c: [24, 24]
+    hvac_kw: [0.8, 0.8]
+    trips: [climb_run]
+faults:
+  - {type: coolant_pump_outage, day: 0, time: "15:08", service: BatteryManagement}

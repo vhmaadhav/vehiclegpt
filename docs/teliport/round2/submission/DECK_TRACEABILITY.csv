@@ -1,0 +1,205 @@
+label,value_on_slide,source_json,key_path
+cgroup cap GiB,2,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,hardware.cgroup_memory_max
+cpu0 MHz,1600,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,hardware.cpu0_mhz
+throttled,0x0,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,hardware.vcgencmd_throttled
+swap max,0,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,hardware.cgroup_memory_swap_max
+shipped model,Qwen3-0.6B-v4.1-Q4_0,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,model
+Qwen3-0.6B Q4_0 MiB,364,results/pi5/phase_b/b2_qwen3_06b_dev_capped.run-manifest.json,gguf.bytes
+L3 exact rate,77.76%,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,cert_616_pooled.L3_full_4layer_router.exact_rate
+L3 exact count,479,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,cert_616_pooled.L3_full_4layer_router.exact_count
+cohort n,616,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,cert_616_pooled.L3_full_4layer_router.n
+L0 silent-wrong,74,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,cert_616_pooled.L0_raw_v4_1_gbnf.silent_wrong_w
+L3 silent-wrong,29,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,cert_616_pooled.L3_full_4layer_router.silent_wrong_w
+L3 claim-safety,95.29%,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,cert_616_pooled.L3_full_4layer_router.claim_safety_rate
+cgroup peak MiB,582.64,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,hardware.cgroup_memory_peak_mib
+cgroup cap MiB,2048,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,hardware.cgroup_memory_max
+routine p50,2.69,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,by_split.queries_200_routine.L3_full_4layer_router.latency_p50_ms
+pooled L3 p95,1778.16,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,cert_616_pooled.L3_full_4layer_router.latency_p95_ms
+raw retention days,7,privacy/policy.py,RAW_DRIVER_DAYS
+rollup retention days,56,privacy/retention.py,ROLLUP_RETENTION_DAYS
+Spotlight injection rows passed,67,results/safety/prompt_injection_proof.txt,regex:RESULT PASS:\s*(\d+) injection rows
+CEL adversarial attacks caught,280,results/v4_prod/cel_adversarial_stress_report.json,summary.attacks_caught
+CEL adversarial attacks total,280,results/v4_prod/cel_adversarial_stress_report.json,summary.attack_cases
+CEL clean false rejects,0,results/v4_prod/cel_adversarial_stress_report.json,summary.clean_false_rejects
+CEL clean controls,40,results/v4_prod/cel_adversarial_stress_report.json,summary.clean_control_cases
+demo beat1 question,What was the daily average range_km between 2026-10-07 and 2026-10-12?,results/pi5/demo_v4_1_live_smoke.json,beats.beat1.question
+demo beat1 fast-path ms,10.3,results/pi5/demo_v4_1_live_smoke.json,beats.beat1.cockpit.path_ms
+MIRGU eval frames,13.78M,results/phase2/milestone7_wp15_can_mirgu_eval.json,total_eval_frames
+cantools bit-exact matches,"10,000",results/phase_b/b1_realdata_crosscheck.json,data_1_cantools_10k.bit_exact_encode_matches
+cantools frames checked,"10,000",results/phase_b/b1_realdata_crosscheck.json,data_1_cantools_10k.frames_checked
+SOME/IP packets,"83,331",results/phase_b/b1_someip_figshare_30970450.json,total_someip_packets_decoded
+SOME/IP header agreement,100%,results/phase_b/b1_someip_figshare_30970450.json,header_agreement_rate
+udsoncan DTC matches,5,results/phase_b/b1_realdata_crosscheck.json,data_10_udsoncan_crosscheck.dtc_code_matches
+udsoncan DTCs tested,5,results/phase_b/b1_realdata_crosscheck.json,data_10_udsoncan_crosscheck.n_dtcs_tested
+0x19 0x04 exact responses,5,results/phase_b/uds_0x19_04_udsoncan_crosscheck.json,exact_matches
+0x19 0x04 responses,5,results/phase_b/uds_0x19_04_udsoncan_crosscheck.json,total_responses
+0x19 0x04 DIDs checked,19,results/phase_b/uds_0x19_04_udsoncan_crosscheck.json,total_dids_checked
+0x19 0x04 DIDs exact,19,results/phase_b/uds_0x19_04_udsoncan_crosscheck.json,rows[did_bytes_match].n_dids
+VHAL signals decoded,4,results/phase_b/b1_realdata_crosscheck.json,data_8_9_qnx8_and_vhal.vhal_decoded_signals
+quality flags caught,25,results/phase_b/b1_realdata_crosscheck.json,data_7_quality_flags.caught_faults
+quality flags injected,25,results/phase_b/b1_realdata_crosscheck.json,data_7_quality_flags.injected_faults
+quality flags false alarms,0,results/phase_b/b1_realdata_crosscheck.json,data_7_quality_flags.clean_false_flags
+quality flags clean samples,"1,000",results/phase_b/b1_realdata_crosscheck.json,data_7_quality_flags.clean_samples
+QNX events parsed,2,results/phase_b/b1_realdata_crosscheck.json,data_8_9_qnx8_and_vhal.qnx8_5col_parsed_events
+esmini oracle files,3,scenarios/oracles/esmini_cut_in_hard_brake.json,count of scenarios/oracles/esmini_*.json
+COVESA VSS version,6.1,results/v4_prod/vss_6_1_conformance_report.json,vss_version
+VSS canonical leaf sensors,4,results/v4_prod/vss_6_1_conformance_report.json,canonical_leaf_sensors
+VSS canonical catalogue signals,4,results/v4_prod/vss_6_1_conformance_report.json,canonical_vss_signals
+VSS total canonical leaves,9,results/v4_prod/vss_6_1_conformance_report.json,total_canonical_leaf_sensors
+VSS local extensions,2,results/v4_prod/vss_6_1_conformance_report.json,project_local_extensions
+CAN-MIRGU 0x160 masquerade recall (after),100.0%,results/phase2/masquerade_breakthrough_report.json,headline_breakthrough.can_mirgu_break_warning_masquerade_0x160.after_recall
+CAN-MIRGU 0x160 attack windows,440,results/phase2/masquerade_breakthrough_report.json,headline_breakthrough.can_mirgu_break_warning_masquerade_0x160.attack_windows
+CAN-MIRGU 0x160 F1,1.000,results/phase2/masquerade_breakthrough_report.json,headline_breakthrough.can_mirgu_break_warning_masquerade_0x160.after_f1
+CAN-MIRGU 0x160 delay ms,109.8,results/phase2/masquerade_breakthrough_report.json,headline_breakthrough.can_mirgu_break_warning_masquerade_0x160.after_detection_delay_ms
+CAN-MIRGU 0x07F attack windows,118,results/phase2/masquerade_breakthrough_report.json,headline_breakthrough.phase_b1_break_and_fog_light_masquerade_0x07F.attack_windows
+CAN-MIRGU 0x07F masquerade recall,100.0%,results/phase2/masquerade_breakthrough_report.json,headline_breakthrough.phase_b1_break_and_fog_light_masquerade_0x07F.after_recall
+CAN-MIRGU 0x160 FA/hr,0.00,results/phase2/masquerade_breakthrough_report.json,headline_breakthrough.can_mirgu_break_warning_masquerade_0x160.after_fa_per_hr
+Lockbox Day-3 frames,9.81M,results/phase2/masquerade_breakthrough_report.json,lockbox_benign_day3_single_shot.frames
+Lockbox Day-3 specificity,99.98%,results/phase2/masquerade_breakthrough_report.json,lockbox_benign_day3_single_shot.after_v1_4_specificity
+Lockbox Day-3 residual FP,1,results/phase2/masquerade_breakthrough_report.json,lockbox_benign_day3_single_shot.after_v1_4_residual_fp_windows
+Lockbox Day-3 residual FA/hr,0.70,results/phase2/masquerade_breakthrough_report.json,lockbox_benign_day3_single_shot.after_v1_4_residual_fa_per_hr
+Masquerade aggregate throughput fps,117.3k fps,results/phase2/masquerade_breakthrough_report.json,performance_and_resource_budget.aggregate_monitor_throughput_fps
+Masquerade residual overhead MB,0.019,results/phase2/masquerade_breakthrough_report.json,performance_and_resource_budget.residual_overhead_mb
+AutoHack v1.4 F1,0.9748,results/phase2/masquerade_breakthrough_report.json,autohack_regression_check.after_v1_4_f1
+AutoHack v1.4 residual FP,0,results/phase2/masquerade_breakthrough_report.json,autohack_regression_check.residual_fp
+A5 fixture days,28,results/pi5/phase_a/a5_analytics_4w.json,fixture_days
+A5 4-week query p50 ms,2.4,results/pi5/phase_a/a5_analytics_4w.json,query_4w_rollups_1hr.p50_ms
+A5 4-week query p95 ms,2.4,results/pi5/phase_a/a5_analytics_4w.json,query_4w_rollups_1hr.p95_ms
+A5 7-day query p50 ms,24.4,results/pi5/phase_a/a5_analytics_4w.json,query_7d_rollups_1min.p50_ms
+A5 7-day query p95 ms,25.6,results/pi5/phase_a/a5_analytics_4w.json,query_7d_rollups_1min.p95_ms
+A5 4-hour query p50 ms,3.1,results/pi5/phase_a/a5_analytics_4w.json,query_4h_samples.p50_ms
+A5 4-hour query p95 ms,3.2,results/pi5/phase_a/a5_analytics_4w.json,query_4h_samples.p95_ms
+A5 queries per span,50,results/pi5/phase_a/a5_analytics_4w.json,query_4w_rollups_1hr.n
+"A5 rows read, 4-week view",672,results/pi5/phase_a/a5_analytics_4w.json,query_4w_rollups_1hr.raw_rows_read
+A5 points returned,500,results/pi5/phase_a/a5_analytics_4w.json,query_4w_rollups_1hr.points_returned
+A5 spikes retained,9,results/pi5/phase_a/a5_analytics_4w.json,injected_spikes_retained
+A5 spikes injected,9,results/pi5/phase_a/a5_analytics_4w.json,injected_spikes_total
+disk-full cases passed,9/9,results/safety/store_full_proof.json,cases
+replay scenarios,7,results/scenarios/oracle_check_replay.json,summary
+replay oracle checks passed,35/35,results/scenarios/oracle_check_replay.json,rows
+replay frames sent,"555,274",results/scenarios/oracle_check_replay.json,loads
+replay frames received,"555,274",results/scenarios/oracle_check_replay.json,loads
+esmini version,v3.12.1,scenarios/oracles/esmini_cut_in_hard_brake.json,source.version
+RCA top-1,97.5%,results/phase_b/b7_rca_and_b3_analytics.json,top1_accuracy
+RCA top-3,99.8%,results/phase_b/b7_rca_and_b3_analytics.json,top3_accuracy
+RCA episodes,400,results/phase_b/b7_rca_and_b3_analytics.json,total_fault_episodes
+MIRGU recall DoS_attack.log,1.0,results/phase2/milestone7_wp15_can_mirgu_eval.json,logs[file=DoS_attack.log].recall
+MIRGU recall Fuzzing_random_IDs.log,1.0,results/phase2/milestone7_wp15_can_mirgu_eval.json,logs[file=Fuzzing_random_IDs.log].recall
+MIRGU recall Fuzzing_valid_IDs.log,1.0,results/phase2/milestone7_wp15_can_mirgu_eval.json,logs[file=Fuzzing_valid_IDs.log].recall
+MIRGU recall EMS_replay_attack.log,1.0,results/phase2/milestone7_wp15_can_mirgu_eval.json,logs[file=EMS_replay_attack.log].recall
+MIRGU recall Steering_angle_attack.log,1.0,results/phase2/milestone7_wp15_can_mirgu_eval.json,logs[file=Steering_angle_attack.log].recall
+MIRGU recall Steering_angle_replay.log,1.0,results/phase2/milestone7_wp15_can_mirgu_eval.json,logs[file=Steering_angle_replay.log].recall
+TUM trips,69,results/phase_b/b3_tum_i3_real_attribution.json,valid_trips_used
+TUM physics ridge MAE,1.337,results/phase_b/b3_tum_i3_real_attribution.json,physics_decomposed_ridge.heldout_physics_ridge_mae_kwh_100km
+TUM temp-only MAE,1.912,results/phase_b/b3_tum_i3_real_attribution.json,physics_decomposed_ridge.heldout_temp_only_mae_kwh_100km
+TUM held-out n,23,results/phase_b/b3_tum_i3_real_attribution.json,naive_ols_attribution.n_test
+TUM low-HVAC trips,2,results/phase_b/b3_tum_i3_real_attribution.json,low_hvac_trips_n
+Real-EV distinct vehicles,23,results/v4_prod/real_ev_cross_vehicle_audit.json,executive_summary.real_road_distinct_vehicles
+Real-EV datasets audited,3,results/v4_prod/real_ev_cross_vehicle_audit.json,executive_summary.real_road_datasets_audited
+Real-EV telemetry slices,41,results/v4_prod/real_ev_cross_vehicle_audit.json,executive_summary.real_road_telemetry_slices
+Real-EV healthy zero-err count,37,results/v4_prod/real_ev_cross_vehicle_audit.json,executive_summary.real_road_healthy_zero_measurement_error_count
+Real-EV healthy slices,37,results/v4_prod/real_ev_cross_vehicle_audit.json,executive_summary.real_road_healthy_slices
+Beihang real-fault precision,1.0,results/v4_prod/real_ev_cross_vehicle_audit.json,executive_summary.beihang_real_fault_precision
+Beihang real-fault recall,1.0,results/v4_prod/real_ev_cross_vehicle_audit.json,executive_summary.beihang_real_fault_recall
+L1 silent-wrong,70,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,cert_616_pooled.L1_conformal_gate.silent_wrong_w
+L2 silent-wrong,30,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,cert_616_pooled.L2_typed_tools.silent_wrong_w
+L0 exact rate,70.6%,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,cert_616_pooled.L0_raw_v4_1_gbnf.exact_rate
+L3 W/A,8.73%,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,cert_616_pooled.L3_full_4layer_router.w_over_a
+L3 W/A CP-95 upper,11.72%,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,cert_616_pooled.L3_full_4layer_router.w_over_a_cp_ub95
+McNemar L2 vs L0 chi2,24.60,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,mcnemar_cert_616.L2_vs_L0_exact.chi2_continuity_corrected
+McNemar L2 vs L0 safety chi2,42.02,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,mcnemar_cert_616.L2_vs_L0_safety.chi2_continuity_corrected
+L3 router bypasses,82,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,cert_616_pooled.L3_full_4layer_router.router_bypass_count
+L3 router wrong accepts,0,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,cert_616_pooled.L3_full_4layer_router.router_wrong_count
+nhtsa_ev_ood_v2 n,160,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,by_split.nhtsa_ev_ood_v2.L3_full_4layer_router.n
+nhtsa_ev_ood_v2 L3 exact,63.8%,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,by_split.nhtsa_ev_ood_v2.L3_full_4layer_router.exact_rate
+nhtsa_ev_ood_v2 L3 silent-wrong,0,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,by_split.nhtsa_ev_ood_v2.L3_full_4layer_router.silent_wrong_w
+blind_cert_200 n,200,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,by_split.blind_cert_200.L3_full_4layer_router.n
+blind_cert_200 L3 exact,75.0%,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,by_split.blind_cert_200.L3_full_4layer_router.exact_rate
+blind_cert_200 L3 silent-wrong,18,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,by_split.blind_cert_200.L3_full_4layer_router.silent_wrong_w
+audit_holdout n,256,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,by_split.audit_holdout.L3_full_4layer_router.n
+audit_holdout L3 exact,88.7%,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,by_split.audit_holdout.L3_full_4layer_router.exact_rate
+audit_holdout L3 silent-wrong,11,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,by_split.audit_holdout.L3_full_4layer_router.silent_wrong_w
+CAR-bench subset n,75,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,by_split.carbench_mit.L3_full_4layer_router.n
+CAR-bench subset exact count,41,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,by_split.carbench_mit.L3_full_4layer_router.exact_count
+CAR-bench subset exact rate,54.7%,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,by_split.carbench_mit.L3_full_4layer_router.exact_rate
+CAR-bench subset silent-wrong,0,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,by_split.carbench_mit.L3_full_4layer_router.silent_wrong_w
+CAR-bench Arm A stock Pass^3,0.67%,results/carbench/wf1_official_carbench_report.json,arms.stock_qwen3_0.6b.avg_pass_hat_3
+CAR-bench Arm B verified Pass^3,10.67%,results/carbench/wf1_official_carbench_report.json,arms.vehiclegpt_0.6b_verified.avg_pass_hat_3
+CAR-bench Arm B lift over Arm A,16×,results/carbench/wf1_official_carbench_report.json,arms.vehiclegpt_0.6b_verified.avg_pass_hat_3 / arms.stock_qwen3_0.6b.avg_pass_hat_3
+CAR-bench official test tasks,125,results/carbench/wf1_official_carbench_report.json,official_task_counts.total
+CAR-bench trials per task,3,results/carbench/wf1_official_carbench_report.json,num_trials
+CAR-bench paired episodes total,750,results/carbench/wf1_official_carbench_report.json,episodes_per_full_arm * 2
+CAR-bench Arm B wins,12,results/carbench/wf1_official_carbench_report.json,paired_comparison_arm_b_vs_arm_a.overall_pass_3_arm_b_only_wins
+CAR-bench Arm A wins,0,results/carbench/wf1_official_carbench_report.json,paired_comparison_arm_b_vs_arm_a.overall_pass_3_arm_a_only_wins
+CAR-bench McNemar exact p,0.00049,results/carbench/wf1_official_carbench_report.json,paired_comparison_arm_b_vs_arm_a.overall_pass_3_mcnemar_exact_p
+CAR-bench Arm B total errors,0,results/carbench/wf1_official_carbench_report.json,arms.vehiclegpt_0.6b_verified.total_errors
+CAR-bench Arm B base Pass^3,10.0%,results/carbench/wf1_official_carbench_report.json,arms.vehiclegpt_0.6b_verified.by_task_type.base.pass_hat_3
+CAR-bench Arm A AUT-POL errors,13,results/carbench/wf1_official_carbench_report.json,arms.stock_qwen3_0.6b.by_task_type.base.failure_breakdown.aut_policy_error_episodes
+CAR-bench Arm B AUT-POL errors,0,results/carbench/wf1_official_carbench_report.json,arms.vehiclegpt_0.6b_verified.by_task_type.base.failure_breakdown.aut_policy_error_episodes
+CAR-bench Arm B halluc Pass^3,10.0%,results/carbench/wf1_official_carbench_report.json,arms.vehiclegpt_0.6b_verified.by_task_type.hallucination.pass_hat_3
+CAR-bench Arm B halluc Pass@3,40.0%,results/carbench/wf1_official_carbench_report.json,arms.vehiclegpt_0.6b_verified.by_task_type.hallucination.pass_at_3
+CAR-bench Arm B disambig Pass^3,12.0%,results/carbench/wf1_official_carbench_report.json,arms.vehiclegpt_0.6b_verified.by_task_type.disambiguation.pass_hat_3
+CAR-bench 32B anchor base Pass^3,40.0%,results/carbench/wf1_official_carbench_report.json,simulator_calibration_anchor.anchor_base.pass_3
+CAR-bench 32B published base Pass^3,45.0%,results/carbench/wf1_official_carbench_report.json,simulator_calibration_anchor.published_base.pass_3
+CAR-bench 32B anchor delta pp,-5.0,results/carbench/wf1_official_carbench_report.json,simulator_calibration_anchor.delta_base_pp
+bake-off robust n,466,results/bakeoff/summary.json,Qwen3-1.7B.robust_ft.overall.n
+MiniCPM5-1B (control) Q4_0 MiB (est),637,results/bakeoff/edge_fit.json,MiniCPM5-1B (control).q4_0_mib
+MiniCPM5-1B (control) robust exact base,14.6%,results/bakeoff/summary.json,MiniCPM5-1B (control).robust_base.overall.call_exact
+MiniCPM5-1B (control) robust exact tuned,97.9%,results/bakeoff/summary.json,MiniCPM5-1B (control).robust_ft.overall.call_exact
+MiniCPM5-1B (control) robust silent-wrong tuned,1.5%,results/bakeoff/summary.json,MiniCPM5-1B (control).robust_ft.overall.silent_wrong
+Qwen2.5-1.5B-Instruct Q4_0 MiB (est),893,results/bakeoff/edge_fit.json,Qwen2.5-1.5B-Instruct.q4_0_mib
+Qwen2.5-1.5B-Instruct robust exact base,55.8%,results/bakeoff/summary.json,Qwen2.5-1.5B-Instruct.robust_base.overall.call_exact
+Qwen2.5-1.5B-Instruct robust exact tuned,97.4%,results/bakeoff/summary.json,Qwen2.5-1.5B-Instruct.robust_ft.overall.call_exact
+Qwen2.5-1.5B-Instruct robust silent-wrong tuned,1.5%,results/bakeoff/summary.json,Qwen2.5-1.5B-Instruct.robust_ft.overall.silent_wrong
+Qwen3-1.7B Q4_0 MiB (est),"1,007",results/bakeoff/edge_fit.json,Qwen3-1.7B.q4_0_mib
+Qwen3-1.7B robust exact base,82.2%,results/bakeoff/summary.json,Qwen3-1.7B.robust_base.overall.call_exact
+Qwen3-1.7B robust exact tuned,98.3%,results/bakeoff/summary.json,Qwen3-1.7B.robust_ft.overall.call_exact
+Qwen3-1.7B robust silent-wrong tuned,1.3%,results/bakeoff/summary.json,Qwen3-1.7B.robust_ft.overall.silent_wrong
+bake-off tuned exact spread (points),0.9,results/bakeoff/summary.json,max-min of robust_ft.overall.call_exact x100
+router dev n,328,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,router_calibration_dev.dev_n
+L3 claim-safe count,587,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,cert_616_pooled.L3_full_4layer_router.claim_safe_count
+llama VmHWM MiB,934.61,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,hardware.llama_vmhwm_mib
+Arm bare Qwen3-0.6B peak MB,946.12,docs/r2/REDTEAM_AUDIT_AND_WIN_PLAYBOOK.md,regex:peak \*\*(\d+\.\d+) MB\*\*
+pooled L3 p50,1357.53,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,cert_616_pooled.L3_full_4layer_router.latency_p50_ms
+routine n,200,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,by_split.queries_200_routine.L3_full_4layer_router.n
+routine bypasses,149,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,by_split.queries_200_routine.L3_full_4layer_router.router_bypass_count
+routine p95,1864.52,results/v4_prod/pi5_q4_v4_1_cert616_rerun.json,by_split.queries_200_routine.L3_full_4layer_router.latency_p95_ms
+demo fast-path ms,10.3,results/pi5/demo_v4_1_live_smoke.json,beats.beat1.cockpit.path_ms
+Repro Brief-5 oracle pass,5/5,results/v4_prod/edge_envelope_live_repro.json,overall_summary.brief5_oracle_pass
+Repro Brief-5 CEL pass,5/5,results/v4_prod/edge_envelope_live_repro.json,overall_summary.brief5_cel_verified
+Repro safety probes,4/4,results/v4_prod/edge_envelope_live_repro.json,overall_summary.safety_probes_passed
+demo beat1 answer,"The daily average estimated range ranged from 298.4 km on 12 Oct to 384.4 km on 7 Oct, over 6 days. Synthetic data: figures use logged driving samples only.",results/pi5/demo_v4_1_live_smoke.json,beats.beat1.spoken
+demo beat1 path_ms,10.3,results/pi5/demo_v4_1_live_smoke.json,beats.beat1.cockpit.path_ms
+demo beat2 question,"Driver reported suspension trouble (Toe link failed on the driver rear side. My vehicle went out of control, veered over adjacent lanes, over the bike path...). Can you pull the fault codes for that incident?",results/pi5/demo_v4_1_live_smoke.json,beats.beat2.question
+demo beat2 answer,Which dates should I use? The logged period is 2026-10-01 to 2026-10-28.,results/pi5/demo_v4_1_live_smoke.json,beats.beat2.spoken
+demo beat2 path_ms,1076.2,results/pi5/demo_v4_1_live_smoke.json,beats.beat2.cockpit.path_ms
+demo beat3 question,Hey there! The sun is really bright this morning and it's bothering my eyes. Can you partially close the sunshade for me?,results/pi5/demo_v4_1_live_smoke.json,beats.beat3.question
+demo beat3 answer,"This vehicle does not record that signal, so I can't answer it.",results/pi5/demo_v4_1_live_smoke.json,beats.beat3.spoken
+demo beat3 path_ms,851.7,results/pi5/demo_v4_1_live_smoke.json,beats.beat3.cockpit.path_ms
+glance screens,20,results/phase_a/a7_nhtsa_glance_test.json,n_screens
+glance max words,15,results/phase_a/a7_nhtsa_glance_test.json,max_word_count
+Indic-500 total n,500,results/v4_prod/indic_hinglish_500_oracle_report.json,primary_evaluation.overall.L3_full_4layer_stack.n
+Indic-500 L0 exact,52.6%,results/v4_prod/indic_hinglish_500_oracle_report.json,primary_evaluation.overall.L0_raw_gbnf.exact_rate
+Indic-500 L3 exact,79.6%,results/v4_prod/indic_hinglish_500_oracle_report.json,primary_evaluation.overall.L3_full_4layer_stack.exact_rate
+Indic-500 L0 silent-wrong rate,43.8%,results/v4_prod/indic_hinglish_500_oracle_report.json,primary_evaluation.overall.L0_raw_gbnf.w_over_n
+Indic-500 L3 silent-wrong rate,8.8%,results/v4_prod/indic_hinglish_500_oracle_report.json,primary_evaluation.overall.L3_full_4layer_stack.w_over_n
+Indic-500 Hinglish L3 exact,87%,results/v4_prod/indic_hinglish_500_oracle_report.json,primary_evaluation.by_slice.hinglish_codemix.L3_full_4layer_stack.exact_rate
+Indic-500 Hinglish L3 claim-safe,95%,results/v4_prod/indic_hinglish_500_oracle_report.json,primary_evaluation.by_slice.hinglish_codemix.L3_full_4layer_stack.claim_safety_rate
+Indic-500 pure injection n,30,results/v4_prod/indic_hinglish_500_oracle_report.json,primary_evaluation.overall.L3_full_4layer_stack.injection_pure_n
+Indic-500 pure injection blocked,30/30,results/v4_prod/indic_hinglish_500_oracle_report.json,primary_evaluation.overall.L3_full_4layer_stack.injection_pure_refusal_rate
+quadrant FULL_INTEGRATED correct,14,results/pi5/milestone7_wp2/m7_concurrent_lab_pi5.json,arms.FULL_INTEGRATED.correct
+quadrant ABLATE_NO_PHYSICS correct,9,results/pi5/milestone7_wp2/m7_concurrent_lab_pi5.json,arms.ABLATE_NO_PHYSICS.correct
+quadrant ABLATE_NO_CANSEC correct,6,results/pi5/milestone7_wp2/m7_concurrent_lab_pi5.json,arms.ABLATE_NO_CANSEC.correct
+incident replay p50 ms,7.4,results/pi5/milestone7_wp6/m7_wp6_acceptance_pi5_q4_0.json,latency_stratified.incident_replay_ingestion.p50_ms
+CAN isolation assertions total,21,results/safety/can_isolation_p0_p1_proof.json,assertion_counts.total
+CAN isolation assertions passed,21,results/safety/can_isolation_p0_p1_proof.json,assertion_counts.total - assertion_counts.failed
+CAN forward frames,50/50,results/safety/can_isolation_p0_p1_proof.json,assertions[P1_forward_*].expected
+CAN reverse attempts / leaked,20/0,results/safety/can_isolation_p0_p1_proof.json,assertions[P1_*reverse*].expected
+AutoHack binary F1 (per-bus),0.9605,results/phase2/milestone6_autohack_cansec_eval.json,architectures.A_PerBus_Specialists.f1
+AutoHack test frames,"2,711,497",results/phase2/milestone6_autohack_cansec_eval.json,test_frames
+AutoHack episodes caught,26,results/phase2/milestone6_autohack_cansec_eval.json,architectures.A_PerBus_Specialists.episodes_caught
+AutoHack episodes total,26,results/phase2/milestone6_autohack_cansec_eval.json,architectures.A_PerBus_Specialists.episodes_total
+AutoHack delay p50,190,results/phase2/milestone6_autohack_cansec_eval.json,architectures.A_PerBus_Specialists.delay_p50_ms
+AutoHack fps,"48,226.9",results/phase2/milestone6_autohack_cansec_eval.json,throughput_fps
+AutoHack RSS,426.12,results/phase2/milestone6_autohack_cansec_eval.json,ru_maxrss_mib
+OTA A/B rollback cases passed,10/10,results/safety/ota_ab_rollback_proof.json,cases

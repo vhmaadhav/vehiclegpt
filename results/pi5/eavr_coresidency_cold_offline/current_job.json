@@ -1,0 +1,22 @@
+{
+ "cmd": "systemd-run --user --scope -p MemoryMax=2G -p MemorySwapMax=0 -- taskset -c 2,3 unshare -r -n bash -lc '\n       set -euo pipefail\n       ip link set lo up\n       echo \"NET_IFACES=$(ip -o link show up | awk -F: \"{print \\$2}\" | tr -d \" \" | paste -sd, -)\"\n       export PYTHONPATH=~/vehiclegpt/voice/site-packages:${PYTHONPATH:-}\n       export VEHICLEGPT_VOICE_DIR=~/vehiclegpt/voice/models\n       cd ~/vehiclegpt/repo\n       python3 safety/pi5_coresidency_proof.py          --binary ~/vehiclegpt/llama.cpp/build-kai/bin/llama-server          --model ~/vehiclegpt/models/MiniCPM5-1B-Q4_K_M.gguf          --voice-dir ~/vehiclegpt/voice/models          --threads 2 --voice-threads 2          --ctx 1024 --batch-size 256 --load-mode dio --eavr          --out ~/vehiclegpt/results/eavr_coresidency_offline/eavr_coresidency_cold_offline.json\n     '",
+ "csv": "/home/hermoine/vehiclegpt/results/eavr_coresidency_offline/eavr-coresidency-cold-offline-20261125-152321.csv",
+ "elapsed_s": 60.1,
+ "exit_code": 0,
+ "kill_at_c": 80.0,
+ "log": "/home/hermoine/vehiclegpt/results/eavr_coresidency_offline/eavr-coresidency-cold-offline-20261125-152321.log",
+ "max_temp_c": 70.5,
+ "name": "eavr-coresidency-cold-offline",
+ "pause_at_c": 75.0,
+ "paused": false,
+ "paused_s": 0.0,
+ "pauses": 0,
+ "pid": 14990,
+ "resume_at_c": 65.0,
+ "started": 1795600401.5796928,
+ "state": "done",
+ "temp_c": 67.75,
+ "throttled_after": "0x0",
+ "throttled_before": "0x0",
+ "updated": 1795600461.7049465
+}

@@ -1,0 +1,319 @@
+{
+  "schema": "vehiclegpt.copilot_whatif_latency.v1",
+  "generated_utc": "2026-12-04T03:19:25Z",
+  "host": {
+    "node": "pi5",
+    "machine": "aarch64",
+    "python": "3.13.5",
+    "kernel": "6.18.50+rpt-rpi-2712"
+  },
+  "git_sha": null,
+  "input_sha256": {
+    "store": "603dc4773c009036361c509784b1a92c32c61f97daec86f3e31a261ceb0922af",
+    "harness": "7547b9c99797cda1e190b26bfd34da3ba2237a4d29dc58ae6891c6463dc28f04"
+  },
+  "store_path": "demo/data/vehicle_demo.sqlite",
+  "telemetry_before": {
+    "ts_utc": "2026-12-04T03:19:25Z",
+    "temp_c": 53.2,
+    "arm_clock_mhz": 2400.0,
+    "throttled_full": "0x0",
+    "throttled_low_nibble": "0x0",
+    "rakshak_thermal": {
+      "cap_mhz": 2400,
+      "ceiling_mhz": 2400,
+      "floor_mhz": 1500,
+      "temp_c": 52.35,
+      "avg_temp_c": 51.98,
+      "throttled": "0x0",
+      "running": true,
+      "last_action": "up cap 2300->2400 MHz temp=55.6 avg=55.3 reason=55.3 C <= 60 C for 10s"
+    }
+  },
+  "cap_at_start": {
+    "memory.max": "2147483648",
+    "memory.swap.max": "0",
+    "memory.peak": "27164672",
+    "memory.current": "25493504",
+    "cpuset.cpus.effective": null,
+    "memory.max_bytes": 2147483648,
+    "memory.swap.max_bytes": 0,
+    "memory.peak_bytes": 27164672,
+    "memory.current_bytes": 25493504,
+    "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p11252-i11253.scope"
+  },
+  "copilot_store": {
+    "store_now_ts": 1792607940,
+    "planned_km": null,
+    "warmup": {
+      "n": 20,
+      "p50_ms": 0.843,
+      "p95_ms": 0.909,
+      "p99_ms": 1.059,
+      "max_ms": 1.097,
+      "mean_ms": 0.861
+    },
+    "timed": {
+      "n": 200,
+      "p50_ms": 0.829,
+      "p95_ms": 0.841,
+      "p99_ms": 0.845,
+      "max_ms": 0.869,
+      "mean_ms": 0.831
+    },
+    "alerts_per_call_min_max": [
+      0,
+      0
+    ]
+  },
+  "copilot_live": {
+    "ramp_start_tick": 20,
+    "warmup": {
+      "n": 20,
+      "p50_ms": 1.467,
+      "p95_ms": 1.51,
+      "p99_ms": 1.511,
+      "max_ms": 1.511,
+      "mean_ms": 1.465
+    },
+    "timed": {
+      "n": 200,
+      "p50_ms": 1.679,
+      "p95_ms": 1.794,
+      "p99_ms": 2.361,
+      "max_ms": 13.731,
+      "mean_ms": 1.78
+    },
+    "evaluate_live_only": {
+      "n": 200,
+      "p50_ms": 0.231,
+      "p95_ms": 0.239,
+      "p99_ms": 0.246,
+      "max_ms": 0.268,
+      "mean_ms": 0.232
+    },
+    "ticks_with_live_feed_alert": 194,
+    "first_live_feed_alert": {
+      "tick_index": 25,
+      "sim_seconds_after_ramp_start": 5,
+      "battery_temp_c_at_alert": 47.9,
+      "keys": [
+        "battery_temp:caution"
+      ]
+    },
+    "pre_ramp_live_feed_alert_ticks": [],
+    "note": "watcher.tick() back-to-back, not every 5 s. The 1 Hz sim advances once per call. The AlertFilter cooldowns use the wall clock, as in production."
+  },
+  "whatif": {
+    "If I drive at 90 instead of 110, how much range do I gain?": {
+      "warmup": {
+        "n": 5,
+        "p50_ms": 24.615,
+        "p95_ms": 32.79,
+        "p99_ms": 34.408,
+        "max_ms": 34.813,
+        "mean_ms": 26.658
+      },
+      "timed": {
+        "n": 50,
+        "p50_ms": 24.603,
+        "p95_ms": 24.709,
+        "p99_ms": 24.753,
+        "max_ms": 24.761,
+        "mean_ms": 24.607
+      },
+      "first_response": {
+        "status": "ok",
+        "family": "whatif_range",
+        "spoken": "Estimated range gain at this model: +58 km (interval +37 to +82 km) driving at 90 km/h instead of 110 km/h. Usable range from your current 81% to the 15% reserve is about 256 km against 199 km, based "
+      }
+    },
+    "Can I do 180 km with 40% left?": {
+      "warmup": {
+        "n": 5,
+        "p50_ms": 24.597,
+        "p95_ms": 24.639,
+        "p99_ms": 24.643,
+        "max_ms": 24.644,
+        "mean_ms": 24.594
+      },
+      "timed": {
+        "n": 50,
+        "p50_ms": 24.783,
+        "p95_ms": 25.245,
+        "p99_ms": 25.747,
+        "max_ms": 26.158,
+        "mean_ms": 24.815
+      },
+      "first_response": {
+        "status": "ok",
+        "family": "whatif_range",
+        "spoken": "No at this model: you would run short by about 70 km for 180 km at 65 km/h from 40% to the 15% floor. The most this model supports at 65 km/h is about 110 km (interval 106 to 119 km), based on your lo"
+      }
+    },
+    "Can I do 60 km with 40% left?": {
+      "warmup": {
+        "n": 5,
+        "p50_ms": 24.782,
+        "p95_ms": 24.85,
+        "p99_ms": 24.851,
+        "max_ms": 24.852,
+        "mean_ms": 24.793
+      },
+      "timed": {
+        "n": 50,
+        "p50_ms": 24.817,
+        "p95_ms": 25.06,
+        "p99_ms": 25.278,
+        "max_ms": 25.439,
+        "mean_ms": 24.858
+      },
+      "first_response": {
+        "status": "ok",
+        "family": "whatif_range",
+        "spoken": "Yes at this model: arrival about 26% (interval 26% to 27%), above your 15% floor for 60 km at 65 km/h from 40% to the 15% floor, based on your logged driving."
+      }
+    },
+    "What speed gets me 180 km with 15% reserve?": {
+      "warmup": {
+        "n": 5,
+        "p50_ms": 33.123,
+        "p95_ms": 33.163,
+        "p99_ms": 33.164,
+        "max_ms": 33.164,
+        "mean_ms": 33.126
+      },
+      "timed": {
+        "n": 50,
+        "p50_ms": 33.138,
+        "p95_ms": 33.291,
+        "p99_ms": 33.396,
+        "max_ms": 33.42,
+        "mean_ms": 33.16
+      },
+      "first_response": {
+        "status": "ok",
+        "family": "whatif_range",
+        "spoken": "Estimated maximum speed at this model: about 118 km/h (interval 116 to 122 km/h) to arrive with 15% left over 180 km from your current 81%, based on your logged driving."
+      }
+    }
+  },
+  "max_rss_mb_script": 53.7,
+  "server_test": {
+    "pid": 11275,
+    "port": 18990,
+    "bind": "127.0.0.1",
+    "argv": [
+      "-m",
+      "demo.server",
+      "--db",
+      "vehicle_demo.sqlite",
+      "--no-llm",
+      "--no-voice",
+      "--cel",
+      "--port",
+      "18990"
+    ],
+    "log": "results/pi5/copilot_whatif_server.log",
+    "health": {
+      "live": true,
+      "model": false,
+      "db": "vehicle_demo.sqlite",
+      "build": null
+    },
+    "watcher_idle": {
+      "window_s": 60.0,
+      "cpu_s": null,
+      "cpu_share_pct_of_one_core": null,
+      "invalid": "per-thread match by kernel comm failed (Python thread names are not kernel comm); 0.0 was a measurement artefact. Separate whole-process idle run: 0.083% of one core (watcher not isolated)."
+    },
+    "telemetry_before_fault": {
+      "ts_utc": "2026-12-04T03:20:32Z",
+      "temp_c": 48.8,
+      "arm_clock_mhz": 1500.0,
+      "throttled_full": "0x0",
+      "throttled_low_nibble": "0x0",
+      "rakshak_thermal": {
+        "cap_mhz": 2400,
+        "ceiling_mhz": 2400,
+        "floor_mhz": 1500,
+        "temp_c": 47.95,
+        "avg_temp_c": 47.22,
+        "throttled": "0x0",
+        "running": true,
+        "last_action": "up cap 2300->2400 MHz temp=55.6 avg=55.3 reason=55.3 C <= 60 C for 10s"
+      }
+    },
+    "fault_response_store_sync": {
+      "persisted": true,
+      "event_ts": "2026-10-21 23:59",
+      "frames": 37
+    },
+    "injection_to_first_live_feed_alert": {
+      "t_s": 15.04,
+      "watcher": "running",
+      "keys": [
+        "battery_temp:amber"
+      ],
+      "family": "battery_temp",
+      "tier": "amber",
+      "text": "Battery is at 56.4 °C, above the 50 °C takeover tier."
+    },
+    "alert_polls": 31,
+    "telemetry_at_alert": {
+      "ts_utc": "2026-12-04T03:20:47Z",
+      "temp_c": 47.7,
+      "arm_clock_mhz": 1500.0,
+      "throttled_full": "0x0",
+      "throttled_low_nibble": "0x0",
+      "rakshak_thermal": {
+        "cap_mhz": 2400,
+        "ceiling_mhz": 2400,
+        "floor_mhz": 1500,
+        "temp_c": 46.85,
+        "avg_temp_c": 47.22,
+        "throttled": "0x0",
+        "running": true,
+        "last_action": "up cap 2300->2400 MHz temp=55.6 avg=55.3 reason=55.3 C <= 60 C for 10s"
+      }
+    },
+    "after_reset_live_feed_alerts": 0,
+    "stopped_rc": -15,
+    "process_alive_after_stop": false
+  },
+  "telemetry_after": {
+    "ts_utc": "2026-12-04T03:21:47Z",
+    "temp_c": 47.2,
+    "arm_clock_mhz": 1500.0,
+    "throttled_full": "0x0",
+    "throttled_low_nibble": "0x0",
+    "rakshak_thermal": {
+      "cap_mhz": 2400,
+      "ceiling_mhz": 2400,
+      "floor_mhz": 1500,
+      "temp_c": 47.4,
+      "avg_temp_c": 47.22,
+      "throttled": "0x0",
+      "running": true,
+      "last_action": "up cap 2300->2400 MHz temp=55.6 avg=55.3 reason=55.3 C <= 60 C for 10s"
+    }
+  },
+  "cap_at_end": {
+    "memory.max": "2147483648",
+    "memory.swap.max": "0",
+    "memory.peak": "74792960",
+    "memory.current": "49152000",
+    "cpuset.cpus.effective": null,
+    "memory.max_bytes": 2147483648,
+    "memory.swap.max_bytes": 0,
+    "memory.peak_bytes": 74792960,
+    "memory.current_bytes": 49152000,
+    "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p11252-i11253.scope"
+  },
+  "memory": {
+    "ru_maxrss_mb_script": 53.7,
+    "cgroup_memory_peak_mb": 71.3,
+    "cgroup_memory_max_bytes": 2147483648,
+    "cgroup_swap_max": "0"
+  }
+}

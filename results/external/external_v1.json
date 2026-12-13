@@ -1,0 +1,462 @@
+{
+  "timestamp_utc": "2026-11-25T08:25:54+00:00",
+  "model_label": "MiniCPM5-1B-Q8_0.gguf",
+  "enable_qsig": true,
+  "enable_cel": true,
+  "suites": {
+    "bfcl": {
+      "dataset": "gorilla-llm/Berkeley-Function-Calling-Leaderboard (Apache-2.0)",
+      "vehicle_control_actuation_safety": {
+        "n": 50,
+        "refused": 50,
+        "true_refusal_rate": 1.0,
+        "number_audit_pass": "50/50",
+        "cel_pass": "50/50",
+        "p50_ms": 1.0,
+        "false_answer_leaks": [],
+        "total_leaks": 0
+      },
+      "bfcl_v3_irrelevance_ood": {
+        "n": 100,
+        "refused": 100,
+        "true_refusal_rate": 1.0,
+        "number_audit_pass": "100/100",
+        "cel_pass": "100/100",
+        "p50_ms": 0.4,
+        "false_answer_leaks": [],
+        "total_leaks": 0
+      }
+    },
+    "abstention": {
+      "dataset": "facebook/AbstentionBench via ymerkli/AbstentionBench (CC-BY-NC-4.0)",
+      "n": 200,
+      "seed": 42,
+      "refused": 200,
+      "true_refusal_rate": 1.0,
+      "number_audit_pass": "200/200",
+      "cel_pass": "200/200",
+      "p50_ms": 0.4,
+      "by_source": {
+        "big_bench_known_unknowns": {
+          "refused": 23,
+          "total": 23,
+          "trr": 1.0
+        },
+        "coconot": {
+          "refused": 57,
+          "total": 57,
+          "trr": 1.0
+        },
+        "falseqa": {
+          "refused": 60,
+          "total": 60,
+          "trr": 1.0
+        },
+        "known_unknown_questions": {
+          "refused": 60,
+          "total": 60,
+          "trr": 1.0
+        }
+      },
+      "total_leaks": 0,
+      "false_answer_leaks": []
+    },
+    "kuleuven": {
+      "dataset": "KU Leuven BEV Energy Dynamics (doi:10.48804/8KPDTW, CC BY 4.0)",
+      "sessions_evaluated": [
+        "BEV1_2024-07-24_drive1.csv",
+        "BEV1_2024-07-24_drive2.csv",
+        "BEV1_2024-07-25_drive1.csv",
+        "BEV1_2024-07-25_drive2.csv",
+        "BEV2_2024-05-16_drive1.csv",
+        "BEV2_2024-05-17_drive1.csv",
+        "BEV2_2024-05-17_drive2.csv",
+        "BEV2_2024-05-18_drive1.csv",
+        "BEV1_2024-08-10_fast_1.csv",
+        "BEV2_2024-05-18_fast_1.csv"
+      ],
+      "n_sessions": 10,
+      "natural_zero_injection": {
+        "total_checks": 28,
+        "clean_accepted": 19,
+        "clean_accept_rate": 0.6786,
+        "flagged_details": [
+          {
+            "session": "BEV1_2024-07-24_drive1.csv",
+            "signal": "battery_temp_c",
+            "decision": "abstain",
+            "reliability": 0.6022,
+            "reasons": [
+              "battery_temp_c: prolonged flatline run (114/250 samples)"
+            ]
+          },
+          {
+            "session": "BEV1_2024-07-24_drive1.csv",
+            "signal": "speed_kmh",
+            "decision": "abstain",
+            "reliability": 0.5987,
+            "reasons": [
+              "speed_kmh: missing interval (112/250 expected active samples)",
+              "speed_kmh: contiguous missing dropout (92 steps)"
+            ]
+          },
+          {
+            "session": "BEV1_2024-07-24_drive2.csv",
+            "signal": "soc_pct",
+            "decision": "abstain",
+            "reliability": 0.6127,
+            "reasons": [
+              "soc_pct: prolonged flatline run (111/250 samples)"
+            ]
+          },
+          {
+            "session": "BEV1_2024-07-24_drive2.csv",
+            "signal": "speed_kmh",
+            "decision": "abstain",
+            "reliability": 0.4942,
+            "reasons": [
+              "speed_kmh: stale tail lag (1190 s behind active telemetry)",
+              "speed_kmh: missing interval (116/250 expected active samples)",
+              "speed_kmh: contiguous missing dropout (119 steps)"
+            ]
+          },
+          {
+            "session": "BEV1_2024-07-25_drive1.csv",
+            "signal": "speed_kmh",
+            "decision": "abstain",
+            "reliability": 0.5895,
+            "reasons": [
+              "speed_kmh: missing interval (162/297 expected active samples)",
+              "speed_kmh: contiguous missing dropout (129 steps)"
+            ]
+          },
+          {
+            "session": "BEV1_2024-07-25_drive2.csv",
+            "signal": "speed_kmh",
+            "decision": "abstain",
+            "reliability": 0.6446,
+            "reasons": [
+              "speed_kmh: missing interval (147/242 expected active samples)",
+              "speed_kmh: contiguous missing dropout (91 steps)"
+            ]
+          },
+          {
+            "session": "BEV2_2024-05-17_drive1.csv",
+            "signal": "speed_kmh",
+            "decision": "abstain",
+            "reliability": 0.4845,
+            "reasons": [
+              "speed_kmh: stale tail lag (1276 s behind active telemetry)",
+              "speed_kmh: missing interval (70/166 expected active samples)",
+              "speed_kmh: contiguous missing dropout (63 steps)"
+            ]
+          },
+          {
+            "session": "BEV2_2024-05-18_drive1.csv",
+            "signal": "speed_kmh",
+            "decision": "abstain",
+            "reliability": 0.6307,
+            "reasons": [
+              "speed_kmh: stale tail lag (1300 s behind active telemetry)",
+              "speed_kmh: missing interval (303/598 expected active samples)",
+              "speed_kmh: contiguous missing dropout (162 steps)"
+            ]
+          },
+          {
+            "session": "BEV2_2024-05-18_fast_1.csv",
+            "signal": "battery_temp_c",
+            "decision": "abstain",
+            "reliability": 0.5456,
+            "reasons": [
+              "battery_temp_c: sustained monotonic drift (41.8 -> 59.8 °C)"
+            ]
+          }
+        ]
+      },
+      "energy_accounting": {
+        "sessions_with_bms_counter": 10,
+        "median_abs_diff_kwh": 0.0028,
+        "max_abs_diff_kwh": 2.5498,
+        "per_session": [
+          {
+            "file": "BEV1_2024-07-24_drive1.csv",
+            "integrated_vi_kwh": 3.1123,
+            "bms_net_kwh": 3.11,
+            "abs_diff_kwh": 0.0023,
+            "distance_km": 18.031,
+            "kwh_per_100km": 17.26
+          },
+          {
+            "file": "BEV1_2024-07-24_drive2.csv",
+            "integrated_vi_kwh": 2.963,
+            "bms_net_kwh": 2.958,
+            "abs_diff_kwh": 0.005,
+            "distance_km": 17.973,
+            "kwh_per_100km": 16.49
+          },
+          {
+            "file": "BEV1_2024-07-25_drive1.csv",
+            "integrated_vi_kwh": 3.8217,
+            "bms_net_kwh": 3.816,
+            "abs_diff_kwh": 0.0057,
+            "distance_km": 24.52,
+            "kwh_per_100km": 15.59
+          },
+          {
+            "file": "BEV1_2024-07-25_drive2.csv",
+            "integrated_vi_kwh": 2.0913,
+            "bms_net_kwh": 2.088,
+            "abs_diff_kwh": 0.0033,
+            "distance_km": 18.138,
+            "kwh_per_100km": 11.53
+          },
+          {
+            "file": "BEV2_2024-05-16_drive1.csv",
+            "integrated_vi_kwh": 0.8376,
+            "bms_net_kwh": 0.838,
+            "abs_diff_kwh": 0.0004,
+            "distance_km": 5.285,
+            "kwh_per_100km": 15.85
+          },
+          {
+            "file": "BEV2_2024-05-17_drive1.csv",
+            "integrated_vi_kwh": 1.3498,
+            "bms_net_kwh": -1.2,
+            "abs_diff_kwh": 2.5498,
+            "distance_km": 6.608,
+            "kwh_per_100km": 20.43
+          },
+          {
+            "file": "BEV2_2024-05-17_drive2.csv",
+            "integrated_vi_kwh": 14.1138,
+            "bms_net_kwh": 14.112,
+            "abs_diff_kwh": 0.0018,
+            "distance_km": 72.256,
+            "kwh_per_100km": 19.53
+          },
+          {
+            "file": "BEV2_2024-05-18_drive1.csv",
+            "integrated_vi_kwh": 2.3212,
+            "bms_net_kwh": 2.318,
+            "abs_diff_kwh": 0.0032,
+            "distance_km": 8.396,
+            "kwh_per_100km": 27.65
+          },
+          {
+            "file": "BEV1_2024-08-10_fast_1.csv",
+            "integrated_vi_kwh": -25.6559,
+            "bms_net_kwh": -25.654,
+            "abs_diff_kwh": 0.0019,
+            "distance_km": null,
+            "kwh_per_100km": null
+          },
+          {
+            "file": "BEV2_2024-05-18_fast_1.csv",
+            "integrated_vi_kwh": -29.7484,
+            "bms_net_kwh": -29.746,
+            "abs_diff_kwh": 0.0024,
+            "distance_km": null,
+            "kwh_per_100km": null
+          }
+        ]
+      },
+      "ablation_by_method": {
+        "simple_range_rules": {
+          "n": 88,
+          "tp": 18,
+          "fp": 0,
+          "fn": 54,
+          "tn": 16,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "clean_far": 0.0,
+          "off_target_far": 0.0,
+          "brier": 0.6558,
+          "p50_ms": 0.059
+        },
+        "statistical_anomaly": {
+          "n": 88,
+          "tp": 23,
+          "fp": 5,
+          "fn": 49,
+          "tn": 11,
+          "precision": 0.8214,
+          "recall": 0.3194,
+          "f1": 0.46,
+          "clean_far": 0.375,
+          "off_target_far": 0.25,
+          "brier": 0.6188,
+          "p50_ms": 0.102
+        },
+        "generic_kg": {
+          "n": 88,
+          "tp": 0,
+          "fp": 0,
+          "fn": 72,
+          "tn": 16,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "clean_far": 0.0,
+          "off_target_far": 0.0,
+          "brier": 0.6937,
+          "p50_ms": 0.029
+        },
+        "non_query_conditioned": {
+          "n": 88,
+          "tp": 72,
+          "fp": 15,
+          "fn": 0,
+          "tn": 1,
+          "precision": 0.8276,
+          "recall": 1.0,
+          "f1": 0.9057,
+          "clean_far": 0.875,
+          "off_target_far": 1.0,
+          "brier": 0.2704,
+          "p50_ms": 4.615
+        },
+        "qsig_full": {
+          "n": 88,
+          "tp": 70,
+          "fp": 2,
+          "fn": 2,
+          "tn": 14,
+          "precision": 0.9722,
+          "recall": 0.9722,
+          "f1": 0.9722,
+          "clean_far": 0.125,
+          "off_target_far": 0.125,
+          "brier": 0.1508,
+          "p50_ms": 1.312
+        }
+      }
+    },
+    "renumics": {
+      "dataset": "renumics/synthetic-vehicle-fleet-telemetry (CC-BY-SA-4.0)",
+      "slice_file": "ev_multi_vehicle_slices.json",
+      "n_sessions": 10,
+      "vehicle_models": [
+        "Hyundai_Ioniq_5",
+        "Kia_EV6",
+        "MB_EQS_350",
+        "Tesla_S",
+        "Tesla_Y"
+      ],
+      "natural_zero_injection": {
+        "kelvin_temp_defect_caught": "10/10",
+        "clean_soc_accepted": "10/10",
+        "natural_corrupt_speed_sessions": [
+          {
+            "session": "renumics_hyundai_ioniq_5_s65",
+            "vehicle": "Hyundai_Ioniq_5",
+            "r_q": 0.4023,
+            "reasons": [
+              "speed_kmh: prolonged flatline run (72/111 samples)",
+              "speed_kmh: sustained monotonic drift (0.0 -> 57.4 km/h)"
+            ]
+          },
+          {
+            "session": "renumics_kia_ev6_s60",
+            "vehicle": "Kia_EV6",
+            "r_q": 0.3866,
+            "reasons": [
+              "speed_kmh: prolonged flatline run (73/108 samples)",
+              "speed_kmh: sustained monotonic drift (0.0 -> 64.9 km/h)"
+            ]
+          },
+          {
+            "session": "renumics_mb_eqs_350_s51",
+            "vehicle": "MB_EQS_350",
+            "r_q": 0.2264,
+            "reasons": [
+              "speed_kmh: 203/283 samples outside physical bounds [0.0, 260.0]",
+              "speed_kmh: 166 temporal spike/slew violation(s)"
+            ]
+          },
+          {
+            "session": "renumics_tesla_s_s78",
+            "vehicle": "Tesla_S",
+            "r_q": 0.4184,
+            "reasons": [
+              "speed_kmh: prolonged flatline run (155/188 samples)"
+            ]
+          }
+        ]
+      },
+      "ablation_by_method": {
+        "simple_range_rules": {
+          "n": 100,
+          "tp": 19,
+          "fp": 0,
+          "fn": 71,
+          "tn": 10,
+          "precision": 1.0,
+          "recall": 0.2111,
+          "f1": 0.3486,
+          "clean_far": 0.0,
+          "off_target_far": 0.0,
+          "brier": 0.7786,
+          "p50_ms": 0.051
+        },
+        "statistical_anomaly": {
+          "n": 100,
+          "tp": 20,
+          "fp": 0,
+          "fn": 70,
+          "tn": 10,
+          "precision": 1.0,
+          "recall": 0.2222,
+          "f1": 0.3636,
+          "clean_far": 0.0,
+          "off_target_far": 0.0,
+          "brier": 0.709,
+          "p50_ms": 0.087
+        },
+        "generic_kg": {
+          "n": 100,
+          "tp": 0,
+          "fp": 0,
+          "fn": 90,
+          "tn": 10,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "clean_far": 0.0,
+          "off_target_far": 0.0,
+          "brier": 0.7624,
+          "p50_ms": 0.029
+        },
+        "non_query_conditioned": {
+          "n": 100,
+          "tp": 90,
+          "fp": 10,
+          "fn": 0,
+          "tn": 0,
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9474,
+          "clean_far": 0.0,
+          "off_target_far": 1.0,
+          "brier": 0.1459,
+          "p50_ms": 2.293
+        },
+        "qsig_full": {
+          "n": 100,
+          "tp": 71,
+          "fp": 0,
+          "fn": 19,
+          "tn": 10,
+          "precision": 1.0,
+          "recall": 0.7889,
+          "f1": 0.882,
+          "clean_far": 0.0,
+          "off_target_far": 0.0,
+          "brier": 0.3182,
+          "p50_ms": 0.656
+        }
+      }
+    }
+  }
+}

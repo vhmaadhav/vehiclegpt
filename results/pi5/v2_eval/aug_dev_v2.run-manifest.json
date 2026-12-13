@@ -1,0 +1,74 @@
+{
+  "schema": "vehiclegpt.run_manifest.v1",
+  "generated_utc": "2026-12-03T13:30:34.768456+00:00",
+  "git_sha": null,
+  "binary": {
+    "path": "/home/hermoine/vehiclegpt/llama.cpp/build-ref/bin/llama-server",
+    "build": "version: 1.0.0-dev (build 1, commit 1848628)\nbuilt with GNU 14.2.0 for Linux aarch64",
+    "sha256": "90cce4e7f935c0fd5c0c4c24936522034d2019d50747e1f3eeb4612126855937",
+    "help_sha256": "1ada8af063c035d0"
+  },
+  "gguf": {
+    "name": "MiniCPM5-1B-fastcall-v2-Q4_0.gguf",
+    "bytes": 664952128,
+    "sha256": "306fed4e52d14714a513a3307d06dad60bd5d8754322708c519b6e37a6ce9bc0"
+  },
+  "adapter_sha256": null,
+  "grammar_sha256": "8c8fbf02f894b9bced0abfb6aec49577daa8c0c6ecfd3a85e785fb89c32f6fc2",
+  "dataset": {
+    "path": "/home/hermoine/vehiclegpt-v2/bench/aug_dev_items.jsonl",
+    "sha256": "5dd735e566d113e69668aaad2c461b7107743ab4ae34239701b5f51480e241c9"
+  },
+  "harness": {
+    "path": "/home/hermoine/vehiclegpt-v2/bench/eval_fast_call_accuracy.py",
+    "sha256": "0e8da054cd5b84547df2be315d9a0333b3452cdfc273067d0fe61a23a24fae11"
+  },
+  "host": {
+    "kernel": "Linux-6.18.50+rpt-rpi-2712-aarch64-with-glibc2.41",
+    "machine": "aarch64",
+    "firmware": "2026/05/26 16:01:25 \nCopyright (c) 2012 Broadcom\nversion 086b83e3 (release) (embedded)",
+    "cpu_mask": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cgroup_cap": {
+      "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p13348-i13349.scope",
+      "memory_max_bytes": 2147483648,
+      "memory_swap_max_bytes": 0,
+      "current_mib": 660.9,
+      "peak_mib": 814.1,
+      "canonical_cap_verified": true
+    },
+    "swap": {
+      "proc_swaps_lines": [
+        "/dev/zram0                              partition\t2097136\t\t0\t\t100"
+      ],
+      "host_swap_devices": 1
+    },
+    "governor": "ondemand",
+    "clock_mhz": {
+      "start": 1600.0,
+      "min": null,
+      "median": null,
+      "max": null,
+      "end": 1600.0
+    },
+    "throttled_flags": [
+      "0x0"
+    ],
+    "repack": null,
+    "threads": null,
+    "ambient_c": null,
+    "cooler": "none"
+  },
+  "extra": {
+    "threads": 2,
+    "ctx": 2048,
+    "load_mode": "dio",
+    "flash_attn": "on",
+    "fast_call": true,
+    "n_items": 177
+  }
+}

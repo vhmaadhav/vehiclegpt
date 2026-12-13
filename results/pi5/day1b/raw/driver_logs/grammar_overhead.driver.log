@@ -1,0 +1,3 @@
+Running as unit: run-p21237-i21238.scope; invocation ID: 42c82b44e23c44c68348b1d3db69bdc2
+{"label": "MiniCPM5-1B-Q8_0", "n_questions": 20, "max_tokens": 64, "none": {"tokens": 919, "predicted_ms": 88682.9, "ms_per_token": 96.499}, "grammar": {"tokens": 949, "predicted_ms": 91755.5, "ms_per_token": 96.687}}
+thermal_run: {"name": "grammar-overhead-Q8_0", "exit_code": 0, "state": "done", "max_temp_c": 68.85, "pauses": 0, "paused_s": 0.0, "wall_s": 213.8, "log": "/home/hermoine/vehiclegpt/results/thermal/grammar-overhead-Q8_0-20261121-123959.log", "csv": "/home/hermoine/vehiclegpt/results/thermal/grammar-overhead-Q8_0-20261121-123959.csv"}

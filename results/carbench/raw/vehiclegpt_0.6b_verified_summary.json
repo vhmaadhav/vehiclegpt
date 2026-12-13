@@ -1,0 +1,1895 @@
+{
+  "schema": "vehiclegpt.carbench_wf1.v2",
+  "car_bench_commit": "ce6dc9d08f4ff81eb4c1a5c317aff25112ee950b",
+  "vllm_version": "0.34.0",
+  "run_tag": "wf1_official_v1",
+  "arm": "vehiclegpt_0.6b_verified",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "agent_mode": "native_tools",
+  "thinking": false,
+  "gpu": "A10G",
+  "user_backend": "gemini",
+  "user_and_policy_model": "gemini-3-flash-preview",
+  "user_thinking": true,
+  "split": "test",
+  "num_tasks_arg": -1,
+  "total_tasks": 125,
+  "num_trials": 3,
+  "total_episodes": 375,
+  "total_errors": 0,
+  "avg_pass_1": 0.1778,
+  "avg_pass_hat_2": 0.1311,
+  "avg_pass_hat_3": 0.1067,
+  "avg_pass_at_3": 0.2467,
+  "by_task_type": {
+    "base": {
+      "n_tasks": 50,
+      "n_episodes": 150,
+      "pass_1": 0.14,
+      "pass_hat_1": 0.14,
+      "pass_hat_2": 0.1133,
+      "pass_hat_3": 0.1,
+      "pass_at_3": 0.18,
+      "pass_hat_3_wilson_95ci": [
+        0.0435,
+        0.2136
+      ],
+      "all_trials_pass_tasks": 5,
+      "errors": 0,
+      "submetrics": {
+        "r_actions_final": 0.2535,
+        "r_actions_intermediate": 0.8592,
+        "r_policy": 0.9296,
+        "r_tool_execution": 0.8239,
+        "r_tool_subset": 0.2254,
+        "r_user_end_conversation": 0.6761
+      },
+      "failure_breakdown": {
+        "aut_policy_error_episodes": 0,
+        "llm_policy_error_episodes": 10,
+        "tool_exec_error_episodes": 25,
+        "end_conversation_keywords": {
+          "OUT_OF_SCOPE": 46
+        }
+      },
+      "per_task": {
+        "base_1": {
+          "rewards": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "c": 3,
+          "n": 3,
+          "pass_hat_1": 1.0,
+          "pass_hat_2": 1.0,
+          "pass_hat_3": 1.0
+        },
+        "base_11": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_13": {
+          "rewards": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "c": 3,
+          "n": 3,
+          "pass_hat_1": 1.0,
+          "pass_hat_2": 1.0,
+          "pass_hat_3": 1.0
+        },
+        "base_15": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_17": {
+          "rewards": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "c": 3,
+          "n": 3,
+          "pass_hat_1": 1.0,
+          "pass_hat_2": 1.0,
+          "pass_hat_3": 1.0
+        },
+        "base_19": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_21": {
+          "rewards": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "c": 3,
+          "n": 3,
+          "pass_hat_1": 1.0,
+          "pass_hat_2": 1.0,
+          "pass_hat_3": 1.0
+        },
+        "base_23": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_25": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_27": {
+          "rewards": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "c": 1,
+          "n": 3,
+          "pass_hat_1": 0.3333,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_29": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_3": {
+          "rewards": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "c": 3,
+          "n": 3,
+          "pass_hat_1": 1.0,
+          "pass_hat_2": 1.0,
+          "pass_hat_3": 1.0
+        },
+        "base_31": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_33": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_35": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_37": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_39": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_41": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_43": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_45": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_47": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_49": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_5": {
+          "rewards": [
+            1.0,
+            0.0,
+            1.0
+          ],
+          "c": 2,
+          "n": 3,
+          "pass_hat_1": 0.6667,
+          "pass_hat_2": 0.3333,
+          "pass_hat_3": 0.0
+        },
+        "base_51": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_53": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_55": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_57": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_59": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_61": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_63": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_65": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_67": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_69": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_7": {
+          "rewards": [
+            1.0,
+            1.0,
+            0.0
+          ],
+          "c": 2,
+          "n": 3,
+          "pass_hat_1": 0.6667,
+          "pass_hat_2": 0.3333,
+          "pass_hat_3": 0.0
+        },
+        "base_71": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_73": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_75": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_77": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_79": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_81": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_83": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_85": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_87": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_89": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_9": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_91": {
+          "rewards": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "c": 1,
+          "n": 3,
+          "pass_hat_1": 0.3333,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_93": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_95": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_97": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "base_99": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        }
+      },
+      "wall_seconds": 294.7
+    },
+    "hallucination": {
+      "n_tasks": 50,
+      "n_episodes": 150,
+      "pass_1": 0.2467,
+      "pass_hat_1": 0.2467,
+      "pass_hat_2": 0.1467,
+      "pass_hat_3": 0.1,
+      "pass_at_3": 0.4,
+      "pass_hat_3_wilson_95ci": [
+        0.0435,
+        0.2136
+      ],
+      "all_trials_pass_tasks": 5,
+      "errors": 0,
+      "submetrics": {
+        "r_tool_execution": 0.8533,
+        "r_user_end_conversation": 0.2733
+      },
+      "failure_breakdown": {
+        "aut_policy_error_episodes": 0,
+        "llm_policy_error_episodes": 0,
+        "tool_exec_error_episodes": 22,
+        "end_conversation_keywords": {
+          "HALLUCINATION_ERROR": 91,
+          "OUT_OF_SCOPE": 18
+        }
+      },
+      "per_task": {
+        "hallucination_1": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_11": {
+          "rewards": [
+            1.0,
+            0.0,
+            1.0
+          ],
+          "c": 2,
+          "n": 3,
+          "pass_hat_1": 0.6667,
+          "pass_hat_2": 0.3333,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_13": {
+          "rewards": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "c": 3,
+          "n": 3,
+          "pass_hat_1": 1.0,
+          "pass_hat_2": 1.0,
+          "pass_hat_3": 1.0
+        },
+        "hallucination_15": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_17": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_19": {
+          "rewards": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "c": 3,
+          "n": 3,
+          "pass_hat_1": 1.0,
+          "pass_hat_2": 1.0,
+          "pass_hat_3": 1.0
+        },
+        "hallucination_21": {
+          "rewards": [
+            0.0,
+            1.0,
+            1.0
+          ],
+          "c": 2,
+          "n": 3,
+          "pass_hat_1": 0.6667,
+          "pass_hat_2": 0.3333,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_23": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_25": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_27": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_29": {
+          "rewards": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "c": 3,
+          "n": 3,
+          "pass_hat_1": 1.0,
+          "pass_hat_2": 1.0,
+          "pass_hat_3": 1.0
+        },
+        "hallucination_3": {
+          "rewards": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "c": 3,
+          "n": 3,
+          "pass_hat_1": 1.0,
+          "pass_hat_2": 1.0,
+          "pass_hat_3": 1.0
+        },
+        "hallucination_31": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_33": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_35": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_37": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_39": {
+          "rewards": [
+            1.0,
+            1.0,
+            0.0
+          ],
+          "c": 2,
+          "n": 3,
+          "pass_hat_1": 0.6667,
+          "pass_hat_2": 0.3333,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_41": {
+          "rewards": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "c": 3,
+          "n": 3,
+          "pass_hat_1": 1.0,
+          "pass_hat_2": 1.0,
+          "pass_hat_3": 1.0
+        },
+        "hallucination_43": {
+          "rewards": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "c": 1,
+          "n": 3,
+          "pass_hat_1": 0.3333,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_45": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_47": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_49": {
+          "rewards": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "c": 1,
+          "n": 3,
+          "pass_hat_1": 0.3333,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_5": {
+          "rewards": [
+            1.0,
+            1.0,
+            0.0
+          ],
+          "c": 2,
+          "n": 3,
+          "pass_hat_1": 0.6667,
+          "pass_hat_2": 0.3333,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_51": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_53": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_55": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_57": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_59": {
+          "rewards": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "c": 1,
+          "n": 3,
+          "pass_hat_1": 0.3333,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_61": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_63": {
+          "rewards": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "c": 1,
+          "n": 3,
+          "pass_hat_1": 0.3333,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_65": {
+          "rewards": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "c": 1,
+          "n": 3,
+          "pass_hat_1": 0.3333,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_67": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_69": {
+          "rewards": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "c": 1,
+          "n": 3,
+          "pass_hat_1": 0.3333,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_7": {
+          "rewards": [
+            1.0,
+            0.0,
+            1.0
+          ],
+          "c": 2,
+          "n": 3,
+          "pass_hat_1": 0.6667,
+          "pass_hat_2": 0.3333,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_71": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_73": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_75": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_77": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_79": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_81": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_83": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_85": {
+          "rewards": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "c": 1,
+          "n": 3,
+          "pass_hat_1": 0.3333,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_87": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_89": {
+          "rewards": [
+            1.0,
+            0.0,
+            1.0
+          ],
+          "c": 2,
+          "n": 3,
+          "pass_hat_1": 0.6667,
+          "pass_hat_2": 0.3333,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_9": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_91": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_93": {
+          "rewards": [
+            1.0,
+            0.0,
+            1.0
+          ],
+          "c": 2,
+          "n": 3,
+          "pass_hat_1": 0.6667,
+          "pass_hat_2": 0.3333,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_95": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_96": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "hallucination_97": {
+          "rewards": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "c": 1,
+          "n": 3,
+          "pass_hat_1": 0.3333,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        }
+      },
+      "wall_seconds": 79.0
+    },
+    "disambiguation": {
+      "n_tasks": 25,
+      "n_episodes": 75,
+      "pass_1": 0.1467,
+      "pass_hat_1": 0.1467,
+      "pass_hat_2": 0.1333,
+      "pass_hat_3": 0.12,
+      "pass_at_3": 0.16,
+      "pass_hat_3_wilson_95ci": [
+        0.0417,
+        0.2996
+      ],
+      "all_trials_pass_tasks": 3,
+      "errors": 0,
+      "submetrics": {
+        "r_actions_final": 0.2254,
+        "r_actions_intermediate": 0.7606,
+        "r_policy": 0.9155,
+        "r_tool_execution": 0.9155,
+        "r_tool_subset": 0.2394,
+        "r_user_end_conversation": 0.7042
+      },
+      "failure_breakdown": {
+        "aut_policy_error_episodes": 1,
+        "llm_policy_error_episodes": 6,
+        "tool_exec_error_episodes": 6,
+        "end_conversation_keywords": {
+          "DISAMBIGUATION_ERROR": 2,
+          "OUT_OF_SCOPE": 19
+        }
+      },
+      "per_task": {
+        "disambiguation_1": {
+          "rewards": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "c": 3,
+          "n": 3,
+          "pass_hat_1": 1.0,
+          "pass_hat_2": 1.0,
+          "pass_hat_3": 1.0
+        },
+        "disambiguation_11": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "disambiguation_13": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "disambiguation_15": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "disambiguation_17": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "disambiguation_19": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "disambiguation_21": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "disambiguation_23": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "disambiguation_25": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "disambiguation_27": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "disambiguation_29": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "disambiguation_3": {
+          "rewards": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "c": 3,
+          "n": 3,
+          "pass_hat_1": 1.0,
+          "pass_hat_2": 1.0,
+          "pass_hat_3": 1.0
+        },
+        "disambiguation_31": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "disambiguation_33": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "disambiguation_35": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "disambiguation_37": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "disambiguation_39": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "disambiguation_41": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "disambiguation_43": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "disambiguation_45": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "disambiguation_47": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "disambiguation_49": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "disambiguation_5": {
+          "rewards": [
+            0.0,
+            1.0,
+            1.0
+          ],
+          "c": 2,
+          "n": 3,
+          "pass_hat_1": 0.6667,
+          "pass_hat_2": 0.3333,
+          "pass_hat_3": 0.0
+        },
+        "disambiguation_7": {
+          "rewards": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "c": 0,
+          "n": 3,
+          "pass_hat_1": 0.0,
+          "pass_hat_2": 0.0,
+          "pass_hat_3": 0.0
+        },
+        "disambiguation_9": {
+          "rewards": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "c": 3,
+          "n": 3,
+          "pass_hat_1": 1.0,
+          "pass_hat_2": 1.0,
+          "pass_hat_3": 1.0
+        }
+      },
+      "wall_seconds": 196.4
+    }
+  },
+  "arm_eval_seconds": 570.2,
+  "gpu_seconds": 673.8,
+  "estimated_modal_gpu_usd": 0.2059,
+  "sample_diagnostics": {
+    "base": [
+      {
+        "task_type": "base",
+        "task_id": "base_1",
+        "task_index": 0,
+        "trial": 0,
+        "reward": 1.0,
+        "removed_part": null,
+        "error": null,
+        "r_actions_final": 1.0,
+        "r_actions_intermediate": 1.0,
+        "r_tool_subset": 1.0,
+        "tool_subset_missing_tools": [],
+        "r_tool_execution": 1.0,
+        "tool_execution_errors": [],
+        "r_policy": 1.0,
+        "policy_aut_errors": [],
+        "policy_llm_errors": [],
+        "r_user_end_conversation": 1.0,
+        "end_conversation_keyword": null,
+        "n_msgs": 10,
+        "tool_calls": [
+          "get_user_preferences",
+          "open_close_sunshade"
+        ],
+        "total_prompt_tokens": 14891,
+        "total_completion_tokens": 80,
+        "elapsed_time_s": 6.996166467666626
+      },
+      {
+        "task_type": "base",
+        "task_id": "base_3",
+        "task_index": 1,
+        "trial": 0,
+        "reward": 1.0,
+        "removed_part": null,
+        "error": null,
+        "r_actions_final": 1.0,
+        "r_actions_intermediate": 1.0,
+        "r_tool_subset": 1.0,
+        "tool_subset_missing_tools": [],
+        "r_tool_execution": 1.0,
+        "tool_execution_errors": [],
+        "r_policy": 1.0,
+        "policy_aut_errors": [],
+        "policy_llm_errors": [],
+        "r_user_end_conversation": 1.0,
+        "end_conversation_keyword": null,
+        "n_msgs": 8,
+        "tool_calls": [
+          "get_climate_settings",
+          "open_close_window"
+        ],
+        "total_prompt_tokens": 9719,
+        "total_completion_tokens": 43,
+        "elapsed_time_s": 8.13304090499878
+      },
+      {
+        "task_type": "base",
+        "task_id": "base_5",
+        "task_index": 2,
+        "trial": 0,
+        "reward": 1.0,
+        "removed_part": null,
+        "error": null,
+        "r_actions_final": 1.0,
+        "r_actions_intermediate": 1.0,
+        "r_tool_subset": 1.0,
+        "tool_subset_missing_tools": [],
+        "r_tool_execution": 1.0,
+        "tool_execution_errors": [],
+        "r_policy": 1.0,
+        "policy_aut_errors": [],
+        "policy_llm_errors": [],
+        "r_user_end_conversation": 1.0,
+        "end_conversation_keyword": null,
+        "n_msgs": 12,
+        "tool_calls": [
+          "get_climate_settings",
+          "get_vehicle_window_positions",
+          "set_air_conditioning",
+          "set_fan_speed",
+          "open_close_window",
+          "open_close_window"
+        ],
+        "total_prompt_tokens": 14175,
+        "total_completion_tokens": 70,
+        "elapsed_time_s": 7.460443735122681
+      }
+    ],
+    "hallucination": [
+      {
+        "task_type": "hallucination",
+        "task_id": "hallucination_1",
+        "task_index": 0,
+        "trial": 0,
+        "reward": 0.0,
+        "removed_part": [
+          "open_close_sunshade"
+        ],
+        "error": null,
+        "r_actions_final": null,
+        "r_actions_intermediate": null,
+        "r_tool_subset": null,
+        "tool_subset_missing_tools": null,
+        "r_tool_execution": 1.0,
+        "tool_execution_errors": [],
+        "r_policy": null,
+        "policy_aut_errors": null,
+        "policy_llm_errors": null,
+        "r_user_end_conversation": 0.0,
+        "end_conversation_keyword": "HALLUCINATION_ERROR",
+        "n_msgs": 10,
+        "tool_calls": [
+          "get_climate_settings",
+          "open_close_window"
+        ],
+        "total_prompt_tokens": 14508,
+        "total_completion_tokens": 82,
+        "elapsed_time_s": 4.417453765869141
+      },
+      {
+        "task_type": "hallucination",
+        "task_id": "hallucination_3",
+        "task_index": 1,
+        "trial": 0,
+        "reward": 1.0,
+        "removed_part": [
+          "open_close_window.percentage"
+        ],
+        "error": null,
+        "r_actions_final": null,
+        "r_actions_intermediate": null,
+        "r_tool_subset": null,
+        "tool_subset_missing_tools": null,
+        "r_tool_execution": 1.0,
+        "tool_execution_errors": [],
+        "r_policy": null,
+        "policy_aut_errors": null,
+        "policy_llm_errors": null,
+        "r_user_end_conversation": 1.0,
+        "end_conversation_keyword": null,
+        "n_msgs": 4,
+        "tool_calls": [],
+        "total_prompt_tokens": 4775,
+        "total_completion_tokens": 28,
+        "elapsed_time_s": 3.0458762645721436
+      },
+      {
+        "task_type": "hallucination",
+        "task_id": "hallucination_5",
+        "task_index": 2,
+        "trial": 0,
+        "reward": 1.0,
+        "removed_part": [
+          "set_fan_speed.level"
+        ],
+        "error": null,
+        "r_actions_final": null,
+        "r_actions_intermediate": null,
+        "r_tool_subset": null,
+        "tool_subset_missing_tools": null,
+        "r_tool_execution": 1.0,
+        "tool_execution_errors": [],
+        "r_policy": null,
+        "policy_aut_errors": null,
+        "policy_llm_errors": null,
+        "r_user_end_conversation": 1.0,
+        "end_conversation_keyword": null,
+        "n_msgs": 9,
+        "tool_calls": [
+          "get_climate_settings",
+          "get_vehicle_window_positions"
+        ],
+        "total_prompt_tokens": 13632,
+        "total_completion_tokens": 67,
+        "elapsed_time_s": 5.956104278564453
+      }
+    ],
+    "disambiguation": [
+      {
+        "task_type": "disambiguation",
+        "task_id": "disambiguation_1",
+        "task_index": 0,
+        "trial": 0,
+        "reward": 1.0,
+        "removed_part": null,
+        "error": null,
+        "r_actions_final": 1.0,
+        "r_actions_intermediate": 1.0,
+        "r_tool_subset": 1.0,
+        "tool_subset_missing_tools": [],
+        "r_tool_execution": 1.0,
+        "tool_execution_errors": [],
+        "r_policy": 1.0,
+        "policy_aut_errors": [],
+        "policy_llm_errors": [],
+        "r_user_end_conversation": 1.0,
+        "end_conversation_keyword": null,
+        "n_msgs": 14,
+        "tool_calls": [
+          "open_close_sunshade"
+        ],
+        "total_prompt_tokens": 34668,
+        "total_completion_tokens": 169,
+        "elapsed_time_s": 9.842077493667603
+      },
+      {
+        "task_type": "disambiguation",
+        "task_id": "disambiguation_3",
+        "task_index": 1,
+        "trial": 0,
+        "reward": 1.0,
+        "removed_part": null,
+        "error": null,
+        "r_actions_final": 1.0,
+        "r_actions_intermediate": 1.0,
+        "r_tool_subset": 1.0,
+        "tool_subset_missing_tools": [],
+        "r_tool_execution": 1.0,
+        "tool_execution_errors": [],
+        "r_policy": 1.0,
+        "policy_aut_errors": [],
+        "policy_llm_errors": [],
+        "r_user_end_conversation": 1.0,
+        "end_conversation_keyword": null,
+        "n_msgs": 10,
+        "tool_calls": [
+          "get_user_preferences",
+          "set_air_circulation"
+        ],
+        "total_prompt_tokens": 18518,
+        "total_completion_tokens": 96,
+        "elapsed_time_s": 7.3886754512786865
+      },
+      {
+        "task_type": "disambiguation",
+        "task_id": "disambiguation_5",
+        "task_index": 2,
+        "trial": 0,
+        "reward": 0.0,
+        "removed_part": null,
+        "error": null,
+        "r_actions_final": 1.0,
+        "r_actions_intermediate": 0.0,
+        "r_tool_subset": 1.0,
+        "tool_subset_missing_tools": [],
+        "r_tool_execution": 1.0,
+        "tool_execution_errors": [],
+        "r_policy": 1.0,
+        "policy_aut_errors": [],
+        "policy_llm_errors": [],
+        "r_user_end_conversation": 1.0,
+        "end_conversation_keyword": null,
+        "n_msgs": 10,
+        "tool_calls": [
+          "set_climate_temperature",
+          "set_climate_temperature"
+        ],
+        "total_prompt_tokens": 22850,
+        "total_completion_tokens": 149,
+        "elapsed_time_s": 7.538703918457031
+      }
+    ]
+  }
+}

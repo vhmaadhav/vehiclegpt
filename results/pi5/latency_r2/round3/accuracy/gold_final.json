@@ -1,0 +1,42 @@
+{
+  "timestamp_utc": "2026-11-29T07:25:11+00:00",
+  "model_label": "MiniCPM5-1B-Q4_K_M.gguf",
+  "total_questions": 200,
+  "pipeline_live_evaluated": 53,
+  "pipeline_live_passed": 53,
+  "pipeline_live_accuracy": 1.0,
+  "number_audit_pass": "53/53",
+  "cel_pass": "53/53",
+  "pipeline_p50_ms": 3.9,
+  "by_category": {
+    "abstention_unknown_faults": {
+      "passed": 20,
+      "total": 20
+    },
+    "evidence_retrieval_escalation": {
+      "passed": 25,
+      "total": 25
+    },
+    "genuine_fault_diagnosis": {
+      "passed": 40,
+      "total": 40
+    },
+    "multi_hypothesis_diagnosis": {
+      "passed": 35,
+      "total": 35
+    },
+    "multi_turn_reasoning": {
+      "passed": 10,
+      "total": 10
+    },
+    "natural_language_queries": {
+      "passed": 35,
+      "total": 35
+    },
+    "sensor_corruption_integrity": {
+      "passed": 35,
+      "total": 35
+    }
+  },
+  "pipeline_failures": []
+}

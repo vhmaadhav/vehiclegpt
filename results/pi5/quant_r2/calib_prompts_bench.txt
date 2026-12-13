@@ -1,0 +1,210 @@
+Average battery temperature for the day 2026-11-03, please.
+Daily mean estimated range on 2026-12-03?
+What was the mean battery temperature on 2026-11-04?
+Average energy consumption for the day 2026-12-02, please.
+What was the average battery state of charge on 2026-12-03?
+What was the mean vehicle speed on 2026-11-12?
+What was the mean battery temperature on 2026-12-01?
+Average battery state of charge for the day 2026-11-13, please.
+What was the mean vehicle speed on 2026-11-14?
+What was the mean energy consumption on 2026-11-26?
+Average energy consumption for the day 2026-12-05, please.
+What was the mean battery state of charge on 2026-12-04?
+What was the mean battery state of charge on 2026-11-27?
+Daily mean vehicle speed on 2026-11-09?
+Daily mean battery temperature on 2026-11-03?
+Average battery state of charge for the day 2026-11-02, please.
+Average estimated range for the day 2026-11-08, please.
+What was the average energy consumption on 2026-11-16?
+Average vehicle speed for the day 2026-11-21, please.
+Average battery temperature for the day 2026-12-05, please.
+What was the mean battery temperature on 2026-11-06?
+Daily mean battery temperature on 2026-11-23?
+Daily mean battery state of charge on 2026-11-02?
+Daily mean battery state of charge on 2026-12-04?
+What was the average energy consumption on 2026-11-03?
+Average energy consumption for the day 2026-11-26, please.
+What was the mean battery state of charge on 2026-11-19?
+What was the average battery state of charge on 2026-11-30?
+Average battery temperature for the day 2026-11-22, please.
+What was the mean vehicle speed on 2026-11-24?
+Tell me the number of ADAS disengagements from 2026-12-03 to 2026-12-05.
+How many ADAS disengagements were recorded between 2026-11-28 and 2026-12-01?
+Tell me the number of ADAS disengagements from 2026-11-25 to 2026-11-27.
+Count the battery overheating warnings logged between 2026-11-03 and 2026-11-08.
+How many ADAS disengagements were recorded between 2026-11-18 and 2026-11-24?
+Tell me the number of ADAS disengagements from 2026-11-22 to 2026-11-24.
+Count the battery overheating warnings logged between 2026-11-16 and 2026-11-18.
+List the battery overheating warnings from 2026-11-16 through 2026-11-20.
+How many battery overheating warnings were recorded between 2026-11-04 and 2026-11-09?
+Tell me the number of battery overheating warnings from 2026-11-09 to 2026-11-13.
+Count the ADAS disengagements logged between 2026-11-18 and 2026-11-21.
+How many ADAS disengagements were recorded between 2026-12-04 and 2026-12-10?
+Tell me the number of ADAS disengagements from 2026-12-05 to 2026-12-07.
+How many battery overheating warnings were recorded between 2026-11-16 and 2026-11-18?
+Tell me the number of ADAS disengagements from 2026-11-10 to 2026-11-13.
+How many ADAS disengagements were recorded between 2026-11-28 and 2026-12-04?
+List the ADAS disengagements from 2026-11-01 through 2026-11-07.
+How many ADAS disengagements were recorded between 2026-11-24 and 2026-11-29?
+Count the ADAS disengagements logged between 2026-11-06 and 2026-11-11.
+How many battery overheating warnings were recorded between 2026-11-23 and 2026-11-25?
+How many ADAS disengagements were recorded between 2026-12-01 and 2026-12-03?
+Tell me the number of battery overheating warnings from 2026-11-19 to 2026-11-21.
+Count the battery overheating warnings logged between 2026-11-23 and 2026-11-26.
+How many battery overheating warnings were recorded between 2026-11-20 and 2026-11-23?
+List the ADAS disengagements from 2026-11-25 through 2026-12-01.
+Count the ADAS disengagements logged between 2026-11-03 and 2026-11-05.
+Tell me the number of battery overheating warnings from 2026-11-11 to 2026-11-17.
+Count the ADAS disengagements logged between 2026-11-15 and 2026-11-20.
+How many battery overheating warnings were recorded between 2026-11-02 and 2026-11-06?
+Count the ADAS disengagements logged between 2026-12-02 and 2026-12-06.
+Which day had the largest day-over-day decrease in battery state of charge between 2026-11-10 and 2026-11-12?
+Which day had the largest day-over-day decrease in energy consumption between 2026-11-05 and 2026-11-09?
+Which day had the largest day-over-day decrease in estimated range between 2026-11-01 and 2026-11-07?
+Which day had the largest day-over-day decrease in estimated range between 2026-11-11 and 2026-11-17?
+Which day had the largest day-over-day decrease in vehicle speed between 2026-11-11 and 2026-11-14?
+Where was the biggest one-day drop in estimated range from 2026-11-22 to 2026-11-28?
+Which day had the largest day-over-day decrease in estimated range between 2026-11-18 and 2026-11-23?
+Where was the biggest one-day drop in battery temperature from 2026-11-12 to 2026-11-18?
+Were there any thermal anomalies from 2026-11-18 through 2026-11-21? List the days.
+Were there any thermal anomalies from 2026-11-21 through 2026-11-24? List the days.
+Where was the biggest one-day drop in vehicle speed from 2026-11-29 to 2026-12-02?
+Were there any thermal anomalies from 2026-11-22 through 2026-11-28? List the days.
+Were there any thermal anomalies from 2026-11-16 through 2026-11-22? List the days.
+Where was the biggest one-day drop in battery state of charge from 2026-11-02 to 2026-11-04?
+Where was the biggest one-day drop in energy consumption from 2026-11-28 to 2026-12-02?
+Where was the biggest one-day drop in energy consumption from 2026-12-04 to 2026-12-08?
+Were there any thermal anomalies from 2026-12-01 through 2026-12-07? List the days.
+Where was the biggest one-day drop in battery state of charge from 2026-11-14 to 2026-11-20?
+Which day had the largest day-over-day decrease in energy consumption between 2026-11-05 and 2026-11-10?
+Were there any thermal anomalies from 2026-11-03 through 2026-11-08? List the days.
+Where was the biggest one-day drop in battery state of charge from 2026-11-16 to 2026-11-18?
+Where was the biggest one-day drop in energy consumption from 2026-11-18 to 2026-11-21?
+Were there any thermal anomalies from 2026-12-02 through 2026-12-05? List the days.
+Were there any thermal anomalies from 2026-11-23 through 2026-11-29? List the days.
+Which day had the largest day-over-day decrease in battery temperature between 2026-11-29 and 2026-12-05?
+Which day had the largest day-over-day decrease in estimated range between 2026-11-20 and 2026-11-25?
+Were there any thermal anomalies from 2026-11-14 through 2026-11-16? List the days.
+Were there any thermal anomalies from 2026-11-09 through 2026-11-11? List the days.
+Which day had the largest day-over-day decrease in battery state of charge between 2026-11-21 and 2026-11-26?
+Which day had the largest day-over-day decrease in energy consumption between 2026-12-02 and 2026-12-05?
+How does normal vehicle speed differ from eco vehicle speed between 2026-11-22 and 2026-11-27?
+Compare city and highway energy consumption from 2026-11-10 to 2026-11-14.
+Compare city and highway vehicle speed from 2026-12-01 to 2026-12-06.
+How does normal battery state of charge differ from eco battery state of charge between 2026-11-05 and 2026-11-09?
+How does city energy consumption differ from highway energy consumption between 2026-11-22 and 2026-11-24?
+How does normal battery temperature differ from eco battery temperature between 2026-11-25 and 2026-12-01?
+How does normal estimated range differ from eco estimated range between 2026-11-17 and 2026-11-20?
+How does normal estimated range differ from eco estimated range between 2026-11-14 and 2026-11-19?
+Compare normal and eco estimated range from 2026-11-29 to 2026-12-04.
+How does normal battery temperature differ from eco battery temperature between 2026-11-06 and 2026-11-10?
+How does city vehicle speed differ from highway vehicle speed between 2026-11-15 and 2026-11-18?
+Compare city and highway estimated range from 2026-11-09 to 2026-11-12.
+How does normal vehicle speed differ from eco vehicle speed between 2026-11-11 and 2026-11-16?
+Compare city and highway estimated range from 2026-11-12 to 2026-11-17.
+How does city vehicle speed differ from highway vehicle speed between 2026-11-02 and 2026-11-05?
+How does normal energy consumption differ from eco energy consumption between 2026-11-03 and 2026-11-07?
+Compare normal and eco vehicle speed from 2026-11-08 to 2026-11-12.
+Compare city and highway energy consumption from 2026-11-08 to 2026-11-12.
+How does city vehicle speed differ from highway vehicle speed between 2026-11-19 and 2026-11-23?
+How does city energy consumption differ from highway energy consumption between 2026-11-02 and 2026-11-07?
+Compare normal and eco energy consumption from 2026-12-01 to 2026-12-07.
+How does city battery state of charge differ from highway battery state of charge between 2026-11-06 and 2026-11-10?
+How does normal vehicle speed differ from eco vehicle speed between 2026-11-15 and 2026-11-20?
+Compare normal and eco estimated range from 2026-11-23 to 2026-11-25.
+How does city battery state of charge differ from highway battery state of charge between 2026-11-23 and 2026-11-25?
+How does normal vehicle speed differ from eco vehicle speed between 2026-11-19 and 2026-11-21?
+How does city vehicle speed differ from highway vehicle speed between 2026-11-02 and 2026-11-08?
+How does city battery state of charge differ from highway battery state of charge between 2026-11-29 and 2026-12-02?
+How does city estimated range differ from highway estimated range between 2026-11-10 and 2026-11-14?
+How does city vehicle speed differ from highway vehicle speed between 2026-11-12 and 2026-11-15?
+Explain why the energy consumption changed between 2026-11-12 and 2026-11-15.
+Explain why the estimated range changed between 2026-11-30 and 2026-12-02.
+Explain why the energy consumption changed between 2026-11-02 and 2026-11-06.
+Explain how the energy consumption changed between 2026-11-09 and 2026-11-14.
+Explain why the estimated range changed between 2026-12-02 and 2026-12-04.
+Explain why the energy consumption changed between 2026-11-05 and 2026-11-07.
+Explain the estimated range change between 2026-11-01 and 2026-11-06.
+Explain the estimated range change between 2026-12-01 and 2026-12-07.
+Explain how the energy consumption changed between 2026-11-12 and 2026-11-16.
+Explain the estimated range change between 2026-11-27 and 2026-12-02.
+Explain how the energy consumption changed between 2026-11-03 and 2026-11-08.
+Explain the estimated range change between 2026-11-14 and 2026-11-17.
+Explain how the estimated range changed between 2026-11-11 and 2026-11-14.
+Explain how the estimated range changed between 2026-11-09 and 2026-11-11.
+Explain how the energy consumption changed between 2026-11-29 and 2026-12-04.
+Explain why the energy consumption changed between 2026-12-02 and 2026-12-04.
+Explain why the energy consumption changed between 2026-11-02 and 2026-11-08.
+Explain the energy consumption change between 2026-11-02 and 2026-11-06.
+Explain how the energy consumption changed between 2026-11-19 and 2026-11-23.
+Explain the energy consumption change between 2026-11-29 and 2026-12-03.
+Explain the energy consumption change between 2026-11-26 and 2026-11-29.
+Explain how the energy consumption changed between 2026-11-20 and 2026-11-23.
+Explain how the estimated range changed between 2026-11-20 and 2026-11-26.
+Explain how the energy consumption changed between 2026-11-04 and 2026-11-10.
+Explain why the estimated range changed between 2026-11-10 and 2026-11-13.
+Explain how the estimated range changed between 2026-11-08 and 2026-11-14.
+Explain the estimated range change between 2026-12-04 and 2026-12-06.
+Explain the energy consumption change between 2026-11-30 and 2026-12-03.
+Explain how the estimated range changed between 2026-11-02 and 2026-11-05.
+Explain the energy consumption change between 2026-11-09 and 2026-11-13.
+What was the estimated range 10 minutes before the ADAS driver takeovers on 2026-11-04?
+What was the estimated range 10 minutes before the battery overheating warnings on 2026-12-04?
+Show the replay window before the ADAS driver takeovers on 2026-11-28.
+Show the replay window before the battery overheating warnings on 2026-11-22.
+Show the replay window before the battery overheating warnings on 2026-11-09.
+Show the replay window before the ADAS driver takeovers on 2026-11-04.
+Show the replay window before the ADAS driver takeovers on 2026-11-08.
+What was the battery state of charge 10 minutes before the ADAS driver takeovers on 2026-11-18?
+What was the energy consumption 15 minutes before the ADAS driver takeovers on 2026-11-27?
+What was the battery state of charge 15 minutes before the battery overheating warnings on 2026-12-04?
+What was the vehicle speed 15 minutes before the ADAS driver takeovers on 2026-11-23?
+What was the battery temperature 10 minutes before the ADAS driver takeovers on 2026-11-18?
+What was the vehicle speed 15 minutes before the ADAS driver takeovers on 2026-11-18?
+What was the battery state of charge 15 minutes before the ADAS driver takeovers on 2026-11-24?
+What was the battery state of charge 10 minutes before the ADAS driver takeovers on 2026-11-27?
+What was the battery state of charge 10 minutes before the ADAS driver takeovers on 2026-12-06?
+What was the battery temperature 10 minutes before the ADAS driver takeovers on 2026-11-23?
+Show the replay window before the ADAS driver takeovers on 2026-11-17.
+What was the estimated range 15 minutes before the ADAS driver takeovers on 2026-12-06?
+What was the estimated range 15 minutes before the ADAS driver takeovers on 2026-11-27?
+What was the energy consumption 10 minutes before the ADAS driver takeovers on 2026-12-03?
+What was the energy consumption 15 minutes before the ADAS driver takeovers on 2026-11-08?
+Show the replay window before the ADAS driver takeovers on 2026-11-20.
+What was the energy consumption 15 minutes before the ADAS driver takeovers on 2026-11-29?
+What was the battery temperature 10 minutes before the battery overheating warnings on 2026-11-09?
+What was the energy consumption 10 minutes before the ADAS driver takeovers on 2026-11-21?
+Show the replay window before the ADAS driver takeovers on 2026-11-10.
+Show the replay window before the ADAS driver takeovers on 2026-11-22.
+What was the battery temperature 10 minutes before the ADAS driver takeovers on 2026-11-14?
+What was the battery state of charge 15 minutes before the ADAS driver takeovers on 2026-11-30?
+Were there moments between 2026-11-21 and 2026-11-26 when the driver had to take back control from the assist system?
+Which was worse between 2026-11-17 and 2026-11-22: the pack running warm or the car losing its charge?
+Was the battery doing anything unusual around 2026-11-20?
+Roughly how far could the car go on a full charge on 2026-11-24?
+On which day between 2026-11-24 and 2026-11-26 did the charge drop the most overnight?
+Give me a feel for how the drive went between 2026-12-05 and 2026-12-07, including any warnings.
+Did anything about the pack change between 2026-12-01 and 2026-12-05?
+Tell me whether the battery ran hotter on 2026-11-26 than on 2026-12-01.
+Which day between 2026-11-13 and 2026-11-18 looked most like a fault day for the pack?
+Did the car lose charge faster when driven fast between 2026-12-01 and 2026-12-07?
+What changed for the worse on the pack between 2026-12-04 and 2026-12-06?
+Looking at 2026-11-04 to 2026-11-08, did the battery get warmer over time?
+Were there moments between 2026-11-08 and 2026-11-13 when the driver had to take back control from the assist system?
+Which was worse between 2026-11-21 and 2026-11-25: the pack running warm or the car losing its charge?
+Was the battery doing anything unusual around 2026-11-28?
+Roughly how far could the car go on a full charge on 2026-11-16?
+On which day between 2026-11-08 and 2026-11-14 did the charge drop the most overnight?
+Give me a feel for how the drive went between 2026-11-05 and 2026-11-07, including any warnings.
+Did anything about the pack change between 2026-11-04 and 2026-11-08?
+Tell me whether the battery ran hotter on 2026-11-29 than on 2026-12-01.
+Which day between 2026-11-29 and 2026-12-01 looked most like a fault day for the pack?
+Did the car lose charge faster when driven fast between 2026-11-12 and 2026-11-15?
+What changed for the worse on the pack between 2026-11-07 and 2026-11-09?
+Looking at 2026-12-01 to 2026-12-05, did the battery get warmer over time?
+Were there moments between 2026-12-05 and 2026-12-10 when the driver had to take back control from the assist system?
+Which was worse between 2026-11-22 and 2026-11-27: the pack running warm or the car losing its charge?
+Was the battery doing anything unusual around 2026-11-23?
+Roughly how far could the car go on a full charge on 2026-11-05?
+On which day between 2026-11-26 and 2026-12-02 did the charge drop the most overnight?
+Give me a feel for how the drive went between 2026-11-27 and 2026-11-30, including any warnings.

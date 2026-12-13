@@ -1,0 +1,101 @@
+{
+  "runtime": {
+    "tag": "b11819",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b11819/llama-b11819-bin-ubuntu-x64.tar.gz",
+    "sha256": "98800bd7b1b7bd5f17ff32c0ee6ce2ea6dbcfe77eb58ff9fd96bdad967a4f286",
+    "binary": "bin/cpu/llama-b11819/llama-server"
+  },
+  "runtimes": {
+    "upstream": {
+      "tag": "b11819",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b11819/llama-b11819-bin-ubuntu-x64.tar.gz",
+      "sha256": "98800bd7b1b7bd5f17ff32c0ee6ce2ea6dbcfe77eb58ff9fd96bdad967a4f286",
+      "binary": "bin/cpu/llama-b11819/llama-server"
+    },
+    "prism": {
+      "tag": "prism-b10787-73bfe6c",
+      "binary": "bin/prism-cpu/llama-prism-b10787-73bfe6c/llama-server",
+      "url": "https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b10787-73bfe6c/llama-prism-b10787-73bfe6c-bin-ubuntu-x64.tar.gz",
+      "sha256": "bff69881bdb2b09dcbf5e99a1cb532b2a6821c6dc42d33ac53b2fa2cd3e6f214"
+    }
+  },
+  "models": [
+    {
+      "label": "MiniCPM5-1B-Q4_K_M",
+      "repo": "openbmb/MiniCPM5-1B-GGUF",
+      "revision": "3d55fac80935ae6456986ad2384b5cbcc4d6c948",
+      "filename": "MiniCPM5-1B-Q4_K_M.gguf",
+      "bytes": 688065920,
+      "sha256": "81b64d05a23b17b34c475f42b3e72fbde62d4b92cc34541f7a8031d0752deafa",
+      "url": "https://huggingface.co/openbmb/MiniCPM5-1B-GGUF/resolve/3d55fac80935ae6456986ad2384b5cbcc4d6c948/MiniCPM5-1B-Q4_K_M.gguf",
+      "runtime": "upstream",
+      "license": "apache-2.0"
+    },
+    {
+      "label": "MiniCPM5-1B-Q8_0",
+      "repo": "openbmb/MiniCPM5-1B-GGUF",
+      "revision": "3d55fac80935ae6456986ad2384b5cbcc4d6c948",
+      "filename": "MiniCPM5-1B-Q8_0.gguf",
+      "bytes": 1153529216,
+      "sha256": "0dc7638539067268774c275a14a6ec9c7e01f7eeb2cff606c8590361fa527e4c",
+      "url": "https://huggingface.co/openbmb/MiniCPM5-1B-GGUF/resolve/3d55fac80935ae6456986ad2384b5cbcc4d6c948/MiniCPM5-1B-Q8_0.gguf",
+      "runtime": "upstream",
+      "license": "apache-2.0"
+    },
+    {
+      "label": "MiniCPM5-2B-Q4_K_M",
+      "repo": "openbmb/MiniCPM5-2B-GGUF",
+      "revision": "2079a22f3beaa4e306449978533478fe0522f4b3",
+      "filename": "MiniCPM5-2B-Q4_K_M.gguf",
+      "bytes": 1561318368,
+      "sha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+      "url": "https://huggingface.co/openbmb/MiniCPM5-2B-GGUF/resolve/2079a22f3beaa4e306449978533478fe0522f4b3/MiniCPM5-2B-Q4_K_M.gguf",
+      "runtime": "upstream",
+      "license": "apache-2.0"
+    },
+    {
+      "label": "Bonsai-1.7B-Q1_0",
+      "repo": "prism-ml/Bonsai-1.7B-gguf",
+      "revision": "210a9e99f79cb184909d49595906526eb2b3dd9a",
+      "filename": "Bonsai-1.7B-Q1_0.gguf",
+      "bytes": 248302272,
+      "sha256": "3d7c6c90dd98717a203adb22d5eacd2581850e40aa5327e144b97766cae5f7e3",
+      "url": "https://huggingface.co/prism-ml/Bonsai-1.7B-gguf/resolve/210a9e99f79cb184909d49595906526eb2b3dd9a/Bonsai-1.7B-Q1_0.gguf",
+      "runtime": "prism",
+      "license": "apache-2.0"
+    },
+    {
+      "label": "Ternary-Bonsai-2-2B-PQ2_0",
+      "repo": "prism-ml/Ternary-Bonsai-2-2B-gguf",
+      "revision": "683f7be2629342a50987627b40881e54761a2430",
+      "filename": "Ternary-Bonsai-2-2B-PQ2_0.gguf",
+      "bytes": 517312992,
+      "sha256": "d5f01a4ecaf49239653308ee732ad1a0c5f802c0ddb997549fc7b694c8b45928",
+      "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-2B-gguf/resolve/683f7be2629342a50987627b40881e54761a2430/Ternary-Bonsai-2-2B-PQ2_0.gguf",
+      "runtime": "prism",
+      "license": "apache-2.0"
+    },
+    {
+      "label": "Ternary-Bonsai-2-2B-Q2_0",
+      "repo": "prism-ml/Ternary-Bonsai-2-2B-gguf",
+      "revision": "683f7be2629342a50987627b40881e54761a2430",
+      "filename": "Ternary-Bonsai-2-2B-Q2_0.gguf",
+      "bytes": 546689504,
+      "sha256": "c2893fa6f951daee8b7263d5f49b455e57989ef56417a22125b03566dc560650",
+      "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-2B-gguf/resolve/683f7be2629342a50987627b40881e54761a2430/Ternary-Bonsai-2-2B-Q2_0.gguf",
+      "runtime": "upstream",
+      "license": "apache-2.0"
+    },
+    {
+      "label": "Ternary-Bonsai-2-4B-PQ2_0",
+      "repo": "prism-ml/Ternary-Bonsai-2-4B-gguf",
+      "revision": "8d6557168168f91ea6697a4a49ed2ef622b53adb",
+      "filename": "Ternary-Bonsai-2-4B-PQ2_0.gguf",
+      "bytes": 1146465120,
+      "sha256": "d406b1e912c0d2a4c124ad10bf38a76ae662fdc4d24b176451403dc7b7f30409",
+      "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-4B-gguf/resolve/8d6557168168f91ea6697a4a49ed2ef622b53adb/Ternary-Bonsai-2-4B-PQ2_0.gguf",
+      "runtime": "prism",
+      "license": "apache-2.0"
+    }
+  ]
+}

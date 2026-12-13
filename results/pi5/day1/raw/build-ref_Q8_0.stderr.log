@@ -1,0 +1,12 @@
+pre: temp=61.5'C | throttled=0x0 | frequency(0)=2400027136
+Scope command line contains environment variable, which is not expanded by default for now, but will be expanded by default in the future. Use --expand-environment=yes/no to explicitly control it as needed.
+Running as unit: run-p17254-i17255.scope; invocation ID: 6a33ed22a8c547d3abbb4e2ac1a7f840
+SCOPE_RC 0
+PEAK 1033699328
+low 0
+high 0
+max 0
+oom 0
+oom_kill 0
+oom_group_kill 0
+post: temp=65.9'C | throttled=0x0 | frequency(0)=2000023680

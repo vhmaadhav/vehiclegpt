@@ -1,0 +1,22 @@
+{
+ "cmd": "systemd-run --user --scope -p MemoryMax=2G -p MemorySwapMax=0 -- taskset -c 2,3 bash -lc '\n       set -euo pipefail\n       cd ~/vehiclegpt/repo\n       python3 gold/run_factory_eval.py          --model ~/vehiclegpt/models/MiniCPM5-1B-Q4_K_M.gguf          --binary ~/vehiclegpt/llama.cpp/build-kai/bin/llama-server          --answer-key ~/vehiclegpt/private_gold/answer_key_v1.jsonl          --threads 2          --qsig --cel          --out ~/vehiclegpt/results/gold_v1_q4km/evaluation_report_v1_pi5_q4km.json\n       CG=$(awk -F: \"{print \\$3}\" /proc/self/cgroup)\n       echo \"CGROUP_PATH=$CG\"\n       echo \"CGROUP_MEMORY_PEAK_BYTES=$(cat /sys/fs/cgroup$CG/memory.peak 2>/dev/null || echo NA)\"\n       cat /sys/fs/cgroup$CG/memory.events 2>/dev/null || true\n     '",
+ "csv": "/home/hermoine/vehiclegpt/results/gold_v1_q4km/eavr-gold200-q4km-20261125-150205.csv",
+ "elapsed_s": 80.8,
+ "exit_code": 0,
+ "kill_at_c": 80.0,
+ "log": "/home/hermoine/vehiclegpt/results/gold_v1_q4km/eavr-gold200-q4km-20261125-150205.log",
+ "max_temp_c": 69.95,
+ "name": "eavr-gold200-q4km",
+ "pause_at_c": 75.0,
+ "paused": false,
+ "paused_s": 0.0,
+ "pauses": 0,
+ "pid": 13399,
+ "resume_at_c": 65.0,
+ "started": 1795599125.4357738,
+ "state": "done",
+ "temp_c": 67.75,
+ "throttled_after": "0x0",
+ "throttled_before": "0x0",
+ "updated": 1795599206.207071
+}

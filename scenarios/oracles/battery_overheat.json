@@ -1,0 +1,54 @@
+{
+ "answers": {
+  "chain_is_monotonic": true,
+  "date": "2026-10-01",
+  "dtcs": [
+   {
+    "dtc": "P0A80",
+    "ts": "2026-10-01T15:32:41Z"
+   }
+  ],
+  "ordered_chain": [
+   {
+    "step": "climb_start",
+    "ts": "2026-10-01T15:05:00Z"
+   },
+   {
+    "step": "coolant_pump_service_down",
+    "ts": "2026-10-01T15:08:00Z"
+   },
+   {
+    "step": "pack_temp_45c",
+    "ts": "2026-10-01T15:22:33Z"
+   },
+   {
+    "step": "bms_dtc_P0A80_set",
+    "ts": "2026-10-01T15:32:41Z"
+   },
+   {
+    "step": "battery_overheat_warn_55c",
+    "ts": "2026-10-01T15:36:38Z"
+   }
+  ],
+  "pack_temp_at_warn_c": 55.0,
+  "pre_event_window_s": 180,
+  "warn_ts": "2026-10-01T15:36:38Z"
+ },
+ "description": "highway climb, coolant pump service down, pack temperature ramp, BMS DTC, overheat warning",
+ "generator": {
+  "days": 1,
+  "emit": {
+   "canfd_period_s": 0.1,
+   "parked_period_s": 600,
+   "vhal_period_s": 1
+  },
+  "engine_version": "scen-engine-v1",
+  "generation_seconds": 0.357,
+  "records": 137786,
+  "seed": 41,
+  "start": "2026-10-01T00:00:00Z",
+  "timeline": "out/battery_overheat.jsonl"
+ },
+ "notes": "Computed from the engine's internal state (noise-free truth), not by re-analysing the timeline. The timeline itself carries sensor noise.",
+ "scenario": "battery_overheat"
+}

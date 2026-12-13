@@ -1,0 +1,63 @@
+{
+  "started_utc": "2026-10-22T18:21:04.774942+00:00",
+  "finished_utc": "2026-10-22T18:42:37.868132+00:00",
+  "returncode": 0,
+  "command": [
+    "/usr/local/bin/python",
+    "bench/run_eval.py",
+    "--model",
+    "models/Ternary-Bonsai-2-4B-PQ2_0.gguf",
+    "--binary",
+    "bin/prism-cpu/llama-prism-b10787-73bfe6c/llama-server",
+    "--label",
+    "Ternary-Bonsai-2-4B-PQ2_0",
+    "--config",
+    "cpu2_2g",
+    "--threads",
+    "2",
+    "--batch-threads",
+    "2",
+    "--ctx",
+    "4096",
+    "--ngl",
+    "0",
+    "--no-mmap",
+    "--port",
+    "8090",
+    "--arms",
+    "A,B,C,R",
+    "--limit",
+    "50",
+    "--out",
+    "results/ryzen-2g-sachin/raw/Ternary-Bonsai-2-4B-PQ2_0__cpu2_2g.jsonl",
+    "--logdir",
+    "results/ryzen-2g-sachin/logs"
+  ],
+  "architecture": "x86_64",
+  "affinity": [
+    0,
+    1
+  ],
+  "runtime": "prism",
+  "runtime_tag": "prism-b10787-73bfe6c",
+  "runtime_binary_sha256": "661b413b780759bfa2c9b8fd87608c15fcc3651142d771b1c94d11d01195d298",
+  "before": {
+    "memory.max": "2147483648",
+    "memory.swap.max": "0",
+    "memory.peak": "16904192",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "cpuset.cpus.effective": "0-1"
+  },
+  "after": {
+    "memory.max": "2147483648",
+    "memory.swap.max": "0",
+    "memory.peak": "1969348608",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "cpuset.cpus.effective": "0-1"
+  },
+  "model_sha256": "d406b1e912c0d2a4c124ad10bf38a76ae662fdc4d24b176451403dc7b7f30409",
+  "dataset_sha256": {
+    "data/vehicle.sqlite": "3935baaa22f6550379e2a87694a27b7a18a3905311d9963606444281f16cd10c",
+    "data/queries.jsonl": "9644e314b675b8b786c2abe3dcf280f6c876840cc2a3d92e9228eb9dbda9adb3"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "started_utc": "2026-10-22T17:30:57.478815+00:00",
+  "finished_utc": "2026-10-22T17:36:09.914494+00:00",
+  "returncode": 0,
+  "command": [
+    "/usr/local/bin/python",
+    "bench/run_eval.py",
+    "--model",
+    "models/MiniCPM5-1B-Q8_0.gguf",
+    "--binary",
+    "bin/cpu/llama-b11819/llama-server",
+    "--label",
+    "MiniCPM5-1B-Q8_0",
+    "--config",
+    "cpu2_2g",
+    "--threads",
+    "2",
+    "--batch-threads",
+    "2",
+    "--ctx",
+    "4096",
+    "--ngl",
+    "0",
+    "--no-mmap",
+    "--port",
+    "8090",
+    "--arms",
+    "A,B,C,R",
+    "--limit",
+    "50",
+    "--out",
+    "results/ryzen-2g-sachin/raw/MiniCPM5-1B-Q8_0__cpu2_2g.jsonl",
+    "--logdir",
+    "results/ryzen-2g-sachin/logs"
+  ],
+  "architecture": "x86_64",
+  "affinity": [
+    0,
+    1
+  ],
+  "runtime": "upstream",
+  "runtime_tag": "b11819",
+  "runtime_binary_sha256": "17d2573dede0314fe681f3c2c821a9a44818949e1073200292353efb21c426bb",
+  "before": {
+    "memory.max": "2147483648",
+    "memory.swap.max": "0",
+    "memory.peak": "17379328",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "cpuset.cpus.effective": "0-1"
+  },
+  "after": {
+    "memory.max": "2147483648",
+    "memory.swap.max": "0",
+    "memory.peak": "1506332672",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "cpuset.cpus.effective": "0-1"
+  },
+  "model_sha256": "0dc7638539067268774c275a14a6ec9c7e01f7eeb2cff606c8590361fa527e4c",
+  "dataset_sha256": {
+    "data/vehicle.sqlite": "3935baaa22f6550379e2a87694a27b7a18a3905311d9963606444281f16cd10c",
+    "data/queries.jsonl": "9644e314b675b8b786c2abe3dcf280f6c876840cc2a3d92e9228eb9dbda9adb3"
+  }
+}

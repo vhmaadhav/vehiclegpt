@@ -1,0 +1,258 @@
+{
+ "label": "mode=dry host=kandhan llm=http://127.0.0.1:8081",
+ "started_at": "2026-11-29T12:53:38+0530",
+ "host": "kandhan",
+ "base": "http://127.0.0.1:8770",
+ "health": {
+  "model": true,
+  "db": "brief5_demo.sqlite",
+  "vehicles": [
+   {
+    "key": "synthetic",
+    "label": "Synthetic fleet (21 days)"
+   },
+   {
+    "key": "mach_e",
+    "label": "Mach-E (recorded)"
+   },
+   {
+    "key": "ev_diag",
+    "label": "EV diagnostics fleet (28 days, cold-snap + faults)"
+   },
+   {
+    "key": "brief5",
+    "label": "Brief 5 demo (21 days, replayed through ingest)"
+   }
+  ],
+  "voice": {
+   "asr": false,
+   "tts": false
+  },
+  "live": false,
+  "eavr": false,
+  "incidents": true
+ },
+ "reference_time": "2026-10-21T23:59:00",
+ "oracle": "demo/brief5/oracle.json",
+ "questions": [
+  {
+   "key": "q1",
+   "question": "Why has my driving range reduced over the last two weeks?",
+   "family": "explain_change",
+   "status": "ok",
+   "args": {
+    "signal": "range_km",
+    "start_day": "2026-10-07",
+    "end_day": "2026-10-21"
+   },
+   "route": {
+    "kind": "rules",
+    "route_source": "diag_rule",
+    "date_resolution": "last two weeks -> 2026-10-07 to 2026-10-21"
+   },
+   "spoken": "Average estimated range dropped by 133.8 km. Before (7 Oct to 13 Oct 2026, 21 trips): 323.8 km. After (14 Oct to 21 Oct 2026, 22 trips): 190.0 km. Driven mainly by speed profile (rolling and aerodynamic drag) (-112.6 km), acceleration energy (net of regeneration) (41.1 km). Model fit R² 67.8% on these 43 trips. The breakdown is partial: -36.7 km is unexplained by these factors. Synthetic data: figures use logged driving samples only.",
+   "latency_ms": 649.4,
+   "server_ms": 647.5,
+   "model_ms": 0.0,
+   "verdict": "PASS",
+   "checks": [
+    {
+     "name": "mean range before (km)",
+     "ok": true,
+     "critical": true,
+     "detail": "323.8 vs oracle 323.6"
+    },
+    {
+     "name": "mean range after (km)",
+     "ok": true,
+     "critical": true,
+     "detail": "190.0 vs oracle 189.89"
+    },
+    {
+     "name": "range drop (km)",
+     "ok": true,
+     "critical": true,
+     "detail": "133.8 vs oracle 133.71"
+    },
+    {
+     "name": "cold and cabin HVAC named",
+     "ok": true,
+     "critical": true,
+     "detail": "factors: auxiliary_and_other, cold_deg, driving_style, hvac_kw, speed_profile"
+    },
+    {
+     "name": "highway (speed profile) is the largest factor",
+     "ok": true,
+     "critical": false,
+     "detail": "oracle motion (highway, climb) is the largest kWh/100 km change"
+    }
+   ],
+   "notes": [
+    "unexplained -36.7 km (27.4 % of energy)"
+   ]
+  },
+  {
+   "key": "q2",
+   "question": "When did energy efficiency show the largest drop?",
+   "family": "largest_daily_drop",
+   "status": "unsupported",
+   "args": {},
+   "route": {
+    "kind": "none",
+    "route_source": null,
+    "date_resolution": null
+   },
+   "spoken": "Give the dates, for example 2026-10-03 to 2026-10-07 (ISO format).",
+   "latency_ms": 190.9,
+   "server_ms": 189.2,
+   "model_ms": 0.0,
+   "verdict": "NO ANSWER",
+   "checks": [],
+   "notes": [
+    "status unsupported: Give the dates, for example 2026-10-03 to 2026-10-07 (ISO format)."
+   ]
+  },
+  {
+   "key": "q3",
+   "question": "Show all ADAS disengagement events from yesterday.",
+   "family": "find_events",
+   "status": "ok",
+   "args": {
+    "event_type": "ADAS_DISENGAGE",
+    "start_day": "2026-10-20",
+    "end_day": "2026-10-20"
+   },
+   "route": {
+    "kind": "rules",
+    "route_source": "trained_ridge",
+    "date_resolution": "yesterday -> 2026-10-20"
+   },
+   "spoken": "4 ADAS driver takeovers: 20 Oct 2026 10:20, 20 Oct 2026 10:33, 20 Oct 2026 10:41, 20 Oct 2026 15:25. Synthetic data: figures use logged driving samples only.",
+   "latency_ms": 5.8,
+   "server_ms": 4.1,
+   "model_ms": 0.0,
+   "verdict": "PASS",
+   "checks": [
+    {
+     "name": "event list (count and times)",
+     "ok": true,
+     "critical": true,
+     "detail": "tool ['2026-10-20 10:20', '2026-10-20 10:33', '2026-10-20 10:41', '2026-10-20 15:25'] vs oracle ['2026-10-20 10:20', '2026-10-20 10:33', '2026-10-20 10:41', '2026-10-20 15:25']"
+    }
+   ],
+   "notes": [
+    "reasons not in this answer's list (oracle by reason {'driver_override': 2, 'lane_lines_lost': 1, 'sensor_blocked': 1}); events on other days excluded: 2"
+   ]
+  },
+  {
+   "key": "q4",
+   "question": "What happened before the battery overheating warning?",
+   "family": "pre_event_replay",
+   "status": "unsupported",
+   "args": {},
+   "route": {
+    "kind": "none",
+    "route_source": null,
+    "date_resolution": null
+   },
+   "spoken": "Give the day of the event to replay, for example 2026-10-06.",
+   "latency_ms": 1.6,
+   "server_ms": 0.5,
+   "model_ms": 0.0,
+   "verdict": "NO ANSWER",
+   "checks": [],
+   "notes": [
+    "status unsupported: Give the day of the event to replay, for example 2026-10-06."
+   ]
+  },
+  {
+   "key": "q5",
+   "question": "Compare energy consumption between city and highway driving.",
+   "family": "compare_modes",
+   "status": "unsupported",
+   "args": {},
+   "route": {
+    "kind": "none",
+    "route_source": null,
+    "date_resolution": null
+   },
+   "spoken": "Give the dates, for example 2026-10-03 to 2026-10-07 (ISO format).",
+   "latency_ms": 2.6,
+   "server_ms": 1.7,
+   "model_ms": 0.0,
+   "verdict": "NO ANSWER",
+   "checks": [],
+   "notes": [
+    "status unsupported: Give the dates, for example 2026-10-03 to 2026-10-07 (ISO format)."
+   ]
+  },
+  {
+   "key": "q6",
+   "question": "Which fault codes are active and what do they mean?",
+   "verdict": "NO ANSWER",
+   "error": "HTTP Error 500: Internal Server Error",
+   "latency_ms": null,
+   "server_ms": null,
+   "route": null,
+   "family": null,
+   "spoken": "",
+   "checks": [],
+   "notes": []
+  },
+  {
+   "key": "q7",
+   "question": "Were there any SOME/IP service outages today?",
+   "family": "service_availability",
+   "status": "ok",
+   "args": {
+    "start_day": "2026-10-21",
+    "end_day": "2026-10-21"
+   },
+   "route": {
+    "kind": "rules",
+    "route_source": "trained_ridge",
+    "date_resolution": "today -> 2026-10-21"
+   },
+   "spoken": "3 SOME/IP outages, 85,615 s down in total: ChassisControl down from 21 Oct 09:20 for 52,795 s; BatteryManagement down from 21 Oct 09:25 for 900 s, and 1 more. Synthetic data: figures use logged driving samples only.",
+   "latency_ms": 3.6,
+   "server_ms": 2.8,
+   "model_ms": 0.0,
+   "verdict": "PASS",
+   "checks": [
+    {
+     "name": "outage count",
+     "ok": true,
+     "critical": true,
+     "detail": "3 vs 3"
+    },
+    {
+     "name": "outage services and start minutes",
+     "ok": true,
+     "critical": true,
+     "detail": "[('BatteryManagement', '2026-10-21 09:25'), ('BatteryManagement', '2026-10-21 15:08'), ('ChassisControl', '2026-10-21 09:20')] vs [('BatteryManagement', '2026-10-21 09:25'), ('BatteryManagement', '2026-10-21 15:08'), ('ChassisControl', '2026-10-21 09:20')]"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "key": "q8",
+   "question": "Any system log errors before the overheat warning?",
+   "verdict": "NO ANSWER",
+   "error": "HTTP Error 500: Internal Server Error",
+   "latency_ms": null,
+   "server_ms": null,
+   "route": null,
+   "family": null,
+   "spoken": "",
+   "checks": [],
+   "notes": []
+  }
+ ],
+ "summary": {
+  "verdicts": {
+   "PASS": 3,
+   "NO ANSWER": 5
+  },
+  "latency_ms_max": 649.4
+ }
+}

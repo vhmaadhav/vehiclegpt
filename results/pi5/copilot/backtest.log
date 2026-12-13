@@ -1,0 +1,105 @@
+{
+  "thermal_ramp": {
+    "episodes": 50,
+    "recall": {
+      "k": 50,
+      "n": 50,
+      "value": 1.0,
+      "wilson95": [
+        0.9286524008666414,
+        1.0
+      ]
+    },
+    "median_lead_min": 17.0,
+    "median_lead_ci95_bootstrap": [
+      16.0,
+      18.0
+    ],
+    "lead_min_detected": [
+      17.0,
+      17.0,
+      17.0,
+      15.0,
+      24.0,
+      16.0,
+      21.0,
+      15.0,
+      17.0,
+      16.0,
+      17.0,
+      20.0,
+      6.0,
+      23.0,
+      18.0,
+      17.0,
+      21.0,
+      18.0,
+      20.0,
+      23.0,
+      17.0,
+      19.0,
+      17.0,
+      18.0,
+      25.0,
+      14.0,
+      18.0,
+      21.0,
+      14.0,
+      16.0,
+      7.0,
+      25.0,
+      16.0,
+      16.0,
+      18.0,
+      15.0,
+      15.0,
+      17.0,
+      17.0,
+      15.0,
+      22.0,
+      15.0,
+      18.0,
+      17.0,
+      16.0,
+      14.0,
+      13.0,
+      18.0,
+      17.0,
+      13.0
+    ],
+    "precision_on_fault_drives": {
+      "tp": 114,
+      "fp_before_onset": 0,
+      "value": 1.0,
+      "wilson95": [
+        0.9674014658411585,
+        1.0
+      ]
+    }
+  },
+  "null_drives": {
+    "false_alerts": 9,
+    "false_alerts_per_driving_hour": 0.09564265071835305,
+    "false_alerts_per_hour_ci95_bootstrap": [
+      0.021660389164991998,
+      0.18348568841611676
+    ],
+    "by_family": {
+      "battery_temp": 9
+    },
+    "state_alerts_on_real_hot_or_low_readings": 9,
+    "trend_only_false_alerts_per_driving_hour": 0.0
+  },
+  "live_injector": {
+    "crossing_50c_seq": 10,
+    "first_alert_seq": 10,
+    "first_alert_temp_c": 51.22,
+    "first_alert_tier": "amber",
+    "first_alert_kind": "state",
+    "first_alert_source": "live_feed",
+    "lead_s_before_50c": 0,
+    "lead_min": 0.0,
+    "note": "12 s ramp, evaluated every 5 s on the 1 Hz ring. Negative or zero lead means the alert came at or after the crossing. Time axis is the frame sequence (1 s per frame)."
+  }
+}
+CAP_MEMORY_MAX=2147483648 CAP_SWAP_MAX=0 CAP_MEMORY_PEAK=42221568 RC=0

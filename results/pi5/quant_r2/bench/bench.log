@@ -1,0 +1,11 @@
+== Q4_K_M 2026-11-29T13:23:04+05:30 temp=temp=48.8'C clock=frequency(0)=1600017024 throttled=throttled=0x0
+EXIT 0 Q4_K_M 2026-11-29T13:24:47+05:30 temp=temp=69.7'C clock=frequency(0)=2000027008 throttled=throttled=0x0
+== Q8_0 2026-11-29T13:24:47+05:30 temp=temp=67.5'C clock=frequency(0)=2000027008 throttled=throttled=0x0
+EXIT 0 Q8_0 2026-11-29T13:26:03+05:30 temp=temp=66.4'C clock=frequency(0)=1700017792 throttled=throttled=0x0
+== Q4_0 2026-11-29T13:26:03+05:30 temp=temp=65.3'C clock=frequency(0)=1700017792 throttled=throttled=0x0
+EXIT 0 Q4_0 2026-11-29T13:27:12+05:30 temp=temp=65.9'C clock=frequency(0)=1700024448 throttled=throttled=0x0
+== Q4_0_imat 2026-11-29T13:27:12+05:30 temp=temp=67.0'C clock=frequency(0)=1700021120 throttled=throttled=0x0
+EXIT 0 Q4_0_imat 2026-11-29T13:28:35+05:30 temp=temp=68.6'C clock=frequency(0)=1900019584 throttled=throttled=0x0
+== IQ4_NL 2026-11-29T13:28:35+05:30 temp=temp=67.0'C clock=frequency(0)=1900029440 throttled=throttled=0x0
+EXIT 0 IQ4_NL 2026-11-29T13:30:10+05:30 temp=temp=69.7'C clock=frequency(0)=1900026112 throttled=throttled=0x0
+BENCH_DONE

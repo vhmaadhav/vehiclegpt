@@ -1,0 +1,86 @@
+{
+  "schema": "vehiclegpt.uds_0x19_04_fixture.v1",
+  "provenance": "synthetic",
+  "note": "Synthetic ISO 14229-1 UDS 0x19 0x04 (ReportDTCSnapshotRecordByDTCNumber) responses for offline testing and udsoncan cross-checking; not captured from a production OEM ECU.",
+  "responses": [
+    {
+      "id": "synth-0x1904-p0a80",
+      "provenance": "synthetic",
+      "description": "Synthetic EV traction battery imbalance + elevated pack temp during highway discharge",
+      "dtc": "P0A80",
+      "status_byte": 9,
+      "record_number": 1,
+      "request_hex": "19040A800001",
+      "response_hex": "59040A8000090106D1015ED1021CD1035CD1050DECD1060091D1070140",
+      "expected_freeze_frame": {
+        "battery_temp_c": 54,
+        "soc_pct": 28,
+        "speed_kmh": 92,
+        "pack_voltage_v": 356.4,
+        "cell_voltage_spread_mv": 145,
+        "coolant_pump_rpm": 320
+      }
+    },
+    {
+      "id": "synth-0x1904-p0113",
+      "provenance": "synthetic",
+      "description": "Synthetic pack/intake temperature sensor high reading with cool ambient",
+      "dtc": "P0113",
+      "status_byte": 11,
+      "record_number": 1,
+      "request_hex": "190401130001",
+      "response_hex": "59040113000B0104D10166D1043AD1032DD1070834",
+      "expected_freeze_frame": {
+        "battery_temp_c": 62,
+        "ambient_c": 18,
+        "speed_kmh": 45,
+        "coolant_pump_rpm": 2100
+      }
+    },
+    {
+      "id": "synth-0x1904-p0aa6",
+      "provenance": "synthetic",
+      "description": "Synthetic HV isolation resistance drop below 500 kOhm service floor",
+      "dtc": "P0AA6",
+      "status_byte": 137,
+      "record_number": 1,
+      "request_hex": "19040AA60001",
+      "response_hex": "59040AA600890104D1014AD10240D1050F2AD10800B4",
+      "expected_freeze_frame": {
+        "battery_temp_c": 34,
+        "soc_pct": 64,
+        "pack_voltage_v": 388.2,
+        "hv_isolation_kohm": 180
+      }
+    },
+    {
+      "id": "synth-0x1904-u0100",
+      "provenance": "synthetic",
+      "description": "Synthetic lost powertrain ECU communication during 12 V supply brownout",
+      "dtc": "U0100",
+      "status_byte": 9,
+      "record_number": 2,
+      "request_hex": "1904C1000002",
+      "response_hex": "5904C10000090203D10326D10237F442299A",
+      "expected_freeze_frame": {
+        "speed_kmh": 38,
+        "soc_pct": 55,
+        "supply_12v_v": 10.65
+      }
+    },
+    {
+      "id": "synth-0x1904-c0750",
+      "provenance": "synthetic",
+      "description": "Synthetic chassis / TPMS pending DTC snapshot",
+      "dtc": "C0750",
+      "status_byte": 4,
+      "record_number": 1,
+      "request_hex": "190447500001",
+      "response_hex": "5904475000040102D1034CD1043E",
+      "expected_freeze_frame": {
+        "speed_kmh": 76,
+        "ambient_c": 22
+      }
+    }
+  ]
+}

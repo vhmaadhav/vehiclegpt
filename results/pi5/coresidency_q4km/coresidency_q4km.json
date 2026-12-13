@@ -1,0 +1,93 @@
+{
+  "result": "PASS",
+  "model": "MiniCPM5-1B-Q4_K_M.gguf",
+  "threads": 2,
+  "voice_threads": 2,
+  "llm_boot_s": 26.07,
+  "voice_boot_s": 13.21,
+  "voice_engines": {
+    "asr": "moonshine-tiny-en-int8 (MIT)",
+    "tts": "matcha-icefall-en_US-ljspeech (MIT)"
+  },
+  "loopback_only": true,
+  "ask_checks": [
+    {
+      "label": "cold_llm_battery_level",
+      "status": "ok",
+      "path": "model",
+      "wall_ms": 4095.6,
+      "model_ms": 3872.7,
+      "query_ms": 81.5,
+      "cel_passed": true,
+      "qsig_score": 1.0
+    },
+    {
+      "label": "warm_llm_compare_modes",
+      "status": "ok",
+      "path": "model",
+      "wall_ms": 3206.9,
+      "model_ms": 3185.9,
+      "query_ms": 18.1,
+      "cel_passed": true,
+      "qsig_score": 1.0
+    },
+    {
+      "label": "warm_llm_subday_2h",
+      "status": "ok",
+      "path": "model",
+      "wall_ms": 2718.7,
+      "model_ms": 2704.6,
+      "query_ms": 8.9,
+      "cel_passed": true,
+      "qsig_score": 1.0
+    },
+    {
+      "label": "warm_explain_change",
+      "status": "ok",
+      "path": "rules",
+      "wall_ms": 184.6,
+      "model_ms": 0.0,
+      "query_ms": 178.5,
+      "cel_passed": true,
+      "qsig_score": 1.0
+    },
+    {
+      "label": "warm_mache_refusal",
+      "status": "signal_unavailable",
+      "path": "model",
+      "wall_ms": 2761.8,
+      "model_ms": 2758.1,
+      "query_ms": 1.0,
+      "cel_passed": true,
+      "qsig_score": null
+    }
+  ],
+  "voice_roundtrip": {
+    "command": "What was the daily average battery level between 2026-10-03 and 2026-10-07?",
+    "asr_text": "What was the daily average battery level between October 3, 2026 and October 7, 2026?",
+    "asr_wall_ms": 542.4,
+    "ask_wall_ms": 1166.2,
+    "ask_status": "ok",
+    "ask_signal": "soc_pct",
+    "cel_passed": true,
+    "tts_wall_ms": 2557.1,
+    "tts_ttfa_ms": 1778.6,
+    "e2e_asr_ask_tts_ms": 4265.9,
+    "ans_wav_bytes": 738780
+  },
+  "python_peak_rss_mb": 561.0,
+  "cgroup_memory": {
+    "cgroup_dir": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p4871-i4872.scope",
+    "peak_bytes": 2089975808,
+    "peak_mib": 1993.2,
+    "current_mib": 1981.1,
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  }
+}

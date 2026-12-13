@@ -1,0 +1,10 @@
+Running as unit: run-p31271-i31272.scope; invocation ID: e033cd98fa84492c9631d64204a4ee23
+CELL fa=on kv=q8_0 start 17:12:04
+  p50=1399.62 p95=2236.3 p99=2443.65 call_exact=1.0 gold_mismatch=0 clk=1500.0->1500.0
+CELL fa=on kv=f16 start 17:20:26
+  p50=1408.78 p95=2390.41 p99=2639.99 call_exact=1.0 gold_mismatch=0 clk=1500.0->1500.0
+CELL fa=off kv=q8_0 start 17:28:54
+  INFEASIBLE: llama-server exited rc=1 flags=['-c', '512', '-lm', 'dio', '-fa', 'off', '--poll', '100', '--cache-reuse', '32', '-b', '64', '-ub', '64', '-ctk', 'q8_0', '-ctv', 'q8_0', '--slot-save-path', '/tmp/tmpc
+CELL fa=off kv=f16 start 17:29:17
+  p50=1498.41 p95=2167.72 p99=2373.21 call_exact=1.0 gold_mismatch=0 clk=1500.0->1500.0
+WROTE results/pi5/retune/shipped_fa_kv_grid.json

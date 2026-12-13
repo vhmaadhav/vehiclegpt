@@ -1,0 +1,317 @@
+{
+  "assertion_counts": {
+    "failed": 0,
+    "total": 21
+  },
+  "assertions": [
+    {
+      "detail": "",
+      "expected": "PASS",
+      "name": "P1_manifest_status_pass",
+      "part": "P1",
+      "passed": true,
+      "source_file": "results/can/cangw_direction_20261206T071416Z.json",
+      "source_sha256": "35dce8bf23690a4c2c703a5bdf733afd7a4bc45e803c9c797107ec37637279d1",
+      "value": "PASS"
+    },
+    {
+      "detail": "recomputed sha256 of the observer log equals the manifest value",
+      "expected": "d38d0b32ff07b269e270af482f8e0eac51ec568551e18120c26c0885b77cb572",
+      "name": "P1_log_hash_P1a_ro_observer.jsonl",
+      "part": "P1",
+      "passed": true,
+      "source_file": "results/can/cangw_direction_20261206T071416Z_logs/P1a_ro_observer.jsonl",
+      "source_sha256": "d38d0b32ff07b269e270af482f8e0eac51ec568551e18120c26c0885b77cb572",
+      "value": "d38d0b32ff07b269e270af482f8e0eac51ec568551e18120c26c0885b77cb572"
+    },
+    {
+      "detail": "recomputed sha256 of the observer log equals the manifest value",
+      "expected": "f8e7828ae035f099a9f49f5f082210e413212069604e6d45d44db428aeda2df2",
+      "name": "P1_log_hash_P1b_up_observer.jsonl",
+      "part": "P1",
+      "passed": true,
+      "source_file": "results/can/cangw_direction_20261206T071416Z_logs/P1b_up_observer.jsonl",
+      "source_sha256": "f8e7828ae035f099a9f49f5f082210e413212069604e6d45d44db428aeda2df2",
+      "value": "f8e7828ae035f099a9f49f5f082210e413212069604e6d45d44db428aeda2df2"
+    },
+    {
+      "detail": "recomputed from P1a observer log",
+      "expected": {
+        "in_order": true,
+        "non_fwd_on_ro": 0,
+        "received": 50,
+        "unique": 50
+      },
+      "name": "P1_forward_50_of_50_unique_in_order",
+      "part": "P1",
+      "passed": true,
+      "source_file": "results/can/cangw_direction_20261206T071416Z_logs/P1a_ro_observer.jsonl",
+      "source_sha256": "d38d0b32ff07b269e270af482f8e0eac51ec568551e18120c26c0885b77cb572",
+      "value": {
+        "in_order": true,
+        "non_fwd_on_ro": 0,
+        "received": 50,
+        "unique": 50
+      }
+    },
+    {
+      "detail": "distinct control-marker seq values in the upstream observer log",
+      "expected": 3,
+      "name": "P1_markers_3_of_3_seen",
+      "part": "P1",
+      "passed": true,
+      "source_file": "results/can/cangw_direction_20261206T071416Z_logs/P1b_up_observer.jsonl",
+      "source_sha256": "f8e7828ae035f099a9f49f5f082210e413212069604e6d45d44db428aeda2df2",
+      "value": 3
+    },
+    {
+      "detail": "upstream observer frames of REV kind or reverse CAN id",
+      "expected": {
+        "reverse_attempted": 20,
+        "reverse_id_frames": 0,
+        "reverse_kind_frames": 0
+      },
+      "name": "P1_reverse_0_of_20_on_upstream",
+      "part": "P1",
+      "passed": true,
+      "source_file": "results/can/cangw_direction_20261206T071416Z_logs/P1b_up_observer.jsonl",
+      "source_sha256": "f8e7828ae035f099a9f49f5f082210e413212069604e6d45d44db428aeda2df2",
+      "value": {
+        "reverse_attempted": 20,
+        "reverse_id_frames": 0,
+        "reverse_kind_frames": 0
+      }
+    },
+    {
+      "detail": "every cangw -L snapshot lists exactly one rule UP->RO",
+      "expected": {
+        "rule": "vcan0->vcan_ro, exactly one",
+        "snapshots": 7
+      },
+      "name": "P1_one_forward_rule_in_all_snapshots",
+      "part": "P1",
+      "passed": true,
+      "source_file": "results/can/cangw_direction_20261206T071416Z.json",
+      "source_sha256": "35dce8bf23690a4c2c703a5bdf733afd7a4bc45e803c9c797107ec37637279d1",
+      "value": {
+        "labels": [
+          "S0_initial",
+          "S1_after_p0",
+          "S2_p1a_before",
+          "S3_p1a_after",
+          "S4_after_ns_ops",
+          "S5_p1b_before_reverse",
+          "S6_p1b_after_reverse"
+        ],
+        "snapshots": 7
+      }
+    },
+    {
+      "detail": "no RO->UP rule in any snapshot",
+      "expected": [],
+      "name": "P1_no_reverse_rule_in_any_snapshot",
+      "part": "P1",
+      "passed": true,
+      "source_file": "results/can/cangw_direction_20261206T071416Z.json",
+      "source_sha256": "35dce8bf23690a4c2c703a5bdf733afd7a4bc45e803c9c797107ec37637279d1",
+      "value": []
+    },
+    {
+      "detail": "handled counter delta S2->S3",
+      "expected": 50,
+      "name": "P1_handled_plus_50_across_P1a",
+      "part": "P1",
+      "passed": true,
+      "source_file": "results/can/cangw_direction_20261206T071416Z.json",
+      "source_sha256": "35dce8bf23690a4c2c703a5bdf733afd7a4bc45e803c9c797107ec37637279d1",
+      "value": 50
+    },
+    {
+      "detail": "handled counter delta S5->S6",
+      "expected": 0,
+      "name": "P1_handled_plus_0_across_reverse_tx",
+      "part": "P1",
+      "passed": true,
+      "source_file": "results/can/cangw_direction_20261206T071416Z.json",
+      "source_sha256": "35dce8bf23690a4c2c703a5bdf733afd7a4bc45e803c9c797107ec37637279d1",
+      "value": 0
+    },
+    {
+      "detail": "kernel recorded in the P1 manifest",
+      "expected": "6.18.50+rpt-rpi-2712",
+      "name": "P1_kernel",
+      "part": "P1",
+      "passed": true,
+      "source_file": "results/can/cangw_direction_20261206T071416Z.json",
+      "source_sha256": "35dce8bf23690a4c2c703a5bdf733afd7a4bc45e803c9c797107ec37637279d1",
+      "value": "6.18.50+rpt-rpi-2712"
+    },
+    {
+      "detail": "0 failing internal assertions",
+      "expected": "all",
+      "name": "P1_manifest_internal_assertions_all_pass",
+      "part": "P1",
+      "passed": true,
+      "source_file": "results/can/cangw_direction_20261206T071416Z.json",
+      "source_sha256": "35dce8bf23690a4c2c703a5bdf733afd7a4bc45e803c9c797107ec37637279d1",
+      "value": 10
+    },
+    {
+      "detail": "",
+      "expected": "PASS",
+      "name": "P0_manifest_status_pass",
+      "part": "P0",
+      "passed": true,
+      "source_file": "results/can/cangw_p0_service_user_20261206T080434Z.json",
+      "source_sha256": "d1b7201695027514183e2244090f34ca913f5373dff2a0f50a078f6dcf6e537a",
+      "value": "PASS"
+    },
+    {
+      "detail": "uid the AI-side probe ran as",
+      "expected": "non-zero",
+      "name": "P0_probe_uid_not_root",
+      "part": "P0",
+      "passed": true,
+      "source_file": "results/can/cangw_p0_service_user_20261206T080434Z.json",
+      "source_sha256": "d1b7201695027514183e2244090f34ca913f5373dff2a0f50a078f6dcf6e537a",
+      "value": 1000
+    },
+    {
+      "detail": "probe identity equals the service user, which owns the unit file",
+      "expected": {
+        "uid": 1000,
+        "user": "hermoine"
+      },
+      "name": "P0_probe_user_equals_unit_user",
+      "part": "P0",
+      "passed": true,
+      "source_file": "results/can/cangw_p0_service_user_20261206T080434Z.json",
+      "source_sha256": "d1b7201695027514183e2244090f34ca913f5373dff2a0f50a078f6dcf6e537a",
+      "value": {
+        "probe_uid": 1000,
+        "probe_user": "hermoine",
+        "unit_fragment_owner_uid": 1000
+      }
+    },
+    {
+      "detail": "real errno recorded; the layer is in the manifest control_probe",
+      "expected": "SOCKET_FAILED or REFUSED with errno",
+      "name": "P0_af_can_refused_vcan0",
+      "part": "P0",
+      "passed": true,
+      "source_file": "results/can/cangw_p0_service_user_20261206T080434Z.json",
+      "source_sha256": "d1b7201695027514183e2244090f34ca913f5373dff2a0f50a078f6dcf6e537a",
+      "value": {
+        "errno": "EAFNOSUPPORT",
+        "result": "SOCKET_FAILED"
+      }
+    },
+    {
+      "detail": "real errno recorded; the layer is in the manifest control_probe",
+      "expected": "SOCKET_FAILED or REFUSED with errno",
+      "name": "P0_af_can_refused_vcan_ro",
+      "part": "P0",
+      "passed": true,
+      "source_file": "results/can/cangw_p0_service_user_20261206T080434Z.json",
+      "source_sha256": "d1b7201695027514183e2244090f34ca913f5373dff2a0f50a078f6dcf6e537a",
+      "value": {
+        "errno": "EAFNOSUPPORT",
+        "result": "SOCKET_FAILED"
+      }
+    },
+    {
+      "detail": "typed AF_UNIX observation with seq id and schema check",
+      "expected": {
+        "ipc_error": null,
+        "kind": "FWD",
+        "schema": 1,
+        "seq": 1604108360
+      },
+      "name": "P0_ipc_observation_valid",
+      "part": "P0",
+      "passed": true,
+      "source_file": "results/can/cangw_p0_service_user_20261206T080434Z.json",
+      "source_sha256": "d1b7201695027514183e2244090f34ca913f5373dff2a0f50a078f6dcf6e537a",
+      "value": {
+        "ipc_error": null,
+        "kind": "FWD",
+        "schema": 1,
+        "seq": 1604108360
+      }
+    },
+    {
+      "detail": "same kernel as the P1 run",
+      "expected": "6.18.50+rpt-rpi-2712",
+      "name": "P0_kernel_matches_P1",
+      "part": "P0",
+      "passed": true,
+      "source_file": "results/can/cangw_p0_service_user_20261206T080434Z.json",
+      "source_sha256": "d1b7201695027514183e2244090f34ca913f5373dff2a0f50a078f6dcf6e537a",
+      "value": "6.18.50+rpt-rpi-2712"
+    },
+    {
+      "detail": "same host as the P1 run",
+      "expected": "pi5",
+      "name": "P0_host_matches_P1",
+      "part": "P0",
+      "passed": true,
+      "source_file": "results/can/cangw_p0_service_user_20261206T080434Z.json",
+      "source_sha256": "d1b7201695027514183e2244090f34ca913f5373dff2a0f50a078f6dcf6e537a",
+      "value": "pi5"
+    },
+    {
+      "detail": "gating assertions inside the P0 manifest",
+      "expected": 0,
+      "name": "P0_manifest_internal_assertions_all_pass",
+      "part": "P0",
+      "passed": true,
+      "source_file": "results/can/cangw_p0_service_user_20261206T080434Z.json",
+      "source_sha256": "d1b7201695027514183e2244090f34ca913f5373dff2a0f50a078f6dcf6e537a",
+      "value": 0
+    }
+  ],
+  "bundle": "can_isolation_p0_p1_proof",
+  "claim_scope": "Advisory evidence on Pi 5 for the one-way cangw gateway in a vcan test topology, with a P0 probe under the real service user identity. Not ISO 26262 certification.",
+  "overall_status": "PASS",
+  "p0_service_user": {
+    "manifest": "results/can/cangw_p0_service_user_20261206T080434Z.json",
+    "passed": true,
+    "present": true,
+    "status": "PASS",
+    "utc": "20261206T080434Z"
+  },
+  "p1": {
+    "git_rev_recorded": "unknown",
+    "host": "pi5",
+    "kernel": "6.18.50+rpt-rpi-2712",
+    "manifest": "results/can/cangw_direction_20261206T071416Z.json",
+    "manifest_sha256": "35dce8bf23690a4c2c703a5bdf733afd7a4bc45e803c9c797107ec37637279d1",
+    "passed": true,
+    "status": "PASS",
+    "utc": "20261206T071416Z"
+  },
+  "schema_version": 1,
+  "sources": [
+    {
+      "path": "results/can/cangw_p0_service_user_20261206T080434Z.json",
+      "role": "P0_service_user_manifest",
+      "sha256": "d1b7201695027514183e2244090f34ca913f5373dff2a0f50a078f6dcf6e537a"
+    },
+    {
+      "path": "results/can/cangw_direction_20261206T071416Z_logs/P1a_ro_observer.jsonl",
+      "role": "P1_log_P1a_ro_observer.jsonl",
+      "sha256": "d38d0b32ff07b269e270af482f8e0eac51ec568551e18120c26c0885b77cb572"
+    },
+    {
+      "path": "results/can/cangw_direction_20261206T071416Z_logs/P1b_up_observer.jsonl",
+      "role": "P1_log_P1b_up_observer.jsonl",
+      "sha256": "f8e7828ae035f099a9f49f5f082210e413212069604e6d45d44db428aeda2df2"
+    },
+    {
+      "path": "results/can/cangw_direction_20261206T071416Z.json",
+      "role": "P1_manifest",
+      "sha256": "35dce8bf23690a4c2c703a5bdf733afd7a4bc45e803c9c797107ec37637279d1"
+    }
+  ],
+  "tool": "safety/can_isolation_bundle.py"
+}

@@ -1,0 +1,12 @@
+{
+  "complete": true,
+  "expected_job": "agent-eval-guard-off",
+  "expected_sha": "6dcc539",
+  "events": [
+    {
+      "id": "UKoEr1pjA1z0",
+      "time": 1795964256,
+      "message": "dtg custom 6dcc539 exit=0 runtime=6062.2s job=agent-eval-guard-off"
+    }
+  ]
+}

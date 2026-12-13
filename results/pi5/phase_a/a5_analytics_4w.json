@@ -1,0 +1,64 @@
+{
+  "schema": "vehiclegpt.phase_a5_analytics.v1",
+  "generated_utc": "2026-12-02T18:28:16.816917+00:00",
+  "fixture_days": 28,
+  "target_points": 500,
+  "retention_ms": 209.66,
+  "retention_stats": {
+    "r1m_upserted": 11521,
+    "r1h_upserted": 673,
+    "raw_pruned": 8640,
+    "r1m_pruned": 0,
+    "r1h_pruned": 0
+  },
+  "explain_query_plan": {
+    "samples": [
+      "SEARCH samples USING INDEX idx_samples_vin_sig_ts (vin=? AND signal=? AND ts>? AND ts<?)"
+    ],
+    "rollups_1min": [
+      "SEARCH rollups_1min USING INDEX sqlite_autoindex_rollups_1min_1 (vin=? AND signal=? AND bucket_ts>? AND bucket_ts<?)"
+    ],
+    "rollups_1hr": [
+      "SEARCH rollups_1hr USING INDEX sqlite_autoindex_rollups_1hr_1 (vin=? AND signal=? AND bucket_ts>? AND bucket_ts<?)"
+    ]
+  },
+  "query_4w_rollups_1hr": {
+    "n": 50,
+    "p50_ms": 2.4,
+    "p95_ms": 2.4,
+    "points_returned": 500,
+    "raw_rows_read": 672
+  },
+  "query_7d_rollups_1min": {
+    "n": 50,
+    "p50_ms": 24.4,
+    "p95_ms": 25.6
+  },
+  "query_4h_samples": {
+    "n": 50,
+    "p50_ms": 3.1,
+    "p95_ms": 3.2
+  },
+  "injected_spikes_total": 9,
+  "injected_spikes_retained": 9,
+  "spike_retention_rate": 1.0,
+  "telemetry": {
+    "governor": "ondemand",
+    "clock_mhz_start": 2400.0,
+    "clock_mhz_min": 2400.0,
+    "clock_mhz_max": 2400.0,
+    "clock_mhz_end": 2400.0,
+    "temp_c_start": 56.0,
+    "temp_c_max": 57.1,
+    "temp_c_end": 57.1,
+    "throttled_flags": [
+      "0x0"
+    ],
+    "repack": null,
+    "threads": 1,
+    "memory_current_mib": 50.1,
+    "memory_peak_mib": 79.8,
+    "memory_max_bytes": "max",
+    "memory_swap_max_bytes": "max"
+  }
+}

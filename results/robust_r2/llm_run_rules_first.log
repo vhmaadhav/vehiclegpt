@@ -1,0 +1,20 @@
+Tctl before start: 46.4
+100/476 done, 1s
+200/476 done, 1s
+300/476 done, 1s
+400/476 done, 3s
+
+== llm ==  n=476
+variant            n  route%   slot%  answer%  abstain%  silentWrong%  model%  rules%
+seed              60   100.0   100.0    100.0       0.0           0.0     0.0   100.0
+paraphrase       120   100.0   100.0    100.0       0.0           0.0     0.0   100.0
+indian_english    60    80.0    88.3     70.0      26.7           3.3     0.0   100.0
+hinglish          60    60.0    80.0     60.0       0.0          40.0     0.0   100.0
+asr               60   100.0    20.0     20.0      35.0          45.0     1.7    68.3
+dm_date           60   100.0     0.0      0.0      60.0          40.0     0.0    40.0
+units             34   100.0   100.0      0.0       0.0         100.0     0.0   100.0
+time12            12   100.0   100.0    100.0       0.0           0.0     0.0   100.0
+multi_turn_t2     10   100.0     0.0      0.0     100.0           0.0     0.0     0.0
+seed answer acc by family: {'compare_modes': 100.0, 'find_events': 100.0, 'largest_daily_drop': 100.0, 'signal_before_event': 100.0, 'signal_daily_mean': 100.0}
+model ms median/max: 1231.3 1231.3
+exit=0

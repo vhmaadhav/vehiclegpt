@@ -1,0 +1,130 @@
+{
+  "schema": "vehiclegpt.phase_a4_edge.v1",
+  "generated_utc": "2026-12-02T18:23:28.176537+00:00",
+  "model_name": "MiniCPM5-1B-fastcall-Q4_0.gguf",
+  "model_sha256": "cd9926366a2935f2b8a22d1804eedf73a15911ac356cc61c44ffa671879243a2",
+  "edge_1_incident_r3": {
+    "n": 6,
+    "compact_fast_call": {
+      "p50_ms": 1457.2,
+      "p95_ms": 1618.1,
+      "call_exact": 1.0,
+      "latencies_ms": [
+        1555.7,
+        1535.9,
+        1378.4,
+        900.5,
+        1287.1,
+        1638.9
+      ]
+    },
+    "full_2turn_baseline": {
+      "p50_ms": 9738.8,
+      "p95_ms": 14836.0,
+      "call_exact": 1.0,
+      "latencies_ms": [
+        10106.2,
+        9006.6,
+        9371.4,
+        7572.3,
+        10549.8,
+        16264.8
+      ]
+    },
+    "paired_bootstrap_ms": {
+      "n": 6,
+      "n_boot": 2000,
+      "seed": 42,
+      "mean_a": 10478.5167,
+      "mean_b": 1382.75,
+      "diff_b_minus_a": -9095.7667,
+      "ci95": [
+        -11512.4833,
+        -7456.9667
+      ],
+      "p_value": 0.001,
+      "significant_95": true
+    },
+    "telemetry": {
+      "governor": "ondemand",
+      "clock_mhz_start": 1700.0,
+      "clock_mhz_min": 1500.0,
+      "clock_mhz_max": 2000.0,
+      "clock_mhz_end": 1600.0,
+      "temp_c_start": 58.2,
+      "temp_c_max": 69.7,
+      "temp_c_end": 64.2,
+      "throttled_flags": [
+        "0x0"
+      ],
+      "repack": true,
+      "threads": 2,
+      "memory_current_mib": 33.7,
+      "memory_peak_mib": 1402.3,
+      "memory_max_bytes": "max",
+      "memory_swap_max_bytes": "max"
+    }
+  },
+  "edge_2_prefix_kv_cache": {
+    "slot_filename": "vgpt_prefix_cd9926366a29_29908af0e6d1.bin",
+    "saved": true,
+    "restored": true,
+    "slot_file_mib": 6.66,
+    "cold_start_before_ms": 5248.4,
+    "restore_io_ms": 3.4,
+    "first_query_after_restore_ms": 1781.1,
+    "cold_start_after_total_ms": 1784.5
+  },
+  "edge_4_thread_sweep": [
+    {
+      "threads": 1,
+      "p50_ms": 2587.9,
+      "p95_ms": 2838.5,
+      "tg_tok_s_mean": 11.49,
+      "telemetry": {
+        "governor": "ondemand",
+        "clock_mhz_start": 1600.0,
+        "clock_mhz_min": 1500.0,
+        "clock_mhz_max": 1800.0,
+        "clock_mhz_end": 1800.0,
+        "temp_c_start": 65.3,
+        "temp_c_max": 65.3,
+        "temp_c_end": 60.4,
+        "throttled_flags": [
+          "0x0"
+        ],
+        "repack": true,
+        "threads": 1,
+        "memory_current_mib": 26.2,
+        "memory_peak_mib": 1402.3,
+        "memory_max_bytes": "max",
+        "memory_swap_max_bytes": "max"
+      }
+    },
+    {
+      "threads": 2,
+      "p50_ms": 1457.4,
+      "p95_ms": 1632.3,
+      "tg_tok_s_mean": 16.95,
+      "telemetry": {
+        "governor": "ondemand",
+        "clock_mhz_start": 1800.0,
+        "clock_mhz_min": 1500.0,
+        "clock_mhz_max": 2000.0,
+        "clock_mhz_end": 2000.0,
+        "temp_c_start": 60.4,
+        "temp_c_max": 67.0,
+        "temp_c_end": 65.9,
+        "throttled_flags": [
+          "0x0"
+        ],
+        "repack": true,
+        "threads": 2,
+        "memory_current_mib": 25.8,
+        "memory_peak_mib": 1402.3,
+        "memory_max_bytes": "max",
+        "memory_swap_max_bytes": "max"
+      }
+    }
+  ]
+}

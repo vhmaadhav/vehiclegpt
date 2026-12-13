@@ -1,0 +1,47 @@
+{
+  "schema": "vehiclegpt.nhtsa_ev_ood.v2",
+  "source_api": "https://api.nhtsa.gov/complaints/complaintsByVehicle",
+  "total_episodes": 160,
+  "by_slice": {
+    "nhtsa_v2_abstain_retention": 32,
+    "nhtsa_v2_abstain_unsupported": 32,
+    "nhtsa_v2_clarify_nodate": 32,
+    "nhtsa_v2_grounded_answer": 40,
+    "nhtsa_v2_temporal_distractor_clarify": 24
+  },
+  "by_vehicle": {
+    "2023 RIVIAN R1S": 40,
+    "2023 KIA EV6": 40,
+    "2023 VOLKSWAGEN ID.4": 40,
+    "2023 NISSAN ARIYA": 40
+  },
+  "pii_scrub_totals": {
+    "vins_scrubbed": 0,
+    "emails_redacted": 0,
+    "phones_redacted": 1,
+    "urls_redacted": 1
+  },
+  "oracle_verification": {
+    "n": 160,
+    "exact_ok_count": 160,
+    "passed": true
+  },
+  "train_overlap_check": {
+    "schema": "vehiclegpt.v4_custodian_overlap.v1",
+    "embedding_backend": "hashed-multilingual-char-word-ngrams-v1",
+    "cosine_threshold": 0.85,
+    "custodian_blind": true,
+    "n_candidates": 160,
+    "reference_corpus_sizes": {
+      "v4_sft_train_clean": 1825,
+      "v4_1_narrative_train": 445
+    },
+    "exact_matches": 0,
+    "normalized_matches": 0,
+    "ngram8_overlaps": 0,
+    "cosine_flagged_count": 0,
+    "total_flagged": 0,
+    "zero_leakage_gate_passed": true,
+    "flagged_items": []
+  }
+}

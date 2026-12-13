@@ -1,0 +1,355 @@
+{
+ "label": "mode=inner host=pi5 llm=http://127.0.0.1:8081",
+ "started_at": "2026-11-29T13:34:15+0530",
+ "host": "pi5",
+ "base": "http://127.0.0.1:8770",
+ "health": {
+  "model": true,
+  "db": "brief5_demo.sqlite",
+  "vehicles": [
+   {
+    "key": "synthetic",
+    "label": "Synthetic fleet (21 days)"
+   },
+   {
+    "key": "mach_e",
+    "label": "Mach-E (recorded)"
+   },
+   {
+    "key": "ev_diag",
+    "label": "EV diagnostics fleet (28 days, cold-snap + faults)"
+   },
+   {
+    "key": "brief5",
+    "label": "Brief 5 demo (21 days, replayed through ingest)"
+   }
+  ],
+  "voice": {
+   "asr": false,
+   "tts": false
+  },
+  "live": false,
+  "eavr": false,
+  "incidents": true
+ },
+ "reference_time": "2026-10-21T23:59:00",
+ "oracle": "demo/brief5/oracle.json",
+ "questions": [
+  {
+   "key": "q1",
+   "question": "Why has my driving range reduced over the last two weeks?",
+   "family": "explain_change",
+   "status": "ok",
+   "args": {
+    "signal": "range_km",
+    "start_day": "2026-10-07",
+    "end_day": "2026-10-21"
+   },
+   "route": {
+    "kind": "rules",
+    "route_source": "diag_rule",
+    "date_resolution": "last two weeks -> 2026-10-07 to 2026-10-21"
+   },
+   "spoken": "Average estimated range dropped by 133.8 km. Before (7 Oct to 13 Oct 2026, 21 trips): 323.8 km. After (14 Oct to 21 Oct 2026, 22 trips): 190.0 km. Driven mainly by speed profile (rolling and aerodynamic drag) (-112.6 km), acceleration energy (net of regeneration) (41.1 km). Model fit R² 67.8% on these 43 trips. The breakdown is partial: -36.7 km is unexplained by these factors. Synthetic data: figures use logged driving samples only.",
+   "latency_ms": 92.7,
+   "server_ms": 91.5,
+   "model_ms": 0.0,
+   "verdict": "PASS",
+   "checks": [
+    {
+     "name": "mean range before (km)",
+     "ok": true,
+     "critical": true,
+     "detail": "323.8 vs oracle 323.6"
+    },
+    {
+     "name": "mean range after (km)",
+     "ok": true,
+     "critical": true,
+     "detail": "190.0 vs oracle 189.89"
+    },
+    {
+     "name": "range drop (km)",
+     "ok": true,
+     "critical": true,
+     "detail": "133.8 vs oracle 133.71"
+    },
+    {
+     "name": "cold and cabin HVAC named",
+     "ok": true,
+     "critical": true,
+     "detail": "factors: auxiliary_and_other, cold_deg, driving_style, hvac_kw, speed_profile"
+    },
+    {
+     "name": "highway (speed profile) is the largest factor",
+     "ok": true,
+     "critical": false,
+     "detail": "oracle motion (highway, climb) is the largest kWh/100 km change"
+    }
+   ],
+   "notes": [
+    "unexplained -36.7 km (27.4 % of energy)"
+   ]
+  },
+  {
+   "key": "q2",
+   "question": "When did energy efficiency show the largest drop?",
+   "family": "largest_daily_drop",
+   "status": "ok",
+   "args": {
+    "signal": "energy_kwh_100km",
+    "start_day": "2026-10-01",
+    "end_day": "2026-10-21",
+    "direction": "rise"
+   },
+   "route": {
+    "kind": "rules",
+    "route_source": "trained_ridge",
+    "date_resolution": null
+   },
+   "spoken": "Energy consumption rose most on 21 Oct, by 15.4 kWh/100 km from the day before, so efficiency fell most then. Synthetic data: figures use logged driving samples only.",
+   "latency_ms": 200.7,
+   "server_ms": 199.7,
+   "model_ms": 0.0,
+   "verdict": "PASS",
+   "checks": [
+    {
+     "name": "date of largest efficiency drop",
+     "ok": true,
+     "critical": true,
+     "detail": "tool 2026-10-21 vs oracle 2026-10-21 (largest rise in consumption)"
+    },
+    {
+     "name": "size of the drop (kWh/100 km)",
+     "ok": true,
+     "critical": true,
+     "detail": "15.44 vs oracle 15.0"
+    }
+   ],
+   "notes": [
+    "oracle: 2026-10-21 +15.0 kWh/100 km (runner-up 2026-10-14 +11.015); the largest fall in consumption is 2026-10-11"
+   ]
+  },
+  {
+   "key": "q3",
+   "question": "Show all ADAS disengagement events from yesterday.",
+   "family": "find_events",
+   "status": "ok",
+   "args": {
+    "event_type": "ADAS_DISENGAGE",
+    "start_day": "2026-10-20",
+    "end_day": "2026-10-20"
+   },
+   "route": {
+    "kind": "rules",
+    "route_source": "trained_ridge",
+    "date_resolution": "yesterday -> 2026-10-20"
+   },
+   "spoken": "4 ADAS driver takeovers: 20 Oct 2026 10:20, 20 Oct 2026 10:33, 20 Oct 2026 10:41, 20 Oct 2026 15:25. Synthetic data: figures use logged driving samples only.",
+   "latency_ms": 3.7,
+   "server_ms": 2.7,
+   "model_ms": 0.0,
+   "verdict": "PASS",
+   "checks": [
+    {
+     "name": "event list (count and times)",
+     "ok": true,
+     "critical": true,
+     "detail": "tool ['2026-10-20 10:20', '2026-10-20 10:33', '2026-10-20 10:41', '2026-10-20 15:25'] vs oracle ['2026-10-20 10:20', '2026-10-20 10:33', '2026-10-20 10:41', '2026-10-20 15:25']"
+    }
+   ],
+   "notes": [
+    "reasons not in this answer's list (oracle by reason {'driver_override': 2, 'lane_lines_lost': 1, 'sensor_blocked': 1}); events on other days excluded: 2"
+   ]
+  },
+  {
+   "key": "q4",
+   "question": "What happened before the battery overheating warning?",
+   "family": "pre_event_replay",
+   "status": "ok",
+   "args": {
+    "event_type": "BATTERY_OVERHEAT_WARN",
+    "day": "2026-10-21",
+    "window_s": 180
+   },
+   "route": {
+    "kind": "rules",
+    "route_source": "diag_rule",
+    "date_resolution": "latest BATTERY_OVERHEAT_WARN -> 2026-10-21"
+   },
+   "spoken": "The most recent battery overheating warning, on 21 Oct 2026. In the 180 s buffer before the battery overheating warning at 21 Oct 15:39 (108 frames at 1 s), battery temperature rose by 1.8 °C from 53.0 °C to 55.2 °C. Before it: 2026-10-21 15:08 BatteryManagement service went down (StopOfferService); 2026-10-21 15:12 25 QNX error lines, first at 2026-10-21 15:12; 2026-10-21 15:35 P0A80 set: battery pack over-temperature (BMS code used by the scenario engine). Synthetic data: figures use logged driving samples only.",
+   "latency_ms": 4.4,
+   "server_ms": 3.0,
+   "model_ms": 0.0,
+   "verdict": "PASS",
+   "checks": [
+    {
+     "name": "warning time (minute)",
+     "ok": true,
+     "critical": true,
+     "detail": "2026-10-21 15:39 vs 2026-10-21T15:39:29Z"
+    },
+    {
+     "name": "pack temperature 180 s before warning",
+     "ok": true,
+     "critical": true,
+     "detail": "53.0 vs 52.98"
+    },
+    {
+     "name": "peak temperature (threshold 55 C)",
+     "ok": true,
+     "critical": true,
+     "detail": "55.2 vs 54.96"
+    },
+    {
+     "name": "pre-event chain: pump outage, QNX burst, DTC P0A80",
+     "ok": true,
+     "critical": false,
+     "detail": "found ['BatteryManagement', 'QNX', 'P0A80'] of ['BatteryManagement', 'QNX', 'P0A80']"
+    }
+   ],
+   "notes": [
+    "the 180 s buffer holds the warning's lead-in; the chain covers the hour before it"
+   ]
+  },
+  {
+   "key": "q5",
+   "question": "Compare energy consumption between city and highway driving.",
+   "family": "compare_modes",
+   "status": "ok",
+   "args": {
+    "signal": "energy_kwh_100km",
+    "start_day": "2026-10-01",
+    "end_day": "2026-10-21"
+   },
+   "route": {
+    "kind": "rules",
+    "route_source": "trained_ridge",
+    "date_resolution": null
+   },
+   "spoken": "Average energy consumption: 20.8 kWh/100 km in city driving and 32.7 kWh/100 km on highway trips. Synthetic data: figures use logged driving samples only.",
+   "latency_ms": 6.6,
+   "server_ms": 5.2,
+   "model_ms": 0.0,
+   "verdict": "PASS",
+   "checks": [
+    {
+     "name": "city kWh/100 km",
+     "ok": true,
+     "critical": true,
+     "detail": "20.83 vs 20.874"
+    },
+    {
+     "name": "highway kWh/100 km",
+     "ok": true,
+     "critical": true,
+     "detail": "32.7 vs 32.672"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "key": "q6",
+   "question": "Which fault codes are active and what do they mean?",
+   "family": "list_dtcs",
+   "status": "ok",
+   "args": {
+    "start_day": "2026-10-01",
+    "end_day": "2026-10-21"
+   },
+   "route": {
+    "kind": "rules",
+    "route_source": "service_rule",
+    "date_resolution": null
+   },
+   "spoken": "7 diagnostic trouble codes: 7 active, 7 confirmed. U0073 (control module communication bus off); U0100 (lost communication with engine control module); U0121 (lost communication with anti-lock brake system module), and 4 more. Synthetic data: figures use logged driving samples only.",
+   "latency_ms": 3.2,
+   "server_ms": 2.2,
+   "model_ms": 0.0,
+   "verdict": "PASS",
+   "checks": [
+    {
+     "name": "active codes",
+     "ok": true,
+     "critical": true,
+     "detail": "tool ['P0A80', 'U0073', 'U0100', 'U0121', 'U0140', 'U0155', 'U0415'] vs oracle ['P0A80', 'U0073', 'U0100', 'U0121', 'U0140', 'U0155', 'U0415']"
+    }
+   ],
+   "notes": [
+    "the spoken line names three codes and counts the rest; the card lists every code"
+   ]
+  },
+  {
+   "key": "q7",
+   "question": "Were there any SOME/IP service outages today?",
+   "family": "service_availability",
+   "status": "ok",
+   "args": {
+    "start_day": "2026-10-21",
+    "end_day": "2026-10-21"
+   },
+   "route": {
+    "kind": "rules",
+    "route_source": "service_rule",
+    "date_resolution": "today -> 2026-10-21"
+   },
+   "spoken": "3 SOME/IP outages, 85,615 s down in total: ChassisControl down from 21 Oct 09:20 for 52,795 s; BatteryManagement down from 21 Oct 09:25 for 900 s, and 1 more. Synthetic data: figures use logged driving samples only.",
+   "latency_ms": 2.5,
+   "server_ms": 1.6,
+   "model_ms": 0.0,
+   "verdict": "PASS",
+   "checks": [
+    {
+     "name": "outage count",
+     "ok": true,
+     "critical": true,
+     "detail": "3 vs 3"
+    },
+    {
+     "name": "outage services and start minutes",
+     "ok": true,
+     "critical": true,
+     "detail": "[('BatteryManagement', '2026-10-21 09:25'), ('BatteryManagement', '2026-10-21 15:08'), ('ChassisControl', '2026-10-21 09:20')] vs [('BatteryManagement', '2026-10-21 09:25'), ('BatteryManagement', '2026-10-21 15:08'), ('ChassisControl', '2026-10-21 09:20')]"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "key": "q8",
+   "question": "Any system log errors before the overheat warning?",
+   "family": "system_log_errors",
+   "status": "ok",
+   "args": {
+    "start_day": "2026-10-01",
+    "end_day": "2026-10-21"
+   },
+   "route": {
+    "kind": "rules",
+    "route_source": "service_rule",
+    "date_resolution": null
+   },
+   "spoken": "62 error and 0 warning QNX log lines. Most frequent: \"slog2 error seq=#\" (62 times). Synthetic data: figures use logged driving samples only.",
+   "latency_ms": 3.4,
+   "server_ms": 2.5,
+   "model_ms": 0.0,
+   "verdict": "PASS",
+   "checks": [
+    {
+     "name": "QNX error lines before the warning",
+     "ok": true,
+     "critical": true,
+     "detail": "62 vs 62"
+    }
+   ],
+   "notes": [
+    "the tool counts the whole day window; no error follows the warning, so the count matches"
+   ]
+  }
+ ],
+ "summary": {
+  "verdicts": {
+   "PASS": 8
+  },
+  "latency_ms_max": 200.7
+ }
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "vehiclegpt.run_manifest.v1",
+  "generated_utc": "2026-12-03T02:12:03.490656+00:00",
+  "git_sha": "00b2da4d749150e4c54940f877158b2de0e6ad27",
+  "binary": {
+    "path": null,
+    "build": null,
+    "sha256": null,
+    "help_sha256": null
+  },
+  "gguf": {
+    "name": null,
+    "bytes": null,
+    "sha256": null
+  },
+  "adapter_sha256": null,
+  "grammar_sha256": null,
+  "dataset": {
+    "path": null,
+    "sha256": null
+  },
+  "harness": {
+    "path": "/home/maadhav/Documents/Development/vsl-wt-int/bench/eval_b1_realdata.py",
+    "sha256": "e8e15457a7683d9dc7c01497141f19637e0b10608de8568a10da9b34c0fe5140"
+  },
+  "host": {
+    "kernel": "Linux-7.2.15-4-omarchy-x86_64-with-glibc2.44",
+    "machine": "x86_64",
+    "firmware": null,
+    "cpu_mask": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "cgroup_cap": {
+      "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/app-antigravity-12106.scope",
+      "memory_max_bytes": "max",
+      "memory_swap_max_bytes": "max",
+      "current_mib": 1313.8,
+      "peak_mib": 1313.8,
+      "canonical_cap_verified": false
+    },
+    "swap": {
+      "proc_swaps_lines": [
+        "/swap/swapfile                          file\t\t15450776\t0\t\t0",
+        "/dev/zram0                              partition\t15446012\t0\t\t100"
+      ],
+      "host_swap_devices": 2
+    },
+    "governor": "powersave",
+    "clock_mhz": {
+      "start": 623.4,
+      "min": null,
+      "median": null,
+      "max": null,
+      "end": 623.4
+    },
+    "throttled_flags": [],
+    "repack": null,
+    "threads": null,
+    "ambient_c": null,
+    "cooler": "none"
+  },
+  "extra": {
+    "stage": "B1",
+    "cantools": "45.3.0",
+    "udsoncan": "1.26.1"
+  }
+}

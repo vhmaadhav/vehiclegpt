@@ -1,0 +1,6 @@
+Running as unit: run-p41184-i41185.scope; invocation ID: 716c7d609c874808b4da1ba9daf27559
+ARM fa=on start 17:54:39
+  p50=1458.58 p95=1854.89 exact=225/256 clk=1500.0->1500.0
+ARM fa=off start 18:01:15
+  p50=1800.88 p95=2255.9 exact=226/256 clk=1500.0->1500.0
+WROTE results/pi5/retune/v4_fa_latency_audit256.json

@@ -1,0 +1,278 @@
+{
+  "schema": "vehiclegpt.vss_6_1_conformance.v1",
+  "vss_version": "6.1",
+  "previous_baseline": "results/v4_prod/vss_conformance_report.json",
+  "provider_module": "ingest/kuksa_provider.py",
+  "transport_posture": "strictly_receive_only_offline_replay_and_guarded_subscribe",
+  "security_posture": "Strictly receive-only provider (zero write/actuation RPCs, AST-verified). No live databroker daemon is used at runtime, avoiding external write-path CVE exposure.",
+  "licences": {
+    "vss_core": "MPL-2.0",
+    "qudt_units": "CC-BY-4.0"
+  },
+  "catalogue_aligned_with_demo_catalogue": true,
+  "total_catalogue_signals": 6,
+  "canonical_vss_signals": 4,
+  "canonical_leaf_sensors": 4,
+  "project_local_extensions": 2,
+  "extended_vss_6_1_leaf_sensors": 5,
+  "total_provider_signals": 11,
+  "total_canonical_leaf_sensors": 9,
+  "all_canonical_paths_resolved": true,
+  "privacy_blocked_prefixes": [
+    "Vehicle.VehicleIdentification",
+    "Vehicle.CurrentLocation",
+    "Vehicle.Cabin.Infotainment.Navigation"
+  ],
+  "catalogue_signals": [
+    {
+      "signal_id": "speed_kmh",
+      "catalogue_vss_path": "Vehicle.Speed",
+      "vss_6_1_leaf_path": "Vehicle.Speed",
+      "accepted_aliases": [
+        "Vehicle.Speed"
+      ],
+      "classification": "canonical_vss_6_1",
+      "vss_found": true,
+      "vss_type": "sensor",
+      "vss_datatype": "float",
+      "vss_unit": "km/h",
+      "local_unit": "km/h",
+      "qudt_uri": "http://qudt.org/vocab/unit/KiloM-PER-HR",
+      "scale_vss_to_local": 1.0,
+      "sensor_bounds_local": [
+        0.0,
+        320.0
+      ],
+      "unit_conformance": "exact",
+      "vss_6_0_to_6_1_delta": "unchanged_leaf_sensor",
+      "note": "canonical unit match"
+    },
+    {
+      "signal_id": "soc_pct",
+      "catalogue_vss_path": "Vehicle.Powertrain.TractionBattery.StateOfCharge.Current",
+      "vss_6_1_leaf_path": "Vehicle.Powertrain.TractionBattery.StateOfCharge.Current",
+      "accepted_aliases": [
+        "Vehicle.Powertrain.TractionBattery.StateOfCharge.Current",
+        "Vehicle.Powertrain.TractionBattery.StateOfCharge.Displayed"
+      ],
+      "classification": "canonical_vss_6_1",
+      "vss_found": true,
+      "vss_type": "sensor",
+      "vss_datatype": "float",
+      "vss_unit": "percent",
+      "local_unit": "%",
+      "qudt_uri": "http://qudt.org/vocab/unit/PERCENT",
+      "scale_vss_to_local": 1.0,
+      "sensor_bounds_local": [
+        0.0,
+        100.0
+      ],
+      "unit_conformance": "exact",
+      "vss_6_0_to_6_1_delta": "unchanged_leaf_sensor_with_displayed_alias",
+      "note": "canonical unit match (% <-> percent)"
+    },
+    {
+      "signal_id": "battery_temp_c",
+      "catalogue_vss_path": "Vehicle.Powertrain.TractionBattery.Temperature",
+      "vss_6_1_leaf_path": "Vehicle.Powertrain.TractionBattery.Temperature.Average",
+      "accepted_aliases": [
+        "Vehicle.Powertrain.TractionBattery.Temperature.Average",
+        "Vehicle.Powertrain.TractionBattery.Temperature"
+      ],
+      "classification": "canonical_vss_6_1",
+      "vss_found": true,
+      "vss_type": "sensor",
+      "vss_datatype": "float",
+      "vss_unit": "celsius",
+      "local_unit": "°C",
+      "qudt_uri": "http://qudt.org/vocab/unit/DEG_C",
+      "scale_vss_to_local": 1.0,
+      "sensor_bounds_local": [
+        -40.0,
+        120.0
+      ],
+      "unit_conformance": "exact",
+      "vss_6_0_to_6_1_delta": "upgraded_branch_to_concrete_leaf_Temperature.Average",
+      "note": "canonical unit match (°C <-> celsius)"
+    },
+    {
+      "signal_id": "energy_kwh_100km",
+      "catalogue_vss_path": "Vehicle.Demo.Energy.ConsumptionPer100km",
+      "vss_6_1_leaf_path": "Vehicle.Demo.Energy.ConsumptionPer100km",
+      "accepted_aliases": [
+        "Vehicle.Demo.Energy.ConsumptionPer100km"
+      ],
+      "classification": "project_local_extension",
+      "vss_found": false,
+      "vss_type": null,
+      "vss_datatype": null,
+      "vss_unit": null,
+      "local_unit": "kWh/100 km",
+      "qudt_uri": "http://qudt.org/vocab/unit/KiloW-HR-PER-100KiloM",
+      "scale_vss_to_local": 1.0,
+      "sensor_bounds_local": [
+        -50.0,
+        150.0
+      ],
+      "unit_conformance": "extension",
+      "vss_6_0_to_6_1_delta": "retained_documented_vspec_overlay_extension",
+      "note": "Documented Vehicle.Demo.* VSS overlay extension (outside upstream COVESA VSS 6.1 core)."
+    },
+    {
+      "signal_id": "range_km",
+      "catalogue_vss_path": "Vehicle.Powertrain.Range",
+      "vss_6_1_leaf_path": "Vehicle.Powertrain.Range",
+      "accepted_aliases": [
+        "Vehicle.Powertrain.Range"
+      ],
+      "classification": "canonical_vss_6_1",
+      "vss_found": true,
+      "vss_type": "sensor",
+      "vss_datatype": "uint32",
+      "vss_unit": "m",
+      "local_unit": "km",
+      "qudt_uri": "http://qudt.org/vocab/unit/KiloM",
+      "scale_vss_to_local": 0.001,
+      "sensor_bounds_local": [
+        0.0,
+        1500.0
+      ],
+      "unit_conformance": "scaled_metric",
+      "vss_6_0_to_6_1_delta": "unchanged_scaled_metric_m_to_km",
+      "note": "VehicleGPT stores km (0.001x VSS 6.1 canonical m)"
+    },
+    {
+      "signal_id": "compressor_power_w",
+      "catalogue_vss_path": "Vehicle.Demo.Compressor.Power",
+      "vss_6_1_leaf_path": "Vehicle.Demo.Compressor.Power",
+      "accepted_aliases": [
+        "Vehicle.Demo.Compressor.Power"
+      ],
+      "classification": "project_local_extension",
+      "vss_found": false,
+      "vss_type": null,
+      "vss_datatype": null,
+      "vss_unit": null,
+      "local_unit": "W",
+      "qudt_uri": "http://qudt.org/vocab/unit/W",
+      "scale_vss_to_local": 1.0,
+      "sensor_bounds_local": [
+        0.0,
+        15000.0
+      ],
+      "unit_conformance": "extension",
+      "vss_6_0_to_6_1_delta": "retained_documented_vspec_overlay_extension",
+      "note": "Documented Vehicle.Demo.* VSS overlay extension (outside upstream COVESA VSS 6.1 core)."
+    }
+  ],
+  "extended_signals": [
+    {
+      "signal_id": "pack_voltage_v",
+      "vss_6_1_leaf_path": "Vehicle.Powertrain.TractionBattery.CurrentVoltage",
+      "classification": "canonical_vss_6_1",
+      "vss_found": true,
+      "vss_type": "sensor",
+      "vss_datatype": "float",
+      "vss_unit": "V",
+      "local_unit": "V",
+      "qudt_uri": "http://qudt.org/vocab/unit/V",
+      "scale_vss_to_local": 1.0,
+      "sensor_bounds_local": [
+        150.0,
+        950.0
+      ],
+      "unit_conformance": "exact",
+      "note": "canonical unit match"
+    },
+    {
+      "signal_id": "pack_current_a",
+      "vss_6_1_leaf_path": "Vehicle.Powertrain.TractionBattery.CurrentCurrent",
+      "classification": "canonical_vss_6_1",
+      "vss_found": true,
+      "vss_type": "sensor",
+      "vss_datatype": "float",
+      "vss_unit": "A",
+      "local_unit": "A",
+      "qudt_uri": "http://qudt.org/vocab/unit/A",
+      "scale_vss_to_local": 1.0,
+      "sensor_bounds_local": [
+        -800.0,
+        800.0
+      ],
+      "unit_conformance": "exact",
+      "note": "canonical unit match"
+    },
+    {
+      "signal_id": "pack_power_w",
+      "vss_6_1_leaf_path": "Vehicle.Powertrain.TractionBattery.CurrentPower",
+      "classification": "canonical_vss_6_1",
+      "vss_found": true,
+      "vss_type": "sensor",
+      "vss_datatype": "float",
+      "vss_unit": "W",
+      "local_unit": "W",
+      "qudt_uri": "http://qudt.org/vocab/unit/W",
+      "scale_vss_to_local": 1.0,
+      "sensor_bounds_local": [
+        -400000.0,
+        500000.0
+      ],
+      "unit_conformance": "exact",
+      "note": "canonical unit match"
+    },
+    {
+      "signal_id": "ambient_temp_c",
+      "vss_6_1_leaf_path": "Vehicle.Exterior.AirTemperature",
+      "classification": "canonical_vss_6_1",
+      "vss_found": true,
+      "vss_type": "sensor",
+      "vss_datatype": "float",
+      "vss_unit": "celsius",
+      "local_unit": "°C",
+      "qudt_uri": "http://qudt.org/vocab/unit/DEG_C",
+      "scale_vss_to_local": 1.0,
+      "sensor_bounds_local": [
+        -50.0,
+        75.0
+      ],
+      "unit_conformance": "exact",
+      "note": "canonical unit match (°C <-> celsius)"
+    },
+    {
+      "signal_id": "tire_pressure_fl_kpa",
+      "vss_6_1_leaf_path": "Vehicle.Chassis.Axle.Row1.Wheel.Left.Tire.Pressure",
+      "classification": "canonical_vss_6_1",
+      "vss_found": true,
+      "vss_type": "sensor",
+      "vss_datatype": "float",
+      "vss_unit": "kPa",
+      "local_unit": "kPa",
+      "qudt_uri": "http://qudt.org/vocab/unit/KiloPA",
+      "scale_vss_to_local": 1.0,
+      "sensor_bounds_local": [
+        0.0,
+        600.0
+      ],
+      "unit_conformance": "exact",
+      "note": "canonical unit match"
+    }
+  ],
+  "replay_self_test": {
+    "all_pass": true,
+    "range_m_to_km_verified": true,
+    "vin_metadata_scrubbed": true,
+    "quality_flags_count": 0,
+    "stats": {
+      "frames_seen": 7,
+      "updates_seen": 10,
+      "samples_accepted": 5,
+      "privacy_stripped": 2,
+      "unmapped_paths": 0,
+      "rejected_non_finite": 1,
+      "rejected_out_of_range": 1,
+      "rejected_unit_mismatch": 1,
+      "rejected_malformed": 0,
+      "quality_flags_raised": 0
+    }
+  }
+}

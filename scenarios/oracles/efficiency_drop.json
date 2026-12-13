@@ -1,0 +1,57 @@
+{
+ "answers": {
+  "cause": {
+   "headwind_ms_that_day": 7,
+   "highway_cruise_kmh_that_day": "115-120 (fast_highway template)",
+   "tyre_leak_start": "2026-10-07T06:30:00Z",
+   "tyre_pressure_low_dtc": {
+    "dtc": "C0750",
+    "ts": "2026-10-07T06:52:00Z"
+   }
+  },
+  "daily_kwh_per_100km": {
+   "2026-10-01": 21.605,
+   "2026-10-02": 20.518,
+   "2026-10-03": 21.993,
+   "2026-10-04": 21.33,
+   "2026-10-05": 22.006,
+   "2026-10-06": 21.328,
+   "2026-10-07": 29.921,
+   "2026-10-08": 23.086,
+   "2026-10-09": 23.667,
+   "2026-10-10": 22.503
+  },
+  "largest_daily_range_drop": {
+   "date": "2026-10-07",
+   "day": 6,
+   "drop_km": 74.994,
+   "mean_range_km": 210.882,
+   "previous_mean_range_km": 285.876
+  },
+  "largest_efficiency_drop": {
+   "date": "2026-10-07",
+   "day": 6,
+   "increase_kwh_per_100km": 8.593,
+   "kwh_per_100km": 29.921,
+   "previous_date": "2026-10-06",
+   "previous_kwh_per_100km": 21.328
+  }
+ },
+ "description": "10 days; day 6 has a tyre-pressure loss, headwind and high-speed highway",
+ "generator": {
+  "days": 10,
+  "emit": {
+   "canfd_period_s": 5,
+   "parked_period_s": 600,
+   "vhal_period_s": 10
+  },
+  "engine_version": "scen-engine-v1",
+  "generation_seconds": 0.671,
+  "records": 117578,
+  "seed": 23,
+  "start": "2026-10-01T00:00:00Z",
+  "timeline": "out/efficiency_drop.jsonl"
+ },
+ "notes": "Computed from the engine's internal state (noise-free truth), not by re-analysing the timeline. The timeline itself carries sensor noise.",
+ "scenario": "efficiency_drop"
+}

@@ -1,0 +1,89 @@
+{
+  "schema": "vehiclegpt.run_manifest.v1",
+  "generated_utc": "2026-12-04T07:40:10.634188+00:00",
+  "git_sha": "497ead05e811f7560348b265505985469f8d30b0",
+  "binary": {
+    "path": null,
+    "build": null,
+    "sha256": null,
+    "help_sha256": null
+  },
+  "gguf": {
+    "name": null,
+    "bytes": null,
+    "sha256": null
+  },
+  "adapter_sha256": null,
+  "grammar_sha256": null,
+  "dataset": {
+    "path": null,
+    "sha256": null
+  },
+  "harness": {
+    "path": "/home/maadhav/Documents/Development/vsl-wt-copilot/bench/eval_copilot_backtest.py",
+    "sha256": "3fc47e3951f87a64a38c4006cf3994e949ebdf82db9beb7dbcae995abb6f71b8"
+  },
+  "host": {
+    "kernel": "Linux-7.2.15-4-omarchy-x86_64-with-glibc2.44",
+    "machine": "x86_64",
+    "firmware": null,
+    "cpu_mask": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "cgroup_cap": {
+      "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/app-com.anthropic.Claude-5282.scope",
+      "memory_max_bytes": "max",
+      "memory_swap_max_bytes": "max",
+      "current_mib": 3958.1,
+      "peak_mib": 7481.2,
+      "canonical_cap_verified": false
+    },
+    "swap": {
+      "proc_swaps_lines": [
+        "/swap/swapfile                          file\t\t15450776\t0\t\t0",
+        "/dev/zram0                              partition\t15446012\t4734384\t\t100"
+      ],
+      "host_swap_devices": 2
+    },
+    "governor": "powersave",
+    "clock_mhz": {
+      "start": 1994.0,
+      "min": null,
+      "median": null,
+      "max": null,
+      "end": 1994.0
+    },
+    "throttled_flags": [],
+    "repack": null,
+    "threads": null,
+    "ambient_c": null,
+    "cooler": "none"
+  },
+  "extra": {
+    "inputs": {
+      "store_sqlite_sha256": "45bf71a211cc6f9f87b879c8eadce72f0f014defb3f1c6ca22636b25991f27a2",
+      "copilot_py_sha256": "d59a027894fa8f5888a03fa6cf436d69cfc2e63cf028151edacccf9f96644752",
+      "live_stream_py_sha256": "313972101c63f0505eed4c835ff8de754022da75d22a5cdbfc6edb3c162837b9",
+      "store_build_seed": 42
+    },
+    "host": {
+      "python": "3.14.8"
+    },
+    "output": "/home/maadhav/Documents/Development/vsl-wt-copilot/results/copilot/backtest.json"
+  }
+}

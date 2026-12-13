@@ -1,0 +1,1477 @@
+{
+ "n_questions": 200,
+ "corpus_sizes": {
+  "gold200": 200,
+  "stress100": 100,
+  "why": 20,
+  "router_train": 87,
+  "bench_templates": 11
+ },
+ "max_similarity": 0.7565,
+ "mean_similarity": 0.3741,
+ "count_above_0_60": 24,
+ "count_at_or_above_0_80": 0,
+ "exact_matches": 0,
+ "normalised_matches": 0,
+ "rewritten_count": 14,
+ "rewrites": [
+  {
+   "from": "What was the average battery temperature yesterday?",
+   "to": "Yesterday, what did the battery temperature average out to?"
+  },
+  {
+   "from": "Why did my range drop between 2026-11-18 and 2026-11-23?",
+   "to": "Explain how the range changed between 2026-11-18 and 2026-11-23."
+  },
+  {
+   "from": "Why did my range drop between 2026-11-06 and 2026-11-25?",
+   "to": "Explain how the range changed between 2026-11-06 and 2026-11-25."
+  },
+  {
+   "from": "Why did my range drop between 2026-11-19 and 2026-12-09?",
+   "to": "Explain how the range changed between 2026-11-19 and 2026-12-09."
+  },
+  {
+   "from": "Why did my range drop between 2026-11-05 and 2026-12-04?",
+   "to": "Explain how the range changed between 2026-11-05 and 2026-12-04."
+  },
+  {
+   "from": "Why did my range drop between 2026-11-02 and 2026-12-11?",
+   "to": "Explain how the range changed between 2026-11-02 and 2026-12-11."
+  },
+  {
+   "from": "Why did my range drop between 2026-11-08 and 2026-12-05?",
+   "to": "Explain how the range changed between 2026-11-08 and 2026-12-05."
+  },
+  {
+   "from": "Why did my range drop between 2026-11-20 and 2026-12-06?",
+   "to": "Explain how the range changed between 2026-11-20 and 2026-12-06."
+  },
+  {
+   "from": "Why did my range drop between 2026-11-06 and 2026-12-04?",
+   "to": "Explain how the range changed between 2026-11-06 and 2026-12-04."
+  },
+  {
+   "from": "Why did my range drop between 2026-11-01 and 2026-11-29?",
+   "to": "Explain how the range changed between 2026-11-01 and 2026-11-29."
+  },
+  {
+   "from": "Why did my range drop between 2026-11-01 and 2026-12-11?",
+   "to": "Explain how the range changed between 2026-11-01 and 2026-12-11."
+  },
+  {
+   "from": "Why did my range drop between 2026-11-16 and 2026-12-12?",
+   "to": "Explain how the range changed between 2026-11-16 and 2026-12-12."
+  },
+  {
+   "from": "Why did my range drop between 2026-11-12 and 2026-12-11?",
+   "to": "Explain how the range changed between 2026-11-12 and 2026-12-11."
+  },
+  {
+   "from": "Why did my range drop between 2026-11-01 and 2026-12-12?",
+   "to": "Explain how the range changed between 2026-11-01 and 2026-12-12."
+  }
+ ],
+ "per_question": [
+  {
+   "id": "R2H-001",
+   "max_cosine": 0.6132,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-002",
+   "max_cosine": 0.355,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-003",
+   "max_cosine": 0.6132,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-004",
+   "max_cosine": 0.2022,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-005",
+   "max_cosine": 0.2022,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-006",
+   "max_cosine": 0.5222,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-007",
+   "max_cosine": 0.355,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-008",
+   "max_cosine": 0.3521,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-009",
+   "max_cosine": 0.3759,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-010",
+   "max_cosine": 0.2955,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-011",
+   "max_cosine": 0.2022,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-012",
+   "max_cosine": 0.5222,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-013",
+   "max_cosine": 0.2882,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-014",
+   "max_cosine": 0.3521,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-015",
+   "max_cosine": 0.5222,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-016",
+   "max_cosine": 0.1989,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-017",
+   "max_cosine": 0.2882,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-018",
+   "max_cosine": 0.6132,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-019",
+   "max_cosine": 0.355,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-020",
+   "max_cosine": 0.6049,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-021",
+   "max_cosine": 0.3521,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-022",
+   "max_cosine": 0.3655,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-023",
+   "max_cosine": 0.2955,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-024",
+   "max_cosine": 0.2639,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-025",
+   "max_cosine": 0.6049,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-026",
+   "max_cosine": 0.4072,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-027",
+   "max_cosine": 0.1777,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-028",
+   "max_cosine": 0.1656,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-029",
+   "max_cosine": 0.7565,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-030",
+   "max_cosine": 0.4916,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-031",
+   "max_cosine": 0.4916,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-032",
+   "max_cosine": 0.4444,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-033",
+   "max_cosine": 0.386,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-034",
+   "max_cosine": 0.1582,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-035",
+   "max_cosine": 0.4444,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-036",
+   "max_cosine": 0.7172,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-037",
+   "max_cosine": 0.1582,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-038",
+   "max_cosine": 0.1422,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-039",
+   "max_cosine": 0.4916,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-040",
+   "max_cosine": 0.1777,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-041",
+   "max_cosine": 0.1582,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-042",
+   "max_cosine": 0.6279,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-043",
+   "max_cosine": 0.7172,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-044",
+   "max_cosine": 0.5716,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-045",
+   "max_cosine": 0.1656,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-046",
+   "max_cosine": 0.3125,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-047",
+   "max_cosine": 0.4927,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-048",
+   "max_cosine": 0.2749,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-049",
+   "max_cosine": 0.2358,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-050",
+   "max_cosine": 0.2749,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-051",
+   "max_cosine": 0.4927,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-052",
+   "max_cosine": 0.6554,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-053",
+   "max_cosine": 0.2358,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-054",
+   "max_cosine": 0.6554,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-055",
+   "max_cosine": 0.3854,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-056",
+   "max_cosine": 0.6554,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-057",
+   "max_cosine": 0.2749,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-058",
+   "max_cosine": 0.2749,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-059",
+   "max_cosine": 0.3125,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-060",
+   "max_cosine": 0.3125,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-061",
+   "max_cosine": 0.2749,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-062",
+   "max_cosine": 0.4927,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-063",
+   "max_cosine": 0.6554,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-064",
+   "max_cosine": 0.3125,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-065",
+   "max_cosine": 0.3125,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-066",
+   "max_cosine": 0.4138,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-067",
+   "max_cosine": 0.3545,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-068",
+   "max_cosine": 0.3052,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-069",
+   "max_cosine": 0.6773,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-070",
+   "max_cosine": 0.3489,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-071",
+   "max_cosine": 0.2504,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-072",
+   "max_cosine": 0.1561,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-073",
+   "max_cosine": 0.3813,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-074",
+   "max_cosine": 0.364,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-075",
+   "max_cosine": 0.386,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-076",
+   "max_cosine": 0.369,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-077",
+   "max_cosine": 0.3693,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-078",
+   "max_cosine": 0.3282,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-079",
+   "max_cosine": 0.5025,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-080",
+   "max_cosine": 0.5694,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-081",
+   "max_cosine": 0.2397,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-082",
+   "max_cosine": 0.3159,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-083",
+   "max_cosine": 0.36,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-084",
+   "max_cosine": 0.335,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-085",
+   "max_cosine": 0.335,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-086",
+   "max_cosine": 0.3195,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-087",
+   "max_cosine": 0.3704,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-088",
+   "max_cosine": 0.4822,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-089",
+   "max_cosine": 0.3195,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-090",
+   "max_cosine": 0.3195,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-091",
+   "max_cosine": 0.4159,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-092",
+   "max_cosine": 0.319,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-093",
+   "max_cosine": 0.3816,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-094",
+   "max_cosine": 0.36,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-095",
+   "max_cosine": 0.3704,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-096",
+   "max_cosine": 0.5165,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-097",
+   "max_cosine": 0.5165,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-098",
+   "max_cosine": 0.3199,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-099",
+   "max_cosine": 0.3059,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-100",
+   "max_cosine": 0.3199,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-101",
+   "max_cosine": 0.5165,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-102",
+   "max_cosine": 0.5165,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-103",
+   "max_cosine": 0.3199,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-104",
+   "max_cosine": 0.3199,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-105",
+   "max_cosine": 0.3059,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-106",
+   "max_cosine": 0.3199,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-107",
+   "max_cosine": 0.5165,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-108",
+   "max_cosine": 0.3059,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-109",
+   "max_cosine": 0.5165,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-110",
+   "max_cosine": 0.3059,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-111",
+   "max_cosine": 0.5616,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-112",
+   "max_cosine": 0.5876,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-113",
+   "max_cosine": 0.4246,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-114",
+   "max_cosine": 0.3682,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-115",
+   "max_cosine": 0.4541,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-116",
+   "max_cosine": 0.5075,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-117",
+   "max_cosine": 0.481,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-118",
+   "max_cosine": 0.4648,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-119",
+   "max_cosine": 0.5491,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-120",
+   "max_cosine": 0.4685,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-121",
+   "max_cosine": 0.149,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-122",
+   "max_cosine": 0.4535,
+   "max_source": "why",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-123",
+   "max_cosine": 0.149,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-124",
+   "max_cosine": 0.149,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-125",
+   "max_cosine": 0.4535,
+   "max_source": "why",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-126",
+   "max_cosine": 0.4535,
+   "max_source": "why",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-127",
+   "max_cosine": 0.4535,
+   "max_source": "why",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-128",
+   "max_cosine": 0.4535,
+   "max_source": "why",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-129",
+   "max_cosine": 0.149,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-130",
+   "max_cosine": 0.4535,
+   "max_source": "why",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-131",
+   "max_cosine": 0.4535,
+   "max_source": "why",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-132",
+   "max_cosine": 0.4535,
+   "max_source": "why",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-133",
+   "max_cosine": 0.149,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-134",
+   "max_cosine": 0.4535,
+   "max_source": "why",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-135",
+   "max_cosine": 0.4535,
+   "max_source": "why",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-136",
+   "max_cosine": 0.149,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-137",
+   "max_cosine": 0.4535,
+   "max_source": "why",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-138",
+   "max_cosine": 0.4535,
+   "max_source": "why",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-139",
+   "max_cosine": 0.4535,
+   "max_source": "why",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-140",
+   "max_cosine": 0.149,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-141",
+   "max_cosine": 0.149,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-142",
+   "max_cosine": 0.4535,
+   "max_source": "why",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-143",
+   "max_cosine": 0.149,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-144",
+   "max_cosine": 0.149,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-145",
+   "max_cosine": 0.149,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-146",
+   "max_cosine": 0.4535,
+   "max_source": "why",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-147",
+   "max_cosine": 0.149,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-148",
+   "max_cosine": 0.149,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-149",
+   "max_cosine": 0.149,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-150",
+   "max_cosine": 0.4535,
+   "max_source": "why",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-151",
+   "max_cosine": 0.7172,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-152",
+   "max_cosine": 0.7065,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-153",
+   "max_cosine": 0.667,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-154",
+   "max_cosine": 0.7565,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-155",
+   "max_cosine": 0.4112,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-156",
+   "max_cosine": 0.6037,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-157",
+   "max_cosine": 0.7065,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-158",
+   "max_cosine": 0.4916,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-159",
+   "max_cosine": 0.7065,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-160",
+   "max_cosine": 0.386,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-161",
+   "max_cosine": 0.1874,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-162",
+   "max_cosine": 0.1874,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-163",
+   "max_cosine": 0.3083,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-164",
+   "max_cosine": 0.467,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-165",
+   "max_cosine": 0.6506,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-166",
+   "max_cosine": 0.5557,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-167",
+   "max_cosine": 0.5557,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-168",
+   "max_cosine": 0.5557,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-169",
+   "max_cosine": 0.5557,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-170",
+   "max_cosine": 0.1788,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-171",
+   "max_cosine": 0.2815,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-172",
+   "max_cosine": 0.2791,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-173",
+   "max_cosine": 0.6117,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-174",
+   "max_cosine": 0.0955,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-175",
+   "max_cosine": 0.173,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-176",
+   "max_cosine": 0.5461,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-177",
+   "max_cosine": 0.4835,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-178",
+   "max_cosine": 0.2519,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-179",
+   "max_cosine": 0.3927,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-180",
+   "max_cosine": 0.4485,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-181",
+   "max_cosine": 0.605,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-182",
+   "max_cosine": 0.2938,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-183",
+   "max_cosine": 0.453,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-184",
+   "max_cosine": 0.491,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-185",
+   "max_cosine": 0.3678,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-186",
+   "max_cosine": 0.0425,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-187",
+   "max_cosine": 0.032,
+   "max_source": "gold200",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-188",
+   "max_cosine": 0.1201,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-189",
+   "max_cosine": 0.295,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-190",
+   "max_cosine": 0.3484,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-191",
+   "max_cosine": 0.1269,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-192",
+   "max_cosine": 0.1719,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-193",
+   "max_cosine": 0.04,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-194",
+   "max_cosine": 0.0674,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-195",
+   "max_cosine": 0.0933,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-196",
+   "max_cosine": 0.1031,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-197",
+   "max_cosine": 0.1733,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-198",
+   "max_cosine": 0.1208,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-199",
+   "max_cosine": 0.125,
+   "max_source": "router_train",
+   "exact_match": false,
+   "normalised_match": false
+  },
+  {
+   "id": "R2H-200",
+   "max_cosine": 0.2214,
+   "max_source": "stress100",
+   "exact_match": false,
+   "normalised_match": false
+  }
+ ]
+}

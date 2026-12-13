@@ -1,0 +1,132 @@
+{
+ "answers": {
+  "decomposition_definition": "Battery energy per week split into five generator components, each integrated over every driving second from the engine's own power terms (truth-only accounting, scenarios/engine.py _drive_breakdown): motion (rolling and aerodynamic power over drivetrain efficiency), inertia (acceleration net of regeneration), cold battery (internal-resistance loss on driving power), auxiliary (base load and coolant pump), HVAC (cabin power). Per-100 km values use the truth distance. Each component's share of the change in consumption is its change divided by the change in total consumption; the range change is split with the same shares. The tool computes the same quantities from the stored emitted signals.",
+  "energy_decomposition": {
+   "delta_kwh_per_100km": {
+    "auxiliary": -1.3879,
+    "cold_battery": 2.0501,
+    "hvac": 2.3585,
+    "inertia": -3.1235,
+    "motion": 10.41
+   },
+   "delta_total_kwh_per_100km": 10.3072,
+   "range_km_by_component": {
+    "auxiliary": 20.63,
+    "cold_battery": -30.473,
+    "hvac": -35.057,
+    "inertia": 46.429,
+    "motion": -154.736
+   },
+   "share_of_change": {
+    "auxiliary": -0.1347,
+    "cold_battery": 0.1989,
+    "hvac": 0.2288,
+    "inertia": -0.303,
+    "motion": 1.01
+   },
+   "share_of_change_pct": {
+    "auxiliary": -13.47,
+    "cold_battery": 19.89,
+    "hvac": 22.88,
+    "inertia": -30.3,
+    "motion": 101.0
+   },
+   "week1": {
+    "distance_km": 339.672,
+    "kwh": {
+     "auxiliary": 8.75,
+     "cold_battery": 0.0,
+     "hvac": 7.3036,
+     "inertia": 21.8079,
+     "motion": 25.8453
+    },
+    "kwh_per_100km": {
+     "auxiliary": 2.576,
+     "cold_battery": 0.0,
+     "hvac": 2.1502,
+     "inertia": 6.4203,
+     "motion": 7.6089
+    },
+    "total_kwh_per_100km": 18.7554
+   },
+   "week2": {
+    "distance_km": 724.672,
+    "kwh": {
+     "auxiliary": 8.61,
+     "cold_battery": 14.8564,
+     "hvac": 32.6731,
+     "inertia": 23.8908,
+     "motion": 130.5779
+    },
+    "kwh_per_100km": {
+     "auxiliary": 1.1881,
+     "cold_battery": 2.0501,
+     "hvac": 4.5087,
+     "inertia": 3.2968,
+     "motion": 18.0189
+    },
+    "total_kwh_per_100km": 29.0626
+   }
+  },
+  "legacy_shapley_counterfactual": {
+   "counterfactual_cache_entries": 8,
+   "counterfactual_total_km": 158.214,
+   "decomposition_km": {
+    "ambient_temperature": 34.548,
+    "cabin_hvac_load": 77.231,
+    "highway_share": 46.435
+   },
+   "decomposition_pct_of_week1_range": {
+    "ambient_temperature": 10.27,
+    "cabin_hvac_load": 22.96,
+    "highway_share": 13.81
+   },
+   "residual_km": -5.006
+  },
+  "range_drop_km": 153.208,
+  "range_drop_pct": 45.56,
+  "week1": {
+   "days": [
+    0,
+    6
+   ],
+   "distance_km": 339.672,
+   "highway_km_share": 0.0,
+   "kwh_per_100km": 18.755,
+   "mean_ambient_c": 18.949,
+   "mean_hvac_kw": 0.501,
+   "mean_range_km": 336.311,
+   "trips": 21
+  },
+  "week2": {
+   "days": [
+    7,
+    13
+   ],
+   "distance_km": 724.672,
+   "highway_km_share": 0.3544,
+   "kwh_per_100km": 29.063,
+   "mean_ambient_c": 0.933,
+   "mean_hvac_kw": 2.277,
+   "mean_range_km": 183.103,
+   "trips": 21
+  }
+ },
+ "description": "14 days; week 2 cold with heavy HVAC and more highway driving (range drop to decompose)",
+ "generator": {
+  "days": 14,
+  "emit": {
+   "canfd_period_s": 5,
+   "parked_period_s": 600,
+   "vhal_period_s": 10
+  },
+  "engine_version": "scen-engine-v1",
+  "generation_seconds": 1.626,
+  "records": 190113,
+  "seed": 11,
+  "start": "2026-10-01T00:00:00Z",
+  "timeline": "out/range_drop_2wk.jsonl"
+ },
+ "notes": "Computed from the engine's internal state (noise-free truth), not by re-analysing the timeline. The timeline itself carries sensor noise.",
+ "scenario": "range_drop_2wk"
+}

@@ -1,0 +1,273 @@
+{
+  "stress-049": {
+    "kind": "explain_change",
+    "old_gold_wrong": true,
+    "old_diffs": [
+      [
+        "trip_count_total",
+        84,
+        24
+      ],
+      [
+        "coef.intercept",
+        13.5562,
+        13.42724
+      ],
+      [
+        "coef.cold_deg",
+        0.1802,
+        0.17321
+      ],
+      [
+        "coef.hvac_kw",
+        1.6054,
+        1.65429
+      ],
+      [
+        "coef.speed_excess",
+        0.0954,
+        0.09383
+      ],
+      [
+        "coef.speed_std_kmh",
+        0.2401,
+        0.25257
+      ],
+      [
+        "coef.drift_days",
+        0.0775,
+        0.08307
+      ],
+      [
+        "factor.cold_deg",
+        -6.3,
+        -6.082
+      ],
+      [
+        "factor.hvac_kw",
+        -15.5,
+        -16.016
+      ],
+      [
+        "factor.speed_std_kmh",
+        -3.2,
+        -3.371
+      ],
+      [
+        "factor.drift_days",
+        -3.3,
+        -3.507
+      ],
+      [
+        "unexplained",
+        2.5,
+        3.1
+      ]
+    ],
+    "new_output_wrong": false,
+    "new_diffs": [],
+    "args_match_gold": true,
+    "status": "ok"
+  },
+  "stress-051": {
+    "kind": "explain_change",
+    "old_gold_wrong": false,
+    "old_diffs": [],
+    "new_output_wrong": false,
+    "new_diffs": [],
+    "args_match_gold": true,
+    "status": "ok"
+  },
+  "stress-052": {
+    "kind": "explain_change",
+    "old_gold_wrong": true,
+    "old_diffs": [
+      [
+        "factor.cold_deg",
+        "range-units only (no energy delta)",
+        2.325
+      ],
+      [
+        "factor.hvac_kw",
+        "range-units only (no energy delta)",
+        2.305
+      ],
+      [
+        "factor.speed_excess",
+        "range-units only (no energy delta)",
+        0.678
+      ],
+      [
+        "factor.speed_std_kmh",
+        "range-units only (no energy delta)",
+        0.163
+      ],
+      [
+        "factor.drift_days",
+        "range-units only (no energy delta)",
+        0.781
+      ],
+      [
+        "unexplained",
+        -1.7,
+        0.0
+      ]
+    ],
+    "new_output_wrong": false,
+    "new_diffs": [],
+    "args_match_gold": true,
+    "status": "ok"
+  },
+  "stress-053": {
+    "kind": "explain_change",
+    "old_gold_wrong": false,
+    "old_diffs": [],
+    "new_output_wrong": false,
+    "new_diffs": [],
+    "args_match_gold": true,
+    "status": "ok"
+  },
+  "stress-054": {
+    "kind": "explain_change",
+    "old_gold_wrong": true,
+    "old_diffs": [
+      [
+        "trip_count_total",
+        84,
+        63
+      ],
+      [
+        "coef.cold_deg",
+        0.1802,
+        0.18685
+      ],
+      [
+        "coef.hvac_kw",
+        1.6054,
+        1.57228
+      ],
+      [
+        "coef.speed_std_kmh",
+        0.2401,
+        0.24553
+      ],
+      [
+        "coef.drift_days",
+        0.0775,
+        0.07134
+      ],
+      [
+        "factor.cold_deg",
+        -31.1,
+        -32.276
+      ],
+      [
+        "factor.hvac_kw",
+        -29.6,
+        -29.024
+      ],
+      [
+        "factor.drift_days",
+        -8.6,
+        -7.889
+      ]
+    ],
+    "new_output_wrong": false,
+    "new_diffs": [],
+    "args_match_gold": true,
+    "status": "ok"
+  },
+  "stress-055": {
+    "kind": "explain_change",
+    "old_gold_wrong": false,
+    "old_diffs": [],
+    "new_output_wrong": false,
+    "new_diffs": [],
+    "args_match_gold": true,
+    "status": "ok"
+  },
+  "stress-056": {
+    "kind": "explain_change",
+    "old_gold_wrong": true,
+    "old_diffs": [
+      [
+        "factor.speed_excess",
+        "range-units only (no energy delta)",
+        -0.074
+      ],
+      [
+        "factor.speed_std_kmh",
+        "range-units only (no energy delta)",
+        -0.003
+      ],
+      [
+        "factor.drift_days",
+        "range-units only (no energy delta)",
+        0.46
+      ],
+      [
+        "unexplained",
+        -15.7,
+        0.0
+      ]
+    ],
+    "new_output_wrong": false,
+    "new_diffs": [],
+    "args_match_gold": true,
+    "status": "ok"
+  },
+  "stress-062": {
+    "kind": "list_anomalies",
+    "old_gold_wrong": false,
+    "old_diffs": [],
+    "new_output_wrong": false,
+    "new_diffs": [],
+    "args_match_gold": true,
+    "status": "ok"
+  },
+  "stress-063": {
+    "kind": "list_anomalies",
+    "old_gold_wrong": false,
+    "old_diffs": [],
+    "new_output_wrong": false,
+    "new_diffs": [],
+    "args_match_gold": true,
+    "status": "ok"
+  },
+  "stress-064": {
+    "kind": "list_anomalies",
+    "old_gold_wrong": false,
+    "old_diffs": [],
+    "new_output_wrong": false,
+    "new_diffs": [],
+    "args_match_gold": true,
+    "status": "ok"
+  },
+  "stress-065": {
+    "kind": "list_anomalies",
+    "old_gold_wrong": false,
+    "old_diffs": [],
+    "new_output_wrong": false,
+    "new_diffs": [],
+    "args_match_gold": true,
+    "status": "ok"
+  },
+  "stress-066": {
+    "kind": "list_anomalies",
+    "old_gold_wrong": false,
+    "old_diffs": [],
+    "new_output_wrong": false,
+    "new_diffs": [],
+    "args_match_gold": true,
+    "status": "ok"
+  },
+  "stress-098": {
+    "kind": "list_anomalies",
+    "old_gold_wrong": false,
+    "old_diffs": [],
+    "new_output_wrong": false,
+    "new_diffs": [],
+    "args_match_gold": true,
+    "status": "partial_coverage"
+  }
+}

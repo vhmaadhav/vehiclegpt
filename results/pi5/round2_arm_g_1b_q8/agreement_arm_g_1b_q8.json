@@ -1,0 +1,983 @@
+{
+  "n": 200,
+  "trained_router": true,
+  "arm_g": true,
+  "agree": 166,
+  "demo_answer_correct": 200,
+  "reference_answer_correct": 166,
+  "model_path": 166,
+  "event_rule_fired": 64,
+  "find_events_no_model_call": 34,
+  "answer_correct_ids_worse_than_reference": [],
+  "answer_correct_ids_better_than_reference": [
+    "compare_modes-016",
+    "find_events-011",
+    "find_events-005",
+    "signal_daily_mean-036",
+    "signal_daily_mean-004",
+    "largest_daily_drop-016",
+    "find_events-035",
+    "largest_daily_drop-026",
+    "find_events-038",
+    "signal_before_event-009",
+    "largest_daily_drop-039",
+    "largest_daily_drop-004",
+    "find_events-002",
+    "find_events-001",
+    "find_events-017",
+    "signal_daily_mean-028",
+    "largest_daily_drop-027",
+    "signal_before_event-036",
+    "largest_daily_drop-025",
+    "find_events-009",
+    "largest_daily_drop-035",
+    "find_events-022",
+    "signal_before_event-010",
+    "signal_before_event-011",
+    "compare_modes-020",
+    "compare_modes-021",
+    "signal_before_event-003",
+    "signal_daily_mean-019",
+    "largest_daily_drop-009",
+    "largest_daily_drop-008",
+    "signal_daily_mean-010",
+    "signal_before_event-029",
+    "largest_daily_drop-013",
+    "largest_daily_drop-020"
+  ],
+  "model_ms_median": 1399.2,
+  "model_ms_p95": 2420.2,
+  "total_ms_median": 1304.7,
+  "disagreements": [
+    {
+      "id": "compare_modes-016",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "compare_modes",
+        "arguments": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-08",
+          "end_day": "2026-10-13"
+        }
+      },
+      "ref_pred": {
+        "tool": "compare_modes",
+        "arguments": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-08",
+          "end_day": "2026-10-13"
+        }
+      },
+      "model_ms": 1587.3,
+      "total_ms": 1590.0
+    },
+    {
+      "id": "find_events-011",
+      "path": "rules",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": "rule",
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "find_events",
+        "arguments": {
+          "event_type": "ADAS_DISENGAGE",
+          "start_day": "2026-10-12",
+          "end_day": "2026-10-15"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-12",
+          "end_day": "2026-10-15"
+        }
+      },
+      "model_ms": 0.0,
+      "total_ms": 2.0
+    },
+    {
+      "id": "find_events-005",
+      "path": "rules",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": "rule",
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "find_events",
+        "arguments": {
+          "event_type": "ADAS_DISENGAGE",
+          "start_day": "2026-10-17",
+          "end_day": "2026-10-20"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-17",
+          "end_day": "2026-10-20"
+        }
+      },
+      "model_ms": 0.0,
+      "total_ms": 2.1
+    },
+    {
+      "id": "signal_daily_mean-036",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-05",
+          "end_day": "2026-10-10"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "battery_temp_c",
+          "start_day": "2026-10-05",
+          "end_day": "2026-10-10"
+        }
+      },
+      "model_ms": 1873.9,
+      "total_ms": 1876.5
+    },
+    {
+      "id": "signal_daily_mean-004",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-08",
+          "end_day": "2026-10-14"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "battery_temp_c",
+          "start_day": "2026-10-08",
+          "end_day": "2026-10-14"
+        }
+      },
+      "model_ms": 1008.0,
+      "total_ms": 1011.0
+    },
+    {
+      "id": "largest_daily_drop-016",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "largest_daily_drop",
+        "arguments": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-20",
+          "end_day": "2026-10-21"
+        }
+      },
+      "ref_pred": {
+        "tool": "largest_daily_drop",
+        "arguments": {
+          "signal": "battery_temp_c",
+          "start_day": "2026-10-20",
+          "end_day": "2026-10-21"
+        }
+      },
+      "model_ms": 1190.1,
+      "total_ms": 1193.3
+    },
+    {
+      "id": "find_events-035",
+      "path": "rules",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": "rule",
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "find_events",
+        "arguments": {
+          "event_type": "ADAS_DISENGAGE",
+          "start_day": "2026-10-18",
+          "end_day": "2026-10-21"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-18",
+          "end_day": "2026-10-21"
+        }
+      },
+      "model_ms": 0.0,
+      "total_ms": 2.3
+    },
+    {
+      "id": "largest_daily_drop-026",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "largest_daily_drop",
+        "arguments": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-14",
+          "end_day": "2026-10-21"
+        }
+      },
+      "ref_pred": {
+        "tool": "largest_daily_drop",
+        "arguments": {
+          "signal": "battery_temp_c",
+          "start_day": "2026-10-14",
+          "end_day": "2026-10-21"
+        }
+      },
+      "model_ms": 1024.0,
+      "total_ms": 1027.2
+    },
+    {
+      "id": "find_events-038",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "find_events",
+        "arguments": {
+          "event_type": "ADAS_DISENGAGE",
+          "start_day": "2026-10-09",
+          "end_day": "2026-10-11"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-09",
+          "end_day": "2026-10-11"
+        }
+      },
+      "model_ms": 3918.7,
+      "total_ms": 3921.0
+    },
+    {
+      "id": "signal_before_event-009",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": "rule",
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "signal_before_event",
+        "arguments": {
+          "event_type": "BATTERY_OVERHEAT_WARN",
+          "day": "2026-10-19",
+          "minutes_before": 20,
+          "signal": "soc_pct"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_before_event",
+        "arguments": {
+          "event_type": "BATTERY_OVERHEAT_WARN",
+          "signal": "battery_temp_c",
+          "day": "2026-10-19",
+          "minutes_before": 20
+        }
+      },
+      "model_ms": 1450.7,
+      "total_ms": 1454.5
+    },
+    {
+      "id": "largest_daily_drop-039",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "largest_daily_drop",
+        "arguments": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-09",
+          "end_day": "2026-10-17"
+        }
+      },
+      "ref_pred": {
+        "tool": "largest_daily_drop",
+        "arguments": {
+          "signal": "battery_temp_c",
+          "start_day": "2026-10-09",
+          "end_day": "2026-10-17"
+        }
+      },
+      "model_ms": 1279.4,
+      "total_ms": 1283.2
+    },
+    {
+      "id": "largest_daily_drop-004",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "largest_daily_drop",
+        "arguments": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-08",
+          "end_day": "2026-10-10"
+        }
+      },
+      "ref_pred": {
+        "tool": "largest_daily_drop",
+        "arguments": {
+          "signal": "battery_temp_c",
+          "start_day": "2026-10-08",
+          "end_day": "2026-10-10"
+        }
+      },
+      "model_ms": 1320.9,
+      "total_ms": 1324.7
+    },
+    {
+      "id": "find_events-002",
+      "path": "rules",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": "rule",
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "find_events",
+        "arguments": {
+          "event_type": "ADAS_DISENGAGE",
+          "start_day": "2026-10-09",
+          "end_day": "2026-10-15"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-09",
+          "end_day": "2026-10-15"
+        }
+      },
+      "model_ms": 0.0,
+      "total_ms": 2.8
+    },
+    {
+      "id": "find_events-001",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "find_events",
+        "arguments": {
+          "event_type": "ADAS_DISENGAGE",
+          "start_day": "2026-10-08",
+          "end_day": "2026-10-13"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-08",
+          "end_day": "2026-10-13"
+        }
+      },
+      "model_ms": 1791.4,
+      "total_ms": 1794.7
+    },
+    {
+      "id": "find_events-017",
+      "path": "rules",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": "rule",
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "find_events",
+        "arguments": {
+          "event_type": "ADAS_DISENGAGE",
+          "start_day": "2026-10-02",
+          "end_day": "2026-10-06"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-02",
+          "end_day": "2026-10-06"
+        }
+      },
+      "model_ms": 0.0,
+      "total_ms": 2.7
+    },
+    {
+      "id": "signal_daily_mean-028",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-09",
+          "end_day": "2026-10-16"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "battery_temp_c",
+          "start_day": "2026-10-09",
+          "end_day": "2026-10-16"
+        }
+      },
+      "model_ms": 2093.5,
+      "total_ms": 2098.0
+    },
+    {
+      "id": "largest_daily_drop-027",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "largest_daily_drop",
+        "arguments": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-14",
+          "end_day": "2026-10-17"
+        }
+      },
+      "ref_pred": {
+        "tool": "largest_daily_drop",
+        "arguments": {
+          "signal": "battery_temp_c",
+          "start_day": "2026-10-14",
+          "end_day": "2026-10-17"
+        }
+      },
+      "model_ms": 1395.3,
+      "total_ms": 1399.3
+    },
+    {
+      "id": "signal_before_event-036",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "signal_before_event",
+        "arguments": {
+          "event_type": "BATTERY_OVERHEAT_WARN",
+          "day": "2026-10-05",
+          "minutes_before": 15,
+          "signal": "battery_temp_c"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_before_event",
+        "arguments": {
+          "event_type": "BATTERY_OVERHEAT_WARN",
+          "signal": "speed_kmh",
+          "day": "2026-10-05",
+          "minutes_before": 15
+        }
+      },
+      "model_ms": 3668.2,
+      "total_ms": 3675.3
+    },
+    {
+      "id": "largest_daily_drop-025",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "largest_daily_drop",
+        "arguments": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-03",
+          "end_day": "2026-10-06"
+        }
+      },
+      "ref_pred": {
+        "tool": "largest_daily_drop",
+        "arguments": {
+          "signal": "battery_temp_c",
+          "start_day": "2026-10-03",
+          "end_day": "2026-10-06"
+        }
+      },
+      "model_ms": 1201.4,
+      "total_ms": 1204.8
+    },
+    {
+      "id": "find_events-009",
+      "path": "rules",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": "rule",
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "find_events",
+        "arguments": {
+          "event_type": "ADAS_DISENGAGE",
+          "start_day": "2026-10-06",
+          "end_day": "2026-10-14"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-06",
+          "end_day": "2026-10-14"
+        }
+      },
+      "model_ms": 0.0,
+      "total_ms": 2.8
+    },
+    {
+      "id": "largest_daily_drop-035",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "largest_daily_drop",
+        "arguments": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-01",
+          "end_day": "2026-10-09"
+        }
+      },
+      "ref_pred": {
+        "tool": "largest_daily_drop",
+        "arguments": {
+          "signal": "battery_temp_c",
+          "start_day": "2026-10-01",
+          "end_day": "2026-10-09"
+        }
+      },
+      "model_ms": 1196.3,
+      "total_ms": 1200.3
+    },
+    {
+      "id": "find_events-022",
+      "path": "rules",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": "rule",
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "find_events",
+        "arguments": {
+          "event_type": "ADAS_DISENGAGE",
+          "start_day": "2026-10-15",
+          "end_day": "2026-10-21"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-15",
+          "end_day": "2026-10-21"
+        }
+      },
+      "model_ms": 0.0,
+      "total_ms": 2.9
+    },
+    {
+      "id": "signal_before_event-010",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": "rule",
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "signal_before_event",
+        "arguments": {
+          "event_type": "ADAS_DISENGAGE",
+          "day": "2026-10-08",
+          "minutes_before": 15,
+          "signal": "soc_pct"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_before_event",
+        "arguments": {
+          "event_type": "ADAS_DISENGAGE",
+          "signal": "battery_temp_c",
+          "day": "2026-10-08",
+          "minutes_before": 15
+        }
+      },
+      "model_ms": 1550.3,
+      "total_ms": 1553.9
+    },
+    {
+      "id": "signal_before_event-011",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": "rule",
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "signal_before_event",
+        "arguments": {
+          "event_type": "ADAS_DISENGAGE",
+          "day": "2026-10-02",
+          "minutes_before": 15,
+          "signal": "soc_pct"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_before_event",
+        "arguments": {
+          "event_type": "ADAS_DISENGAGE",
+          "signal": "battery_temp_c",
+          "day": "2026-10-02",
+          "minutes_before": 15
+        }
+      },
+      "model_ms": 1402.1,
+      "total_ms": 1405.8
+    },
+    {
+      "id": "compare_modes-020",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "compare_modes",
+        "arguments": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-14",
+          "end_day": "2026-10-21"
+        }
+      },
+      "ref_pred": {
+        "tool": "compare_modes",
+        "arguments": {
+          "signal": "speed_kmh",
+          "start_day": "2026-10-14",
+          "end_day": "2026-10-21"
+        }
+      },
+      "model_ms": 2228.0,
+      "total_ms": 2232.0
+    },
+    {
+      "id": "compare_modes-021",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "compare_modes",
+        "arguments": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-16",
+          "end_day": "2026-10-21"
+        }
+      },
+      "ref_pred": {
+        "tool": "compare_modes",
+        "arguments": {
+          "signal": "battery_temp_c",
+          "start_day": "2026-10-16",
+          "end_day": "2026-10-21"
+        }
+      },
+      "model_ms": 1254.2,
+      "total_ms": 1257.9
+    },
+    {
+      "id": "signal_before_event-003",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": "rule",
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "signal_before_event",
+        "arguments": {
+          "event_type": "BATTERY_OVERHEAT_WARN",
+          "day": "2026-10-05",
+          "minutes_before": 10,
+          "signal": "soc_pct"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_before_event",
+        "arguments": {
+          "event_type": "BATTERY_OVERHEAT_WARN",
+          "signal": "battery_temp_c",
+          "day": "2026-10-05",
+          "minutes_before": 10
+        }
+      },
+      "model_ms": 1579.2,
+      "total_ms": 1582.7
+    },
+    {
+      "id": "signal_daily_mean-019",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-10",
+          "end_day": "2026-10-15"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "battery_temp_c",
+          "start_day": "2026-10-10",
+          "end_day": "2026-10-15"
+        }
+      },
+      "model_ms": 1262.1,
+      "total_ms": 1265.9
+    },
+    {
+      "id": "largest_daily_drop-009",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "largest_daily_drop",
+        "arguments": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-08",
+          "end_day": "2026-10-10"
+        }
+      },
+      "ref_pred": {
+        "tool": "largest_daily_drop",
+        "arguments": {
+          "signal": "battery_temp_c",
+          "start_day": "2026-10-08",
+          "end_day": "2026-10-10"
+        }
+      },
+      "model_ms": 1487.0,
+      "total_ms": 1490.5
+    },
+    {
+      "id": "largest_daily_drop-008",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "largest_daily_drop",
+        "arguments": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-13",
+          "end_day": "2026-10-20"
+        }
+      },
+      "ref_pred": {
+        "tool": "largest_daily_drop",
+        "arguments": {
+          "signal": "battery_temp_c",
+          "start_day": "2026-10-13",
+          "end_day": "2026-10-20"
+        }
+      },
+      "model_ms": 1367.6,
+      "total_ms": 1372.4
+    },
+    {
+      "id": "signal_daily_mean-010",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-11",
+          "end_day": "2026-10-17"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_daily_mean",
+        "arguments": {
+          "signal": "battery_temp_c",
+          "start_day": "2026-10-11",
+          "end_day": "2026-10-17"
+        }
+      },
+      "model_ms": 1261.5,
+      "total_ms": 1265.4
+    },
+    {
+      "id": "signal_before_event-029",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": "rule",
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "signal_before_event",
+        "arguments": {
+          "event_type": "BATTERY_OVERHEAT_WARN",
+          "day": "2026-10-19",
+          "minutes_before": 15,
+          "signal": "soc_pct"
+        }
+      },
+      "ref_pred": {
+        "tool": "signal_before_event",
+        "arguments": {
+          "event_type": "BATTERY_OVERHEAT_WARN",
+          "signal": "battery_temp_c",
+          "day": "2026-10-19",
+          "minutes_before": 15
+        }
+      },
+      "model_ms": 1646.1,
+      "total_ms": 1649.8
+    },
+    {
+      "id": "largest_daily_drop-013",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "largest_daily_drop",
+        "arguments": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-06",
+          "end_day": "2026-10-13"
+        }
+      },
+      "ref_pred": {
+        "tool": "largest_daily_drop",
+        "arguments": {
+          "signal": "battery_temp_c",
+          "start_day": "2026-10-06",
+          "end_day": "2026-10-13"
+        }
+      },
+      "model_ms": 1386.4,
+      "total_ms": 1390.6
+    },
+    {
+      "id": "largest_daily_drop-020",
+      "path": "model",
+      "fallback": null,
+      "agree": false,
+      "event_type_source": null,
+      "answer_ok": true,
+      "ref_answer_ok": false,
+      "demo_pred": {
+        "tool": "largest_daily_drop",
+        "arguments": {
+          "signal": "soc_pct",
+          "start_day": "2026-10-11",
+          "end_day": "2026-10-18"
+        }
+      },
+      "ref_pred": {
+        "tool": "largest_daily_drop",
+        "arguments": {
+          "signal": "battery_temp_c",
+          "start_day": "2026-10-11",
+          "end_day": "2026-10-18"
+        }
+      },
+      "model_ms": 1376.4,
+      "total_ms": 1380.6
+    }
+  ]
+}

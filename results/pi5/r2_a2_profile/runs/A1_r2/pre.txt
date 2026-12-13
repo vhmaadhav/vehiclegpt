@@ -1,0 +1,1 @@
+pre: temp=65.9'C | throttled=0x0 | frequency(0)=1700021120

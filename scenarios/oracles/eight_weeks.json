@@ -1,0 +1,78 @@
+{
+ "answers": {
+  "blocks_14_days": [
+   {
+    "days": [
+     0,
+     13
+    ],
+    "distance_km": 689.141,
+    "highway_km_share": 0.0,
+    "kwh_per_100km": 18.368,
+    "mean_ambient_c": 18.995,
+    "mean_hvac_kw": 0.434,
+    "mean_range_km": 343.778,
+    "trips": 42
+   },
+   {
+    "days": [
+     14,
+     27
+    ],
+    "distance_km": 1422.326,
+    "highway_km_share": 0.3561,
+    "kwh_per_100km": 28.621,
+    "mean_ambient_c": 2.161,
+    "mean_hvac_kw": 2.308,
+    "mean_range_km": 185.237,
+    "trips": 42
+   },
+   {
+    "days": [
+     28,
+     41
+    ],
+    "distance_km": 1427.925,
+    "highway_km_share": 0.355,
+    "kwh_per_100km": 22.248,
+    "mean_ambient_c": 13.822,
+    "mean_hvac_kw": 0.467,
+    "mean_range_km": 274.821,
+    "trips": 42
+   },
+   {
+    "days": [
+     42,
+     55
+    ],
+    "distance_km": 687.113,
+    "highway_km_share": 0.0,
+    "kwh_per_100km": 28.232,
+    "mean_ambient_c": 1.96,
+    "mean_hvac_kw": 2.2,
+    "mean_range_km": 215.148,
+    "trips": 42
+   }
+  ],
+  "days": 56,
+  "total_distance_km": 4226.506,
+  "trip_count": 168
+ },
+ "description": "56-day composite for retention and faster-than-real-time output",
+ "generator": {
+  "days": 56,
+  "emit": {
+   "canfd_period_s": 30,
+   "parked_period_s": 600,
+   "vhal_period_s": 60
+  },
+  "engine_version": "scen-engine-v1",
+  "generation_seconds": 2.552,
+  "records": 170191,
+  "seed": 97,
+  "start": "2026-10-01T00:00:00Z",
+  "timeline": "out/eight_weeks.jsonl"
+ },
+ "notes": "Computed from the engine's internal state (noise-free truth), not by re-analysing the timeline. The timeline itself carries sensor noise.",
+ "scenario": "eight_weeks"
+}

@@ -1,0 +1,44 @@
+{
+  "benchmark_scope": "SYNTHETIC_THROUGHPUT_AND_EDGE_LIFECYCLE_ONLY",
+  "generated_utc": "2026-11-26T14:02:16.518048+00:00",
+  "machine": "aarch64",
+  "python": "3.13.5",
+  "cpu_count": 4,
+  "subprocess_profile_reload_sha256_verified": true,
+  "streaming_frames": 50000,
+  "window_size": 100,
+  "streaming_elapsed_s": 3.2517,
+  "throughput_fps": 15376.6,
+  "window_latency_p50_ms": 6.474,
+  "window_latency_p95_ms": 6.664,
+  "tracemalloc_peak_mib": 10.639,
+  "ru_maxrss_mib": 51.72,
+  "showcase_unsigned": {
+    "without_cansec_quad": "HIGH_TRUST_NORMAL",
+    "with_cansec_quad": "LOW_TRUST_SENSOR_FAULT",
+    "with_cansec_abstain": true,
+    "with_cansec_verdict": "SUSPECTED_REPLAY",
+    "with_cansec_freshness": "STATISTICAL_REPLAY_SUSPECTED",
+    "cel_passed": true
+  },
+  "showcase_signed": {
+    "with_cansec_abstain": true,
+    "with_cansec_verdict": "CRYPTO_FRESHNESS_FAILED",
+    "with_cansec_freshness": "FRESHNESS_FAILED",
+    "cel_passed": true
+  },
+  "ok": true,
+  "real_autohack_arm64_slice": {
+    "frames": 50000,
+    "windows": 67,
+    "elapsed_s": 0.7402,
+    "throughput_fps": 67549.9,
+    "window_latency_p50_ms": 4.236,
+    "window_latency_p95_ms": 4.419,
+    "tp": 27,
+    "fp": 0,
+    "fn": 2,
+    "tn": 38,
+    "hash_chain_verified": true
+  }
+}

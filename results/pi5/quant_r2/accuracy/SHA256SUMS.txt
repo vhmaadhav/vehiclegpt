@@ -1,0 +1,6 @@
+8bc6972569b70b9210610fdbd4f4609b5b33c50165bbbfab0fd4ad3355d10861  q4_0.gguf
+1bc53870e023a873a06cdc4bc26533792fb97317d338cb5a5625abc1882695bc  q4_0_imat.gguf
+82fcfd542842548602e42da2a6611ff3676e0cae9a8a1ab36004454d5d7880ee  iq4_nl.gguf
+-rw-rw-r-- 1 hermoine hermoine 668786048 Nov 29 13:21 iq4_nl.gguf
+-rw-rw-r-- 1 hermoine hermoine 664952192 Nov 29 13:16 q4_0.gguf
+-rw-rw-r-- 1 hermoine hermoine 666279488 Nov 29 13:20 q4_0_imat.gguf

@@ -1,0 +1,51 @@
+{
+ "benchmark": "VehicleGPT Round 2 held-out product benchmark (R2-H)",
+ "frozen_utc": "2026-11-27T08:13:42+00:00",
+ "product_commit": "2aa00e8",
+ "product_commit_at_freeze": "2aa00e8fc75f60b24333cf3c9e5b810fbc8ed98c",
+ "product_dirty_files_at_freeze": [],
+ "prompt_file_sha256": {
+  "demo/llm.py": "05e24cc19ebf4df051e3b29bf25f5a8ae0b5a6d307f4aed2507af5bb59dc4415",
+  "bench/compact.py": "b72bee2ab8d4f2b6ec5a8d49f50ee10c585503243f7cbb2dc82a07da51798056",
+  "bench/router.py": "102c20fc154234166ebfddf5f5df7578f4285942ac3ed83153c52fa99ce394e7",
+  "demo/intent_router.py": "f1df2ac7b6bcb9a984d135d8241071bc5d947d7a9a6c6016164e47dae1b5d1c6",
+  "demo/pipeline.py": "259bba370e567342a4704e66350ce70b84a027459e1197e2cffb6079cd13d83e",
+  "demo/signal_retriever.py": "f0dd97984f50c0ed0273c3a41d07f28aa683e44a71dc8ae81ee9b77217a9f347"
+ },
+ "files": {
+  "questions": {
+   "path": "data/questions.jsonl",
+   "sha256": "3ff96375617e84a7343e928607f7715dea66bcdf8572de684d1dda4139f44b3c"
+  },
+  "answer_key": {
+   "path": "data/private/answer_key.jsonl",
+   "sha256": "01323aa42cb96c4d3c93beb99653fe2351a74fbe4d57b526bf2e82008fa3ea2e"
+  },
+  "telemetry_samples": {
+   "path": "data/samples.csv",
+   "sha256": "dad2e1e9fd2d72ec43a3d3d4ca9ce971f27b525d0e8cff4accefc2a249dd0280"
+  },
+  "telemetry_events": {
+   "path": "data/events.csv",
+   "sha256": "dbaf15d720695aad6f9a3c66401e7d15425f34ee9dd0392a9c2901af485f628d"
+  },
+  "telemetry_ground_truth": {
+   "path": "data/ground_truth.json",
+   "sha256": "977bf4462bdc5b0dfe5775712e35eb1aadd4ea03a072224ae2043899646c0593"
+  },
+  "rubric": {
+   "path": "rubric.json",
+   "sha256": "76e6a72bdda942b126158b4241f1dffa4ed6dd91deb39f4f27a4ff8ff3b6d0ad"
+  },
+  "split_sample_key": {
+   "path": "data/private/sample_key.json",
+   "sha256": "35c3c299d1e47fe233dacf42ce83aef4a14a61125482a4e752e3014e0fb60fb2"
+  }
+ },
+ "store_builder": "bench/heldout_r2/build_store.py (store SHA-256 in run meta)",
+ "rules": [
+  "Freeze, then evaluate once per model build.",
+  "Never tune prompts, routes or rules on this set.",
+  "Agents may not write or edit gold or held-out questions."
+ ]
+}

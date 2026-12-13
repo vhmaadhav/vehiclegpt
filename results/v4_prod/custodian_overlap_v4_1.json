@@ -1,0 +1,63 @@
+{
+  "schema": "vehiclegpt.v4_1_custodian_gate.v1",
+  "eval_v2_count": 160,
+  "narrative_train_count": 445,
+  "merged_train_count": 2270,
+  "odi_overlaps": {
+    "v1_vs_v2": 0,
+    "v1_vs_train": 0,
+    "v2_vs_train": 0
+  },
+  "eval_v2_overlap_vs_train": {
+    "schema": "vehiclegpt.v4_custodian_overlap.v1",
+    "embedding_backend": "hashed-multilingual-char-word-ngrams-v1",
+    "cosine_threshold": 0.85,
+    "custodian_blind": true,
+    "n_candidates": 160,
+    "reference_corpus_sizes": {
+      "v4_sft_train_clean": 1825,
+      "v4_1_narrative_train": 445
+    },
+    "exact_matches": 0,
+    "normalized_matches": 0,
+    "ngram8_overlaps": 0,
+    "cosine_flagged_count": 0,
+    "total_flagged": 0,
+    "zero_leakage_gate_passed": true,
+    "flagged_items": []
+  },
+  "narrative_train_overlap_vs_evals": {
+    "schema": "vehiclegpt.v4_custodian_overlap.v1",
+    "embedding_backend": "hashed-multilingual-char-word-ngrams-v1",
+    "cosine_threshold": 0.85,
+    "custodian_blind": true,
+    "n_candidates": 445,
+    "reference_corpus_sizes": {
+      "v4_sft_dev_clean": 328,
+      "v4_sft_audit": 256,
+      "ood_v1": 60,
+      "nhtsa_ev_ood_v1": 80,
+      "nhtsa_ev_ood_v2": 160
+    },
+    "exact_matches": 0,
+    "normalized_matches": 0,
+    "ngram8_overlaps": 0,
+    "cosine_flagged_count": 0,
+    "total_flagged": 0,
+    "zero_leakage_gate_passed": true,
+    "flagged_items": []
+  },
+  "oracle_eval_v2": {
+    "n": 160,
+    "exact_ok_count": 160,
+    "failures": [],
+    "passed": true
+  },
+  "oracle_narrative_train": {
+    "n": 480,
+    "exact_ok_count": 480,
+    "failures": [],
+    "passed": true
+  },
+  "zero_leakage_gate_passed": true
+}

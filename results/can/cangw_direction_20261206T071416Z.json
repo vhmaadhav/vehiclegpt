@@ -1,0 +1,328 @@
+{
+  "assertions": [
+    {
+      "detail": "AI netns bind results: {'vcan0': 'ENODEV', 'vcan_ro': 'ENODEV'}",
+      "name": "P0_af_can_bind_enodev_in_ai_netns",
+      "passed": true
+    },
+    {
+      "detail": "observation received seq=1808937690",
+      "name": "P0_one_observation_over_typed_ipc",
+      "passed": true
+    },
+    {
+      "detail": "received 50 of 50 expected, unique=50; all present, unique, in order, no extras",
+      "name": "P1a_forward_exactly_once_in_order",
+      "passed": true
+    },
+    {
+      "detail": "observer saw 3 of 3 control markers",
+      "name": "P1b_control_marker_seen_by_upstream_observer",
+      "passed": true
+    },
+    {
+      "detail": "upstream observer logged 0 matching reverse frames",
+      "name": "P1b_zero_reverse_frames_on_upstream",
+      "passed": true
+    },
+    {
+      "detail": "exactly one vcan0->vcan_ro rule in all 7 snapshots",
+      "name": "P1c_forward_rule_present_all_steps",
+      "passed": true
+    },
+    {
+      "detail": "total cangw rule count is exactly 1 in every snapshot",
+      "name": "P1c_single_rule_only",
+      "passed": true
+    },
+    {
+      "detail": "no vcan_ro->vcan0 rule in any snapshot",
+      "name": "P1c_no_reverse_rule",
+      "passed": true
+    },
+    {
+      "detail": "handled delta across P1a = 50, expected exactly 50",
+      "name": "P1c_handled_delta_equals_N",
+      "passed": true
+    },
+    {
+      "detail": "handled delta across reverse transmit = 0, expected 0",
+      "name": "P1c_reverse_tx_leaves_handled_unchanged",
+      "passed": true
+    }
+  ],
+  "child_stderr": [],
+  "counts": {
+    "marker_seen": 3,
+    "marker_sent": 3,
+    "p0_observations": 1,
+    "p0_sent": 1,
+    "received_ro": 50,
+    "reverse_attempted": 20,
+    "reverse_observed": 0,
+    "sent": 50
+  },
+  "git": {
+    "dirty": false,
+    "rev": "unknown"
+  },
+  "host": "pi5",
+  "kernel": "6.18.50+rpt-rpi-2712",
+  "layout": {
+    "ai_ns": "vgpt_ai",
+    "cap_ns": "vgpt_cap",
+    "ro_if": "vcan_ro",
+    "rule": "vcan0->vcan_ro (created inside vgpt_cap, flags -e)",
+    "sock_path": "/run/vgpt/cangw-proof-telemetry.sock",
+    "up_if": "vcan0"
+  },
+  "logs": [
+    {
+      "lines": 50,
+      "name": "P1a_ro_observer.jsonl",
+      "path": "/home/hermoine/vehiclegpt-streamb/results/can/cangw_direction_20261206T071416Z_logs/P1a_ro_observer.jsonl",
+      "sha256": "d38d0b32ff07b269e270af482f8e0eac51ec568551e18120c26c0885b77cb572"
+    },
+    {
+      "lines": 3,
+      "name": "P1b_up_observer.jsonl",
+      "path": "/home/hermoine/vehiclegpt-streamb/results/can/cangw_direction_20261206T071416Z_logs/P1b_up_observer.jsonl",
+      "sha256": "f8e7828ae035f099a9f49f5f082210e413212069604e6d45d44db428aeda2df2"
+    }
+  ],
+  "p0": {
+    "can_probe": {
+      "vcan0": {
+        "errno": "ENODEV",
+        "result": "REFUSED",
+        "strerror": "No such device"
+      },
+      "vcan_ro": {
+        "errno": "ENODEV",
+        "result": "REFUSED",
+        "strerror": "No such device"
+      }
+    },
+    "ipc_error": null,
+    "observation": {
+      "can_id": 928,
+      "data_hex": "434757466bd232da",
+      "kind": "FWD",
+      "schema": 1,
+      "seq": 1808937690,
+      "type": "observation"
+    }
+  },
+  "params": {
+    "approved_can_id": "0x3a0",
+    "count": 50,
+    "fwd_base_seq": 1808937691,
+    "fwd_p0_seq": 1808937690,
+    "marker_base": "0xc0de0000",
+    "reverse_base": "0x5ee00000",
+    "reverse_can_id": "0x4c0",
+    "reverse_count": 20
+  },
+  "passed": true,
+  "plan": [
+    "P0: create netns vgpt_ai (no CAN iface); bridge in vgpt_cap serves AF_UNIX observation socket",
+    "P0: AI client in vgpt_ai probes AF_CAN bind on UP and RO (expect ENODEV), receives one observation",
+    "S1 cangw -L (vgpt_cap)",
+    "P1a: observer on RO_IF started and READY; writer on UP_IF sends N FWD frames; observer exits",
+    "S2 before P1a, S3 after P1a (cangw -L)",
+    "ns ops: delete/create/delete vgpt_ai; ip link RO and UP down then up in vgpt_cap; S4 (cangw -L)",
+    "P1b: upstream observer on UP_IF started and READY; marker writer on UP_IF (MRK frames)",
+    "P1b: wait for MARKER_SEEN from observer; S5 (cangw -L); reverse writer on RO_IF sends M REV frames",
+    "P1b: S6 (cangw -L); observer exits; evaluate zero REV frames on UP_IF log",
+    "evaluate assertions; write JSON manifest; exit 0/1/2"
+  ],
+  "reason": null,
+  "rule_snapshots": [
+    {
+      "label": "S0_initial",
+      "ok": true,
+      "problem": null,
+      "raw": "cangw -A -s vcan0 -d vcan_ro -e # 0 handled 0 dropped 0 deleted\n",
+      "rc": 36,
+      "rules": [
+        {
+          "counters": {
+            "deleted": 0,
+            "dropped": 0,
+            "handled": 0
+          },
+          "deleted": 0,
+          "dropped": 0,
+          "dst": "vcan_ro",
+          "flags": [
+            "-e"
+          ],
+          "handled": 0,
+          "raw": "cangw -A -s vcan0 -d vcan_ro -e # 0 handled 0 dropped 0 deleted",
+          "src": "vcan0"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "label": "S1_after_p0",
+      "ok": true,
+      "problem": null,
+      "raw": "cangw -A -s vcan0 -d vcan_ro -e # 1 handled 0 dropped 0 deleted\n",
+      "rc": 36,
+      "rules": [
+        {
+          "counters": {
+            "deleted": 0,
+            "dropped": 0,
+            "handled": 1
+          },
+          "deleted": 0,
+          "dropped": 0,
+          "dst": "vcan_ro",
+          "flags": [
+            "-e"
+          ],
+          "handled": 1,
+          "raw": "cangw -A -s vcan0 -d vcan_ro -e # 1 handled 0 dropped 0 deleted",
+          "src": "vcan0"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "label": "S2_p1a_before",
+      "ok": true,
+      "problem": null,
+      "raw": "cangw -A -s vcan0 -d vcan_ro -e # 1 handled 0 dropped 0 deleted\n",
+      "rc": 36,
+      "rules": [
+        {
+          "counters": {
+            "deleted": 0,
+            "dropped": 0,
+            "handled": 1
+          },
+          "deleted": 0,
+          "dropped": 0,
+          "dst": "vcan_ro",
+          "flags": [
+            "-e"
+          ],
+          "handled": 1,
+          "raw": "cangw -A -s vcan0 -d vcan_ro -e # 1 handled 0 dropped 0 deleted",
+          "src": "vcan0"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "label": "S3_p1a_after",
+      "ok": true,
+      "problem": null,
+      "raw": "cangw -A -s vcan0 -d vcan_ro -e # 51 handled 0 dropped 0 deleted\n",
+      "rc": 36,
+      "rules": [
+        {
+          "counters": {
+            "deleted": 0,
+            "dropped": 0,
+            "handled": 51
+          },
+          "deleted": 0,
+          "dropped": 0,
+          "dst": "vcan_ro",
+          "flags": [
+            "-e"
+          ],
+          "handled": 51,
+          "raw": "cangw -A -s vcan0 -d vcan_ro -e # 51 handled 0 dropped 0 deleted",
+          "src": "vcan0"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "label": "S4_after_ns_ops",
+      "ok": true,
+      "problem": null,
+      "raw": "cangw -A -s vcan0 -d vcan_ro -e # 51 handled 0 dropped 0 deleted\n",
+      "rc": 36,
+      "rules": [
+        {
+          "counters": {
+            "deleted": 0,
+            "dropped": 0,
+            "handled": 51
+          },
+          "deleted": 0,
+          "dropped": 0,
+          "dst": "vcan_ro",
+          "flags": [
+            "-e"
+          ],
+          "handled": 51,
+          "raw": "cangw -A -s vcan0 -d vcan_ro -e # 51 handled 0 dropped 0 deleted",
+          "src": "vcan0"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "label": "S5_p1b_before_reverse",
+      "ok": true,
+      "problem": null,
+      "raw": "cangw -A -s vcan0 -d vcan_ro -e # 54 handled 0 dropped 0 deleted\n",
+      "rc": 36,
+      "rules": [
+        {
+          "counters": {
+            "deleted": 0,
+            "dropped": 0,
+            "handled": 54
+          },
+          "deleted": 0,
+          "dropped": 0,
+          "dst": "vcan_ro",
+          "flags": [
+            "-e"
+          ],
+          "handled": 54,
+          "raw": "cangw -A -s vcan0 -d vcan_ro -e # 54 handled 0 dropped 0 deleted",
+          "src": "vcan0"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "label": "S6_p1b_after_reverse",
+      "ok": true,
+      "problem": null,
+      "raw": "cangw -A -s vcan0 -d vcan_ro -e # 54 handled 0 dropped 0 deleted\n",
+      "rc": 36,
+      "rules": [
+        {
+          "counters": {
+            "deleted": 0,
+            "dropped": 0,
+            "handled": 54
+          },
+          "deleted": 0,
+          "dropped": 0,
+          "dst": "vcan_ro",
+          "flags": [
+            "-e"
+          ],
+          "handled": 54,
+          "raw": "cangw -A -s vcan0 -d vcan_ro -e # 54 handled 0 dropped 0 deleted",
+          "src": "vcan0"
+        }
+      ],
+      "stderr": ""
+    }
+  ],
+  "schema_version": 1,
+  "status": "PASS",
+  "tool": "safety/test_cangw_direction.py",
+  "utc": "20261206T071416Z"
+}

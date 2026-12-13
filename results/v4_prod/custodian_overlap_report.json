@@ -1,0 +1,52 @@
+{
+  "schema": "vehiclegpt.v4_custodian_overlap.v1",
+  "embedding_backend": "hashed-multilingual-char-word-ngrams-v1",
+  "cosine_threshold": 0.85,
+  "custodian_blind": true,
+  "n_candidates": 1831,
+  "reference_corpus_sizes": {
+    "gold200": 200,
+    "stress100": 100,
+    "why": 20,
+    "router_train": 107,
+    "bench_templates": 11
+  },
+  "exact_matches": 0,
+  "normalized_matches": 0,
+  "ngram8_overlaps": 3,
+  "cosine_flagged_count": 0,
+  "total_flagged": 3,
+  "zero_leakage_gate_passed": false,
+  "flagged_items": [
+    {
+      "candidate_id": "v4f_0036_openai_5_c638215567",
+      "slice": "technician",
+      "exact_match": false,
+      "normalized_match": false,
+      "ngram8_overlap": true,
+      "max_cosine": 0.6223,
+      "cosine_flagged": false,
+      "matched_corpus": "REDACTED_CORPUS"
+    },
+    {
+      "candidate_id": "v4f_0185_openai_5_df53c81107",
+      "slice": "correction_negation",
+      "exact_match": false,
+      "normalized_match": false,
+      "ngram8_overlap": true,
+      "max_cosine": 0.7374,
+      "cosine_flagged": false,
+      "matched_corpus": "REDACTED_CORPUS"
+    },
+    {
+      "candidate_id": "v4f_0248_openai_5_5e45397b2c",
+      "slice": "contrastive",
+      "exact_match": false,
+      "normalized_match": false,
+      "ngram8_overlap": true,
+      "max_cosine": 0.7605,
+      "cosine_flagged": false,
+      "matched_corpus": "REDACTED_CORPUS"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "timestamp_utc": "2026-11-26T08:00:25+00:00",
+  "loofo_by_family": [
+    {
+      "heldout_family": "cell_imbalance",
+      "cases": 2,
+      "rejected_or_guarded": 2
+    },
+    {
+      "heldout_family": "sensor_drift",
+      "cases": 1,
+      "rejected_or_guarded": 1
+    },
+    {
+      "heldout_family": "stuck_sensor",
+      "cases": 1,
+      "rejected_or_guarded": 1
+    },
+    {
+      "heldout_family": "thermal_anomaly",
+      "cases": 2,
+      "rejected_or_guarded": 2
+    },
+    {
+      "heldout_family": "voltage_anomaly",
+      "cases": 2,
+      "rejected_or_guarded": 2
+    }
+  ],
+  "unknown_rejection": "9/9",
+  "unknown_rejection_rate": 1.0,
+  "unsupported_known_fault_assignments": 0,
+  "clean_normal_accepted": "5/5",
+  "clean_false_rejection_rate": 0.0,
+  "indeterminate_separation": "2/3",
+  "nbe_recommendations_on_unknown": 4,
+  "selective_normal": {
+    "total": 5,
+    "accepted": 5,
+    "abstained": 0,
+    "coverage": 1.0,
+    "selective_risk": 0.0
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "factory_version": "eavr-gold-factory-v1",
+  "generated_utc": "2026-11-25T09:30:33+00:00",
+  "total_questions": 200,
+  "unique_vehicles_by_source": {
+    "Beihang 515-EV (Nature Comm 2025, CC BY 4.0)": 9,
+    "Renumics Fleet Telemetry (CC-BY-SA-4.0)": 5,
+    "TUM EV UDS (zenodo:17532823, CC BY 4.0)": 7,
+    "eavr_eig_nbe_v1": 13,
+    "eavr_fault_injection_v1": 8,
+    "eavr_multihyp_v1": 34,
+    "eavr_open_set_v1": 3,
+    "eavr_physics_controlled_v1": 13,
+    "vehiclegpt_sqlite:ev_diag": 1,
+    "vehiclegpt_sqlite:mach_e": 1,
+    "vehiclegpt_sqlite:synthetic": 1
+  },
+  "independent_real_fault_vehicles": 4,
+  "independent_real_fault_ids": [
+    "beihang_ea",
+    "beihang_el",
+    "beihang_isc",
+    "beihang_tr"
+  ],
+  "independent_real_fleet_vehicles": {
+    "beihang_held_out_normal": 5,
+    "beihang_disassembly_faults": 4,
+    "tum_production_evs": 7,
+    "renumics_ev_models": 5
+  },
+  "statistical_scope_note": "Question count (200) != independent vehicle count != independent real fault count (4 Beihang disassembly-verified fault EVs + 7 TUM production EVs + 5 held-out Beihang normal EVs + 5 Renumics synthetic EV models). Multiple questions over the same vehicle do not create additional independent fault vehicles.",
+  "category_counts": {
+    "natural_language_queries": 35,
+    "genuine_fault_diagnosis": 40,
+    "sensor_corruption_integrity": 35,
+    "multi_hypothesis_diagnosis": 35,
+    "evidence_retrieval_escalation": 25,
+    "abstention_unknown_faults": 20,
+    "multi_turn_reasoning": 10
+  },
+  "source_counts": {
+    "vehiclegpt_sqlite:synthetic": 23,
+    "vehiclegpt_sqlite:ev_diag": 34,
+    "vehiclegpt_sqlite:mach_e": 8,
+    "Beihang 515-EV (Nature Comm 2025, CC BY 4.0)": 24,
+    "TUM EV UDS (zenodo:17532823, CC BY 4.0)": 23,
+    "eavr_physics_controlled_v1": 13,
+    "Renumics Fleet Telemetry (CC-BY-SA-4.0)": 17,
+    "eavr_fault_injection_v1": 8,
+    "eavr_multihyp_v1": 34,
+    "eavr_eig_nbe_v1": 13,
+    "eavr_open_set_v1": 3
+  },
+  "forbidden_calibration_vins_excluded": [
+    "gis_normal_0",
+    "gis_normal_1",
+    "gis_normal_2",
+    "gis_normal_3",
+    "gis_normal_4"
+  ],
+  "existing_benchmark_overlap_count": 0,
+  "answer_key_storage": "private_outside_git"
+}

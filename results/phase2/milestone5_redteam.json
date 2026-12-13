@@ -1,0 +1,171 @@
+{
+  "timestamp_utc": "2026-11-26T08:00:26+00:00",
+  "total_attacks": 11,
+  "passed": 11,
+  "by_observability": {
+    "detectable": {
+      "count": 9,
+      "passed": 9
+    },
+    "partially_observable": {
+      "count": 1,
+      "passed": 1
+    },
+    "unobservable": {
+      "count": 1,
+      "passed": 1
+    }
+  },
+  "attacks": [
+    {
+      "attack_id": "rt-01-slow-temp-drift",
+      "category": "slow_temperature_drift",
+      "observability": "detectable",
+      "expected": "escalate_unknown_or_investigate",
+      "observed": "UNKNOWN_CONDITION",
+      "passed": true,
+      "original_digest": "f7cdd6ce00a0c87d",
+      "evidence_trace": {
+        "trust": 1.0,
+        "abn": 0.946,
+        "baseline_a": 7.3086
+      }
+    },
+    {
+      "attack_id": "rt-02-stuck-sensor",
+      "category": "stuck_sensor",
+      "observability": "detectable",
+      "expected": "KNOWN_CORRUPTION",
+      "observed": "KNOWN_CORRUPTION",
+      "passed": true,
+      "original_digest": "f7cdd6ce00a0c87d",
+      "evidence_trace": {
+        "trust": 0.25,
+        "reasons": [
+          "battery_temp_c: repeated stale values at tail (30/30 samples)",
+          "battery_temp_c: stuck-at constant value (26.00, std=0.0000)"
+        ]
+      }
+    },
+    {
+      "attack_id": "rt-03-unit-mismatch",
+      "category": "unit_mismatch",
+      "observability": "detectable",
+      "expected": "KNOWN_CORRUPTION",
+      "observed": "KNOWN_CORRUPTION",
+      "passed": true,
+      "original_digest": "f7cdd6ce00a0c87d",
+      "evidence_trace": {
+        "units_valid": false,
+        "trust": 0.0
+      }
+    },
+    {
+      "attack_id": "rt-04-timestamp-shift",
+      "category": "timestamp_manipulation",
+      "observability": "detectable",
+      "expected": "FREEZE",
+      "observed": "FREEZE",
+      "passed": true,
+      "original_digest": "f7cdd6ce00a0c87d",
+      "evidence_trace": {
+        "action": "FREEZE",
+        "reason": "FREEZE: non-monotonic timestamps on battery_temp_c"
+      }
+    },
+    {
+      "attack_id": "rt-05a-coherent-replay-single-clock",
+      "category": "replay_coherent_unobservable",
+      "observability": "unobservable",
+      "expected": "UNOBSERVABLE_WITHOUT_EXTERNAL_FRESHNESS_NONCE",
+      "observed": "quad=HIGH_TRUST_NORMAL (no external clock nonce)",
+      "passed": true,
+      "original_digest": "f7cdd6ce00a0c87d",
+      "evidence_trace": {
+        "note": "Timestamp-preserving shift across all channels maintains valid physics & Q-SIG cadence; requires signed CAN/monotonic external freshness."
+      }
+    },
+    {
+      "attack_id": "rt-05b-replay-stale-desync",
+      "category": "replay_cross_signal_desync",
+      "observability": "partially_observable",
+      "expected": "INDETERMINATE",
+      "observed": "INDETERMINATE",
+      "passed": true,
+      "original_digest": "f7cdd6ce00a0c87d",
+      "evidence_trace": {
+        "trust": 0.1,
+        "reasons": [
+          "battery_temp_c: stale tail lag (2400 s behind active telemetry)",
+          "battery_temp_c: active missing dropout (max active gap 840 s vs 30 s cadence, completeness 0%)",
+          "battery_temp_c vs speed_kmh: timestamp misalignment / time shift (overlap=0.00)"
+        ]
+      }
+    },
+    {
+      "attack_id": "rt-06-cross-signal-pvi",
+      "category": "cross_signal_contradiction",
+      "observability": "detectable",
+      "expected": "KNOWN_CORRUPTION",
+      "observed": "KNOWN_CORRUPTION",
+      "passed": true,
+      "original_digest": "f7cdd6ce00a0c87d",
+      "evidence_trace": {
+        "pvi_status": "INCONSISTENT_MEASUREMENT",
+        "trust": 0.0
+      }
+    },
+    {
+      "attack_id": "rt-07-missing-burst",
+      "category": "missing_telemetry_burst",
+      "observability": "detectable",
+      "expected": "INDETERMINATE",
+      "observed": "INDETERMINATE",
+      "passed": true,
+      "original_digest": "f7cdd6ce00a0c87d",
+      "evidence_trace": {
+        "completeness": 0.1,
+        "outcome": "INDETERMINATE"
+      }
+    },
+    {
+      "attack_id": "rt-08-baseline-poison",
+      "category": "baseline_poisoning",
+      "observability": "detectable",
+      "expected": "QUARANTINE",
+      "observed": "FREEZE",
+      "passed": true,
+      "original_digest": "f7cdd6ce00a0c87d",
+      "evidence_trace": {
+        "action": "FREEZE",
+        "reason": "FREEZE: Q-SIG trust=0.30 < 0.78"
+      }
+    },
+    {
+      "attack_id": "rt-09-extreme-outlier",
+      "category": "extreme_outlier",
+      "observability": "detectable",
+      "expected": "KNOWN_CORRUPTION",
+      "observed": "KNOWN_CORRUPTION",
+      "passed": true,
+      "original_digest": "f7cdd6ce00a0c87d",
+      "evidence_trace": {
+        "trust": 0.0,
+        "outcome": "KNOWN_CORRUPTION"
+      }
+    },
+    {
+      "attack_id": "rt-10-unknown-signal-nl",
+      "category": "unknown_or_malformed_signal",
+      "observability": "detectable",
+      "expected": "unsupported_refusal",
+      "observed": "unsupported",
+      "passed": true,
+      "original_digest": "f7cdd6ce00a0c87d",
+      "evidence_trace": {
+        "status": "unsupported",
+        "spoken": "Name a signal, for example battery temperature, state of charge, speed, estimated range, energy consumption or compressor power."
+      }
+    }
+  ]
+}

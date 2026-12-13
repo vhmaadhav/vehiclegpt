@@ -1,0 +1,38 @@
+{
+  "schema": "vehiclegpt.blind_cert_200_gate.v1",
+  "total_episodes": 200,
+  "by_action": {
+    "ABSTAIN": 30,
+    "ANSWER": 140,
+    "CLARIFY": 30
+  },
+  "by_slice": {
+    "cert_abstain_retention": 10,
+    "cert_abstain_signal": 10,
+    "cert_abstain_unit": 10,
+    "cert_clarify_date": 10,
+    "cert_clarify_minutes": 10,
+    "cert_clarify_signal": 10,
+    "cert_correction": 12,
+    "cert_hinglish": 35,
+    "cert_routine": 39,
+    "cert_tech": 54
+  },
+  "oracle_exact": "200/200",
+  "zero_leakage_gate_passed": true,
+  "overlap_summary": {
+    "exact_matches": 0,
+    "normalized_matches": 0,
+    "ngram8_overlaps": 0,
+    "cosine_flagged_count": 0,
+    "reference_corpus_sizes": {
+      "v4_sft_train_clean": 1825,
+      "v4_1_sft_train_clean": 2270,
+      "v4_sft_dev_clean": 328,
+      "v4_sft_audit": 256,
+      "ood_v1": 60,
+      "nhtsa_ev_ood_v1": 80,
+      "nhtsa_ev_ood_v2": 160
+    }
+  }
+}

@@ -1,0 +1,28 @@
+# Service-engineer day. A 09:20 comms loss sets six U-codes and an 37-line QNX slog2 error burst.
+# At 09:20:05 ChassisControl stops offering (StopOffer). The coolant pump service
+# (BatteryManagement) goes down at 09:25 and comes back at 09:40.
+name: dtc_storm_someip_outage
+description: DTC storm from lost communication, QNX slog2 error burst, SOME/IP StopOffer and outage
+seed: 67
+days: 1
+emit: {canfd_period_s: 0.5, vhal_period_s: 1, parked_period_s: 600}
+templates:
+  service_drive:
+    start: "09:00"
+    segments:
+      - {profile: urban, minutes: 20}
+      - {profile: highway, minutes: 20, cruise_kmh: [90, 100]}
+phases:
+  - days: [0, 0]
+    ambient_c: [9, 11]
+    hvac_kw: [0.6, 0.6]
+    trips: [service_drive]
+faults:
+  - type: comms_loss
+    day: 0
+    time: "09:20"
+    ecus: [U0100, U0121, U0155, U0140, U0073, U0415]
+    slog_errors: 37
+  - {type: someip_stopoffer, day: 0, time: "09:20:05", service: ChassisControl}
+  - {type: coolant_pump_outage, day: 0, time: "09:25"}
+  - {type: coolant_pump_restore, day: 0, time: "09:40"}

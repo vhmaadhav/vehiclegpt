@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VehicleGPT demo</title>
+<style>
+/* VehicleGPT UI: "Racing Green Workshop". Every colour, size and font lives in :root. */
+@font-face{font-family:"Archivo";src:url("/fonts/Archivo-Variable.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("/fonts/IBMPlexMono-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("/fonts/IBMPlexMono-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("/fonts/IBMPlexMono-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+:root{
+  --paper:#F1ECE2; --card:#FBF8F2; --sand:#E9E3D6; --sand-2:#E3DCCD; --well:#F4EFE5;
+  --rule:#D9D1C2; --rule-2:#E3DCCD; --line-ui:#B9AF9C;
+  --ink:#1A1916; --ink-2:#3A3730; --ink-3:#4A463E; --ink-4:#6B6559;
+  --green:#0F3D33; --green-2:#1F6B57; --green-tint:#DCE6DF; --on-green:#F1ECE2; --green-soft:#C9D8CF;
+  --brass:#B8913F; --brass-text:#7A5D1E;
+  --signal:#D9541E; --signal-text:#A8410F; --signal-tint:#F6E7DA;
+  --grey-mark:#A39A87;
+  --night:#0A1310; --night-2:#0E1B17; --night-3:#11211C; --night-line:#22352E; --night-text:#F1ECE2; --night-mute:#9FB3A9; --night-brass:#D4AE5A;
+  --crit:#FF6A45; --crit-bg:#3A120C; --crit-text:#FFB59E;
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --r:4px; --r-card:6px; --b:1.5px solid var(--ink); --shadow:6px 6px 0 var(--rule);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body[data-persona="driver"][data-mode="driving"]{background:var(--night)}
+a{color:var(--green);text-underline-offset:3px}a:hover{color:var(--green-2)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+[hidden]{display:none !important}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:8px;top:-60px;background:var(--ink);color:var(--paper);padding:10px 14px;z-index:50}.skip:focus{top:8px}
+.mono{font-family:var(--mono)}
+.cap{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.h-badge{font-weight:800;font-stretch:125%;letter-spacing:.04em;text-transform:uppercase;font-size:14px;margin:0}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+
+/* ---------- header ---------- */
+.hdr{display:flex;flex-wrap:wrap;align-items:stretch;border-bottom:2px solid var(--ink);background:var(--paper);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px;padding:12px 24px;background:var(--green);color:var(--on-green)}
+.brand b{font-size:19px;font-weight:800;font-stretch:125%;letter-spacing:.02em}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:8px 20px;font-family:var(--mono);font-size:12.5px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em}
+.status .dot{display:inline-block;width:8px;height:8px;background:var(--green);margin-right:8px;vertical-align:1px}
+.status .dot.warn{background:var(--signal)}
+.veh{display:flex;align-items:center;gap:8px}
+.veh select{font-family:var(--mono);font-size:12.5px;text-transform:none;letter-spacing:0;padding:7px 10px;min-height:36px;border:1.5px solid var(--line-ui);border-radius:var(--r);background:var(--card);color:var(--ink);max-width:260px}
+.grow{flex:1 1 0}
+.navseg{display:flex;align-items:stretch;border-left:2px solid var(--ink)}
+.navseg button{display:flex;align-items:center;gap:8px;padding:0 20px;min-height:56px;border:0;border-left:1px solid #CFC6B5;background:transparent;color:var(--ink);font-size:14px;font-weight:600;font-stretch:112%;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.navseg button:first-child{border-left:0}
+.navseg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:700}
+.navseg .gear{font-weight:800;font-stretch:100%}
+.navseg .gear-l{font-weight:500;color:var(--ink-3);text-transform:none;letter-spacing:0}
+.navseg button[aria-pressed="true"] .gear-l{color:var(--sand)}
+body:not([data-persona="driver"]) .modeseg{display:none}
+
+/* ---------- banners ---------- */
+.banner{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 24px;border-bottom:1.5px solid var(--ink);font-size:14.5px}
+.banner.fault{background:var(--signal-tint);color:var(--ink)}
+.banner.fault .mk{width:11px;height:11px;background:var(--signal)}
+.notice{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:40;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:var(--r);font-size:14.5px;max-width:min(640px,92vw);box-shadow:4px 4px 0 var(--rule)}
+.notice:empty{display:none}
+
+/* ---------- buttons, chips, tags ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 15px;border:1.5px solid var(--ink);border-radius:var(--r);background:var(--card);color:var(--ink);font-size:14.5px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--sand)}
+.btn.quiet{border-color:var(--line-ui);background:transparent;font-weight:500}
+.btn.primary{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.btn.primary:hover{background:var(--green-2)}
+.btn.warn{border-style:dashed;border-color:var(--signal);color:var(--signal-text);background:transparent}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.iconbtn{width:50px;height:50px;padding:0;display:grid;place-items:center;border-radius:var(--r);border:1.5px solid var(--line-ui);background:transparent;cursor:pointer}
+.iconbtn.primary{border:0;background:var(--green)}
+.iconbtn:disabled{opacity:.4;cursor:not-allowed}
+.iconbtn[aria-pressed="true"]{background:var(--signal);border-color:var(--signal)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:42px;padding:9px 15px;border:1.5px solid var(--line-ui);border-radius:var(--r);background:var(--card);color:var(--ink);font-size:14.5px;cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+.tag.ok{color:var(--green)}
+.tag.warn{color:var(--signal-text)}
+.tag.warn::before{content:"";width:9px;height:9px;background:var(--signal)}
+.tag.inj{padding:3px 8px;border:1.5px dashed var(--signal);color:var(--signal-text);font-weight:500}
+.tag.muted{color:var(--ink-3);font-weight:500}
+.state{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.05em;padding:4px 8px;border:1.5px solid var(--ink-4);white-space:nowrap;text-transform:uppercase}
+.state.pass{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.state.fail{border-color:var(--signal);color:var(--signal-text)}
+.state.pending{color:var(--ink-3)}
+
+/* ---------- layout ---------- */
+.view{display:none}
+body[data-persona="driver"][data-mode="parked"] #view-driver,
+body[data-persona="driver"][data-mode="driving"] #view-drive,
+body[data-persona="engineer"] #view-service,
+body[data-persona="fleet"] #view-fleet,
+body[data-persona="validation"] #view-validation{display:flex}
+.split{flex-wrap:wrap;min-height:calc(100vh - 60px)}
+.main{flex:999 1 560px;min-width:0;padding:26px 36px 28px;display:flex;flex-direction:column;gap:20px}
+.side{flex:1 1 320px;max-width:100%;border-left:2px solid var(--ink);background:var(--sand);padding:24px 22px;display:flex;flex-direction:column;gap:16px}
+.lrail{flex:1 1 280px;max-width:100%;border-right:2px solid var(--ink);background:var(--sand);display:flex;flex-direction:column}
+.page{flex-direction:column;padding:26px 36px 36px;gap:22px;max-width:1440px;width:100%;margin:0 auto}
+.box{background:var(--card);border:var(--b);border-radius:var(--r-card)}
+.box.shadow{box-shadow:var(--shadow)}
+.box-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 16px;border-bottom:1px solid var(--rule)}
+
+/* ---------- assistant ---------- */
+.assistant{display:flex;flex-direction:column;gap:18px;flex:1 1 auto;min-height:0}
+.thread{display:flex;flex-direction:column;gap:18px}
+.empty .greet{font-size:34px;font-weight:800;font-stretch:112%;margin:0 0 4px;letter-spacing:-.01em}
+.empty p{margin:0;color:var(--ink-2)}
+.qbubble{align-self:flex-end;max-width:620px;padding:12px 18px;background:var(--green);color:var(--on-green);border-radius:6px 6px 0 6px;font-size:16.5px}
+.ans{background:var(--card);border:var(--b);border-radius:var(--r-card);box-shadow:var(--shadow);display:flex;flex-direction:column}
+.ans-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 22px;border-bottom:1px solid var(--rule)}
+.ans-top .meta{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.ans-body{padding:22px 26px 6px;display:flex;flex-direction:column;gap:10px}
+.ans-head{margin:0;font-size:26px;line-height:1.22;font-weight:700;font-stretch:108%;letter-spacing:-.01em;max-width:46ch}
+.ans-text{margin:0;font-size:17px;line-height:1.55;color:var(--ink-2);max-width:68ch}
+.ans-extra{padding:12px 26px 22px;display:flex;flex-direction:column;gap:18px}
+.ans-extra:empty{display:none}
+.thinking{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;color:var(--ink-3);padding:18px 26px}
+.thinking::before{content:"";width:10px;height:10px;background:var(--brass);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
+.fig{margin:0;border-top:1px solid var(--rule);padding-top:12px}
+.fig figcaption{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}
+.fig svg{width:100%;height:auto;display:block}
+.factors{display:flex;flex-direction:column;gap:12px}
+.factor{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center}
+.factor .v{font-family:var(--mono);font-weight:600}
+.factor .bar{grid-column:1 / span 2;height:10px;background:#E8E1D3;border:1px solid #CFC6B5}
+.factor .bar i{display:block;height:100%;background:var(--green)}
+.factor.rest .bar i{background:var(--grey-mark)}
+.seq{display:flex;flex-direction:column}
+.seq-row{display:grid;grid-template-columns:64px 12px minmax(0,1fr) auto;gap:12px;align-items:start;padding:9px 0;border-top:1px solid var(--rule-2)}
+.seq-row .t{font-family:var(--mono);font-size:13.5px;font-weight:500}
+.seq-row .mk{width:10px;height:10px;margin-top:5px;background:var(--green)}
+.seq-row .mk.b{background:var(--brass)}.seq-row .mk.s{background:var(--signal)}
+.src{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);padding:3px 7px;border:1px solid var(--line-ui);text-transform:uppercase;white-space:nowrap}
+.rail4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--ink);background:var(--well)}
+.rail4 > div{padding:12px 16px 14px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:6px;min-width:0}
+.rail4 > div:last-child{border-right:0}
+.rail4 .k{display:flex;align-items:center;gap:8px}
+.rail4 .n{display:inline-grid;place-items:center;width:20px;height:20px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:12px;font-weight:600}
+.rail4 .n.ok{background:var(--green)}.rail4 .n.warn{background:var(--signal)}
+.rail4 .v{font-family:var(--mono);font-size:12.5px;line-height:1.45;overflow-wrap:anywhere}
+.ans-act{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid var(--rule);background:var(--well)}
+.facts{overflow-x:auto;border-top:1px solid var(--rule);background:var(--card)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);padding:9px 14px}
+.tbl td{padding:9px 14px;border-top:1px solid var(--rule-2);vertical-align:top}
+.tbl td.num{text-align:right;font-family:var(--mono);font-weight:600}
+.tbl td.id{font-family:var(--mono);font-weight:600;color:var(--green)}
+.how{padding:14px 16px;border-top:1px solid var(--rule);background:var(--card);display:flex;flex-direction:column;gap:10px}
+.code{margin:0;padding:12px 14px;background:var(--ink);color:#E9E3D6;border-radius:var(--r-card);font-family:var(--mono);font-size:12.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.composer{display:flex;gap:10px;align-items:center;background:var(--card);border:var(--b);border-radius:var(--r-card);padding:8px 8px 8px 18px}
+.composer input{flex:1 1 auto;min-width:0;height:46px;border:0;background:transparent;font-size:16.5px;outline:none}
+.composer-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.composer-meta .lat{margin-left:auto}
+
+/* ---------- vehicle-now rail ---------- */
+.rangebox{background:var(--green);color:var(--on-green);border-radius:var(--r-card);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.rangebox .cap{color:var(--green-soft)}
+.rangebox .big{font-size:54px;font-weight:800;font-stretch:118%;line-height:1;letter-spacing:-.02em}
+.rangebox .big small{font-size:18px;font-weight:500;font-stretch:100%;margin-left:6px}
+.cells{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px}
+.cells i{height:12px;background:#2C5A4D}.cells i.on{background:var(--brass)}
+.gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:var(--b);background:var(--card)}
+.gauges > div{padding:13px 16px;border-top:1px solid var(--rule)}
+.gauges > div:nth-child(-n+2){border-top:0}
+.gauges > div:nth-child(odd){border-right:1px solid var(--rule)}
+.gauges .val{font-size:27px;font-weight:700;font-stretch:112%;margin-top:3px}
+.gauges .val small{font-size:13px;font-weight:500;color:var(--ink-3);margin-left:3px}
+.gauges .val.hot{color:var(--signal-text)}
+.tempbar{height:8px;background:#E8E1D3;margin-top:6px}.tempbar i{display:block;height:100%;background:var(--green)}.tempbar i.hot{background:var(--signal)}
+.list{display:flex;flex-direction:column}
+.list > *{display:flex;gap:12px;align-items:flex-start;padding:11px 16px;border-top:1px solid var(--rule-2);font-size:14.5px}
+.list > *:first-child{border-top:0}
+.sq{width:11px;height:11px;margin-top:4px;flex:0 0 auto;background:var(--signal)}
+.sq.ok{background:transparent;border:1.5px solid #8A8372}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.kv span:first-child{color:var(--ink-3)}
+
+/* ---------- driving (night) ---------- */
+#view-drive{min-height:calc(100vh - 60px);background:var(--night);color:var(--night-text);display:none}
+body[data-persona="driver"][data-mode="driving"] #view-drive{display:grid;grid-template-columns:minmax(260px,320px) minmax(0,1fr)}
+body[data-persona="driver"][data-mode="driving"] .hdr{background:var(--night);border-color:var(--night-line);color:var(--night-text)}
+body[data-persona="driver"][data-mode="driving"] .status,body[data-persona="driver"][data-mode="driving"] .navseg .gear-l{color:var(--night-mute)}
+body[data-persona="driver"][data-mode="driving"] .navseg{border-color:var(--night-line)}
+body[data-persona="driver"][data-mode="driving"] .navseg button{color:var(--night-text);border-color:var(--night-line)}
+body[data-persona="driver"][data-mode="driving"] .navseg button[aria-pressed="true"]{background:var(--night-brass);color:var(--night)}
+body[data-persona="driver"][data-mode="driving"] .navseg button[aria-pressed="true"] .gear-l{color:var(--night)}
+body[data-persona="driver"][data-mode="driving"] .veh select{background:var(--night-2);color:var(--night-text);border-color:var(--night-line)}
+.d-side{background:var(--night-2);border-right:1px solid var(--night-line);padding:28px 26px;display:flex;flex-direction:column;gap:20px}
+.d-speed{font-size:92px;font-weight:800;font-stretch:120%;line-height:.9;letter-spacing:-.03em}
+.d-unit{font-family:var(--mono);font-size:15px;color:var(--night-mute);letter-spacing:.06em;margin-top:8px}
+.d-rows > div{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--night-line)}
+.d-rows .k{font-family:var(--mono);font-size:14px;color:var(--night-mute);letter-spacing:.06em}
+.d-rows .v{font-size:29px;font-weight:700;font-stretch:112%}
+.d-main{padding:32px 46px;display:flex;flex-direction:column;gap:22px}
+.d-note{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:14px;letter-spacing:.06em;color:var(--night-mute);text-transform:uppercase}
+.d-note::before{content:"";width:9px;height:9px;background:var(--night-brass)}
+.d-q{font-size:28px;line-height:1.3;color:#E3E9E5;margin:0}
+.d-ans{background:var(--night-3);border-left:6px solid var(--night-brass);padding:30px 34px;display:flex;flex-direction:column;gap:14px}
+.d-ans .h{font-size:44px;line-height:1.12;font-weight:800;font-stretch:108%;letter-spacing:-.02em;margin:0}
+.d-ans .b{font-size:22px;line-height:1.45;color:#CBD7D0;margin:0}
+.d-ans .t{font-family:var(--mono);font-size:14px;letter-spacing:.04em;color:#E6C77A;text-transform:uppercase}
+.d-mic{display:flex;align-items:center;gap:24px}
+.d-mic button{width:116px;height:116px;border-radius:50%;border:0;background:var(--night-brass);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 10px #1A2C25,0 0 0 11px #2E453C;flex:0 0 auto}
+.d-mic button[aria-pressed="true"]{background:var(--crit)}
+.d-mic .l1{font-size:26px;font-weight:700;font-stretch:108%}
+.d-mic .l2{font-size:18px;color:var(--night-mute)}
+.d-alert{background:var(--crit-bg);border:3px solid var(--crit);padding:30px 34px;display:flex;flex-direction:column;gap:16px}
+.d-alert .k{font-size:22px;font-weight:800;font-stretch:125%;letter-spacing:.06em;color:var(--crit-text)}
+.d-alert .h{font-size:48px;line-height:1.08;font-weight:800;font-stretch:108%;margin:0}
+.d-alert .b{font-size:22px;line-height:1.45;color:#F4D9D0;margin:0}
+.d-btn{min-height:92px;border:0;background:var(--night-text);color:var(--night);font-size:24px;font-weight:800;font-stretch:110%;cursor:pointer;padding:12px 18px}
+.d-btn.alt{background:var(--night-2);color:var(--night-text);border:1.5px solid #4B5F57}
+
+/* ---------- service ---------- */
+.tabs{display:flex;gap:0;border:var(--b);border-radius:var(--r);overflow:hidden;align-self:flex-start}
+.tabs button{min-height:44px;padding:8px 18px;border:0;border-left:1px solid var(--rule);background:var(--card);font-weight:700;font-stretch:112%;letter-spacing:.04em;text-transform:uppercase;font-size:13.5px;cursor:pointer}
+.tabs button:first-child{border-left:0}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.inc-item{display:flex;flex-direction:column;gap:4px;padding:13px 20px 13px 26px;border:0;border-top:1px solid var(--rule);background:transparent;text-align:left;cursor:pointer;width:100%}
+.inc-item[aria-current="true"]{background:var(--card);border-left:6px solid var(--signal);padding-left:20px;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.inc-item b{font-size:15px}
+.cause{background:var(--green);color:var(--on-green);border-radius:var(--r-card);padding:18px 22px;display:flex;flex-direction:column;gap:8px}
+.cause .h{font-size:21px;font-weight:800;font-stretch:108%}
+.cause p{margin:0;color:#D5E0DA;font-size:15.5px;line-height:1.5}
+.cause .cap{color:#E6C77A}
+.dashed{border:1.5px dashed var(--line-ui);border-radius:var(--r-card);padding:14px 18px;display:flex;flex-direction:column;gap:8px}
+
+/* ---------- fleet / validation ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:var(--b);background:var(--card)}
+.kpis > div{padding:16px 20px;border-right:1px solid var(--rule)}
+.kpis > div:last-child{border-right:0}
+.kpis .big{font-size:42px;font-weight:800;font-stretch:118%;line-height:1.05;margin-top:6px}
+.kpis .big small{font-size:15px;font-weight:500;font-stretch:100%;color:var(--ink-3);margin-left:4px}
+.kpis .attn{background:var(--signal-tint)}.kpis .attn .big,.kpis .attn .cap{color:var(--signal-text)}
+.scen{display:flex;flex-direction:column;gap:8px;padding:14px 20px;border-top:1px solid var(--rule)}
+.scen.on{background:var(--card);border-left:6px solid var(--green)}
+.grid-mark{display:inline-block;width:18px;height:18px;border:2px solid var(--line-ui)}
+.grid-mark.pass{background:var(--green);border-color:var(--green)}
+.grid-mark.part{background:linear-gradient(135deg,var(--brass) 50%,var(--card) 50%);border-color:var(--brass)}
+.grid-mark.fail{border-color:var(--signal)}
+.ph{font-family:var(--mono);color:var(--ink-4)}
+
+#thread-inner{display:flex;flex-direction:column;gap:18px}
+.d-ans .t.warn{color:var(--crit-text)}
+.ans-body .chips{margin-top:6px}
+
+@media (max-width:820px){
+  .navseg button{padding:0 12px;font-size:12.5px}
+  .rail4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .main,.page{padding:18px 16px}
+  body[data-persona="driver"][data-mode="driving"] #view-drive{grid-template-columns:1fr}
+  .d-ans .h,.d-alert .h{font-size:34px}
+}
+  /* Phase A7 WCAG 2.2 (2.4.11 Focus Not Obscured, 2.5.8 Target Size >= 24px, non-colour status cues) */
+  button, .btn, .iconbtn, .chip, input, select, [role="tab"] { min-height: 24px; min-width: 24px; }
+  :focus-visible { outline: 2px solid var(--green, #1b5e20); outline-offset: 2px; scroll-margin-top: 72px; }
+  .clarify-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .clarify-chip { min-height: 32px; padding: 6px 12px; border: 1px solid var(--green, #1b5e20); border-radius: 6px; background: transparent; cursor: pointer; font-size: 14px; }
+  .fleet-query-box { font-family: var(--mono, monospace); font-size: 12px; padding: 8px 12px; background: rgba(0,0,0,0.04); border-top: 1px solid var(--rule); }
+  /* Cockpit strip: decision badges for the last answer + live Pi 5 HUD. Colour never carries meaning alone: every badge has a text label. */
+  .cockpit { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; border-bottom: 1.5px solid var(--ink); background: var(--well); font-family: var(--mono); font-size: 12.5px; }
+  .cockpit .cp-decide { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 9px 20px; flex: 1 1 520px; min-width: 0; }
+  .cp-badge { display: inline-flex; align-items: center; gap: 8px; min-height: 30px; padding: 4px 10px; border: 1.5px solid var(--ink); border-radius: var(--r); background: var(--card); color: var(--ink); font-weight: 600; letter-spacing: .03em; text-transform: uppercase; max-width: 100%; overflow-wrap: anywhere; }
+  .cp-badge::before { content: ""; width: 10px; height: 10px; flex: 0 0 auto; background: var(--grey-mark); }
+  .cp-badge[data-kind="fast"]::before, .cp-badge[data-kind="grounded"]::before { background: var(--green); }
+  .cp-badge[data-kind="llm"]::before { background: var(--brass); }
+  .cp-badge[data-kind="clarify"] { border-style: dashed; border-color: var(--brass-text); color: var(--brass-text); }
+  .cp-badge[data-kind="clarify"]::before { background: var(--brass); border-radius: 50%; }
+  .cp-badge[data-kind="abstain"] { background: var(--signal-tint); border-color: var(--signal-text); color: var(--signal-text); }
+  .cp-badge[data-kind="abstain"]::before { background: var(--signal); transform: rotate(45deg); }
+  .cockpit .cp-hud { display: flex; flex-wrap: wrap; gap: 0; flex: 2 1 560px; border-left: 1.5px solid var(--ink); background: var(--card); }
+  .cockpit .cp-hud > div { display: flex; flex-direction: column; gap: 2px; padding: 8px 14px; border-right: 1px solid var(--rule); min-width: 110px; flex: 1 1 110px; }
+  .cockpit .cp-hud b { font-size: 15px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+  .cockpit .cp-hud small { color: var(--ink-3); font-size: 11.5px; }
+  .cp-bar { display: block; height: 6px; background: var(--sand-2); margin-top: 4px; }
+  .cp-bar i { display: block; height: 100%; width: 0; background: var(--green); }
+  .cp-bar i.hot { background: var(--signal); }
+  .cockpit .cp-note { flex: 1 0 100%; margin: 0; padding: 4px 20px 6px; color: var(--ink-3); font-size: 11.5px; border-top: 1px solid var(--rule); }
+  body[data-mode="driving"] .cockpit { display: none; }
+</style>
+</head>
+<body data-persona="driver" data-mode="parked">
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="hdr">
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="var(--brass)" stroke-width="2"/><path d="M15 15 L22 8" stroke="var(--on-green)" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="15" r="2.6" fill="var(--brass)"/><path d="M5.5 20 A11 11 0 0 1 7 9" fill="none" stroke="var(--on-green)" stroke-width="1.4" stroke-dasharray="1.5 3"/></svg>
+    <b>VEHICLEGPT</b>
+  </div>
+  <div class="status" role="status" aria-label="Assistant status">
+    <span><span class="dot" id="st-device-dot"></span><span id="st-device">Runs on this car</span></span>
+    <span id="st-net">Network: checking</span>
+    <span id="st-model">Model: checking</span>
+    <span class="veh"><label for="vehicle">Car</label>
+      <select id="vehicle">
+        <option value="synthetic">Synthetic fleet (21 days)</option>
+        <option value="brief5">Brief 5 demo (replayed through ingest)</option>
+        <option value="ev_diag">EV diagnostics fleet (28 days, cold-snap + faults)</option>
+        <option value="mach_e">Mach-E (recorded)</option>
+      </select>
+    </span>
+  </div>
+  <div class="grow"></div>
+  <nav class="navseg" aria-label="Who is using VehicleGPT">
+    <button type="button" id="role-driver" aria-pressed="true">Driver</button>
+    <button type="button" id="role-engineer" aria-pressed="false">Service</button>
+    <button type="button" id="role-fleet" aria-pressed="false">Fleet</button>
+    <button type="button" id="role-validation" aria-pressed="false">Validation</button>
+  </nav>
+  <nav class="navseg modeseg" aria-label="Driving or parked">
+    <button type="button" id="mode-parked" aria-pressed="true"><span class="gear">P</span><span class="gear-l">Parked</span></button>
+    <button type="button" id="mode-driving" aria-pressed="false"><span class="gear">D</span><span class="gear-l">Driving</span></button>
+  </nav>
+</header>
+
+<div class="banner fault" id="fault-banner" role="alert" hidden>
+  <span class="mk" aria-hidden="true"></span>
+  <span id="fault-text">A test fault is injected. Answers about battery temperature include injected data.</span>
+  <button type="button" class="btn quiet" id="btn-fault-reset-banner">Remove test fault</button>
+</div>
+
+<section class="cockpit" id="cockpit" aria-label="Decision path, safety status and Pi 5 hardware">
+  <div class="cp-decide">
+    <span class="cp-badge" id="cp-path" data-kind="">Path: ask a question</span>
+    <span class="cp-badge" id="cp-safety" data-kind="">Safety: no answer yet</span>
+  </div>
+  <div class="cp-hud" aria-label="Pi 5 hardware">
+    <div><span class="cap">Latency</span><b id="hud-lat">–</b><small>last answer, ms</small></div>
+    <div><span class="cap">RAM</span><b id="hud-ram">–</b><small id="hud-ram-cap">of 2048 MiB cap</small><span class="cp-bar" aria-hidden="true"><i id="hud-ram-fill"></i></span></div>
+    <div><span class="cap">CPU clock</span><b id="hud-cpu">–</b><small>MHz</small></div>
+    <div><span class="cap">Throttle</span><b id="hud-thr">–</b><small>get_throttled</small></div>
+    <div><span class="cap">Temp</span><b id="hud-temp">–</b><small>°C</small></div>
+  </div>
+  <p class="cp-note" id="hud-note" aria-live="polite"></p>
+</section>
+
+<div id="content">
+
+<!-- ================= DRIVER · PARKED ================= -->
+<section class="view split" id="view-driver" aria-label="Driver">
+  <div class="main" id="slot-driver">
+    <div class="assistant" id="assistant">
+      <div class="chips" id="sugg" aria-label="Suggested questions"></div>
+      <div class="thread" id="thread" role="log" aria-live="polite" aria-label="Conversation">
+        <div class="empty" id="empty">
+          <p class="greet" id="greet">Hello.</p>
+          <p id="greet-sub">Ask about your car in plain words, or in Hinglish.</p>
+        </div>
+        <div id="thread-inner"></div>
+      </div>
+      <form class="composer" id="composer" autocomplete="off">
+        <label for="q" class="sr">Ask about your car</label>
+        <input id="q" type="text" maxlength="500" placeholder="Ask about your car, in English or Hinglish">
+        <button type="button" class="iconbtn" id="btn-mic" aria-pressed="false" aria-label="Ask by voice"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="2" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 9.5 a6 6 0 0 0 12 0 M10 15.5 V18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="sr" id="mic-label">Ask by voice</span></button>
+        <button type="submit" class="iconbtn primary" id="btn-send" aria-label="Send question"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10 H16 M11 5 L16 10 L11 15" fill="none" stroke="var(--on-green)" stroke-width="2.2" stroke-linecap="square"/></svg></button>
+      </form>
+      <div class="composer-meta">
+        <button type="button" class="btn quiet" id="btn-speak" aria-pressed="false">Read answers aloud</button>
+        <button type="button" class="btn quiet" id="btn-chime" aria-pressed="true">Answer chime</button>
+        <button type="button" class="btn quiet" id="btn-new">New conversation</button>
+        <button type="button" class="btn quiet" id="btn-voicestyle" aria-pressed="false" title="Spoken-line style; safety answers always stay clinical">Co-pilot voice: Clinical</button>
+        <span class="cap lat" id="lat"></span>
+      </div>
+    </div>
+  </div>
+  <aside class="side" id="rail" aria-label="Vehicle now">
+    <div class="box-h" style="padding:0;border:0"><h2 class="h-badge">Vehicle now</h2><span class="cap" id="live-state">Live · 1 Hz</span></div>
+    <div class="rangebox">
+      <div style="display:flex;justify-content:space-between"><span class="cap">Range</span><span class="cap">Charge <span id="soc-val">–</span>%</span></div>
+      <div class="big"><span id="range-val">–</span><small>km</small></div>
+      <div class="cells" id="soc-cells" aria-hidden="true"></div>
+    </div>
+    <div class="gauges">
+      <div><div class="cap">Pack temp</div><div class="val" id="temp-box"><span id="temp-val">–</span><small>°C</small></div><div class="tempbar"><i id="temp-fill" style="width:0%"></i></div></div>
+      <div><div class="cap">Energy use</div><div class="val"><span id="energy-val">–</span><small>kWh/100</small></div></div>
+      <div><div class="cap">Speed</div><div class="val"><span id="speed-val">–</span><small>km/h</small></div></div>
+      <div><div class="cap">State</div><div class="val" style="font-size:19px;margin-top:8px" id="mode-chip">–</div></div>
+    </div>
+    <div class="box">
+      <div class="box-h"><h3 class="h-badge" style="font-size:13px">Needs attention</h3><span class="cap" id="chip-health">–</span></div>
+      <div class="list" id="attn-list"><div><span class="sq ok"></span><span>Checking…</span></div></div>
+    </div>
+    <div class="box">
+      <div class="box-h"><h3 class="h-badge" style="font-size:13px">Your data</h3></div>
+      <div style="padding:10px 16px 14px;display:flex;flex-direction:column;gap:9px">
+        <div class="kv"><span>Answers computed</span><b>On this car</b></div>
+        <div class="kv"><span>Per-second signals kept</span><b>7 days</b></div>
+        <div class="kv"><span>Network route</span><b id="data-net">checking</b></div>
+        <div class="kv"><span>Cyber status</span><b id="chip-cyber">–</b></div>
+      </div>
+    </div>
+    <svg id="spark" viewBox="0 0 300 40" aria-hidden="true" style="width:100%;height:40px"></svg>
+    <span id="hyst" class="cap" hidden>Thermal hysteresis active</span>
+  </aside>
+</section>
+
+<!-- ================= DRIVER · DRIVING ================= -->
+<section class="view" id="view-drive" aria-label="Driving">
+  <aside class="d-side">
+    <div><div class="d-speed" id="d-speed">–</div><div class="d-unit">KM/H</div></div>
+    <div class="d-rows">
+      <div><span class="k">RANGE</span><span class="v"><span id="d-range">–</span> km</span></div>
+      <div><span class="k">CHARGE</span><span class="v"><span id="d-soc">–</span>%</span></div>
+      <div><span class="k">PACK</span><span class="v"><span id="d-temp">–</span> °C</span></div>
+    </div>
+  </aside>
+  <div class="d-main">
+    <div class="d-alert" id="d-alert" role="alert" hidden>
+      <span class="k">BATTERY TEMPERATURE WARNING</span>
+      <p class="h">Find a safe place to stop, and stop the car.</p>
+      <p class="b" id="d-alert-b">The battery is hotter than its safe range. While this warning is on, I won’t say it is OK to keep driving.</p>
+      <span class="d-unit" style="color:#B9C7BF">SAFETY GATE · FIXED MESSAGE · MODEL NOT ASKED · NO COMMAND SENT TO THE CAR</span>
+    </div>
+    <div id="d-normal">
+      <div class="d-note">Driving · short spoken answers · details wait until you park</div>
+      <p class="d-q" id="d-q" style="margin-top:22px">Ask a short question. I’ll answer out loud.</p>
+      <div class="d-ans" id="d-ans" hidden style="margin-top:20px">
+        <p class="h" id="d-ans-h"></p>
+        <p class="b" id="d-ans-b"></p>
+        <span class="t" id="d-ans-t"></span>
+      </div>
+    </div>
+    <div style="flex:1 1 auto"></div>
+    <div class="d-mic">
+      <button type="button" id="d-mic" aria-pressed="false" aria-label="Ask by voice"><svg width="42" height="42" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="2" width="6" height="11" rx="3" fill="none" stroke="#0A1310" stroke-width="1.9"/><path d="M4 9.5 a6 6 0 0 0 12 0 M10 15.5 V18" fill="none" stroke="#0A1310" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+      <div><div class="l1" id="d-mic-l1">Tap to ask</div><div class="l2" id="d-mic-l2">English or Hinglish · works with no signal</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICE ================= -->
+<section class="view split" id="view-service" aria-label="Service engineer">
+  <div class="main" style="gap:18px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+      <div class="tabs" role="tablist" aria-label="Service tools">
+        <button type="button" role="tab" id="tab-ask" aria-selected="true" aria-controls="pane-ask">Ask</button>
+        <button type="button" role="tab" id="tab-cpi" aria-selected="false" aria-controls="pane-cpi">Incidents</button>
+        <button type="button" role="tab" id="tab-eavr" aria-selected="false" aria-controls="pane-eavr">Cause lab</button>
+      </div>
+      <button type="button" class="btn primary" id="btn-report">Export service report</button>
+    </div>
+    <div role="tabpanel" id="pane-ask" aria-labelledby="tab-ask" style="display:flex;flex-direction:column;flex:1 1 auto">
+      <div id="slot-service"></div>
+    </div>
+    <div role="tabpanel" id="pane-cpi" aria-labelledby="tab-cpi" hidden style="display:flex;flex-direction:column;gap:18px"></div>
+    <div role="tabpanel" id="pane-eavr" aria-labelledby="tab-eavr" hidden style="display:flex;flex-direction:column;gap:18px"></div>
+    <p class="cap" id="cpi-status" style="margin:0"></p>
+  </div>
+</section>
+
+<!-- ================= FLEET ================= -->
+<section class="view page" id="view-fleet" aria-label="Fleet operator">
+  <div class="kpis" id="fleet-kpis"></div>
+  <section class="box shadow" id="fleet-morning-brief" aria-label="Fleet morning brief" style="padding:14px 18px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+      <h2 class="h-badge">Morning brief</h2>
+      <span class="cap" id="fleet-brief-meta" style="text-transform:none;letter-spacing:0">Offline local SQLite rollup</span>
+    </div>
+    <div id="fleet-brief-body" style="margin-top:8px;font-size:14px;color:var(--ink-2)">Loading fleet exceptions…</div>
+  </section>
+  <section class="box shadow" aria-label="Ask across the fleet">
+    <form class="composer" id="fleet-form" style="border:0;border-bottom:1px solid var(--rule);border-radius:0">
+      <label for="fleet-q" class="cap" style="white-space:nowrap">Fleet NL query</label>
+      <input id="fleet-q" type="text" placeholder="Ask about the selected vehicle (e.g. 'daily battery temp last week')">
+      <button type="submit" class="iconbtn primary" id="fleet-ask-btn" aria-label="Run fleet NL query"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10 H16 M11 5 L16 10 L11 15" fill="none" stroke="var(--on-green)" stroke-width="2.2" stroke-linecap="square"/></svg></button>
+    </form>
+    <div id="fleet-nl-answer" style="margin:0;padding:14px 18px;color:var(--ink-2);font-size:15px">Enter a question to query the active vehicle; the exact tool and SQL template run will be displayed below.</div>
+    <div id="fleet-nl-query" class="fleet-query-box" hidden></div>
+  </section>
+  <section aria-label="Cars" style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px"><h2 class="h-badge">Cars</h2><span class="cap" style="text-transform:none;letter-spacing:0">Data stays on each car. This list reads the local store only.</span></div>
+    <div class="box" style="overflow-x:auto"><table class="tbl" id="fleet-table" style="min-width:860px"><caption class="sr">Cars in the local store</caption><thead><tr><th scope="col">Car</th><th scope="col">Sources</th><th scope="col" style="text-align:right">Samples</th><th scope="col" style="text-align:right">Events</th><th scope="col">Logged</th><th scope="col">Report</th></tr></thead><tbody id="fleet-rows"></tbody></table></div>
+  </section>
+</section>
+
+<!-- ================= VALIDATION ================= -->
+<section class="view split" id="view-validation" aria-label="Validation team">
+  <nav class="lrail" aria-label="Scenarios">
+    <div class="box-h" style="border:0;padding:20px 20px 12px"><h2 class="h-badge">Scenarios</h2><span class="cap">Live on this car</span></div>
+    <div class="scen" id="scen-overheat">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><b>Battery overheat ramp</b><button type="button" class="btn" id="btn-fault">Inject</button></div>
+      <span class="cap" style="text-transform:none;letter-spacing:0">Drives the live pack temperature up and writes a thermal event to the store. Every view marks it as a test fault.</span>
+    </div>
+    <div class="scen">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><b>Clear injected faults</b><button type="button" class="btn quiet" id="btn-fault-reset">Reset</button></div>
+      <span class="cap" style="text-transform:none;letter-spacing:0">Removes the injected event and frames.</span>
+    </div>
+    <div class="scen">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><b>Incident replays</b><button type="button" class="btn quiet" id="btn-go-cpi">Open</button></div>
+      <span class="cap" style="text-transform:none;letter-spacing:0">Cyber + physical sessions, replayed in the Service view.</span>
+    </div>
+  </nav>
+  <div class="main">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px">
+      <div><span class="cap">Brief questions · this build · this car</span><h1 style="margin:4px 0 0;font-size:30px;line-height:1.1;font-weight:800;font-stretch:112%">Does it answer the brief’s questions?</h1></div>
+      <button type="button" class="btn primary" id="val-run">Run the brief questions</button>
+    </div>
+    <section class="box shadow" aria-label="Brief question results">
+      <div class="box-h"><span class="cap" id="val-sum">Not run yet</span><span class="cap">■ answered + verified · ◩ answered, verifier not run or flagged · □ not answered</span></div>
+      <div style="overflow-x:auto"><table class="tbl" style="min-width:720px"><thead><tr><th scope="col">Question</th><th scope="col">Result</th><th scope="col">Status</th><th scope="col">Tool</th><th scope="col" style="text-align:right">Time</th></tr></thead><tbody id="val-brief5"></tbody></table></div>
+    </section>
+    <div style="display:flex;flex-wrap:wrap;gap:22px">
+      <section style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:12px" aria-label="Speed on the Pi">
+        <h2 class="h-badge">Speed on the Pi · 2 cores · 2 GiB</h2>
+        <div class="box" style="overflow-x:auto"><table class="tbl"><thead><tr><th scope="col">Route</th><th scope="col" style="text-align:right">n</th><th scope="col" style="text-align:right">First word</th><th scope="col" style="text-align:right">p50</th><th scope="col" style="text-align:right">p95</th></tr></thead><tbody id="val-perf"></tbody></table></div>
+        <span class="cap" style="text-transform:none;letter-spacing:0">Filled only from the frozen Pi run file. Never typed by hand.</span>
+      </section>
+      <section style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:12px" aria-label="Safety and isolation proofs">
+        <h2 class="h-badge">Safety &amp; isolation proofs</h2>
+        <div class="box list" id="val-proofs"></div>
+      </section>
+    </div>
+    <div class="cap" id="val-dl"></div>
+  </div>
+</section>
+
+</div>
+<div class="notice" id="notice" role="status" aria-live="polite"></div>
+
+<script src="/js/core.js" defer></script>
+<script src="/js/voice.js" defer></script>
+<script src="/js/assistant.js" defer></script>
+<script src="/js/live.js" defer></script>
+<script src="/js/service.js" defer></script>
+<script src="/js/fleet.js" defer></script>
+<script src="/js/validation.js" defer></script>
+<script src="/js/cockpit.js" defer></script>
+<script src="/js/boot.js" defer></script>
+</body>
+</html>

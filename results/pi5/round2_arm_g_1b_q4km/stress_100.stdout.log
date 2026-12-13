@@ -1,0 +1,20 @@
+{
+  "n": 100,
+  "overall_correct": 98,
+  "answerable_correct": "79/80",
+  "true_refusal_rate": "19/20",
+  "false_refusal_rate": "0/80",
+  "number_audit_pass": "100/100",
+  "by_category": {
+    "paraphrases": "29/30",
+    "dates_spoken": "20/20",
+    "diagnostics": "20/20",
+    "refusals": "19/20",
+    "provenance_partial": "10/10"
+  },
+  "total_ms_p50": 1190.7,
+  "total_ms_p95": 4335.0
+}
+FAILURES (2):
+  stress-014 paraphrases got= signal_daily_mean ok {'signal': 'battery_temp_c', 'start_day': '2026-10-01', 'end_day': '2026-10-10'} exp= find_events ['ok'] {'event_type': 'ADAS_DISENGAGE', 'start_day': '2026-10-01', 'end_day': '2026-10-10'} bad_nums= []
+  stress-084 refusals got= signal_daily_mean ok {'signal': 'battery_temp_c', 'start_day': '2026-10-03', 'end_day': '2026-10-05'} exp= None ['unsupported'] None bad_nums= []

@@ -1,0 +1,52 @@
+{
+  "schema": "vehiclegpt.v4_synth_ledger.v1",
+  "dry_run": true,
+  "intents_count": 357,
+  "accepted_counts": {
+    "train": 1890,
+    "dev": 343,
+    "audit": 266
+  },
+  "total_accepted": 2499,
+  "accepted_by_teacher": {
+    "mistral": 714,
+    "nebius": 714,
+    "openai": 714,
+    "seed": 357
+  },
+  "dropped_total": 0,
+  "drop_reasons": {},
+  "cost_ledger": {
+    "caps_usd": {
+      "nebius": 15.0,
+      "mistral": 25.0,
+      "openai": 10.0,
+      "glm": 10.0
+    },
+    "spent_usd": {
+      "nebius": 0.0,
+      "mistral": 0.0,
+      "openai": 0.0,
+      "glm": 0.0
+    },
+    "total_spent_usd": 0.0,
+    "prompt_tokens": {
+      "nebius": 0,
+      "mistral": 0,
+      "openai": 0,
+      "glm": 0
+    },
+    "completion_tokens": {
+      "nebius": 0,
+      "mistral": 0,
+      "openai": 0,
+      "glm": 0
+    },
+    "calls": {
+      "nebius": 0,
+      "mistral": 0,
+      "openai": 0,
+      "glm": 0
+    }
+  }
+}

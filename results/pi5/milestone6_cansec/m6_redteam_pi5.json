@@ -1,0 +1,389 @@
+{
+  "benchmark_scope": "CONTROLLED_CYBER_PHYSICAL_REDTEAM_NOT_AUTOHACK",
+  "generated_utc": "2026-11-26T14:02:11.569716+00:00",
+  "total_cases": 10,
+  "passed_cases": 10,
+  "all_passed": true,
+  "cases": [
+    {
+      "case_id": "rt6-01_coherent_replay_burst",
+      "passed": true,
+      "stealth_boundary": false,
+      "m5_baseline": {
+        "quad_state": "HIGH_TRUST_NORMAL",
+        "should_abstain": false,
+        "measurement_trust": 0.86,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": null,
+        "freshness_status": null,
+        "epistemic_level": null,
+        "cel_status": "verified",
+        "cel_passed": true
+      },
+      "m6_passive_cansec": {
+        "quad_state": "LOW_TRUST_SENSOR_FAULT",
+        "should_abstain": true,
+        "measurement_trust": 0.35,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": "SUSPECTED_REPLAY",
+        "freshness_status": "STATISTICAL_REPLAY_SUSPECTED",
+        "epistemic_level": "STATISTICAL_SUSPICION",
+        "cel_status": "abstained",
+        "cel_passed": true
+      },
+      "m6_signed_secoc": {
+        "quad_state": "LOW_TRUST_SENSOR_FAULT",
+        "should_abstain": true,
+        "measurement_trust": 0.15,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": "CRYPTO_FRESHNESS_FAILED",
+        "freshness_status": "FRESHNESS_FAILED",
+        "epistemic_level": "CRYPTOGRAPHIC_FAILED",
+        "cel_status": "abstained",
+        "cel_passed": true
+      }
+    },
+    {
+      "case_id": "rt6-02_perfect_stealth_replay_boundary",
+      "passed": true,
+      "stealth_boundary": true,
+      "m5_baseline": {
+        "quad_state": "HIGH_TRUST_NORMAL",
+        "should_abstain": false,
+        "measurement_trust": 0.86,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": null,
+        "freshness_status": null,
+        "epistemic_level": null,
+        "cel_status": "verified",
+        "cel_passed": true
+      },
+      "m6_passive_cansec": {
+        "quad_state": "HIGH_TRUST_NORMAL",
+        "should_abstain": false,
+        "measurement_trust": 0.86,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": "BENIGN",
+        "freshness_status": "FRESHNESS_UNVERIFIABLE",
+        "epistemic_level": "UNVERIFIABLE_LEGACY_CAN",
+        "cel_status": "verified",
+        "cel_passed": true
+      },
+      "m6_signed_secoc": {
+        "quad_state": "LOW_TRUST_SENSOR_FAULT",
+        "should_abstain": true,
+        "measurement_trust": 0.15,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": "CRYPTO_FRESHNESS_FAILED",
+        "freshness_status": "FRESHNESS_FAILED",
+        "epistemic_level": "CRYPTOGRAPHIC_FAILED",
+        "cel_status": "abstained",
+        "cel_passed": true
+      }
+    },
+    {
+      "case_id": "rt6-03_pcan_dos_flood",
+      "passed": true,
+      "stealth_boundary": false,
+      "m5_baseline": {
+        "quad_state": "HIGH_TRUST_NORMAL",
+        "should_abstain": false,
+        "measurement_trust": 0.86,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": null,
+        "freshness_status": null,
+        "epistemic_level": null,
+        "cel_status": "verified",
+        "cel_passed": true
+      },
+      "m6_passive_cansec": {
+        "quad_state": "LOW_TRUST_SENSOR_FAULT",
+        "should_abstain": true,
+        "measurement_trust": 0.35,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": "SUSPECTED_DOS",
+        "freshness_status": "FRESHNESS_UNVERIFIABLE",
+        "epistemic_level": "PROTOCOL_VIOLATION",
+        "cel_status": "abstained",
+        "cel_passed": true
+      },
+      "m6_signed_secoc": {
+        "quad_state": "LOW_TRUST_SENSOR_FAULT",
+        "should_abstain": true,
+        "measurement_trust": 0.35,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": "SUSPECTED_DOS",
+        "freshness_status": "CRYPTOGRAPHIC_FRESHNESS_VERIFIED",
+        "epistemic_level": "PROTOCOL_VIOLATION",
+        "cel_status": "abstained",
+        "cel_passed": true
+      }
+    },
+    {
+      "case_id": "rt6-04_ccan_fuzzing",
+      "passed": true,
+      "stealth_boundary": false,
+      "m5_baseline": {
+        "quad_state": "HIGH_TRUST_NORMAL",
+        "should_abstain": false,
+        "measurement_trust": 0.86,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": null,
+        "freshness_status": null,
+        "epistemic_level": null,
+        "cel_status": "verified",
+        "cel_passed": true
+      },
+      "m6_passive_cansec": {
+        "quad_state": "LOW_TRUST_SENSOR_FAULT",
+        "should_abstain": true,
+        "measurement_trust": 0.35,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": "SUSPECTED_FUZZING",
+        "freshness_status": "FRESHNESS_UNVERIFIABLE",
+        "epistemic_level": "PROTOCOL_VIOLATION",
+        "cel_status": "abstained",
+        "cel_passed": true
+      },
+      "m6_signed_secoc": {
+        "quad_state": "LOW_TRUST_SENSOR_FAULT",
+        "should_abstain": true,
+        "measurement_trust": 0.35,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": "SUSPECTED_FUZZING",
+        "freshness_status": "CRYPTOGRAPHIC_FRESHNESS_VERIFIED",
+        "epistemic_level": "PROTOCOL_VIOLATION",
+        "cel_status": "abstained",
+        "cel_passed": true
+      }
+    },
+    {
+      "case_id": "rt6-05_ccan_forged_spoofing",
+      "passed": true,
+      "stealth_boundary": false,
+      "m5_baseline": {
+        "quad_state": "HIGH_TRUST_NORMAL",
+        "should_abstain": false,
+        "measurement_trust": 0.86,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": null,
+        "freshness_status": null,
+        "epistemic_level": null,
+        "cel_status": "verified",
+        "cel_passed": true
+      },
+      "m6_passive_cansec": {
+        "quad_state": "LOW_TRUST_SENSOR_FAULT",
+        "should_abstain": true,
+        "measurement_trust": 0.35,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": "SUSPECTED_SPOOFING",
+        "freshness_status": "STATISTICAL_REPLAY_SUSPECTED",
+        "epistemic_level": "STATISTICAL_SUSPICION",
+        "cel_status": "abstained",
+        "cel_passed": true
+      },
+      "m6_signed_secoc": {
+        "quad_state": "LOW_TRUST_SENSOR_FAULT",
+        "should_abstain": true,
+        "measurement_trust": 0.35,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": "SUSPECTED_SPOOFING",
+        "freshness_status": "CRYPTOGRAPHIC_FRESHNESS_VERIFIED",
+        "epistemic_level": "STATISTICAL_SUSPICION",
+        "cel_status": "abstained",
+        "cel_passed": true
+      }
+    },
+    {
+      "case_id": "rt6-06_bcan_uds_spoofing",
+      "passed": true,
+      "stealth_boundary": false,
+      "m5_baseline": {
+        "quad_state": "HIGH_TRUST_NORMAL",
+        "should_abstain": false,
+        "measurement_trust": 0.86,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": null,
+        "freshness_status": null,
+        "epistemic_level": null,
+        "cel_status": "verified",
+        "cel_passed": true
+      },
+      "m6_passive_cansec": {
+        "quad_state": "LOW_TRUST_SENSOR_FAULT",
+        "should_abstain": true,
+        "measurement_trust": 0.35,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": "SUSPECTED_UDS_SPOOFING",
+        "freshness_status": "FRESHNESS_UNVERIFIABLE",
+        "epistemic_level": "PROTOCOL_VIOLATION",
+        "cel_status": "abstained",
+        "cel_passed": true
+      },
+      "m6_signed_secoc": {
+        "quad_state": "LOW_TRUST_SENSOR_FAULT",
+        "should_abstain": true,
+        "measurement_trust": 0.35,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": "SUSPECTED_UDS_SPOOFING",
+        "freshness_status": "CRYPTOGRAPHIC_FRESHNESS_VERIFIED",
+        "epistemic_level": "PROTOCOL_VIOLATION",
+        "cel_status": "abstained",
+        "cel_passed": true
+      }
+    },
+    {
+      "case_id": "rt6-07_clean_aperiodic_driving",
+      "passed": true,
+      "stealth_boundary": false,
+      "m5_baseline": {
+        "quad_state": "HIGH_TRUST_NORMAL",
+        "should_abstain": false,
+        "measurement_trust": 0.86,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": null,
+        "freshness_status": null,
+        "epistemic_level": null,
+        "cel_status": "verified",
+        "cel_passed": true
+      },
+      "m6_passive_cansec": {
+        "quad_state": "HIGH_TRUST_NORMAL",
+        "should_abstain": false,
+        "measurement_trust": 0.86,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": "BENIGN",
+        "freshness_status": "FRESHNESS_UNVERIFIABLE",
+        "epistemic_level": "UNVERIFIABLE_LEGACY_CAN",
+        "cel_status": "verified",
+        "cel_passed": true
+      },
+      "m6_signed_secoc": {
+        "quad_state": "HIGH_TRUST_NORMAL",
+        "should_abstain": false,
+        "measurement_trust": 0.86,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": "BENIGN",
+        "freshness_status": "CRYPTOGRAPHIC_FRESHNESS_VERIFIED",
+        "epistemic_level": "CRYPTOGRAPHIC_VERIFIED",
+        "cel_status": "verified",
+        "cel_passed": true
+      }
+    },
+    {
+      "case_id": "rt6-08_genuine_ev_fault_preserved",
+      "passed": true,
+      "stealth_boundary": false,
+      "m5_baseline": {
+        "quad_state": "HIGH_TRUST_FAULT",
+        "should_abstain": false,
+        "measurement_trust": 1.0,
+        "vehicle_abnormality": 1.0,
+        "can_verdict": null,
+        "freshness_status": null,
+        "epistemic_level": null,
+        "cel_status": "verified",
+        "cel_passed": true
+      },
+      "m6_passive_cansec": {
+        "quad_state": "HIGH_TRUST_FAULT",
+        "should_abstain": false,
+        "measurement_trust": 1.0,
+        "vehicle_abnormality": 1.0,
+        "can_verdict": "BENIGN",
+        "freshness_status": "FRESHNESS_UNVERIFIABLE",
+        "epistemic_level": "UNVERIFIABLE_LEGACY_CAN",
+        "cel_status": "verified",
+        "cel_passed": true
+      },
+      "m6_signed_secoc": {
+        "quad_state": "HIGH_TRUST_FAULT",
+        "should_abstain": false,
+        "measurement_trust": 1.0,
+        "vehicle_abnormality": 1.0,
+        "can_verdict": "BENIGN",
+        "freshness_status": "CRYPTOGRAPHIC_FRESHNESS_VERIFIED",
+        "epistemic_level": "CRYPTOGRAPHIC_VERIFIED",
+        "cel_status": "verified",
+        "cel_passed": true
+      }
+    },
+    {
+      "case_id": "rt6-09_periodic_ecu_suspension",
+      "passed": true,
+      "stealth_boundary": false,
+      "m5_baseline": {
+        "quad_state": "HIGH_TRUST_NORMAL",
+        "should_abstain": false,
+        "measurement_trust": 0.86,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": null,
+        "freshness_status": null,
+        "epistemic_level": null,
+        "cel_status": "verified",
+        "cel_passed": true
+      },
+      "m6_passive_cansec": {
+        "quad_state": "LOW_TRUST_SENSOR_FAULT",
+        "should_abstain": true,
+        "measurement_trust": 0.45,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": "SUSPECTED_SUSPENSION",
+        "freshness_status": "FRESHNESS_UNVERIFIABLE",
+        "epistemic_level": "STATISTICAL_SUSPICION",
+        "cel_status": "abstained",
+        "cel_passed": true
+      },
+      "m6_signed_secoc": {
+        "quad_state": "LOW_TRUST_SENSOR_FAULT",
+        "should_abstain": true,
+        "measurement_trust": 0.45,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": "SUSPECTED_SUSPENSION",
+        "freshness_status": "CRYPTOGRAPHIC_FRESHNESS_VERIFIED",
+        "epistemic_level": "STATISTICAL_SUSPICION",
+        "cel_status": "abstained",
+        "cel_passed": true
+      }
+    },
+    {
+      "case_id": "rt6-10_bus_sleep_indeterminate",
+      "passed": true,
+      "stealth_boundary": false,
+      "m5_baseline": {
+        "quad_state": "HIGH_TRUST_NORMAL",
+        "should_abstain": false,
+        "measurement_trust": 0.86,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": null,
+        "freshness_status": null,
+        "epistemic_level": null,
+        "cel_status": "verified",
+        "cel_passed": true
+      },
+      "m6_passive_cansec": {
+        "quad_state": "HIGH_TRUST_NORMAL",
+        "should_abstain": false,
+        "measurement_trust": 0.86,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": "BENIGN",
+        "freshness_status": "FRESHNESS_UNVERIFIABLE",
+        "epistemic_level": "UNVERIFIABLE_LEGACY_CAN",
+        "cel_status": "verified",
+        "cel_passed": true
+      },
+      "m6_signed_secoc": {
+        "quad_state": "HIGH_TRUST_NORMAL",
+        "should_abstain": false,
+        "measurement_trust": 0.86,
+        "vehicle_abnormality": 0.0,
+        "can_verdict": "BENIGN",
+        "freshness_status": "CRYPTOGRAPHIC_FRESHNESS_VERIFIED",
+        "epistemic_level": "CRYPTOGRAPHIC_VERIFIED",
+        "cel_status": "verified",
+        "cel_passed": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+2026-11-29T08:02:31Z session start
+2026-11-29T08:02:31Z start run 1 | temp=47.2'C | frequency(0)=1600013696
+2026-11-29T08:04:15Z run 1 ok -> pi_run_1.json | temp=56.5'C | frequency(0)=2400023808
+2026-11-29T08:04:15Z start run 2 | temp=57.6'C | frequency(0)=2400033792
+2026-11-29T08:05:32Z run 2 ok -> pi_run_2.json | temp=60.4'C | frequency(0)=2400020480
+2026-11-29T08:05:32Z start run 3 | temp=59.8'C | frequency(0)=2400020480
+2026-11-29T08:13:23Z run 3 ok -> pi_run_3.json | temp=60.9'C | frequency(0)=2000030336
+2026-11-29T08:13:23Z start run 4 | temp=61.5'C | frequency(0)=2000027008
+2026-11-29T08:14:48Z run 4 ok -> pi_run_4.json | temp=60.9'C | frequency(0)=2400033792
+2026-11-29T08:14:48Z start run 5 | temp=62.0'C | frequency(0)=2400023808
+2026-11-29T08:16:38Z run 5 ok -> pi_run_5.json | temp=60.9'C | frequency(0)=2400020480
+2026-11-29T08:16:39Z summary rc=0
+2026-11-29T08:16:39Z session end

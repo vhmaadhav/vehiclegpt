@@ -1,0 +1,4055 @@
+{
+ "summary": {
+  "n": 300,
+  "call_exact": 0.22333333333333333,
+  "tool_acc": 0.25666666666666665,
+  "verifier_pass": 0.32666666666666666,
+  "seconds": 1131.6,
+  "by_variant": {
+   "public_bench": {
+    "n": 200,
+    "call_exact": 0.19,
+    "verifier_pass": 0.165
+   },
+   "plain": {
+    "n": 52,
+    "call_exact": 0.308,
+    "verifier_pass": 0.577
+   },
+   "indian_english": {
+    "n": 16,
+    "call_exact": 0.375,
+    "verifier_pass": 0.875
+   },
+   "units": {
+    "n": 3,
+    "call_exact": 0.0,
+    "verifier_pass": 0.667
+   },
+   "asr": {
+    "n": 19,
+    "call_exact": 0.211,
+    "verifier_pass": 0.684
+   },
+   "dm_date": {
+    "n": 4,
+    "call_exact": 0.5,
+    "verifier_pass": 0.5
+   },
+   "hinglish": {
+    "n": 6,
+    "call_exact": 0.167,
+    "verifier_pass": 0.667
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "dev-00000",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-07\",\"end_day\":\"2026-10-12\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00001",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-14\",\"end_day\":\"2026-10-19\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-14\", \"to\": \"2026-10-19\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-19 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00002",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-13\",\"end_day\":\"2026-10-18\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00003",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-14\",\"end_day\":\"2026-10-19\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-14\", \"to\": \"2026-10-19\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-19 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00004",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-12\",\"end_day\":\"2026-10-16\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00005",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-18\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-18\", \"to\": \"2026-10-21\"}}",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00006",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-19\",\"end_day\":\"2026-10-19\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00007",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_anomalies\",\"args\":{\"start_day\":\"2026-10-16\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00008",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-10\",\"end_day\":\"2026-10-18\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00009",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-13\",\"end_day\":\"2026-10-16\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00010",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_before_event\",\"args\":{\"event_type\":\"BATTERY_OVERHEAT_WARN\",\"day\":\"2026-10-19\",\"minutes_before\":30,\"signal\":\"speed_kmh\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00011",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-14\",\"end_day\":\"2026-10-19\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00012",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_before_event\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"day\":\"2026-10-10\",\"minutes_before\":15,\"signal\":\"speed_kmh\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00013",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-02\",\"end_day\":\"2026-10-04\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00014",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-17\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00015",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-01\",\"end_day\":\"2026-10-06\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-01\", \"to\": \"2026-10-06\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-06 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00016",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_anomalies\",\"args\":{\"start_day\":\"2026-10-20\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00017",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-20\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-20\", \"to\": \"2026-10-21\"}}",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00018",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-08\",\"end_day\":\"2026-10-13\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-08\", \"to\": \"2026-10-13\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-13 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00019",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-09\",\"end_day\":\"2026-10-14\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-09\", \"to\": \"2026-10-14\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-14 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00020",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"find_events\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"start_day\":\"2026-10-12\",\"end_day\":\"2026-10-15\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00021",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-11\",\"end_day\":\"2026-10-13\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00022",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"find_events\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"start_day\":\"2026-10-17\",\"end_day\":\"2026-10-20\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00023",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-05\",\"end_day\":\"2026-10-10\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00024",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-19\",\"end_day\":\"2026-10-19\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00025",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_before_event\",\"args\":{\"event_type\":\"BATTERY_OVERHEAT_WARN\",\"day\":\"2026-10-05\",\"minutes_before\":15,\"signal\":\"speed_kmh\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00026",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-16\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00027",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-19\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00028",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_anomalies\",\"args\":{\"start_day\":\"2026-10-11\",\"end_day\":\"2026-10-15\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00029",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-11\",\"end_day\":\"2026-10-13\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-11\", \"to\": \"2026-10-13\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-13 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00030",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-08\",\"end_day\":\"2026-10-14\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00031",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-05\",\"end_day\":\"2026-10-05\"}}",
+   "answer": "The mean speed_kmh for the 10 minutes leading up to the first BATTERY_OVERHEAT_WARN on 2026-10-05 is 26.87 km/h.",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00032",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_anomalies\",\"args\":{\"start_day\":\"2026-10-19\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00033",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-20\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00034",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"largest_daily_drop\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-20\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "The largest daily drop in speed occurred on 2026-10-21 at 23:59. The drop was 28.62 km/h.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00035",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"energy_kwh_100km\",\"start_day\":\"2026-10-11\",\"end_day\":\"2026-10-17\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00036",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-07\",\"end_day\":\"2026-10-11\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-07\", \"to\": \"2026-10-11\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-11 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00037",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"find_events\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"start_day\":\"2026-10-18\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00038",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"largest_daily_drop\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-14\",\"end_day\":\"2026-10-16\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00039",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-13\",\"end_day\":\"2026-10-13\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00040",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-08\",\"end_day\":\"2026-10-15\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-08\", \"to\": \"2026-10-15\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-15 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00041",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_anomalies\",\"args\":{\"start_day\":\"2026-10-10\",\"end_day\":\"2026-10-16\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00042",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-14\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00043",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-03\",\"end_day\":\"2026-10-06\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00044",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_anomalies\",\"args\":{\"start_day\":\"2026-10-01\",\"end_day\":\"2026-10-04\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00045",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_anomalies\",\"args\":{\"start_day\":\"2026-10-02\",\"end_day\":\"2026-10-10\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00046",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-18\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00047",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-15\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00048",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-15\",\"end_day\":\"2026-10-17\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00049",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"find_events\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"start_day\":\"2026-10-09\",\"end_day\":\"2026-10-11\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00050",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-15\",\"end_day\":\"2026-10-19\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00051",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-12\",\"end_day\":\"2026-10-19\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00052",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-04\",\"end_day\":\"2026-10-09\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00053",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-20\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00054",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-14\",\"end_day\":\"2026-10-16\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-14\", \"to\": \"2026-10-16\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-16 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00055",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-14\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "CALL {\"tool\": \"largest_daily_drop\", \"args\": {\"signal\": \"speed_kmh\", \"start_day\": \"2026-10-14\", \"end_day\": \"2026-10-21\"}}",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00056",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-08\",\"end_day\":\"2026-10-14\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00057",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-05\",\"end_day\":\"2026-10-05\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00058",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-17\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00059",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_before_event\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"day\":\"2026-10-14\",\"minutes_before\":15,\"signal\":\"speed_kmh\"}}",
+   "answer": "The mean energy usage per 100 km for the 15 minutes leading up to the first driver takeovers from ADAS on 2026-10-14 is 19.41 kWh/100 km.",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00060",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-07\",\"end_day\":\"2026-10-09\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-07\", \"to\": \"2026-10-09\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-09 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00061",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"find_events\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"start_day\":\"2026-10-20\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00062",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-07\",\"end_day\":\"2026-10-13\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00063",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-11\",\"end_day\":\"2026-10-19\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-11\", \"to\": \"2026-10-19\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-19 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00064",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-17\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-17\", \"to\": \"2026-10-21\"}}",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00065",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"find_events\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"start_day\":\"2026-10-17\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00066",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-19\",\"end_day\":\"2026-10-19\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00067",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-14\",\"end_day\":\"2026-10-20\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00068",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"find_events\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"start_day\":\"2026-10-19\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00069",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-05\",\"end_day\":\"2026-10-11\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00070",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-09\",\"end_day\":\"2026-10-17\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00071",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_anomalies\",\"args\":{\"start_day\":\"2026-10-15\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00072",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-20\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00073",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_anomalies\",\"args\":{\"start_day\":\"2026-10-13\",\"end_day\":\"2026-10-20\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00074",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-05\",\"end_day\":\"2026-10-05\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00075",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-05\",\"end_day\":\"2026-10-05\"}}",
+   "answer": "The mean speed_kmh for the 20 minutes leading up to the first BATTERY_OVERHEAT_WARN on 2026-10-05 is 28.2 km/h.",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00076",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-06\",\"end_day\":\"2026-10-12\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00077",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-15\",\"end_day\":\"2026-10-17\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00078",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-08\",\"end_day\":\"2026-10-11\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00079",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-01\",\"end_day\":\"2026-10-07\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-01\", \"to\": \"2026-10-07\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-07 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00080",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-08\",\"end_day\":\"2026-10-10\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00081",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_before_event\",\"args\":{\"event_type\":\"BATTERY_OVERHEAT_WARN\",\"day\":\"2026-10-13\",\"minutes_before\":15,\"signal\":\"speed_kmh\"}}",
+   "answer": "The average speed in the 15 minutes before the first overheating alert on 2026-10-13 was approximately 28.74 km/h.",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00082",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-20\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00083",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-01\",\"end_day\":\"2026-10-07\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00084",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-14\",\"end_day\":\"2026-10-15\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00085",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"energy_kwh_100km\",\"start_day\":\"2026-10-06\",\"end_day\":\"2026-10-10\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00086",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"find_events\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"start_day\":\"2026-10-09\",\"end_day\":\"2026-10-15\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00087",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-07\",\"end_day\":\"2026-10-12\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00088",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-13\",\"end_day\":\"2026-10-13\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00089",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-08\",\"end_day\":\"2026-10-10\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00090",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-16\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00091",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-16\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00092",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"find_events\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"start_day\":\"2026-10-08\",\"end_day\":\"2026-10-13\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00093",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"find_events\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"start_day\":\"2026-10-02\",\"end_day\":\"2026-10-06\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00094",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_anomalies\",\"args\":{\"start_day\":\"2026-10-20\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00095",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-14\",\"end_day\":\"2026-10-14\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00096",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-07\",\"end_day\":\"2026-10-11\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00097",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_before_event\",\"args\":{\"event_type\":\"BATTERY_OVERHEAT_WARN\",\"day\":\"2026-10-13\",\"minutes_before\":20,\"signal\":\"speed_kmh\"}}",
+   "answer": "The mean estimated range for the 20 minutes leading up to the first overheating alert on 2026-10-13 is 348.14 km.",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00098",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_anomalies\",\"args\":{\"start_day\":\"2026-10-07\",\"end_day\":\"2026-10-09\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00099",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-09\",\"end_day\":\"2026-10-12\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00100",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_before_event\",\"args\":{\"event_type\":\"BATTERY_OVERHEAT_WARN\",\"day\":\"2026-10-13\",\"minutes_before\":10,\"signal\":\"speed_kmh\"}}",
+   "answer": "The mean energy_kwh_100km for the 10 minutes leading up to the first BATTERY_OVERHEAT_WARN on 2026-10-13 is 14.21 kWh/100 km.",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00101",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_before_event\",\"args\":{\"event_type\":\"BATTERY_OVERHEAT_WARN\",\"day\":\"2026-10-19\",\"minutes_before\":20,\"signal\":\"speed_kmh\"}}",
+   "answer": "The average speed in the 20 minutes before the first overheating alert on 2026-10-19 was approximately 28.51 km/h.",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00102",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-19\",\"end_day\":\"2026-10-19\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00103",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_anomalies\",\"args\":{\"start_day\":\"2026-10-03\",\"end_day\":\"2026-10-07\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00104",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"soc_pct\",\"start_day\":\"2026-10-20\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00105",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"battery_temp_c\",\"start_day\":\"2026-10-09\",\"end_day\":\"2026-10-16\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00106",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-06\",\"end_day\":\"2026-10-08\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00107",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-19\",\"end_day\":\"2026-10-19\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00108",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-14\",\"end_day\":\"2026-10-17\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00109",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-04\",\"end_day\":\"2026-10-08\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-04\", \"to\": \"2026-10-08\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-08 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00110",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_anomalies\",\"args\":{\"start_day\":\"2026-10-17\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00111",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-05\",\"end_day\":\"2026-10-05\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00112",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-10\",\"end_day\":\"2026-10-13\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00113",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-03\",\"end_day\":\"2026-10-06\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00114",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-17\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-17\", \"to\": \"2026-10-21\"}}",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00115",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-18\",\"end_day\":\"2026-10-18\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00116",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-01\",\"end_day\":\"2026-10-09\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00117",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"find_events\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"start_day\":\"2026-10-06\",\"end_day\":\"2026-10-14\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00118",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-01\",\"end_day\":\"2026-10-09\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00119",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-18\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-18\", \"to\": \"2026-10-21\"}}",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00120",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-15\",\"end_day\":\"2026-10-19\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00121",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-20\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00122",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-09\",\"end_day\":\"2026-10-12\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00123",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-15\",\"end_day\":\"2026-10-20\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00124",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-06\",\"end_day\":\"2026-10-12\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00125",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-01\",\"end_day\":\"2026-10-05\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00126",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-04\",\"end_day\":\"2026-10-12\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00127",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"find_events\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"start_day\":\"2026-10-15\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00128",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_anomalies\",\"args\":{\"start_day\":\"2026-10-16\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00129",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-04\",\"end_day\":\"2026-10-12\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00130",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-08\",\"end_day\":\"2026-10-08\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00131",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"find_events\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"start_day\":\"2026-10-06\",\"end_day\":\"2026-10-14\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00132",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-20\",\"end_day\":\"2026-10-20\"}}",
+   "answer": "The mean estimated range for the 30 minutes leading up to the first driver takeovers from ADAS on 2026-10-20 was approximately 205.14 km.",
+   "verified": false,
+   "reasons": [
+    "number 30 is not in FACTS",
+    "NumberAudit: unexplained ['30']"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00133",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-16\",\"end_day\":\"2026-10-20\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-16\", \"to\": \"2026-10-20\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-20 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00134",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-02\",\"end_day\":\"2026-10-02\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00135",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_before_event\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"day\":\"2026-10-20\",\"minutes_before\":15,\"signal\":\"speed_kmh\"}}",
+   "answer": "The average speed in the 15 minutes before the first driver takeovers from ADAS on 2026-10-20 was approximately 91.41 km/h.",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00136",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_anomalies\",\"args\":{\"start_day\":\"2026-10-20\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00137",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-01\",\"end_day\":\"2026-10-03\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-01\", \"to\": \"2026-10-03\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-03 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00138",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-10\",\"end_day\":\"2026-10-13\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00139",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-14\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-14\", \"to\": \"2026-10-21\"}}",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00140",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-05\",\"end_day\":\"2026-10-12\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00141",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-16\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-16\", \"to\": \"2026-10-21\"}}",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00142",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-08\",\"end_day\":\"2026-10-14\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-08\", \"to\": \"2026-10-14\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-14 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00143",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-08\",\"end_day\":\"2026-10-12\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00144",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-11\",\"end_day\":\"2026-10-19\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00145",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-19\",\"end_day\":\"2026-10-19\"}}",
+   "answer": "The mean speed for the 30 minutes leading up to the first overheating alert on 2026-10-19 was 27.94 km/h.",
+   "verified": false,
+   "reasons": [
+    "number 30 is not in FACTS",
+    "NumberAudit: unexplained ['30']"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00146",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_before_event\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"day\":\"2026-10-18\",\"minutes_before\":15,\"signal\":\"speed_kmh\"}}",
+   "answer": "The average speed in the 15 minutes before the first driver takeovers from ADAS on 2026-10-18 was approximately 95.07 km/h.",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00147",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-16\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-16\", \"to\": \"2026-10-21\"}}",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00148",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_before_event\",\"args\":{\"event_type\":\"BATTERY_OVERHEAT_WARN\",\"day\":\"2026-10-05\",\"minutes_before\":10,\"signal\":\"speed_kmh\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00149",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"soc_pct\",\"start_day\":\"2026-10-14\",\"end_day\":\"2026-10-19\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00150",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_anomalies\",\"args\":{\"start_day\":\"2026-10-04\",\"end_day\":\"2026-10-09\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00151",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-06\",\"end_day\":\"2026-10-09\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-06\", \"to\": \"2026-10-09\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-09 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00152",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-02\",\"end_day\":\"2026-10-06\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-02\", \"to\": \"2026-10-06\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-06 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00153",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"find_events\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"start_day\":\"2026-10-02\",\"end_day\":\"2026-10-09\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00154",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_anomalies\",\"args\":{\"start_day\":\"2026-10-05\",\"end_day\":\"2026-10-09\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00155",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-10\",\"end_day\":\"2026-10-10\"}}",
+   "answer": "The mean range_km for the 10 minutes leading up to the first ADAS_DISENGAGE on 2026-10-10 is 225.24 km.",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00156",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-03\",\"end_day\":\"2026-10-06\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00157",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-08\",\"end_day\":\"2026-10-08\"}}",
+   "answer": "The average estimated range in the 15 minutes before the first driver takeovers from ADAS on 2026-10-08 was approximately 246.67 km.",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00158",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_anomalies\",\"args\":{\"start_day\":\"2026-10-13\",\"end_day\":\"2026-10-20\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00159",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-12\",\"end_day\":\"2026-10-14\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-12\", \"to\": \"2026-10-14\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-14 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00160",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-03\",\"end_day\":\"2026-10-10\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00161",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-13\",\"end_day\":\"2026-10-16\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00162",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-15\",\"end_day\":\"2026-10-19\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00163",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_before_event\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"day\":\"2026-10-18\",\"minutes_before\":15,\"signal\":\"speed_kmh\"}}",
+   "answer": "The average speed in the 15 minutes before the first driver takeovers from ADAS on 2026-10-18 was approximately 95.07 km/h.",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00164",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-04\",\"end_day\":\"2026-10-11\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00165",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-10\",\"end_day\":\"2026-10-10\"}}",
+   "answer": "The mean speed for the 15 minutes leading up to the first driver takeovers from ADAS on 2026-10-10 was 92.86 km/h.",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00166",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-10\",\"end_day\":\"2026-10-17\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00167",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_anomalies\",\"args\":{\"start_day\":\"2026-10-14\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00168",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-13\",\"end_day\":\"2026-10-13\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00169",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-20\",\"end_day\":\"2026-10-20\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00170",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"battery_temp_c\",\"start_day\":\"2026-10-10\",\"end_day\":\"2026-10-15\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00171",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-20\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00172",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-08\",\"end_day\":\"2026-10-15\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00173",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-08\",\"end_day\":\"2026-10-10\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00174",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-13\",\"end_day\":\"2026-10-20\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00175",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-12\",\"end_day\":\"2026-10-20\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-12\", \"to\": \"2026-10-20\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-20 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00176",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-17\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-17\", \"to\": \"2026-10-21\"}}",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00177",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"battery_temp_c\",\"start_day\":\"2026-10-11\",\"end_day\":\"2026-10-17\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00178",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-03\",\"end_day\":\"2026-10-11\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00179",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-05\",\"end_day\":\"2026-10-10\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-05\", \"to\": \"2026-10-10\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-10 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00180",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-03\",\"end_day\":\"2026-10-06\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-03\", \"to\": \"2026-10-06\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-06 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00181",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-01\",\"end_day\":\"2026-10-08\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-01\", \"to\": \"2026-10-08\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-08 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00182",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-19\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00183",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-13\",\"end_day\":\"2026-10-19\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00184",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"find_events\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"start_day\":\"2026-10-04\",\"end_day\":\"2026-10-07\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00185",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"battery_temp_c\",\"start_day\":\"2026-10-19\",\"end_day\":\"2026-10-19\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00186",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-06\",\"end_day\":\"2026-10-13\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00187",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-05\",\"end_day\":\"2026-10-13\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00188",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-06\",\"end_day\":\"2026-10-13\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-06\", \"to\": \"2026-10-13\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-13 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00189",
+   "variant": "public_bench",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-11\",\"end_day\":\"2026-10-18\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00190",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"find_events\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"start_day\":\"2026-10-10\",\"end_day\":\"2026-10-12\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00191",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-19\",\"end_day\":\"2026-10-19\"}}",
+   "answer": "The mean estimated range for the 20 minutes leading up to the first overheating alert on 2026-10-19 is 321.22 km.",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00192",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-13\",\"end_day\":\"2026-10-13\"}}",
+   "answer": "The mean speed for the 20 minutes leading up to the first overheating alert on 2026-10-13 was 28.58 km/h.",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00193",
+   "variant": "public_bench",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-19\",\"end_day\":\"2026-10-19\"}}",
+   "answer": "The mean battery state of charge (SOC) for the 15 minutes leading up to the first BATTERY_OVERHEAT_WARN on 2026-10-19 was 83.45%.",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00194",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-07\",\"end_day\":\"2026-10-15\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-07\", \"to\": \"2026-10-15\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-15 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00195",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-07\",\"end_day\":\"2026-10-11\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-07\", \"to\": \"2026-10-11\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-11 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00196",
+   "variant": "public_bench",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-16\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-16\", \"to\": \"2026-10-21\"}}",
+   "verified": true,
+   "reasons": [],
+   "has_data": true
+  },
+  {
+   "id": "dev-00197",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"find_events\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"start_day\":\"2026-10-17\",\"end_day\":\"2026-10-19\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00198",
+   "variant": "public_bench",
+   "tool": "find_events",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"find_events\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"start_day\":\"2026-10-03\",\"end_day\":\"2026-10-10\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00199",
+   "variant": "public_bench",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-11\",\"end_day\":\"2026-10-18\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00200",
+   "variant": "plain",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-20\",\"end_day\":\"2026-10-20\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00201",
+   "variant": "indian_english",
+   "tool": "pre_event_replay",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-03\",\"end_day\":\"2026-10-03\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00202",
+   "variant": "plain",
+   "tool": "pre_event_replay",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-03\",\"end_day\":\"2026-10-03\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00203",
+   "variant": "plain",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"trip_summary\",\"args\":{\"start_day\":\"2026-10-07\",\"end_day\":\"2026-10-15\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00204",
+   "variant": "plain",
+   "tool": "pre_event_replay",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-01\",\"end_day\":\"2026-10-15\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00205",
+   "variant": "plain",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-18\",\"end_day\":\"2026-10-18\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00206",
+   "variant": "units",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-18\",\"end_day\":\"2026-10-19\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00207",
+   "variant": "indian_english",
+   "tool": "pre_event_replay",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-08\",\"end_day\":\"2026-10-08\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00208",
+   "variant": "asr",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-17\",\"end_day\":\"2026-10-17\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00209",
+   "variant": "plain",
+   "tool": "pre_event_replay",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-01\",\"end_day\":\"2026-10-10\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00210",
+   "variant": "plain",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-13\",\"end_day\":\"2026-10-13\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00211",
+   "variant": "plain",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-04\",\"end_day\":\"2026-10-13\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00212",
+   "variant": "plain",
+   "tool": "trip_summary",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"trip_summary\",\"args\":{\"start_day\":\"2026-10-08\",\"end_day\":\"2026-10-16\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00213",
+   "variant": "plain",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"battery_temp_c\",\"start_day\":\"2026-10-05\",\"end_day\":\"2026-10-06\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00214",
+   "variant": "dm_date",
+   "tool": "trip_summary",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"trip_summary\",\"args\":{\"start_day\":\"2026-10-02\",\"end_day\":\"2026-10-08\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00215",
+   "variant": "plain",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-04\",\"end_day\":\"2026-10-12\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00216",
+   "variant": "asr",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_before_event\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"day\":\"2026-10-06\",\"minutes_before\":20,\"signal\":\"speed_kmh\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00217",
+   "variant": "plain",
+   "tool": "system_log_errors",
+   "call_ok": false,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"system_log_errors\",\"args\":{\"start_day\":\"2026-10-14\",\"end_day\":\"2026-10-15\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00218",
+   "variant": "plain",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-05\",\"end_day\":\"2026-10-11\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00219",
+   "variant": "plain",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-20\",\"end_day\":\"2026-10-20\"}}",
+   "answer": "The mean average speed over the 60 minutes leading into the ADAS takeover on 2026-10-20 was 92.09 km/h.",
+   "verified": false,
+   "reasons": [
+    "number 60 is not in FACTS",
+    "NumberAudit: unexplained ['60']"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00220",
+   "variant": "indian_english",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-14\",\"end_day\":\"2026-10-14\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00221",
+   "variant": "plain",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-12\",\"end_day\":\"2026-10-14\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00222",
+   "variant": "plain",
+   "tool": "signal_daily_mean",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-11\",\"end_day\":\"2026-10-15\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00223",
+   "variant": "asr",
+   "tool": "service_availability",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"system_log_errors\",\"args\":{\"start_day\":\"2026-10-10\",\"end_day\":\"2026-10-13\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00224",
+   "variant": "hinglish",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-18\",\"end_day\":\"2026-10-22\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00225",
+   "variant": "indian_english",
+   "tool": "pre_event_replay",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-18\",\"end_day\":\"2026-10-18\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00226",
+   "variant": "plain",
+   "tool": "pre_event_replay",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-01-01\",\"end_day\":\"2026-10-10\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00227",
+   "variant": "plain",
+   "tool": "system_log_errors",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"system_log_errors\",\"args\":{\"start_day\":\"2026-10-12\",\"end_day\":\"2026-10-18\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00228",
+   "variant": "plain",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-01\",\"end_day\":\"2026-10-01\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00229",
+   "variant": "indian_english",
+   "tool": "list_dtcs",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-18\",\"end_day\":\"2026-10-22\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00230",
+   "variant": "indian_english",
+   "tool": "service_availability",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"service_availability\",\"args\":{\"start_day\":\"2026-10-16\",\"end_day\":\"2026-10-19\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00231",
+   "variant": "indian_english",
+   "tool": "pre_event_replay",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"3000-01-01\",\"end_day\":\"3000-12-31\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00232",
+   "variant": "plain",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-06\",\"end_day\":\"2026-10-11\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00233",
+   "variant": "indian_english",
+   "tool": "explain_change",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-11\",\"end_day\":\"2026-10-15\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00234",
+   "variant": "plain",
+   "tool": "list_anomalies",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-18\",\"end_day\":\"2026-10-22\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00235",
+   "variant": "plain",
+   "tool": "explain_change",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-07\",\"end_day\":\"2026-10-13\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00236",
+   "variant": "asr",
+   "tool": "explain_change",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"system_log_errors\",\"args\":{\"start_day\":\"2026-10-16\",\"end_day\":\"2026-10-22\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00237",
+   "variant": "dm_date",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-01\",\"end_day\":\"2026-10-08\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00238",
+   "variant": "plain",
+   "tool": "signal_daily_mean",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-18\",\"end_day\":\"2026-10-22\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00239",
+   "variant": "plain",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-08\",\"end_day\":\"2026-10-08\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00240",
+   "variant": "asr",
+   "tool": "trip_summary",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"trip_summary\",\"args\":{\"start_day\":\"2026-10-07\",\"end_day\":\"2026-10-14\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00241",
+   "variant": "plain",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-01\",\"end_day\":\"2026-10-01\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00242",
+   "variant": "dm_date",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_anomalies\",\"args\":{\"start_day\":\"2026-10-09\",\"end_day\":\"2026-10-16\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00243",
+   "variant": "indian_english",
+   "tool": "list_anomalies",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"list_anomalies\",\"args\":{\"start_day\":\"2026-10-06\",\"end_day\":\"2026-10-09\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00244",
+   "variant": "indian_english",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"system_log_errors\",\"args\":{\"start_day\":\"2026-10-08\",\"end_day\":\"2026-10-09\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00245",
+   "variant": "plain",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-07\",\"end_day\":\"2026-10-14\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00246",
+   "variant": "plain",
+   "tool": "find_events",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"find_events\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"start_day\":\"2026-10-07\",\"end_day\":\"2026-10-13\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00247",
+   "variant": "plain",
+   "tool": "pre_event_replay",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"pre_event_replay\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"day\":\"2026-10-02\",\"window_s\":120}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00248",
+   "variant": "plain",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-03\",\"end_day\":\"2026-10-07\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00249",
+   "variant": "asr",
+   "tool": "explain_change",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-07\",\"end_day\":\"2026-10-09\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00250",
+   "variant": "asr",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-03\",\"end_day\":\"2026-10-07\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00251",
+   "variant": "units",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-08\",\"end_day\":\"2026-10-16\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-08\", \"to\": \"2026-10-16\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-16 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00252",
+   "variant": "asr",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-15\",\"end_day\":\"2026-10-15\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00253",
+   "variant": "plain",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-05\",\"end_day\":\"2026-10-14\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00254",
+   "variant": "hinglish",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-13\",\"end_day\":\"2026-10-22\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00255",
+   "variant": "plain",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-18\",\"end_day\":\"2026-10-22\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00256",
+   "variant": "plain",
+   "tool": "find_events",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"find_events\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"start_day\":\"2026-10-03\",\"end_day\":\"2026-10-05\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00257",
+   "variant": "asr",
+   "tool": "service_availability",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"service_availability\",\"args\":{\"start_day\":\"2026-10-03\",\"end_day\":\"2026-10-10\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00258",
+   "variant": "plain",
+   "tool": "list_dtcs",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-14\",\"end_day\":\"2026-10-22\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00259",
+   "variant": "asr",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-13\",\"end_day\":\"2026-10-13\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00260",
+   "variant": "plain",
+   "tool": "service_availability",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"system_log_errors\",\"args\":{\"start_day\":\"2026-10-13\",\"end_day\":\"2026-10-19\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00261",
+   "variant": "plain",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-05\",\"end_day\":\"2026-10-09\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00262",
+   "variant": "plain",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-05\",\"end_day\":\"2026-10-08\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00263",
+   "variant": "indian_english",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-19\",\"end_day\":\"2026-10-22\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00264",
+   "variant": "hinglish",
+   "tool": "signal_before_event",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"signal_before_event\",\"args\":{\"event_type\":\"BATTERY_OVERHEAT_WARN\",\"day\":\"2026-10-08\",\"minutes_before\":15,\"signal\":\"speed_kmh\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00265",
+   "variant": "asr",
+   "tool": "signal_daily_mean",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-09\",\"end_day\":\"2026-10-13\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00266",
+   "variant": "asr",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-12\",\"end_day\":\"2026-10-12\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00267",
+   "variant": "plain",
+   "tool": "pre_event_replay",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"pre_event_replay\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"day\":\"2026-10-13\",\"window_s\":120}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00268",
+   "variant": "plain",
+   "tool": "pre_event_replay",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"3000-01-01\",\"end_day\":\"3000-10-05\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00269",
+   "variant": "hinglish",
+   "tool": "find_events",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-02\",\"end_day\":\"2026-10-07\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00270",
+   "variant": "plain",
+   "tool": "list_dtcs",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-13\",\"end_day\":\"2026-10-16\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00271",
+   "variant": "plain",
+   "tool": "find_events",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"find_events\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"start_day\":\"2026-10-07\",\"end_day\":\"2026-10-16\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00272",
+   "variant": "plain",
+   "tool": "list_dtcs",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-07\",\"end_day\":\"2026-10-13\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00273",
+   "variant": "plain",
+   "tool": "list_dtcs",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-04\",\"end_day\":\"2026-10-10\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00274",
+   "variant": "plain",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-20\",\"end_day\":\"2026-10-20\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00275",
+   "variant": "asr",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-19\",\"end_day\":\"2026-10-22\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00276",
+   "variant": "plain",
+   "tool": "trip_summary",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-02\",\"end_day\":\"2026-10-11\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00277",
+   "variant": "plain",
+   "tool": "list_anomalies",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"list_anomalies\",\"args\":{\"start_day\":\"2026-10-03\",\"end_day\":\"2026-10-05\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00278",
+   "variant": "indian_english",
+   "tool": "list_anomalies",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"list_anomalies\",\"args\":{\"start_day\":\"2026-10-01\",\"end_day\":\"2026-10-04\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00279",
+   "variant": "hinglish",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-05\",\"end_day\":\"2026-10-05\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00280",
+   "variant": "plain",
+   "tool": "list_dtcs",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-04\",\"end_day\":\"2026-10-09\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00281",
+   "variant": "asr",
+   "tool": "trip_summary",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"trip_summary\",\"args\":{\"start_day\":\"2026-10-07\",\"end_day\":\"2026-10-08\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00282",
+   "variant": "plain",
+   "tool": "largest_daily_drop",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-08\",\"end_day\":\"2026-10-16\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00283",
+   "variant": "indian_english",
+   "tool": "pre_event_replay",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"pre_event_replay\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"day\":\"2026-10-01\",\"window_s\":300}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00284",
+   "variant": "plain",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-08\",\"end_day\":\"2026-10-08\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00285",
+   "variant": "hinglish",
+   "tool": "compare_modes",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-03\",\"end_day\":\"2026-10-05\"}}",
+   "answer": "CALL {\"tool\": \"list_dtcs\", \"args\": {\"from\": \"2026-10-03\", \"to\": \"2026-10-05\"}}",
+   "verified": false,
+   "reasons": [
+    "date 2026-10-05 is not in FACTS"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00286",
+   "variant": "plain",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-07\",\"end_day\":\"2026-10-07\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00287",
+   "variant": "plain",
+   "tool": "list_dtcs",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-14\",\"end_day\":\"2026-10-22\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00288",
+   "variant": "indian_english",
+   "tool": "list_dtcs",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-09\",\"end_day\":\"2026-10-14\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00289",
+   "variant": "asr",
+   "tool": "pre_event_replay",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-01\",\"end_day\":\"2026-10-31\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00290",
+   "variant": "plain",
+   "tool": "pre_event_replay",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-19\",\"end_day\":\"2026-10-19\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00291",
+   "variant": "asr",
+   "tool": "pre_event_replay",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-04\",\"end_day\":\"1960-09-30\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00292",
+   "variant": "asr",
+   "tool": "pre_event_replay",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-19\",\"end_day\":\"1209-12-31\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00293",
+   "variant": "plain",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"signal_daily_mean\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-20\",\"end_day\":\"2026-10-21\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00294",
+   "variant": "asr",
+   "tool": "explain_change",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"system_log_errors\",\"args\":{\"start_day\":\"2026-10-04\",\"end_day\":\"2026-10-13\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00295",
+   "variant": "units",
+   "tool": "signal_before_event",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-06\",\"end_day\":\"2026-10-06\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00296",
+   "variant": "asr",
+   "tool": "find_events",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"find_events\",\"args\":{\"event_type\":\"ADAS_DISENGAGE\",\"start_day\":\"2026-10-13\",\"end_day\":\"2026-10-15\"}}",
+   "answer": "I don't have data for that.",
+   "verified": false,
+   "reasons": [
+    "answer does not state the window it used"
+   ],
+   "has_data": true
+  },
+  {
+   "id": "dev-00297",
+   "variant": "indian_english",
+   "tool": "pre_event_replay",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"2026-10-02\",\"end_day\":\"2026-10-02\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00298",
+   "variant": "dm_date",
+   "tool": "largest_daily_drop",
+   "call_ok": true,
+   "tool_ok": true,
+   "pred_raw": "CALL {\"tool\":\"largest_daily_drop\",\"args\":{\"signal\":\"speed_kmh\",\"start_day\":\"2026-10-18\",\"end_day\":\"2026-10-22\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  },
+  {
+   "id": "dev-00299",
+   "variant": "indian_english",
+   "tool": "pre_event_replay",
+   "call_ok": false,
+   "tool_ok": false,
+   "pred_raw": "CALL {\"tool\":\"list_dtcs\",\"args\":{\"start_day\":\"6000-01-01\",\"end_day\":\"2026-10-03\"}}",
+   "answer": "I don't have data for that.",
+   "verified": true,
+   "reasons": [],
+   "has_data": false
+  }
+ ]
+}

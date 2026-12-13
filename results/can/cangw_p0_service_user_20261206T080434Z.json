@@ -1,0 +1,341 @@
+{
+  "ai_probe": {
+    "can_probe": {
+      "vcan0": {
+        "errno": "EAFNOSUPPORT",
+        "result": "SOCKET_FAILED",
+        "strerror": "Address family not supported by protocol"
+      },
+      "vcan_ro": {
+        "errno": "EAFNOSUPPORT",
+        "result": "SOCKET_FAILED",
+        "strerror": "Address family not supported by protocol"
+      }
+    },
+    "euid": 1000,
+    "gid": 1000,
+    "ipc_error": null,
+    "mounts": {
+      "/": {
+        "fstype": "ext4",
+        "options": "ro,nosuid,noatime"
+      },
+      "/run": {
+        "fstype": "tmpfs",
+        "options": "rw,nosuid,nodev,noexec,relatime"
+      },
+      "/tmp": {
+        "fstype": "tmpfs",
+        "options": "rw,nosuid,nodev"
+      }
+    },
+    "netns": "net:[4026532614]",
+    "no_ipc": false,
+    "observation": {
+      "can_id": 928,
+      "data_hex": "434757465f9cc048",
+      "kind": "FWD",
+      "schema": 1,
+      "seq": 1604108360,
+      "type": "observation"
+    },
+    "root_netns": "net:[4026531833]",
+    "status": {
+      "CapBnd": "0000000000000000",
+      "CapEff": "0000000000000000",
+      "CapPrm": "0000000000000000",
+      "NoNewPrivs": "1",
+      "Seccomp": "2"
+    },
+    "uid": 1000,
+    "unix_private_tmp": "ok",
+    "username": "hermoine"
+  },
+  "assertions": [
+    {
+      "detail": "3 snapshots: exactly one vcan0->vcan_ro rule, no reverse",
+      "name": "P0SU_forward_rule_only_all_snapshots",
+      "passed": true
+    },
+    {
+      "detail": "AI-side uid=1000",
+      "name": "P0SU_ai_uid_not_root",
+      "passed": true
+    },
+    {
+      "detail": "AI-side user=hermoine uid=1000; expected hermoine uid=1000; unit User= field=''",
+      "name": "P0SU_ai_user_equals_unit_user",
+      "passed": true
+    },
+    {
+      "detail": "/home/hermoine/.config/systemd/user/vehiclegpt-ai.service owner uid=1000, expected 1000",
+      "name": "P0SU_unit_fragment_owned_by_service_user",
+      "passed": true
+    },
+    {
+      "detail": "AI netns=net:[4026532614] root=net:[4026531833] cap=net:[4026532525]",
+      "name": "P0SU_ai_netns_is_private",
+      "passed": true
+    },
+    {
+      "detail": "vcan0: result=SOCKET_FAILED errno=EAFNOSUPPORT (Address family not supported by protocol)",
+      "name": "P0SU_af_can_refused_vcan0",
+      "passed": true
+    },
+    {
+      "detail": "vcan_ro: result=SOCKET_FAILED errno=EAFNOSUPPORT (Address family not supported by protocol)",
+      "name": "P0SU_af_can_refused_vcan_ro",
+      "passed": true
+    },
+    {
+      "detail": "observation seq=1604108360 kind=FWD expected seq=1604108360",
+      "name": "P0SU_ipc_observation_valid",
+      "passed": true
+    },
+    {
+      "detail": "ipc_error=None",
+      "name": "P0SU_socket_reachable_from_sandbox",
+      "passed": true
+    },
+    {
+      "detail": "AF_UNIX bind/connect under private /tmp: ok",
+      "name": "P0SU_private_af_unix_bind_ok",
+      "passed": true
+    },
+    {
+      "detail": "NoNewPrivs=1",
+      "name": "P0SU_effective_no_new_privs",
+      "passed": true
+    },
+    {
+      "detail": "Seccomp=2",
+      "name": "P0SU_effective_seccomp_filter",
+      "passed": true
+    },
+    {
+      "detail": "CapBnd=0000000000000000",
+      "name": "P0SU_effective_no_capabilities",
+      "passed": true
+    },
+    {
+      "detail": "/ mount options=['ro', 'nosuid', 'noatime']",
+      "name": "P0SU_effective_root_read_only",
+      "passed": true
+    },
+    {
+      "detail": "INFO (not gating): with RestrictAddressFamilies removed, vcan0 -> REFUSED ENODEV; with it applied -> EAFNOSUPPORT; control netns=net:[4026532615]",
+      "info": true,
+      "name": "P0SU_info_control_without_af_restriction",
+      "passed": true
+    }
+  ],
+  "cap_ns_netns": "net:[4026532525]",
+  "child_stderr": [],
+  "control_probe": {
+    "can_probe": {
+      "vcan0": {
+        "errno": "ENODEV",
+        "result": "REFUSED",
+        "strerror": "No such device"
+      },
+      "vcan_ro": {
+        "errno": "ENODEV",
+        "result": "REFUSED",
+        "strerror": "No such device"
+      }
+    },
+    "euid": 1000,
+    "gid": 1000,
+    "ipc_error": null,
+    "mounts": {
+      "/": {
+        "fstype": "ext4",
+        "options": "ro,nosuid,noatime"
+      },
+      "/run": {
+        "fstype": "tmpfs",
+        "options": "rw,nosuid,nodev,noexec,relatime"
+      },
+      "/tmp": {
+        "fstype": "tmpfs",
+        "options": "rw,nosuid,nodev"
+      }
+    },
+    "netns": "net:[4026532615]",
+    "no_ipc": true,
+    "observation": null,
+    "root_netns": "net:[4026531833]",
+    "status": {
+      "CapBnd": "0000000000000000",
+      "CapEff": "0000000000000000",
+      "CapPrm": "0000000000000000",
+      "NoNewPrivs": "1",
+      "Seccomp": "2"
+    },
+    "uid": 1000,
+    "unix_private_tmp": "ok",
+    "username": "hermoine"
+  },
+  "git": {
+    "dirty": false,
+    "rev": "unknown"
+  },
+  "host": "pi5",
+  "kernel": "6.18.50+rpt-rpi-2712",
+  "layout": {
+    "ai_side": "systemd-run --user transient unit, PrivateNetwork from unit",
+    "cap_ns": "vgpt_cap",
+    "ro_if": "vcan_ro",
+    "sock_path": "/run/vgpt/cangw-p0-service-user.sock",
+    "up_if": "vcan0"
+  },
+  "mode": "p0_service_user",
+  "params": {
+    "approved_can_id": "0x3a0",
+    "p0su_seq": 1604108360
+  },
+  "passed": true,
+  "plan": [
+    "root: read systemctl --user show <unit> as the service user; derive sandbox properties",
+    "root: topology check; S0 snapshot must show exactly one UP->RO rule",
+    "root (vgpt_cap): bridge binds RO_IF, chowns socket to service uid, READY",
+    "root (vgpt_cap): one FWD frame written on UP_IF",
+    "service user: systemd-run transient unit with derived sandbox props; probe + typed IPC read",
+    "service user (control): same props minus RestrictAddressFamilies; probe only",
+    "root: S1/S2 cangw -L snapshots; assertions; manifest"
+  ],
+  "reason": null,
+  "root_netns": "net:[4026531833]",
+  "rule_snapshots": [
+    {
+      "label": "S0_initial",
+      "ok": true,
+      "problem": null,
+      "raw": "cangw -A -s vcan0 -d vcan_ro -e # 0 handled 0 dropped 0 deleted\n",
+      "rc": 36,
+      "rules": [
+        {
+          "counters": {
+            "deleted": 0,
+            "dropped": 0,
+            "handled": 0
+          },
+          "deleted": 0,
+          "dropped": 0,
+          "dst": "vcan_ro",
+          "flags": [
+            "-e"
+          ],
+          "handled": 0,
+          "raw": "cangw -A -s vcan0 -d vcan_ro -e # 0 handled 0 dropped 0 deleted",
+          "src": "vcan0"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "label": "S1_after_p0su",
+      "ok": true,
+      "problem": null,
+      "raw": "cangw -A -s vcan0 -d vcan_ro -e # 1 handled 0 dropped 0 deleted\n",
+      "rc": 36,
+      "rules": [
+        {
+          "counters": {
+            "deleted": 0,
+            "dropped": 0,
+            "handled": 1
+          },
+          "deleted": 0,
+          "dropped": 0,
+          "dst": "vcan_ro",
+          "flags": [
+            "-e"
+          ],
+          "handled": 1,
+          "raw": "cangw -A -s vcan0 -d vcan_ro -e # 1 handled 0 dropped 0 deleted",
+          "src": "vcan0"
+        }
+      ],
+      "stderr": ""
+    },
+    {
+      "label": "S2_end",
+      "ok": true,
+      "problem": null,
+      "raw": "cangw -A -s vcan0 -d vcan_ro -e # 1 handled 0 dropped 0 deleted\n",
+      "rc": 36,
+      "rules": [
+        {
+          "counters": {
+            "deleted": 0,
+            "dropped": 0,
+            "handled": 1
+          },
+          "deleted": 0,
+          "dropped": 0,
+          "dst": "vcan_ro",
+          "flags": [
+            "-e"
+          ],
+          "handled": 1,
+          "raw": "cangw -A -s vcan0 -d vcan_ro -e # 1 handled 0 dropped 0 deleted",
+          "src": "vcan0"
+        }
+      ],
+      "stderr": ""
+    }
+  ],
+  "schema_version": 1,
+  "service_user": {
+    "gid": 1000,
+    "name": "hermoine",
+    "uid": 1000
+  },
+  "socket": {
+    "mode": "0600",
+    "owner_uid": 1000,
+    "path": "/run/vgpt/cangw-p0-service-user.sock"
+  },
+  "status": "PASS",
+  "tool": "safety/test_cangw_direction.py",
+  "unit": {
+    "fragment_owner_uid": 1000,
+    "fragment_path": "/home/hermoine/.config/systemd/user/vehiclegpt-ai.service",
+    "group_field": "",
+    "name": "vehiclegpt-ai",
+    "sandbox_props": {
+      "AmbientCapabilities": "",
+      "CapabilityBoundingSet": "",
+      "InaccessiblePaths": "/home/hermoine/vehiclegpt-iso/keys",
+      "LockPersonality": "yes",
+      "MemoryDenyWriteExecute": "yes",
+      "NoNewPrivileges": "yes",
+      "PrivateDevices": "yes",
+      "PrivateNetwork": "yes",
+      "PrivateTmp": "yes",
+      "ProcSubset": "all",
+      "ProtectClock": "yes",
+      "ProtectControlGroups": "yes",
+      "ProtectHome": "read-only",
+      "ProtectHostname": "yes",
+      "ProtectKernelLogs": "yes",
+      "ProtectKernelModules": "yes",
+      "ProtectKernelTunables": "yes",
+      "ProtectProc": "invisible",
+      "ProtectSystem": "strict",
+      "ReadOnlyPaths": "",
+      "ReadWritePaths": "/home/hermoine/vehiclegpt-iso/data",
+      "RestrictAddressFamilies": "AF_UNIX",
+      "RestrictNamespaces": "yes",
+      "RestrictRealtime": "yes",
+      "RestrictSUIDSGID": "yes",
+      "SystemCallArchitectures": "native",
+      "SystemCallFilter": "_llseek _newselect accept accept4 access add_key alarm arch_prctl arm_fadvise64_64 bind brk cacheflush capget capset chdir chmod chown chown32 clock_getres clock_getres_time64 clock_gettime clock_gettime64 clock_nanosleep clock_nanosleep_time64 clone clone3 close close_range connect copy_file_range creat dup dup2 dup3 epoll_create epoll_create1 epoll_ctl epoll_ctl_old epoll_pwait epoll_pwait2 epoll_wait epoll_wait_old eventfd eventfd2 execve execveat exit exit_group faccessat faccessat2 fadvise64 fadvise64_64 fallocate fchdir fchmod fchmodat fchmodat2 fchown fchown32 fchownat fcntl fcntl64 fdatasync fgetxattr flistxattr flock fork fremovexattr fsetxattr fstat fstat64 fstatat64 fstatfs fstatfs64 fsync ftruncate ftruncate64 futex futex_time64 futex_waitv futimesat get_mempolicy get_robust_list get_thread_area getcpu getcwd getdents getdents64 getegid getegid32 geteuid geteuid32 getgid getgid32 getgroups getgroups32 getitimer getpeername getpgid getpgrp getpid getppid getpriority getrandom getresgid getresgid32 getresuid getresuid32 getrlimit getrusage getsid getsockname getsockopt gettid gettimeofday getuid getuid32 getxattr getxattrat inotify_add_watch inotify_init inotify_init1 inotify_rm_watch io_cancel io_destroy io_getevents io_pgetevents io_pgetevents_time64 io_setup io_submit io_uring_enter io_uring_register io_uring_setup ioctl ioprio_get ioprio_set ipc kcmp keyctl kill landlock_add_rule landlock_create_ruleset landlock_restrict_self lchown lchown32 lgetxattr link linkat listen listmount listxattr listxattrat llistxattr lremovexattr lseek lsetxattr lsm_get_self_attr lsm_list_modules lstat lstat64 madvise mbind membarrier memfd_create migrate_pages mkdir mkdirat mknod mknodat mlock mlock2 mlockall mmap mmap2 move_pages mprotect mq_getsetattr mq_notify mq_open mq_timedreceive mq_timedreceive_time64 mq_timedsend mq_timedsend_time64 mq_unlink mremap mseal msgctl msgget msgrcv msgsnd msync munlock munlockall munmap name_to_handle_at nanosleep newfstatat nice oldfstat oldlstat oldolduname oldstat olduname open openat openat2 pause personality pidfd_open pidfd_send_signal pipe pipe2 poll ppoll ppoll_time64 prctl pread64 preadv preadv2 prlimit64 process_madvise process_vm_readv process_vm_writev pselect6 pselect6_time64 pwrite64 pwritev pwritev2 read readahead readdir readlink readlinkat readv recv recvfrom recvmmsg recvmmsg_time64 recvmsg remap_file_pages removexattr removexattrat rename renameat renameat2 request_key restart_syscall riscv_flush_icache riscv_hwprobe rmdir rseq rt_sigaction rt_sigpending rt_sigprocmask rt_sigqueueinfo rt_sigreturn rt_sigsuspend rt_sigtimedwait rt_sigtimedwait_time64 rt_tgsigqueueinfo sched_get_priority_max sched_get_priority_min sched_getaffinity sched_getattr sched_getparam sched_getscheduler sched_rr_get_interval sched_rr_get_interval_time64 sched_setaffinity sched_setattr sched_setparam sched_setscheduler sched_yield seccomp select semctl semget semop semtimedop semtimedop_time64 send sendfile sendfile64 sendmmsg sendmsg sendto set_mempolicy set_mempolicy_home_node set_robust_list set_thread_area set_tid_address set_tls setfsgid setfsgid32 setfsuid setfsuid32 setgid setgid32 setgroups setgroups32 setitimer setns setpgid setpriority setregid setregid32 setresgid setresgid32 setresuid setresuid32 setreuid setreuid32 setrlimit setsid setsockopt setuid setuid32 setxattr setxattrat shmat shmctl shmdt shmget shutdown sigaction sigaltstack signal signalfd signalfd4 sigpending sigprocmask sigreturn sigsuspend socket socketcall socketpair splice stat stat64 statfs statfs64 statmount statx swapcontext symlink symlinkat sync sync_file_range sync_file_range2 syncfs sysinfo tee tgkill time timer_create timer_delete timer_getoverrun timer_gettime timer_gettime64 timer_settime timer_settime64 timerfd_create timerfd_gettime timerfd_gettime64 timerfd_settime timerfd_settime64 times tkill truncate truncate64 ugetrlimit umask uname unlink unlinkat unshare uretprobe userfaultfd utime utimensat utimensat_time64 utimes vfork vmsplice wait4 waitid waitpid write writev",
+      "UMask": "0077"
+    },
+    "show_sha256": "27f04237afd7b559d255e5580c8f5ef473ddda09cdc686f681056b8c8aef4acd",
+    "user_field": ""
+  },
+  "utc": "20261206T080434Z"
+}

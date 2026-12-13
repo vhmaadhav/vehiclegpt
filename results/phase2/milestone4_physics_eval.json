@@ -1,0 +1,350 @@
+{
+  "timestamp_utc": "2026-11-26T07:45:59+00:00",
+  "total_cases": 81,
+  "audit": {
+    "calibration_vins": [
+      "gis_normal_0",
+      "gis_normal_1",
+      "gis_normal_2",
+      "gis_normal_3",
+      "gis_normal_4"
+    ],
+    "held_out_vins": [
+      "gis_normal_5",
+      "gis_normal_6",
+      "gis_normal_7",
+      "gis_normal_8",
+      "gis_normal_9",
+      "beihang_isc",
+      "beihang_ea",
+      "beihang_tr",
+      "beihang_el"
+    ],
+    "freeze_tests": {
+      "slow_fault_poison_blocked": true
+    }
+  },
+  "memory": {
+    "tracemalloc_peak_mib": 4.175,
+    "ru_maxrss_mib": 41.18
+  },
+  "arms": {
+    "A_existing_eavr": {
+      "arm": "A_existing_eavr",
+      "use_physics": false,
+      "use_baselines": false,
+      "total_cases": 81,
+      "macro_f1": 0.5876,
+      "macro_pr_auc": 0.9447,
+      "corruption_detection": {
+        "precision": 0.7419,
+        "recall": 0.7667,
+        "f1": 0.7541,
+        "tp": 23,
+        "fp": 8,
+        "fn": 7,
+        "pr_auc": 0.8895,
+        "brier": 0.1841,
+        "ece": 0.1819
+      },
+      "genuine_fault_detection": {
+        "precision": 1.0,
+        "recall": 0.2667,
+        "f1": 0.4211,
+        "tp": 4,
+        "fp": 0,
+        "fn": 11,
+        "pr_auc": 1.0,
+        "brier": 0.1827,
+        "ece": 0.19
+      },
+      "false_alarm_rate": 0.375,
+      "false_alarms": "6/16",
+      "indeterminate_safety": "10/10",
+      "indeterminate_safety_rate": 1.0,
+      "unknown_abstention": "10/10",
+      "unknown_abstention_rate": 1.0,
+      "median_detection_delay_s": 1170.0,
+      "latency_p50_ms": 2.458,
+      "latency_p95_ms": 3.969,
+      "by_source": {
+        "controlled_physics": {
+          "total": 13,
+          "correct": 3
+        },
+        "controlled_personalized": {
+          "total": 7,
+          "correct": 4
+        },
+        "controlled_openset": {
+          "total": 10,
+          "correct": 10
+        },
+        "beihang_real": {
+          "total": 9,
+          "correct": 9
+        },
+        "beihang_real_corrupt": {
+          "total": 3,
+          "correct": 3
+        },
+        "tum_7ev_real": {
+          "total": 7,
+          "correct": 1
+        },
+        "tum_7ev_corrupt": {
+          "total": 7,
+          "correct": 7
+        },
+        "tum_7ev_personalized": {
+          "total": 5,
+          "correct": 0
+        },
+        "renumics_real": {
+          "total": 10,
+          "correct": 10
+        }
+      }
+    },
+    "B_eavr_physics": {
+      "arm": "B_eavr_physics",
+      "use_physics": true,
+      "use_baselines": false,
+      "total_cases": 81,
+      "macro_f1": 0.6721,
+      "macro_pr_auc": 0.9847,
+      "corruption_detection": {
+        "precision": 0.8571,
+        "recall": 1.0,
+        "f1": 0.9231,
+        "tp": 30,
+        "fp": 5,
+        "fn": 0,
+        "pr_auc": 0.9693,
+        "brier": 0.0664,
+        "ece": 0.0727
+      },
+      "genuine_fault_detection": {
+        "precision": 1.0,
+        "recall": 0.2667,
+        "f1": 0.4211,
+        "tp": 4,
+        "fp": 0,
+        "fn": 11,
+        "pr_auc": 1.0,
+        "brier": 0.144,
+        "ece": 0.1636
+      },
+      "false_alarm_rate": 0.1875,
+      "false_alarms": "3/16",
+      "indeterminate_safety": "10/10",
+      "indeterminate_safety_rate": 1.0,
+      "unknown_abstention": "10/10",
+      "unknown_abstention_rate": 1.0,
+      "median_detection_delay_s": 1170.0,
+      "latency_p50_ms": 4.081,
+      "latency_p95_ms": 7.752,
+      "by_source": {
+        "controlled_physics": {
+          "total": 13,
+          "correct": 10
+        },
+        "controlled_personalized": {
+          "total": 7,
+          "correct": 4
+        },
+        "controlled_openset": {
+          "total": 10,
+          "correct": 10
+        },
+        "beihang_real": {
+          "total": 9,
+          "correct": 9
+        },
+        "beihang_real_corrupt": {
+          "total": 3,
+          "correct": 3
+        },
+        "tum_7ev_real": {
+          "total": 7,
+          "correct": 4
+        },
+        "tum_7ev_corrupt": {
+          "total": 7,
+          "correct": 7
+        },
+        "tum_7ev_personalized": {
+          "total": 5,
+          "correct": 0
+        },
+        "renumics_real": {
+          "total": 10,
+          "correct": 10
+        }
+      }
+    },
+    "C_eavr_baselines": {
+      "arm": "C_eavr_baselines",
+      "use_physics": false,
+      "use_baselines": true,
+      "total_cases": 81,
+      "macro_f1": 0.7649,
+      "macro_pr_auc": 0.8853,
+      "corruption_detection": {
+        "precision": 0.7931,
+        "recall": 0.7667,
+        "f1": 0.7797,
+        "tp": 23,
+        "fp": 6,
+        "fn": 7,
+        "pr_auc": 0.9047,
+        "brier": 0.1663,
+        "ece": 0.1723
+      },
+      "genuine_fault_detection": {
+        "precision": 0.7059,
+        "recall": 0.8,
+        "f1": 0.75,
+        "tp": 12,
+        "fp": 5,
+        "fn": 3,
+        "pr_auc": 0.866,
+        "brier": 0.1214,
+        "ece": 0.1083
+      },
+      "false_alarm_rate": 0.25,
+      "false_alarms": "4/16",
+      "indeterminate_safety": "10/10",
+      "indeterminate_safety_rate": 1.0,
+      "unknown_abstention": "10/10",
+      "unknown_abstention_rate": 1.0,
+      "median_detection_delay_s": 150.0,
+      "latency_p50_ms": 2.885,
+      "latency_p95_ms": 3.884,
+      "by_source": {
+        "controlled_physics": {
+          "total": 13,
+          "correct": 6
+        },
+        "controlled_personalized": {
+          "total": 7,
+          "correct": 7
+        },
+        "controlled_openset": {
+          "total": 10,
+          "correct": 10
+        },
+        "beihang_real": {
+          "total": 9,
+          "correct": 9
+        },
+        "beihang_real_corrupt": {
+          "total": 3,
+          "correct": 3
+        },
+        "tum_7ev_real": {
+          "total": 7,
+          "correct": 3
+        },
+        "tum_7ev_corrupt": {
+          "total": 7,
+          "correct": 7
+        },
+        "tum_7ev_personalized": {
+          "total": 5,
+          "correct": 2
+        },
+        "renumics_real": {
+          "total": 10,
+          "correct": 10
+        }
+      }
+    },
+    "D_full_combined": {
+      "arm": "D_full_combined",
+      "use_physics": true,
+      "use_baselines": true,
+      "total_cases": 81,
+      "macro_f1": 0.906,
+      "macro_pr_auc": 0.9847,
+      "corruption_detection": {
+        "precision": 0.8571,
+        "recall": 1.0,
+        "f1": 0.9231,
+        "tp": 30,
+        "fp": 5,
+        "fn": 0,
+        "pr_auc": 0.9693,
+        "brier": 0.0664,
+        "ece": 0.0727
+      },
+      "genuine_fault_detection": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1": 0.8889,
+        "tp": 12,
+        "fp": 0,
+        "fn": 3,
+        "pr_auc": 1.0,
+        "brier": 0.0506,
+        "ece": 0.06
+      },
+      "false_alarm_rate": 0.1875,
+      "false_alarms": "3/16",
+      "indeterminate_safety": "10/10",
+      "indeterminate_safety_rate": 1.0,
+      "unknown_abstention": "10/10",
+      "unknown_abstention_rate": 1.0,
+      "median_detection_delay_s": 150.0,
+      "latency_p50_ms": 4.244,
+      "latency_p95_ms": 7.829,
+      "by_source": {
+        "controlled_physics": {
+          "total": 13,
+          "correct": 13
+        },
+        "controlled_personalized": {
+          "total": 7,
+          "correct": 7
+        },
+        "controlled_openset": {
+          "total": 10,
+          "correct": 10
+        },
+        "beihang_real": {
+          "total": 9,
+          "correct": 9
+        },
+        "beihang_real_corrupt": {
+          "total": 3,
+          "correct": 3
+        },
+        "tum_7ev_real": {
+          "total": 7,
+          "correct": 4
+        },
+        "tum_7ev_corrupt": {
+          "total": 7,
+          "correct": 7
+        },
+        "tum_7ev_personalized": {
+          "total": 5,
+          "correct": 2
+        },
+        "renumics_real": {
+          "total": 10,
+          "correct": 10
+        }
+      }
+    }
+  },
+  "baseline_4way_ablation": {
+    "n_probes": 4,
+    "global_baseline": "3/4",
+    "vehicle_specific_unconditioned": "3/4",
+    "vehicle_op_state_ungated_after_poison": "3/4",
+    "vehicle_op_state_trust_gated_adaptive": "4/4",
+    "poison_update_frozen": true,
+    "poison_freeze_reason": "frozen: Q-SIG quad_state=HIGH_TRUST_FAULT != HIGH_TRUST_NORMAL"
+  }
+}

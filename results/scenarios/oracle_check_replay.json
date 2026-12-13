@@ -1,0 +1,887 @@
+{
+ "rows": [
+  {
+   "scenario": "range_drop_2wk",
+   "check": "total range drop (km)",
+   "tool": "explain_change",
+   "expected": 153.208,
+   "observed": 153.0,
+   "rule": "within 2 %",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "range_drop_2wk",
+   "check": "largest factor",
+   "tool": "explain_change",
+   "expected": "speed_profile",
+   "observed": "speed_profile",
+   "rule": "same component as the generator's largest change",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "range_drop_2wk",
+   "check": "HVAC share of change (%)",
+   "tool": "explain_change",
+   "expected": 22.9,
+   "observed": 22.9,
+   "rule": "within 10 points",
+   "status": "PASS",
+   "note": "same component definition as the generator's accounting (oracle energy_decomposition)"
+  },
+  {
+   "scenario": "range_drop_2wk",
+   "check": "cold-battery share of change (%)",
+   "tool": "explain_change",
+   "expected": 19.9,
+   "observed": 19.9,
+   "rule": "within 10 points",
+   "status": "PASS",
+   "note": "same component definition as the generator's accounting (oracle energy_decomposition)"
+  },
+  {
+   "scenario": "range_drop_2wk",
+   "check": "speed-profile (motion) share of change (%)",
+   "tool": "explain_change",
+   "expected": 101.0,
+   "observed": 101.2,
+   "rule": "within 10 points",
+   "status": "PASS",
+   "note": "same component definition as the generator's accounting (oracle energy_decomposition)"
+  },
+  {
+   "scenario": "range_drop_2wk",
+   "check": "acceleration share of change (%)",
+   "tool": "explain_change",
+   "expected": -30.3,
+   "observed": -30.1,
+   "rule": "within 10 points",
+   "status": "PASS",
+   "note": "same component definition as the generator's accounting (oracle energy_decomposition)"
+  },
+  {
+   "scenario": "range_drop_2wk",
+   "check": "auxiliary share of change (%)",
+   "tool": "explain_change",
+   "expected": -13.5,
+   "observed": -13.4,
+   "rule": "within 10 points",
+   "status": "PASS",
+   "note": "same component definition as the generator's accounting (oracle energy_decomposition)"
+  },
+  {
+   "scenario": "range_drop_2wk",
+   "check": "energy closure: unexplained share of measured change (%)",
+   "tool": "explain_change",
+   "expected": 0.0,
+   "observed": -0.4,
+   "rule": "at most 5 %",
+   "status": "PASS",
+   "note": "modelled components against SOC-measured energy, both weeks"
+  },
+  {
+   "scenario": "range_drop_2wk",
+   "check": "spurious factor: SoC difference in the cause set",
+   "tool": "explain_change",
+   "expected": false,
+   "observed": false,
+   "rule": "not a cause",
+   "status": "PASS",
+   "note": "SoC is a consequence of consumption (no charge within the week)"
+  },
+  {
+   "scenario": "range_drop_2wk",
+   "check": "week-1 mean range (km)",
+   "tool": "signal_daily_mean",
+   "expected": 336.311,
+   "observed": 337.3,
+   "rule": "within 5 %",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "range_drop_2wk",
+   "check": "week-2 mean range (km)",
+   "tool": "signal_daily_mean",
+   "expected": 183.103,
+   "observed": 182.5,
+   "rule": "within 5 %",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "efficiency_drop",
+   "check": "day of largest range drop",
+   "tool": "largest_daily_drop(range_km)",
+   "expected": "2026-10-07",
+   "observed": "2026-10-07",
+   "rule": "exact date",
+   "status": "PASS",
+   "note": "the range drop is the efficiency drop on the same day (see oracle)"
+  },
+  {
+   "scenario": "efficiency_drop",
+   "check": "size of largest range drop (km)",
+   "tool": "largest_daily_drop(range_km)",
+   "expected": 74.994,
+   "observed": 74.74,
+   "rule": "within 5 %",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "efficiency_drop",
+   "check": "day of largest efficiency drop, on energy (kWh/100 km)",
+   "tool": "largest_daily_drop(energy_kwh_100km, direction=rise)",
+   "expected": "2026-10-07",
+   "observed": "2026-10-07",
+   "rule": "exact date",
+   "status": "PASS",
+   "note": "energy is worse when higher: direction rise; the day reached is reported"
+  },
+  {
+   "scenario": "adas_disengagements_yesterday",
+   "check": "disengagements yesterday (count)",
+   "tool": "find_events",
+   "expected": 4,
+   "observed": 4,
+   "rule": "exact",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "adas_disengagements_yesterday",
+   "check": "disengagement times (minute)",
+   "tool": "find_events",
+   "expected": [
+    "2026-10-03 10:20",
+    "2026-10-03 10:33",
+    "2026-10-03 10:41",
+    "2026-10-03 15:25"
+   ],
+   "observed": [
+    "2026-10-03 10:20",
+    "2026-10-03 10:33",
+    "2026-10-03 10:41",
+    "2026-10-03 15:25"
+   ],
+   "rule": "exact to the minute",
+   "status": "PASS",
+   "note": "the tool does not return reasons; reasons are checked from the oracle only"
+  },
+  {
+   "scenario": "battery_overheat",
+   "check": "overheat warning time (minute)",
+   "tool": "pre_event_replay",
+   "expected": "2026-10-01 15:36",
+   "observed": "2026-10-01 15:36",
+   "rule": "exact to the minute",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "battery_overheat",
+   "check": "pre-event window frames at 1 Hz",
+   "tool": "pre_event_replay",
+   "expected": 181,
+   "observed": 181,
+   "rule": "exact",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "battery_overheat",
+   "check": "pack temperature at warning (C)",
+   "tool": "pre_event_replay",
+   "expected": 55.0,
+   "observed": 55.2,
+   "rule": "peak at or above 55, within 0.5 C",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "battery_overheat",
+   "check": "temperature anomaly start (minute, vs 52 C DTC)",
+   "tool": "list_anomalies",
+   "expected": "2026-10-01 15:32",
+   "observed": "2026-10-01 15:32",
+   "rule": "within 1 minute",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "battery_overheat",
+   "check": "coolant pump service down before the warning",
+   "tool": "pre_event_replay (chain)",
+   "expected": "2026-10-01 15:08",
+   "observed": "2026-10-01 15:08",
+   "rule": "exact to the minute",
+   "status": "PASS",
+   "note": "SOME/IP StopOffer of BatteryManagement, from the service records in the chain"
+  },
+  {
+   "scenario": "battery_overheat",
+   "check": "BMS DTC P0A80 set",
+   "tool": "list_dtcs",
+   "expected": "2026-10-01 15:32",
+   "observed": "2026-10-01 15:32",
+   "rule": "exact to the minute",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "city_vs_highway",
+   "check": "city kWh/100 km",
+   "tool": "compare_modes",
+   "expected": 18.314,
+   "observed": 19.09,
+   "rule": "within 5 %",
+   "status": "PASS",
+   "note": "tool averages per-minute values; oracle is distance-weighted"
+  },
+  {
+   "scenario": "city_vs_highway",
+   "check": "highway kWh/100 km",
+   "tool": "compare_modes",
+   "expected": 23.897,
+   "observed": 23.99,
+   "rule": "within 5 %",
+   "status": "PASS",
+   "note": "tool averages per-minute values; oracle is distance-weighted"
+  },
+  {
+   "scenario": "city_vs_highway",
+   "check": "city-like trips (count)",
+   "tool": "trip_summary",
+   "expected": 20,
+   "observed": 20,
+   "rule": "exact",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "city_vs_highway",
+   "check": "highway-like trips (count)",
+   "tool": "trip_summary",
+   "expected": 20,
+   "observed": 20,
+   "rule": "exact",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "dtc_storm_someip_outage",
+   "check": "U-code DTCs set",
+   "tool": "list_dtcs",
+   "expected": [
+    "U0073",
+    "U0100",
+    "U0121",
+    "U0140",
+    "U0155",
+    "U0415"
+   ],
+   "observed": [
+    "U0073",
+    "U0100",
+    "U0121",
+    "U0140",
+    "U0155",
+    "U0415"
+   ],
+   "rule": "same set of codes",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "dtc_storm_someip_outage",
+   "check": "active DTCs at end",
+   "tool": "list_dtcs",
+   "expected": [
+    "U0073",
+    "U0100",
+    "U0121",
+    "U0140",
+    "U0155",
+    "U0415"
+   ],
+   "observed": [
+    "U0073",
+    "U0100",
+    "U0121",
+    "U0140",
+    "U0155",
+    "U0415"
+   ],
+   "rule": "same set of codes",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "dtc_storm_someip_outage",
+   "check": "QNX slog2 error burst (lines)",
+   "tool": "system_log_errors",
+   "expected": 37,
+   "observed": 37,
+   "rule": "exact",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "dtc_storm_someip_outage",
+   "check": "SOME/IP ChassisControl down (start)",
+   "tool": "service_availability",
+   "expected": "2026-10-01 09:20",
+   "observed": "2026-10-01 09:20",
+   "rule": "exact to the minute",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "dtc_storm_someip_outage",
+   "check": "SOME/IP BatteryManagement down (start)",
+   "tool": "service_availability",
+   "expected": "2026-10-01 09:25",
+   "observed": "2026-10-01 09:25",
+   "rule": "exact to the minute",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "dtc_storm_someip_outage",
+   "check": "SOME/IP BatteryManagement outage end",
+   "tool": "service_availability",
+   "expected": "2026-10-01 09:40",
+   "observed": "2026-10-01 09:40",
+   "rule": "exact to the minute",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "eight_weeks",
+   "check": "trips over 56 days",
+   "tool": "trip_summary",
+   "expected": 168,
+   "observed": 168,
+   "rule": "exact",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "eight_weeks",
+   "check": "highway-like trips",
+   "tool": "trip_summary",
+   "expected": 28,
+   "observed": 28,
+   "rule": "exact",
+   "status": "PASS",
+   "note": "one highway run per day in days 14-41 (28 trips)"
+  },
+  {
+   "scenario": "eight_weeks",
+   "check": "days with data in the store",
+   "tool": "signal_daily_mean",
+   "expected": 56,
+   "observed": 56,
+   "rule": "exact",
+   "status": "PASS",
+   "note": ""
+  }
+ ],
+ "summary": {
+  "range_drop_2wk": {
+   "PASS": 11,
+   "FAIL": 0,
+   "NOT COVERED": 0
+  },
+  "efficiency_drop": {
+   "PASS": 3,
+   "FAIL": 0,
+   "NOT COVERED": 0
+  },
+  "adas_disengagements_yesterday": {
+   "PASS": 2,
+   "FAIL": 0,
+   "NOT COVERED": 0
+  },
+  "battery_overheat": {
+   "PASS": 6,
+   "FAIL": 0,
+   "NOT COVERED": 0
+  },
+  "city_vs_highway": {
+   "PASS": 4,
+   "FAIL": 0,
+   "NOT COVERED": 0
+  },
+  "dtc_storm_someip_outage": {
+   "PASS": 6,
+   "FAIL": 0,
+   "NOT COVERED": 0
+  },
+  "eight_weeks": {
+   "PASS": 3,
+   "FAIL": 0,
+   "NOT COVERED": 0
+  }
+ },
+ "loads": {
+  "range_drop_2wk": {
+   "scenario": "range_drop_2wk",
+   "db": "/home/maadhav/Documents/Development/vsl-wt-int/scenarios/out/store_replay_range_drop_2wk.sqlite",
+   "ingest_db": "/home/maadhav/Documents/Development/vsl-wt-int/scenarios/out/ingest_range_drop_2wk.sqlite",
+   "vehicle_key": "scn_range_drop_2wk",
+   "source_id": "replay-range_drop_2wk",
+   "replay": {
+    "stop": "timeline finished",
+    "loops": 1,
+    "speed": "max",
+    "wall_s": 4.25,
+    "frames_or_units_sent": 103089,
+    "frames_or_units_received": 103089,
+    "units_per_s": 24238.1,
+    "normalised_total": 190115,
+    "normalised_per_s": 44699.4,
+    "dropped_total": 0,
+    "unrouted": 0,
+    "cpu_percent": 86.1,
+    "maxrss_mb": 134.4,
+    "temp_c_min": null,
+    "temp_c_max": null,
+    "store_write": {
+     "signals": 190015,
+     "events": 100,
+     "skipped_non_numeric": 0
+    },
+    "per_protocol": {
+     "can_fd": {
+      "sent": 66194,
+      "received": 66194,
+      "dropped": 0,
+      "normalised": 153220,
+      "decode_errors": 0
+     },
+     "someip": {
+      "sent": 2,
+      "received": 2,
+      "dropped": 0,
+      "normalised": 2,
+      "decode_errors": 0
+     },
+     "vhal": {
+      "sent": 36893,
+      "received": 36893,
+      "dropped": 0,
+      "normalised": 36893,
+      "decode_errors": 0
+     }
+    },
+    "transport_can": "udp-loopback"
+   },
+   "samples": 1778,
+   "events": 0,
+   "pre_event_frames": 0,
+   "trips_derived": 42,
+   "anomalies_derived": 1,
+   "build_seconds": 5.59
+  },
+  "efficiency_drop": {
+   "scenario": "efficiency_drop",
+   "db": "/home/maadhav/Documents/Development/vsl-wt-int/scenarios/out/store_replay_efficiency_drop.sqlite",
+   "ingest_db": "/home/maadhav/Documents/Development/vsl-wt-int/scenarios/out/ingest_efficiency_drop.sqlite",
+   "vehicle_key": "scn_efficiency_drop",
+   "source_id": "replay-efficiency_drop",
+   "replay": {
+    "stop": "timeline finished",
+    "loops": 1,
+    "speed": "max",
+    "wall_s": 2.83,
+    "frames_or_units_sent": 64021,
+    "frames_or_units_received": 64021,
+    "units_per_s": 22658.9,
+    "normalised_total": 117585,
+    "normalised_per_s": 41616.8,
+    "dropped_total": 0,
+    "unrouted": 0,
+    "cpu_percent": 80.2,
+    "maxrss_mb": 193.5,
+    "temp_c_min": null,
+    "temp_c_max": null,
+    "store_write": {
+     "signals": 117511,
+     "events": 74,
+     "skipped_non_numeric": 0
+    },
+    "per_protocol": {
+     "can_fd": {
+      "sent": 40842,
+      "received": 40842,
+      "dropped": 0,
+      "normalised": 94404,
+      "decode_errors": 0
+     },
+     "someip": {
+      "sent": 2,
+      "received": 2,
+      "dropped": 0,
+      "normalised": 2,
+      "decode_errors": 0
+     },
+     "uds": {
+      "sent": 4,
+      "received": 4,
+      "dropped": 0,
+      "normalised": 6,
+      "decode_errors": 0
+     },
+     "vhal": {
+      "sent": 23173,
+      "received": 23173,
+      "dropped": 0,
+      "normalised": 23173,
+      "decode_errors": 0
+     }
+    },
+    "transport_can": "udp-loopback"
+   },
+   "samples": 1090,
+   "events": 0,
+   "pre_event_frames": 0,
+   "trips_derived": 30,
+   "anomalies_derived": 0,
+   "build_seconds": 3.68
+  },
+  "adas_disengagements_yesterday": {
+   "scenario": "adas_disengagements_yesterday",
+   "db": "/home/maadhav/Documents/Development/vsl-wt-int/scenarios/out/store_replay_adas_disengagements_yesterday.sqlite",
+   "ingest_db": "/home/maadhav/Documents/Development/vsl-wt-int/scenarios/out/ingest_adas_disengagements_yesterday.sqlite",
+   "vehicle_key": "scn_adas_disengagements_yesterday",
+   "source_id": "replay-adas_disengagements_yesterday",
+   "replay": {
+    "stop": "timeline finished",
+    "loops": 1,
+    "speed": "max",
+    "wall_s": 6.7,
+    "frames_or_units_sent": 172137,
+    "frames_or_units_received": 172137,
+    "units_per_s": 25690.3,
+    "normalised_total": 324147,
+    "normalised_per_s": 48376.8,
+    "dropped_total": 0,
+    "unrouted": 0,
+    "cpu_percent": 90.3,
+    "maxrss_mb": 215.3,
+    "temp_c_min": null,
+    "temp_c_max": null,
+    "store_write": {
+     "signals": 324120,
+     "events": 27,
+     "skipped_non_numeric": 0
+    },
+    "per_protocol": {
+     "adas": {
+      "sent": 8,
+      "received": 8,
+      "dropped": 0,
+      "normalised": 14,
+      "decode_errors": 0
+     },
+     "camera": {
+      "sent": 2,
+      "received": 2,
+      "dropped": 0,
+      "normalised": 2,
+      "decode_errors": 0
+     },
+     "can_fd": {
+      "sent": 114204,
+      "received": 114204,
+      "dropped": 0,
+      "normalised": 266208,
+      "decode_errors": 0
+     },
+     "someip": {
+      "sent": 2,
+      "received": 2,
+      "dropped": 0,
+      "normalised": 2,
+      "decode_errors": 0
+     },
+     "vhal": {
+      "sent": 57921,
+      "received": 57921,
+      "dropped": 0,
+      "normalised": 57921,
+      "decode_errors": 0
+     }
+    },
+    "transport_can": "udp-loopback"
+   },
+   "samples": 321,
+   "events": 6,
+   "pre_event_frames": 0,
+   "trips_derived": 6,
+   "anomalies_derived": 0,
+   "build_seconds": 8.84
+  },
+  "battery_overheat": {
+   "scenario": "battery_overheat",
+   "db": "/home/maadhav/Documents/Development/vsl-wt-int/scenarios/out/store_replay_battery_overheat.sqlite",
+   "ingest_db": "/home/maadhav/Documents/Development/vsl-wt-int/scenarios/out/ingest_battery_overheat.sqlite",
+   "vehicle_key": "scn_battery_overheat",
+   "source_id": "replay-battery_overheat",
+   "replay": {
+    "stop": "timeline finished",
+    "loops": 1,
+    "speed": "max",
+    "wall_s": 2.68,
+    "frames_or_units_sent": 60711,
+    "frames_or_units_received": 60711,
+    "units_per_s": 22611.8,
+    "normalised_total": 137793,
+    "normalised_per_s": 51320.9,
+    "dropped_total": 0,
+    "unrouted": 0,
+    "cpu_percent": 79.4,
+    "maxrss_mb": 301.0,
+    "temp_c_min": null,
+    "temp_c_max": null,
+    "store_write": {
+     "signals": 137784,
+     "events": 9,
+     "skipped_non_numeric": 0
+    },
+    "per_protocol": {
+     "can_fd": {
+      "sent": 53080,
+      "received": 53080,
+      "dropped": 0,
+      "normalised": 130160,
+      "decode_errors": 0
+     },
+     "someip": {
+      "sent": 3,
+      "received": 3,
+      "dropped": 0,
+      "normalised": 3,
+      "decode_errors": 0
+     },
+     "uds": {
+      "sent": 4,
+      "received": 4,
+      "dropped": 0,
+      "normalised": 6,
+      "decode_errors": 0
+     },
+     "vhal": {
+      "sent": 7624,
+      "received": 7624,
+      "dropped": 0,
+      "normalised": 7624,
+      "decode_errors": 0
+     }
+    },
+    "transport_can": "udp-loopback"
+   },
+   "samples": 41,
+   "events": 1,
+   "pre_event_frames": 181,
+   "trips_derived": 1,
+   "anomalies_derived": 1,
+   "build_seconds": 3.45
+  },
+  "city_vs_highway": {
+   "scenario": "city_vs_highway",
+   "db": "/home/maadhav/Documents/Development/vsl-wt-int/scenarios/out/store_replay_city_vs_highway.sqlite",
+   "ingest_db": "/home/maadhav/Documents/Development/vsl-wt-int/scenarios/out/ingest_city_vs_highway.sqlite",
+   "vehicle_key": "scn_city_vs_highway",
+   "source_id": "replay-city_vs_highway",
+   "replay": {
+    "stop": "timeline finished",
+    "loops": 1,
+    "speed": "max",
+    "wall_s": 1.7,
+    "frames_or_units_sent": 33092,
+    "frames_or_units_received": 33092,
+    "units_per_s": 19515.9,
+    "normalised_total": 62132,
+    "normalised_per_s": 36642.2,
+    "dropped_total": 0,
+    "unrouted": 0,
+    "cpu_percent": 68.6,
+    "maxrss_mb": 301.0,
+    "temp_c_min": null,
+    "temp_c_max": null,
+    "store_write": {
+     "signals": 62040,
+     "events": 92,
+     "skipped_non_numeric": 0
+    },
+    "per_protocol": {
+     "can_fd": {
+      "sent": 21840,
+      "received": 21840,
+      "dropped": 0,
+      "normalised": 50880,
+      "decode_errors": 0
+     },
+     "someip": {
+      "sent": 2,
+      "received": 2,
+      "dropped": 0,
+      "normalised": 2,
+      "decode_errors": 0
+     },
+     "vhal": {
+      "sent": 11250,
+      "received": 11250,
+      "dropped": 0,
+      "normalised": 11250,
+      "decode_errors": 0
+     }
+    },
+    "transport_can": "udp-loopback"
+   },
+   "samples": 1240,
+   "events": 0,
+   "pre_event_frames": 0,
+   "trips_derived": 40,
+   "anomalies_derived": 0,
+   "build_seconds": 2.19
+  },
+  "dtc_storm_someip_outage": {
+   "scenario": "dtc_storm_someip_outage",
+   "db": "/home/maadhav/Documents/Development/vsl-wt-int/scenarios/out/store_replay_dtc_storm_someip_outage.sqlite",
+   "ingest_db": "/home/maadhav/Documents/Development/vsl-wt-int/scenarios/out/ingest_dtc_storm_someip_outage.sqlite",
+   "vehicle_key": "scn_dtc_storm_someip_outage",
+   "source_id": "replay-dtc_storm_someip_outage",
+   "replay": {
+    "stop": "timeline finished",
+    "loops": 1,
+    "speed": "max",
+    "wall_s": 1.33,
+    "frames_or_units_sent": 22369,
+    "frames_or_units_received": 22369,
+    "units_per_s": 16851.4,
+    "normalised_total": 41861,
+    "normalised_per_s": 31535.4,
+    "dropped_total": 0,
+    "unrouted": 0,
+    "cpu_percent": 60.6,
+    "maxrss_mb": 301.0,
+    "temp_c_min": null,
+    "temp_c_max": null,
+    "store_write": {
+     "signals": 41804,
+     "events": 57,
+     "skipped_non_numeric": 0
+    },
+    "per_protocol": {
+     "can_fd": {
+      "sent": 14680,
+      "received": 14680,
+      "dropped": 0,
+      "normalised": 34160,
+      "decode_errors": 0
+     },
+     "qnx": {
+      "sent": 37,
+      "received": 37,
+      "dropped": 0,
+      "normalised": 37,
+      "decode_errors": 0
+     },
+     "someip": {
+      "sent": 5,
+      "received": 5,
+      "dropped": 0,
+      "normalised": 5,
+      "decode_errors": 0
+     },
+     "uds": {
+      "sent": 24,
+      "received": 24,
+      "dropped": 0,
+      "normalised": 36,
+      "decode_errors": 0
+     },
+     "vhal": {
+      "sent": 7623,
+      "received": 7623,
+      "dropped": 0,
+      "normalised": 7623,
+      "decode_errors": 0
+     }
+    },
+    "transport_can": "udp-loopback"
+   },
+   "samples": 41,
+   "events": 0,
+   "pre_event_frames": 0,
+   "trips_derived": 1,
+   "anomalies_derived": 0,
+   "build_seconds": 1.64
+  },
+  "eight_weeks": {
+   "scenario": "eight_weeks",
+   "db": "/home/maadhav/Documents/Development/vsl-wt-int/scenarios/out/store_replay_eight_weeks.sqlite",
+   "ingest_db": "/home/maadhav/Documents/Development/vsl-wt-int/scenarios/out/ingest_eight_weeks.sqlite",
+   "vehicle_key": "scn_eight_weeks",
+   "source_id": "replay-eight_weeks",
+   "replay": {
+    "stop": "timeline finished",
+    "loops": 1,
+    "speed": "max",
+    "wall_s": 4.08,
+    "frames_or_units_sent": 99855,
+    "frames_or_units_received": 99855,
+    "units_per_s": 24482.4,
+    "normalised_total": 170193,
+    "normalised_per_s": 41727.9,
+    "dropped_total": 0,
+    "unrouted": 0,
+    "cpu_percent": 85.5,
+    "maxrss_mb": 301.0,
+    "temp_c_min": null,
+    "temp_c_max": null,
+    "store_write": {
+     "signals": 169799,
+     "events": 394,
+     "skipped_non_numeric": 0
+    },
+    "per_protocol": {
+     "can_fd": {
+      "sent": 56450,
+      "received": 56450,
+      "dropped": 0,
+      "normalised": 126788,
+      "decode_errors": 0
+     },
+     "someip": {
+      "sent": 2,
+      "received": 2,
+      "dropped": 0,
+      "normalised": 2,
+      "decode_errors": 0
+     },
+     "vhal": {
+      "sent": 43403,
+      "received": 43403,
+      "dropped": 0,
+      "normalised": 43403,
+      "decode_errors": 0
+     }
+    },
+    "transport_can": "udp-loopback"
+   },
+   "samples": 7112,
+   "events": 0,
+   "pre_event_frames": 0,
+   "trips_derived": 168,
+   "anomalies_derived": 1,
+   "build_seconds": 5.48
+  }
+ },
+ "mode": "replay"
+}

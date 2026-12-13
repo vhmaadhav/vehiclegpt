@@ -1,0 +1,37 @@
+{
+  "adapter_sha256": null,
+  "binary": {
+    "build": null,
+    "help_sha256": null,
+    "path": null,
+    "sha256": null
+  },
+  "dataset": {
+    "path": "temp:store_full_proof (PRAGMA max_page_count WAL store)",
+    "sha256": null
+  },
+  "extra": {
+    "cases_passed": 9,
+    "cases_total": 9,
+    "llm_involved": false,
+    "stage": "r2_part_a_store_full_proof"
+  },
+  "generated_utc": "2026-12-04T07:46:59.165149+00:00",
+  "gguf": {
+    "bytes": null,
+    "name": null,
+    "sha256": null
+  },
+  "git_sha": "7e2add992aed80839af7593f1c34dbe543c5df0a",
+  "grammar_sha256": null,
+  "harness": {
+    "path": "/home/maadhav/Documents/Development/vsl-wt-resil/demo/degraded.py",
+    "sha256": "20359e6c80a02fbab1bd6d6fd6de899a7ea9b4fac3bc8fc6911aed02015a4c9c"
+  },
+  "host": {
+    "cgroup_cap": "not captured (x86 laptop run; Pi 5 cap telemetry n/a)",
+    "kernel": "Linux 7.2.15-4-omarchy",
+    "machine": "x86_64"
+  },
+  "schema": "vehiclegpt.run_manifest.v1"
+}

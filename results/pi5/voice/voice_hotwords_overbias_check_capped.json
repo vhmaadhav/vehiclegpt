@@ -1,0 +1,98 @@
+{
+  "schema": "vehiclegpt.voice_hotwords_overbias_check.v1",
+  "generated_utc": "2026-12-04T06:07:05.449639+00:00",
+  "dataset": "/home/hermoine/vehiclegpt-v2/bench/ood_r2/ood_v1_spoken_en.jsonl",
+  "results": {
+    "clean": {
+      "no_hotwords": {
+        "asr_p50_ms": 337.7,
+        "asr_p95_ms": 527.9,
+        "wer_spoken_mean": 0.1046,
+        "non_vehicle_wer_mean": 0.1141
+      },
+      "baseline_hw_s2": {
+        "asr_p50_ms": 376.0,
+        "asr_p95_ms": 593.3,
+        "wer_spoken_mean": 0.1073,
+        "non_vehicle_wer_mean": 0.1203
+      },
+      "catalogue_hw_s2": {
+        "asr_p50_ms": 375.6,
+        "asr_p95_ms": 590.2,
+        "wer_spoken_mean": 0.1004,
+        "non_vehicle_wer_mean": 0.1112
+      },
+      "catalogue_hw_s3": {
+        "asr_p50_ms": 375.8,
+        "asr_p95_ms": 589.7,
+        "wer_spoken_mean": 0.1004,
+        "non_vehicle_wer_mean": 0.1112
+      },
+      "rescored_3hyp_compute_cost": {
+        "cumulative_3dec_asr_p50_ms": 1089.1,
+        "cumulative_3dec_asr_p95_ms": 1707.9,
+        "added_asr_over_single_p50_ms": 713.1,
+        "added_asr_over_single_p95_ms": 1114.6,
+        "adopted": false,
+        "reason": "0.0 pp call_exact gain at +710-1200 ms added ASR latency (breaches <=1.7 s voice-to-answer p95 gate)"
+      }
+    },
+    "15db": {
+      "no_hotwords": {
+        "asr_p50_ms": 330.8,
+        "asr_p95_ms": 522.9,
+        "wer_spoken_mean": 0.1039,
+        "non_vehicle_wer_mean": 0.1129
+      },
+      "baseline_hw_s2": {
+        "asr_p50_ms": 369.5,
+        "asr_p95_ms": 582.9,
+        "wer_spoken_mean": 0.1018,
+        "non_vehicle_wer_mean": 0.1129
+      },
+      "catalogue_hw_s2": {
+        "asr_p50_ms": 370.6,
+        "asr_p95_ms": 584.2,
+        "wer_spoken_mean": 0.1018,
+        "non_vehicle_wer_mean": 0.1129
+      },
+      "catalogue_hw_s3": {
+        "asr_p50_ms": 369.1,
+        "asr_p95_ms": 585.1,
+        "wer_spoken_mean": 0.1018,
+        "non_vehicle_wer_mean": 0.1129
+      },
+      "rescored_3hyp_compute_cost": {
+        "cumulative_3dec_asr_p50_ms": 1070.3,
+        "cumulative_3dec_asr_p95_ms": 1692.2,
+        "added_asr_over_single_p50_ms": 701.6,
+        "added_asr_over_single_p95_ms": 1109.4,
+        "adopted": false,
+        "reason": "0.0 pp call_exact gain at +710-1200 ms added ASR latency (breaches <=1.7 s voice-to-answer p95 gate)"
+      }
+    }
+  },
+  "telemetry": {
+    "governor": "ondemand",
+    "clock_mhz_start": 1500.0,
+    "clock_mhz_min": 1500.0,
+    "clock_mhz_median": 1500.0,
+    "clock_mhz_max": 1500.0,
+    "clock_mhz_end": 1500.0,
+    "temp_c_start": 65.3,
+    "temp_c_max": 76.8,
+    "temp_c_end": 75.2,
+    "throttled_flags": [
+      "0x0"
+    ],
+    "repack": true,
+    "threads": 2,
+    "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p39522-i39523.scope",
+    "memory_current_mib": 656.2,
+    "memory_peak_mib": 705.1,
+    "memory_max_bytes": 2147483648,
+    "memory_swap_max_bytes": 0,
+    "canonical_cap_verified": true,
+    "run_tier": "canonical_capped_2g_swap0"
+  }
+}

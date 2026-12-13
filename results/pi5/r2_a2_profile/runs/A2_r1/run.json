@@ -1,0 +1,158 @@
+{
+ "label": "A2",
+ "tree": "/home/hermoine/r2_profile/A2",
+ "binary": "/home/hermoine/r2_profile/llama-server",
+ "model": "/home/hermoine/r2_profile/models/MiniCPM5-1B-Q8_0.gguf",
+ "threads": 2,
+ "ctx": 2048,
+ "limit": 0,
+ "stages_s_since_launch": {
+  "launch_to_entry_s": 0.131,
+  "imports_done": 0.428,
+  "router_init_ms": 157.4,
+  "retriever_init_ms": 6.4,
+  "router_retriever_done": 0.592,
+  "store_open_ms": 3.6,
+  "store_first_read_ms": 1.9,
+  "store_done": 0.598,
+  "product_init_ms": 15.8,
+  "product_init_done": 0.614,
+  "llama_spawn_s": 0.614,
+  "llama_ready_s": 37.926,
+  "llama_ready": 38.54,
+  "first_answer_done": 42.521,
+  "first_answer_ms": 3942.6,
+  "first_answer_status": "ok",
+  "stress_done": 160.928,
+  "can_done": 229.438
+ },
+ "imports_ms": {
+  "sqlite3": 2.0,
+  "urllib.request": 0.0,
+  "demo.store": 24.4,
+  "demo.llm": 17.0,
+  "demo.intent_router": 4.8,
+  "demo.signal_retriever": 2.1,
+  "demo.pipeline": 51.4,
+  "cyber_physical.product": 195.2,
+  "cyber_physical": 0.0
+ },
+ "summary": {
+  "stress_n": 100,
+  "stress_errors": 0,
+  "stress_status_match": 100,
+  "stress_by_class_wall_ms": {
+   "short": {
+    "n": 50,
+    "p50": 2478.4,
+    "p95": 3426.1,
+    "p99": 5218.9,
+    "max": 6445.1
+   },
+   "complex": {
+    "n": 20,
+    "p50": 3.0,
+    "p95": 4.5,
+    "p99": 5.2,
+    "max": 5.4
+   },
+   "partial": {
+    "n": 10,
+    "p50": 3.9,
+    "p95": 1604.0,
+    "p99": 1660.6,
+    "max": 1674.7
+   },
+   "refusal": {
+    "n": 20,
+    "p50": 1.1,
+    "p95": 1597.9,
+    "p99": 2504.5,
+    "max": 2731.1
+   }
+  },
+  "stress_all_wall_ms": {
+   "n": 100,
+   "p50": 552.4,
+   "p95": 3245.5,
+   "p99": 3967.6,
+   "max": 6445.1
+  },
+  "stress_model_route_wall_ms": {
+   "n": 50,
+   "p50": 2514.4,
+   "p95": 3426.1,
+   "p99": 5218.9,
+   "max": 6445.1
+  },
+  "stress_llm_ms_total": 118347.5,
+  "stress_wall_ms_total": 118984.3,
+  "can_replay_wall_ms": {
+   "n": 6,
+   "p50": 26.2,
+   "p95": 52.8,
+   "p99": 58.5,
+   "max": 59.9
+  },
+  "can_ask_wall_ms": {
+   "n": 10,
+   "p50": 5771.4,
+   "p95": 9736.8,
+   "p99": 9830.3,
+   "max": 9853.7
+  },
+  "can_ask_llm_ms_total": 67496.7,
+  "can_ask_wall_ms_total": 67541.9,
+  "can_errors": 0,
+  "llm_calls_total": 61,
+  "llm_ms_total": 191168.0,
+  "clock_hz_histogram": {
+   "2000033536": 1,
+   "2100034432": 1,
+   "2100027776": 3,
+   "2100024704": 2,
+   "2100021248": 6,
+   "2100031232": 2,
+   "2100018048": 4,
+   "2000020352": 2,
+   "2000023680": 1,
+   "2000030336": 1,
+   "1900019584": 4,
+   "1900026112": 3,
+   "1900016256": 4,
+   "1900022784": 4,
+   "1900029440": 1,
+   "1800025216": 1,
+   "1800015360": 1,
+   "1800022016": 2,
+   "1700014464": 27,
+   "1700017792": 32,
+   "1700024448": 63,
+   "1700021120": 51,
+   "1700027648": 9,
+   "1700011264": 7
+  },
+  "temp_c_min": 57.6,
+  "temp_c_max": 69.2,
+  "pauses": [],
+  "memory": {
+   "peak_py_pss_kb": 29124,
+   "peak_llama_pss_kb": 2012455,
+   "peak_cg_current_bytes": 2147467264,
+   "cgroup_memory_peak_bytes": 2147483648,
+   "cgroup_memory_max": "2147483648",
+   "cgroup_memory_stat_end": {
+    "anon": 25444352,
+    "file": 854917120,
+    "kernel": 966656,
+    "shmem": 0,
+    "file_mapped": 0,
+    "file_dirty": 98304,
+    "inactive_file": 819576832,
+    "active_file": 35291136
+   },
+   "cgroup_memory_events_end": "low 0 | high 0 | max 477 | oom 0 | oom_kill 0 | oom_group_kill 0",
+   "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/r2prof-A2-1-9803.scope"
+  }
+ }
+}

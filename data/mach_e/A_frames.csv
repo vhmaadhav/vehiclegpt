@@ -1,0 +1,15 @@
+message,address,bus,frames,rate_hz,duration_s
+ACCDATA_3,0x18a,2,600,9.997,60.02
+ACCDATA_3,0x18a,128,302,5.032,60.02
+AC_Compressor_Data_FD1,0x411,0,600,9.997,60.02
+AC_Compressor_Data_FD1,0x411,130,600,9.997,60.02
+Battery_Traction_1_FD1,0x7a,0,6000,99.966,60.02
+Battery_Traction_1_FD1,0x7a,130,6000,99.966,60.02
+Battery_Traction_4_FD1,0x24c,0,600,9.997,60.02
+Battery_Traction_4_FD1,0x24c,130,600,9.997,60.02
+BrakeSysFeatures,0x415,0,3000,49.983,60.02
+BrakeSysFeatures,0x415,130,3000,49.983,60.02
+EngBrakeData,0x165,0,3000,49.983,60.02
+EngBrakeData,0x165,130,3000,49.983,60.02
+MtrTrac_Data2_FD1,0x442,0,5999,99.949,60.02
+MtrTrac_Data2_FD1,0x442,130,5999,99.949,60.02

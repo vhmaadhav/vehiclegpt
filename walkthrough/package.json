@@ -1,0 +1,15 @@
+{
+  "name": "vehiclegpt-walkthrough",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Scroll-driven 3D walkthrough of VehicleGPT. Offline, single-file output.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check"
+  },
+  "devDependencies": {
+    "three": "0.187.0",
+    "rolldown": "1.2.1"
+  }
+}

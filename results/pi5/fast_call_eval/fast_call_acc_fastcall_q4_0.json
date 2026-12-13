@@ -1,0 +1,3921 @@
+{
+  "generated_utc": "2026-12-02T16:56:18.572682+00:00",
+  "model_name": "MiniCPM5-1B-fastcall-Q4_0.gguf",
+  "model_sha256": "cd9926366a2935f2b8a22d1804eedf73a15911ac356cc61c44ffa671879243a2",
+  "fast_call": true,
+  "dataset": "bench/robust_r2/robust_variants.jsonl",
+  "dataset_sha256": "014afb225b581374356eb35565ebb2590063372ed73c3969bbffc00dee75287f",
+  "slices": [
+    "seed",
+    "paraphrase",
+    "indian_english",
+    "hinglish",
+    "asr",
+    "dm_date"
+  ],
+  "n_items": 60,
+  "passes": [
+    {
+      "pass_name": "unaided",
+      "fast_call": true,
+      "n": 60,
+      "tool_exact": 1.0,
+      "tool_exact_wilson95": [
+        0.9398,
+        1.0
+      ],
+      "slot_exact": 1.0,
+      "slot_exact_wilson95": [
+        0.9398,
+        1.0
+      ],
+      "call_exact": 1.0,
+      "call_exact_wilson95": [
+        0.9398,
+        1.0
+      ],
+      "refusal_rate": 0.0,
+      "date_error_rate": 0.0,
+      "tool_error_rate": 0.0,
+      "slot_error_rate": 0.0,
+      "model_chosen_rate": 1.0,
+      "guard_override_rate": 0.0,
+      "latency_p50_ms": 1329.8,
+      "latency_p95_ms": 1788.9,
+      "under_2s_rate": 1.0,
+      "by_slice": {
+        "asr": {
+          "n": 10,
+          "tool_exact": 1.0,
+          "slot_exact": 1.0,
+          "call_exact": 1.0,
+          "call_exact_wilson95": [
+            0.7225,
+            1.0
+          ],
+          "refusal_rate": 0.0,
+          "date_error_rate": 0.0,
+          "tool_error_rate": 0.0,
+          "slot_error_rate": 0.0,
+          "model_chosen_rate": 1.0,
+          "guard_override_rate": 0.0
+        },
+        "dm_date": {
+          "n": 10,
+          "tool_exact": 1.0,
+          "slot_exact": 1.0,
+          "call_exact": 1.0,
+          "call_exact_wilson95": [
+            0.7225,
+            1.0
+          ],
+          "refusal_rate": 0.0,
+          "date_error_rate": 0.0,
+          "tool_error_rate": 0.0,
+          "slot_error_rate": 0.0,
+          "model_chosen_rate": 1.0,
+          "guard_override_rate": 0.0
+        },
+        "hinglish": {
+          "n": 10,
+          "tool_exact": 1.0,
+          "slot_exact": 1.0,
+          "call_exact": 1.0,
+          "call_exact_wilson95": [
+            0.7225,
+            1.0
+          ],
+          "refusal_rate": 0.0,
+          "date_error_rate": 0.0,
+          "tool_error_rate": 0.0,
+          "slot_error_rate": 0.0,
+          "model_chosen_rate": 1.0,
+          "guard_override_rate": 0.0
+        },
+        "indian_english": {
+          "n": 10,
+          "tool_exact": 1.0,
+          "slot_exact": 1.0,
+          "call_exact": 1.0,
+          "call_exact_wilson95": [
+            0.7225,
+            1.0
+          ],
+          "refusal_rate": 0.0,
+          "date_error_rate": 0.0,
+          "tool_error_rate": 0.0,
+          "slot_error_rate": 0.0,
+          "model_chosen_rate": 1.0,
+          "guard_override_rate": 0.0
+        },
+        "paraphrase": {
+          "n": 10,
+          "tool_exact": 1.0,
+          "slot_exact": 1.0,
+          "call_exact": 1.0,
+          "call_exact_wilson95": [
+            0.7225,
+            1.0
+          ],
+          "refusal_rate": 0.0,
+          "date_error_rate": 0.0,
+          "tool_error_rate": 0.0,
+          "slot_error_rate": 0.0,
+          "model_chosen_rate": 1.0,
+          "guard_override_rate": 0.0
+        },
+        "seed": {
+          "n": 10,
+          "tool_exact": 1.0,
+          "slot_exact": 1.0,
+          "call_exact": 1.0,
+          "call_exact_wilson95": [
+            0.7225,
+            1.0
+          ],
+          "refusal_rate": 0.0,
+          "date_error_rate": 0.0,
+          "tool_error_rate": 0.0,
+          "slot_error_rate": 0.0,
+          "model_chosen_rate": 1.0,
+          "guard_override_rate": 0.0
+        }
+      },
+      "records": [
+        {
+          "id": "signal_daily_mean-008::seed",
+          "vtype": "seed",
+          "gold_tool": "signal_daily_mean",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "speed_kmh",
+            "start_day": "2026-10-12",
+            "end_day": "2026-10-16"
+          },
+          "pred_args": {
+            "signal": "speed_kmh",
+            "start_day": "2026-10-12",
+            "end_day": "2026-10-16"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"speed_kmh\", \"start_day\": \"2026-10-12\", \"end_day\": \"2026-10-16\"}}",
+          "ms": 1344.6
+        },
+        {
+          "id": "signal_daily_mean-034::seed",
+          "vtype": "seed",
+          "gold_tool": "signal_daily_mean",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-05"
+          },
+          "pred_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-05"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"energy_kwh_100km\", \"start_day\": \"2026-10-01\", \"end_day\": \"2026-10-05\"}}",
+          "ms": 1389.4
+        },
+        {
+          "id": "largest_daily_drop-009::seed",
+          "vtype": "seed",
+          "gold_tool": "largest_daily_drop",
+          "pred_tool": "largest_daily_drop",
+          "gold_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-08",
+            "end_day": "2026-10-10"
+          },
+          "pred_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-08",
+            "end_day": "2026-10-10"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"largest_daily_drop\", \"args\": {\"signal\": \"soc_pct\", \"start_day\": \"2026-10-08\", \"end_day\": \"2026-10-10\"}}",
+          "ms": 1214.7
+        },
+        {
+          "id": "largest_daily_drop-035::seed",
+          "vtype": "seed",
+          "gold_tool": "largest_daily_drop",
+          "pred_tool": "largest_daily_drop",
+          "gold_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-09"
+          },
+          "pred_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-09"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"largest_daily_drop\", \"args\": {\"signal\": \"soc_pct\", \"start_day\": \"2026-10-01\", \"end_day\": \"2026-10-09\"}}",
+          "ms": 1215.8
+        },
+        {
+          "id": "find_events-022::seed",
+          "vtype": "seed",
+          "gold_tool": "find_events",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-15",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-15",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-15\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1269.1
+        },
+        {
+          "id": "find_events-002::seed",
+          "vtype": "seed",
+          "gold_tool": "find_events",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-09",
+            "end_day": "2026-10-15"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-09",
+            "end_day": "2026-10-15"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-09\", \"end_day\": \"2026-10-15\"}}",
+          "ms": 959.1
+        },
+        {
+          "id": "signal_before_event-014::seed",
+          "vtype": "seed",
+          "gold_tool": "signal_before_event",
+          "pred_tool": "signal_before_event",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "day": "2026-10-18",
+            "minutes_before": 15,
+            "signal": "speed_kmh"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "day": "2026-10-18",
+            "minutes_before": 15,
+            "signal": "speed_kmh"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_before_event\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"day\": \"2026-10-18\", \"minutes_before\": 15, \"signal\": \"speed_kmh\"}}",
+          "ms": 1575.3
+        },
+        {
+          "id": "signal_before_event-028::seed",
+          "vtype": "seed",
+          "gold_tool": "signal_before_event",
+          "pred_tool": "signal_before_event",
+          "gold_args": {
+            "event_type": "BATTERY_OVERHEAT_WARN",
+            "day": "2026-10-05",
+            "minutes_before": 10,
+            "signal": "speed_kmh"
+          },
+          "pred_args": {
+            "event_type": "BATTERY_OVERHEAT_WARN",
+            "day": "2026-10-05",
+            "minutes_before": 10,
+            "signal": "speed_kmh"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_before_event\", \"args\": {\"event_type\": \"BATTERY_OVERHEAT_WARN\", \"day\": \"2026-10-05\", \"minutes_before\": 10, \"signal\": \"speed_kmh\"}}",
+          "ms": 1925.5
+        },
+        {
+          "id": "compare_modes-003::seed",
+          "vtype": "seed",
+          "gold_tool": "compare_modes",
+          "pred_tool": "compare_modes",
+          "gold_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"compare_modes\", \"args\": {\"signal\": \"energy_kwh_100km\", \"start_day\": \"2026-10-17\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1359.8
+        },
+        {
+          "id": "compare_modes-023::seed",
+          "vtype": "seed",
+          "gold_tool": "compare_modes",
+          "pred_tool": "compare_modes",
+          "gold_args": {
+            "signal": "battery_temp_c",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "signal": "battery_temp_c",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"compare_modes\", \"args\": {\"signal\": \"battery_temp_c\", \"start_day\": \"2026-10-17\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1064.3
+        },
+        {
+          "id": "signal_daily_mean-008::paraphrase",
+          "vtype": "paraphrase",
+          "gold_tool": "signal_daily_mean",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "speed_kmh",
+            "start_day": "2026-10-12",
+            "end_day": "2026-10-16"
+          },
+          "pred_args": {
+            "signal": "speed_kmh",
+            "start_day": "2026-10-12",
+            "end_day": "2026-10-16"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"speed_kmh\", \"start_day\": \"2026-10-12\", \"end_day\": \"2026-10-16\"}}",
+          "ms": 1216.2
+        },
+        {
+          "id": "signal_daily_mean-034::paraphrase",
+          "vtype": "paraphrase",
+          "gold_tool": "signal_daily_mean",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-05"
+          },
+          "pred_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-05"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"energy_kwh_100km\", \"start_day\": \"2026-10-01\", \"end_day\": \"2026-10-05\"}}",
+          "ms": 1265.3
+        },
+        {
+          "id": "largest_daily_drop-009::paraphrase",
+          "vtype": "paraphrase",
+          "gold_tool": "largest_daily_drop",
+          "pred_tool": "largest_daily_drop",
+          "gold_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-08",
+            "end_day": "2026-10-10"
+          },
+          "pred_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-08",
+            "end_day": "2026-10-10"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"largest_daily_drop\", \"args\": {\"signal\": \"soc_pct\", \"start_day\": \"2026-10-08\", \"end_day\": \"2026-10-10\"}}",
+          "ms": 1268.0
+        },
+        {
+          "id": "largest_daily_drop-035::paraphrase",
+          "vtype": "paraphrase",
+          "gold_tool": "largest_daily_drop",
+          "pred_tool": "largest_daily_drop",
+          "gold_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-09"
+          },
+          "pred_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-09"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"largest_daily_drop\", \"args\": {\"signal\": \"soc_pct\", \"start_day\": \"2026-10-01\", \"end_day\": \"2026-10-09\"}}",
+          "ms": 1144.9
+        },
+        {
+          "id": "find_events-022::paraphrase",
+          "vtype": "paraphrase",
+          "gold_tool": "find_events",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-15",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-15",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-15\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1269.2
+        },
+        {
+          "id": "find_events-002::paraphrase",
+          "vtype": "paraphrase",
+          "gold_tool": "find_events",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-09",
+            "end_day": "2026-10-15"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-09",
+            "end_day": "2026-10-15"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-09\", \"end_day\": \"2026-10-15\"}}",
+          "ms": 1011.4
+        },
+        {
+          "id": "signal_before_event-014::paraphrase",
+          "vtype": "paraphrase",
+          "gold_tool": "signal_before_event",
+          "pred_tool": "signal_before_event",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "day": "2026-10-18",
+            "minutes_before": 15,
+            "signal": "speed_kmh"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "day": "2026-10-18",
+            "minutes_before": 15,
+            "signal": "speed_kmh"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_before_event\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"day\": \"2026-10-18\", \"minutes_before\": 15, \"signal\": \"speed_kmh\"}}",
+          "ms": 1606.5
+        },
+        {
+          "id": "signal_before_event-028::paraphrase",
+          "vtype": "paraphrase",
+          "gold_tool": "signal_before_event",
+          "pred_tool": "signal_before_event",
+          "gold_args": {
+            "event_type": "BATTERY_OVERHEAT_WARN",
+            "day": "2026-10-05",
+            "minutes_before": 10,
+            "signal": "speed_kmh"
+          },
+          "pred_args": {
+            "event_type": "BATTERY_OVERHEAT_WARN",
+            "day": "2026-10-05",
+            "minutes_before": 10,
+            "signal": "speed_kmh"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_before_event\", \"args\": {\"event_type\": \"BATTERY_OVERHEAT_WARN\", \"day\": \"2026-10-05\", \"minutes_before\": 10, \"signal\": \"speed_kmh\"}}",
+          "ms": 1713.4
+        },
+        {
+          "id": "compare_modes-003::paraphrase",
+          "vtype": "paraphrase",
+          "gold_tool": "compare_modes",
+          "pred_tool": "compare_modes",
+          "gold_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"compare_modes\", \"args\": {\"signal\": \"energy_kwh_100km\", \"start_day\": \"2026-10-17\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1333.7
+        },
+        {
+          "id": "compare_modes-023::paraphrase",
+          "vtype": "paraphrase",
+          "gold_tool": "compare_modes",
+          "pred_tool": "compare_modes",
+          "gold_args": {
+            "signal": "battery_temp_c",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "signal": "battery_temp_c",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"compare_modes\", \"args\": {\"signal\": \"battery_temp_c\", \"start_day\": \"2026-10-17\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1100.5
+        },
+        {
+          "id": "signal_daily_mean-008::indian_english",
+          "vtype": "indian_english",
+          "gold_tool": "signal_daily_mean",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "speed_kmh",
+            "start_day": "2026-10-12",
+            "end_day": "2026-10-16"
+          },
+          "pred_args": {
+            "signal": "speed_kmh",
+            "start_day": "2026-10-12",
+            "end_day": "2026-10-16"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"speed_kmh\", \"start_day\": \"2026-10-12\", \"end_day\": \"2026-10-16\"}}",
+          "ms": 1325.3
+        },
+        {
+          "id": "signal_daily_mean-034::indian_english",
+          "vtype": "indian_english",
+          "gold_tool": "signal_daily_mean",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-05"
+          },
+          "pred_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-05"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"energy_kwh_100km\", \"start_day\": \"2026-10-01\", \"end_day\": \"2026-10-05\"}}",
+          "ms": 1389.9
+        },
+        {
+          "id": "largest_daily_drop-009::indian_english",
+          "vtype": "indian_english",
+          "gold_tool": "largest_daily_drop",
+          "pred_tool": "largest_daily_drop",
+          "gold_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-08",
+            "end_day": "2026-10-10"
+          },
+          "pred_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-08",
+            "end_day": "2026-10-10"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"largest_daily_drop\", \"args\": {\"signal\": \"soc_pct\", \"start_day\": \"2026-10-08\", \"end_day\": \"2026-10-10\"}}",
+          "ms": 1448.4
+        },
+        {
+          "id": "largest_daily_drop-035::indian_english",
+          "vtype": "indian_english",
+          "gold_tool": "largest_daily_drop",
+          "pred_tool": "largest_daily_drop",
+          "gold_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-09"
+          },
+          "pred_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-09"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"largest_daily_drop\", \"args\": {\"signal\": \"soc_pct\", \"start_day\": \"2026-10-01\", \"end_day\": \"2026-10-09\"}}",
+          "ms": 1017.0
+        },
+        {
+          "id": "find_events-022::indian_english",
+          "vtype": "indian_english",
+          "gold_tool": "find_events",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-15",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-15",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-15\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1393.4
+        },
+        {
+          "id": "find_events-002::indian_english",
+          "vtype": "indian_english",
+          "gold_tool": "find_events",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-09",
+            "end_day": "2026-10-15"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-09",
+            "end_day": "2026-10-15"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-09\", \"end_day\": \"2026-10-15\"}}",
+          "ms": 1036.8
+        },
+        {
+          "id": "signal_before_event-014::indian_english",
+          "vtype": "indian_english",
+          "gold_tool": "signal_before_event",
+          "pred_tool": "signal_before_event",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "day": "2026-10-18",
+            "minutes_before": 15,
+            "signal": "speed_kmh"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "day": "2026-10-18",
+            "minutes_before": 15,
+            "signal": "speed_kmh"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_before_event\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"day\": \"2026-10-18\", \"minutes_before\": 15, \"signal\": \"speed_kmh\"}}",
+          "ms": 1693.2
+        },
+        {
+          "id": "signal_before_event-028::indian_english",
+          "vtype": "indian_english",
+          "gold_tool": "signal_before_event",
+          "pred_tool": "signal_before_event",
+          "gold_args": {
+            "event_type": "BATTERY_OVERHEAT_WARN",
+            "day": "2026-10-05",
+            "minutes_before": 10,
+            "signal": "speed_kmh"
+          },
+          "pred_args": {
+            "event_type": "BATTERY_OVERHEAT_WARN",
+            "day": "2026-10-05",
+            "minutes_before": 10,
+            "signal": "speed_kmh"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_before_event\", \"args\": {\"event_type\": \"BATTERY_OVERHEAT_WARN\", \"day\": \"2026-10-05\", \"minutes_before\": 10, \"signal\": \"speed_kmh\"}}",
+          "ms": 1735.7
+        },
+        {
+          "id": "compare_modes-003::indian_english",
+          "vtype": "indian_english",
+          "gold_tool": "compare_modes",
+          "pred_tool": "compare_modes",
+          "gold_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"compare_modes\", \"args\": {\"signal\": \"energy_kwh_100km\", \"start_day\": \"2026-10-17\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1603.7
+        },
+        {
+          "id": "compare_modes-023::indian_english",
+          "vtype": "indian_english",
+          "gold_tool": "compare_modes",
+          "pred_tool": "compare_modes",
+          "gold_args": {
+            "signal": "battery_temp_c",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "signal": "battery_temp_c",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"compare_modes\", \"args\": {\"signal\": \"battery_temp_c\", \"start_day\": \"2026-10-17\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1311.7
+        },
+        {
+          "id": "signal_daily_mean-008::hinglish",
+          "vtype": "hinglish",
+          "gold_tool": "signal_daily_mean",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "speed_kmh",
+            "start_day": "2026-10-12",
+            "end_day": "2026-10-16"
+          },
+          "pred_args": {
+            "signal": "speed_kmh",
+            "start_day": "2026-10-12",
+            "end_day": "2026-10-16"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"speed_kmh\", \"start_day\": \"2026-10-12\", \"end_day\": \"2026-10-16\"}}",
+          "ms": 1325.9
+        },
+        {
+          "id": "signal_daily_mean-034::hinglish",
+          "vtype": "hinglish",
+          "gold_tool": "signal_daily_mean",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-05"
+          },
+          "pred_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-05"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"energy_kwh_100km\", \"start_day\": \"2026-10-01\", \"end_day\": \"2026-10-05\"}}",
+          "ms": 1382.7
+        },
+        {
+          "id": "largest_daily_drop-009::hinglish",
+          "vtype": "hinglish",
+          "gold_tool": "largest_daily_drop",
+          "pred_tool": "largest_daily_drop",
+          "gold_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-08",
+            "end_day": "2026-10-10"
+          },
+          "pred_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-08",
+            "end_day": "2026-10-10"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"largest_daily_drop\", \"args\": {\"signal\": \"soc_pct\", \"start_day\": \"2026-10-08\", \"end_day\": \"2026-10-10\"}}",
+          "ms": 1265.7
+        },
+        {
+          "id": "largest_daily_drop-035::hinglish",
+          "vtype": "hinglish",
+          "gold_tool": "largest_daily_drop",
+          "pred_tool": "largest_daily_drop",
+          "gold_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-09"
+          },
+          "pred_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-09"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"largest_daily_drop\", \"args\": {\"signal\": \"soc_pct\", \"start_day\": \"2026-10-01\", \"end_day\": \"2026-10-09\"}}",
+          "ms": 1266.9
+        },
+        {
+          "id": "find_events-022::hinglish",
+          "vtype": "hinglish",
+          "gold_tool": "find_events",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-15",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-15",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-15\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1323.7
+        },
+        {
+          "id": "find_events-002::hinglish",
+          "vtype": "hinglish",
+          "gold_tool": "find_events",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-09",
+            "end_day": "2026-10-15"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-09",
+            "end_day": "2026-10-15"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-09\", \"end_day\": \"2026-10-15\"}}",
+          "ms": 1324.9
+        },
+        {
+          "id": "signal_before_event-014::hinglish",
+          "vtype": "hinglish",
+          "gold_tool": "signal_before_event",
+          "pred_tool": "signal_before_event",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "day": "2026-10-18",
+            "minutes_before": 15,
+            "signal": "speed_kmh"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "day": "2026-10-18",
+            "minutes_before": 15,
+            "signal": "speed_kmh"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_before_event\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"day\": \"2026-10-18\", \"minutes_before\": 15, \"signal\": \"speed_kmh\"}}",
+          "ms": 1580.8
+        },
+        {
+          "id": "signal_before_event-028::hinglish",
+          "vtype": "hinglish",
+          "gold_tool": "signal_before_event",
+          "pred_tool": "signal_before_event",
+          "gold_args": {
+            "event_type": "BATTERY_OVERHEAT_WARN",
+            "day": "2026-10-05",
+            "minutes_before": 10,
+            "signal": "speed_kmh"
+          },
+          "pred_args": {
+            "event_type": "BATTERY_OVERHEAT_WARN",
+            "day": "2026-10-05",
+            "minutes_before": 10,
+            "signal": "speed_kmh"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_before_event\", \"args\": {\"event_type\": \"BATTERY_OVERHEAT_WARN\", \"day\": \"2026-10-05\", \"minutes_before\": 10, \"signal\": \"speed_kmh\"}}",
+          "ms": 1755.4
+        },
+        {
+          "id": "compare_modes-003::hinglish",
+          "vtype": "hinglish",
+          "gold_tool": "compare_modes",
+          "pred_tool": "compare_modes",
+          "gold_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"compare_modes\", \"args\": {\"signal\": \"energy_kwh_100km\", \"start_day\": \"2026-10-17\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1304.2
+        },
+        {
+          "id": "compare_modes-023::hinglish",
+          "vtype": "hinglish",
+          "gold_tool": "compare_modes",
+          "pred_tool": "compare_modes",
+          "gold_args": {
+            "signal": "battery_temp_c",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "signal": "battery_temp_c",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"compare_modes\", \"args\": {\"signal\": \"battery_temp_c\", \"start_day\": \"2026-10-17\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 843.1
+        },
+        {
+          "id": "signal_daily_mean-008::asr",
+          "vtype": "asr",
+          "gold_tool": "signal_daily_mean",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "speed_kmh",
+            "start_day": "2026-10-12",
+            "end_day": "2026-10-16"
+          },
+          "pred_args": {
+            "signal": "speed_kmh",
+            "start_day": "2026-10-12",
+            "end_day": "2026-10-16"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"speed_kmh\", \"start_day\": \"2026-10-12\", \"end_day\": \"2026-10-16\"}}",
+          "ms": 1383.1
+        },
+        {
+          "id": "signal_daily_mean-034::asr",
+          "vtype": "asr",
+          "gold_tool": "signal_daily_mean",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-05"
+          },
+          "pred_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-05"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"energy_kwh_100km\", \"start_day\": \"2026-10-01\", \"end_day\": \"2026-10-05\"}}",
+          "ms": 1518.8
+        },
+        {
+          "id": "largest_daily_drop-009::asr",
+          "vtype": "asr",
+          "gold_tool": "largest_daily_drop",
+          "pred_tool": "largest_daily_drop",
+          "gold_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-08",
+            "end_day": "2026-10-10"
+          },
+          "pred_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-08",
+            "end_day": "2026-10-10"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"largest_daily_drop\", \"args\": {\"signal\": \"soc_pct\", \"start_day\": \"2026-10-08\", \"end_day\": \"2026-10-10\"}}",
+          "ms": 1318.7
+        },
+        {
+          "id": "largest_daily_drop-035::asr",
+          "vtype": "asr",
+          "gold_tool": "largest_daily_drop",
+          "pred_tool": "largest_daily_drop",
+          "gold_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-09"
+          },
+          "pred_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-09"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"largest_daily_drop\", \"args\": {\"signal\": \"soc_pct\", \"start_day\": \"2026-10-01\", \"end_day\": \"2026-10-09\"}}",
+          "ms": 1323.4
+        },
+        {
+          "id": "find_events-022::asr",
+          "vtype": "asr",
+          "gold_tool": "find_events",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-15",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-15",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-15\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1381.5
+        },
+        {
+          "id": "find_events-002::asr",
+          "vtype": "asr",
+          "gold_tool": "find_events",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-09",
+            "end_day": "2026-10-15"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-09",
+            "end_day": "2026-10-15"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-09\", \"end_day\": \"2026-10-15\"}}",
+          "ms": 1037.2
+        },
+        {
+          "id": "signal_before_event-014::asr",
+          "vtype": "asr",
+          "gold_tool": "signal_before_event",
+          "pred_tool": "signal_before_event",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "day": "2026-10-18",
+            "minutes_before": 15,
+            "signal": "speed_kmh"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "day": "2026-10-18",
+            "minutes_before": 15,
+            "signal": "speed_kmh"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_before_event\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"day\": \"2026-10-18\", \"minutes_before\": 15, \"signal\": \"speed_kmh\"}}",
+          "ms": 1728.8
+        },
+        {
+          "id": "signal_before_event-028::asr",
+          "vtype": "asr",
+          "gold_tool": "signal_before_event",
+          "pred_tool": "signal_before_event",
+          "gold_args": {
+            "event_type": "BATTERY_OVERHEAT_WARN",
+            "day": "2026-10-05",
+            "minutes_before": 10,
+            "signal": "speed_kmh"
+          },
+          "pred_args": {
+            "event_type": "BATTERY_OVERHEAT_WARN",
+            "day": "2026-10-05",
+            "minutes_before": 10,
+            "signal": "speed_kmh"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_before_event\", \"args\": {\"event_type\": \"BATTERY_OVERHEAT_WARN\", \"day\": \"2026-10-05\", \"minutes_before\": 10, \"signal\": \"speed_kmh\"}}",
+          "ms": 1992.6
+        },
+        {
+          "id": "compare_modes-003::asr",
+          "vtype": "asr",
+          "gold_tool": "compare_modes",
+          "pred_tool": "compare_modes",
+          "gold_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"compare_modes\", \"args\": {\"signal\": \"energy_kwh_100km\", \"start_day\": \"2026-10-17\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1477.3
+        },
+        {
+          "id": "compare_modes-023::asr",
+          "vtype": "asr",
+          "gold_tool": "compare_modes",
+          "pred_tool": "compare_modes",
+          "gold_args": {
+            "signal": "battery_temp_c",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "signal": "battery_temp_c",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"compare_modes\", \"args\": {\"signal\": \"battery_temp_c\", \"start_day\": \"2026-10-17\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1188.6
+        },
+        {
+          "id": "signal_daily_mean-008::dm_date",
+          "vtype": "dm_date",
+          "gold_tool": "signal_daily_mean",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "speed_kmh",
+            "start_day": "2026-10-12",
+            "end_day": "2026-10-16"
+          },
+          "pred_args": {
+            "signal": "speed_kmh",
+            "start_day": "2026-10-12",
+            "end_day": "2026-10-16"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"speed_kmh\", \"start_day\": \"2026-10-12\", \"end_day\": \"2026-10-16\"}}",
+          "ms": 1350.9
+        },
+        {
+          "id": "signal_daily_mean-034::dm_date",
+          "vtype": "dm_date",
+          "gold_tool": "signal_daily_mean",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-05"
+          },
+          "pred_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-05"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"energy_kwh_100km\", \"start_day\": \"2026-10-01\", \"end_day\": \"2026-10-05\"}}",
+          "ms": 1407.7
+        },
+        {
+          "id": "largest_daily_drop-009::dm_date",
+          "vtype": "dm_date",
+          "gold_tool": "largest_daily_drop",
+          "pred_tool": "largest_daily_drop",
+          "gold_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-08",
+            "end_day": "2026-10-10"
+          },
+          "pred_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-08",
+            "end_day": "2026-10-10"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"largest_daily_drop\", \"args\": {\"signal\": \"soc_pct\", \"start_day\": \"2026-10-08\", \"end_day\": \"2026-10-10\"}}",
+          "ms": 1407.2
+        },
+        {
+          "id": "largest_daily_drop-035::dm_date",
+          "vtype": "dm_date",
+          "gold_tool": "largest_daily_drop",
+          "pred_tool": "largest_daily_drop",
+          "gold_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-09"
+          },
+          "pred_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-09"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"largest_daily_drop\", \"args\": {\"signal\": \"soc_pct\", \"start_day\": \"2026-10-01\", \"end_day\": \"2026-10-09\"}}",
+          "ms": 1274.6
+        },
+        {
+          "id": "find_events-022::dm_date",
+          "vtype": "dm_date",
+          "gold_tool": "find_events",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-15",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-15",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-15\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1412.7
+        },
+        {
+          "id": "find_events-002::dm_date",
+          "vtype": "dm_date",
+          "gold_tool": "find_events",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-09",
+            "end_day": "2026-10-15"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-09",
+            "end_day": "2026-10-15"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-09\", \"end_day\": \"2026-10-15\"}}",
+          "ms": 1124.4
+        },
+        {
+          "id": "signal_before_event-014::dm_date",
+          "vtype": "dm_date",
+          "gold_tool": "signal_before_event",
+          "pred_tool": "signal_before_event",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "day": "2026-10-18",
+            "minutes_before": 15,
+            "signal": "speed_kmh"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "day": "2026-10-18",
+            "minutes_before": 15,
+            "signal": "speed_kmh"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_before_event\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"day\": \"2026-10-18\", \"minutes_before\": 15, \"signal\": \"speed_kmh\"}}",
+          "ms": 1783.0
+        },
+        {
+          "id": "signal_before_event-028::dm_date",
+          "vtype": "dm_date",
+          "gold_tool": "signal_before_event",
+          "pred_tool": "signal_before_event",
+          "gold_args": {
+            "event_type": "BATTERY_OVERHEAT_WARN",
+            "day": "2026-10-05",
+            "minutes_before": 10,
+            "signal": "speed_kmh"
+          },
+          "pred_args": {
+            "event_type": "BATTERY_OVERHEAT_WARN",
+            "day": "2026-10-05",
+            "minutes_before": 10,
+            "signal": "speed_kmh"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_before_event\", \"args\": {\"event_type\": \"BATTERY_OVERHEAT_WARN\", \"day\": \"2026-10-05\", \"minutes_before\": 10, \"signal\": \"speed_kmh\"}}",
+          "ms": 1901.8
+        },
+        {
+          "id": "compare_modes-003::dm_date",
+          "vtype": "dm_date",
+          "gold_tool": "compare_modes",
+          "pred_tool": "compare_modes",
+          "gold_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"compare_modes\", \"args\": {\"signal\": \"energy_kwh_100km\", \"start_day\": \"2026-10-17\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1483.7
+        },
+        {
+          "id": "compare_modes-023::dm_date",
+          "vtype": "dm_date",
+          "gold_tool": "compare_modes",
+          "pred_tool": "compare_modes",
+          "gold_args": {
+            "signal": "battery_temp_c",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "signal": "battery_temp_c",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"compare_modes\", \"args\": {\"signal\": \"battery_temp_c\", \"start_day\": \"2026-10-17\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1217.7
+        }
+      ]
+    },
+    {
+      "pass_name": "guarded_hint",
+      "fast_call": true,
+      "n": 60,
+      "tool_exact": 0.8667,
+      "tool_exact_wilson95": [
+        0.7583,
+        0.9309
+      ],
+      "slot_exact": 0.8667,
+      "slot_exact_wilson95": [
+        0.7583,
+        0.9309
+      ],
+      "call_exact": 0.8667,
+      "call_exact_wilson95": [
+        0.7583,
+        0.9309
+      ],
+      "refusal_rate": 0.0,
+      "date_error_rate": 0.0667,
+      "tool_error_rate": 0.1333,
+      "slot_error_rate": 0.0,
+      "model_chosen_rate": 1.0,
+      "guard_override_rate": 0.0,
+      "latency_p50_ms": 1494.8,
+      "latency_p95_ms": 1896.4,
+      "under_2s_rate": 0.9667,
+      "by_slice": {
+        "asr": {
+          "n": 10,
+          "tool_exact": 1.0,
+          "slot_exact": 1.0,
+          "call_exact": 1.0,
+          "call_exact_wilson95": [
+            0.7225,
+            1.0
+          ],
+          "refusal_rate": 0.0,
+          "date_error_rate": 0.0,
+          "tool_error_rate": 0.0,
+          "slot_error_rate": 0.0,
+          "model_chosen_rate": 1.0,
+          "guard_override_rate": 0.0
+        },
+        "dm_date": {
+          "n": 10,
+          "tool_exact": 0.6,
+          "slot_exact": 0.6,
+          "call_exact": 0.6,
+          "call_exact_wilson95": [
+            0.3127,
+            0.8318
+          ],
+          "refusal_rate": 0.0,
+          "date_error_rate": 0.2,
+          "tool_error_rate": 0.4,
+          "slot_error_rate": 0.0,
+          "model_chosen_rate": 1.0,
+          "guard_override_rate": 0.0
+        },
+        "hinglish": {
+          "n": 10,
+          "tool_exact": 1.0,
+          "slot_exact": 1.0,
+          "call_exact": 1.0,
+          "call_exact_wilson95": [
+            0.7225,
+            1.0
+          ],
+          "refusal_rate": 0.0,
+          "date_error_rate": 0.0,
+          "tool_error_rate": 0.0,
+          "slot_error_rate": 0.0,
+          "model_chosen_rate": 1.0,
+          "guard_override_rate": 0.0
+        },
+        "indian_english": {
+          "n": 10,
+          "tool_exact": 1.0,
+          "slot_exact": 1.0,
+          "call_exact": 1.0,
+          "call_exact_wilson95": [
+            0.7225,
+            1.0
+          ],
+          "refusal_rate": 0.0,
+          "date_error_rate": 0.0,
+          "tool_error_rate": 0.0,
+          "slot_error_rate": 0.0,
+          "model_chosen_rate": 1.0,
+          "guard_override_rate": 0.0
+        },
+        "paraphrase": {
+          "n": 10,
+          "tool_exact": 0.6,
+          "slot_exact": 0.6,
+          "call_exact": 0.6,
+          "call_exact_wilson95": [
+            0.3127,
+            0.8318
+          ],
+          "refusal_rate": 0.0,
+          "date_error_rate": 0.2,
+          "tool_error_rate": 0.4,
+          "slot_error_rate": 0.0,
+          "model_chosen_rate": 1.0,
+          "guard_override_rate": 0.0
+        },
+        "seed": {
+          "n": 10,
+          "tool_exact": 1.0,
+          "slot_exact": 1.0,
+          "call_exact": 1.0,
+          "call_exact_wilson95": [
+            0.7225,
+            1.0
+          ],
+          "refusal_rate": 0.0,
+          "date_error_rate": 0.0,
+          "tool_error_rate": 0.0,
+          "slot_error_rate": 0.0,
+          "model_chosen_rate": 1.0,
+          "guard_override_rate": 0.0
+        }
+      },
+      "records": [
+        {
+          "id": "signal_daily_mean-008::seed",
+          "vtype": "seed",
+          "gold_tool": "signal_daily_mean",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "speed_kmh",
+            "start_day": "2026-10-12",
+            "end_day": "2026-10-16"
+          },
+          "pred_args": {
+            "signal": "speed_kmh",
+            "start_day": "2026-10-12",
+            "end_day": "2026-10-16"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"speed_kmh\", \"start_day\": \"2026-10-12\", \"end_day\": \"2026-10-16\"}}",
+          "ms": 1566.8
+        },
+        {
+          "id": "signal_daily_mean-034::seed",
+          "vtype": "seed",
+          "gold_tool": "signal_daily_mean",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-05"
+          },
+          "pred_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-05"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"energy_kwh_100km\", \"start_day\": \"2026-10-01\", \"end_day\": \"2026-10-05\"}}",
+          "ms": 1640.1
+        },
+        {
+          "id": "largest_daily_drop-009::seed",
+          "vtype": "seed",
+          "gold_tool": "largest_daily_drop",
+          "pred_tool": "largest_daily_drop",
+          "gold_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-08",
+            "end_day": "2026-10-10"
+          },
+          "pred_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-08",
+            "end_day": "2026-10-10"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"largest_daily_drop\", \"args\": {\"signal\": \"soc_pct\", \"start_day\": \"2026-10-08\", \"end_day\": \"2026-10-10\"}}",
+          "ms": 1434.2
+        },
+        {
+          "id": "largest_daily_drop-035::seed",
+          "vtype": "seed",
+          "gold_tool": "largest_daily_drop",
+          "pred_tool": "largest_daily_drop",
+          "gold_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-09"
+          },
+          "pred_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-09"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"largest_daily_drop\", \"args\": {\"signal\": \"soc_pct\", \"start_day\": \"2026-10-01\", \"end_day\": \"2026-10-09\"}}",
+          "ms": 1435.1
+        },
+        {
+          "id": "find_events-022::seed",
+          "vtype": "seed",
+          "gold_tool": "find_events",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-15",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-15",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-15\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1498.8
+        },
+        {
+          "id": "find_events-002::seed",
+          "vtype": "seed",
+          "gold_tool": "find_events",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-09",
+            "end_day": "2026-10-15"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-09",
+            "end_day": "2026-10-15"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-09\", \"end_day\": \"2026-10-15\"}}",
+          "ms": 1132.2
+        },
+        {
+          "id": "signal_before_event-014::seed",
+          "vtype": "seed",
+          "gold_tool": "signal_before_event",
+          "pred_tool": "signal_before_event",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "day": "2026-10-18",
+            "minutes_before": 15,
+            "signal": "speed_kmh"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "day": "2026-10-18",
+            "minutes_before": 15,
+            "signal": "speed_kmh"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_before_event\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"day\": \"2026-10-18\", \"minutes_before\": 15, \"signal\": \"speed_kmh\"}}",
+          "ms": 1858.7
+        },
+        {
+          "id": "signal_before_event-028::seed",
+          "vtype": "seed",
+          "gold_tool": "signal_before_event",
+          "pred_tool": "signal_before_event",
+          "gold_args": {
+            "event_type": "BATTERY_OVERHEAT_WARN",
+            "day": "2026-10-05",
+            "minutes_before": 10,
+            "signal": "speed_kmh"
+          },
+          "pred_args": {
+            "event_type": "BATTERY_OVERHEAT_WARN",
+            "day": "2026-10-05",
+            "minutes_before": 10,
+            "signal": "speed_kmh"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_before_event\", \"args\": {\"event_type\": \"BATTERY_OVERHEAT_WARN\", \"day\": \"2026-10-05\", \"minutes_before\": 10, \"signal\": \"speed_kmh\"}}",
+          "ms": 2274.5
+        },
+        {
+          "id": "compare_modes-003::seed",
+          "vtype": "seed",
+          "gold_tool": "compare_modes",
+          "pred_tool": "compare_modes",
+          "gold_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"compare_modes\", \"args\": {\"signal\": \"energy_kwh_100km\", \"start_day\": \"2026-10-17\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1602.0
+        },
+        {
+          "id": "compare_modes-023::seed",
+          "vtype": "seed",
+          "gold_tool": "compare_modes",
+          "pred_tool": "compare_modes",
+          "gold_args": {
+            "signal": "battery_temp_c",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "signal": "battery_temp_c",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"compare_modes\", \"args\": {\"signal\": \"battery_temp_c\", \"start_day\": \"2026-10-17\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1255.6
+        },
+        {
+          "id": "signal_daily_mean-008::paraphrase",
+          "vtype": "paraphrase",
+          "gold_tool": "signal_daily_mean",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "speed_kmh",
+            "start_day": "2026-10-12",
+            "end_day": "2026-10-16"
+          },
+          "pred_args": {
+            "signal": "speed_kmh",
+            "start_day": "2026-10-12",
+            "end_day": "2026-10-16"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"speed_kmh\", \"start_day\": \"2026-10-12\", \"end_day\": \"2026-10-16\"}}",
+          "ms": 1441.1
+        },
+        {
+          "id": "signal_daily_mean-034::paraphrase",
+          "vtype": "paraphrase",
+          "gold_tool": "signal_daily_mean",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-05"
+          },
+          "pred_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-05"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"energy_kwh_100km\", \"start_day\": \"2026-10-01\", \"end_day\": \"2026-10-05\"}}",
+          "ms": 1495.2
+        },
+        {
+          "id": "largest_daily_drop-009::paraphrase",
+          "vtype": "paraphrase",
+          "gold_tool": "largest_daily_drop",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-08",
+            "end_day": "2026-10-10"
+          },
+          "pred_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-08",
+            "end_day": "2026-10-10"
+          },
+          "tool_ok": false,
+          "slot_ok": false,
+          "dates_ok": true,
+          "call_ok": false,
+          "refused": false,
+          "date_err": false,
+          "tool_err": true,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"soc_pct\", \"start_day\": \"2026-10-08\", \"end_day\": \"2026-10-10\"}}",
+          "ms": 1582.1
+        },
+        {
+          "id": "largest_daily_drop-035::paraphrase",
+          "vtype": "paraphrase",
+          "gold_tool": "largest_daily_drop",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-09"
+          },
+          "pred_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-09"
+          },
+          "tool_ok": false,
+          "slot_ok": false,
+          "dates_ok": true,
+          "call_ok": false,
+          "refused": false,
+          "date_err": false,
+          "tool_err": true,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"soc_pct\", \"start_day\": \"2026-10-01\", \"end_day\": \"2026-10-09\"}}",
+          "ms": 1438.3
+        },
+        {
+          "id": "find_events-022::paraphrase",
+          "vtype": "paraphrase",
+          "gold_tool": "find_events",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-15",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-15",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-15\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1499.3
+        },
+        {
+          "id": "find_events-002::paraphrase",
+          "vtype": "paraphrase",
+          "gold_tool": "find_events",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-09",
+            "end_day": "2026-10-15"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-09",
+            "end_day": "2026-10-15"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-09\", \"end_day\": \"2026-10-15\"}}",
+          "ms": 1191.5
+        },
+        {
+          "id": "signal_before_event-014::paraphrase",
+          "vtype": "paraphrase",
+          "gold_tool": "signal_before_event",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "day": "2026-10-18",
+            "minutes_before": 15,
+            "signal": "speed_kmh"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-18",
+            "end_day": "2026-10-18"
+          },
+          "tool_ok": false,
+          "slot_ok": false,
+          "dates_ok": false,
+          "call_ok": false,
+          "refused": false,
+          "date_err": true,
+          "tool_err": true,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-18\", \"end_day\": \"2026-10-18\"}}",
+          "ms": 1556.0
+        },
+        {
+          "id": "signal_before_event-028::paraphrase",
+          "vtype": "paraphrase",
+          "gold_tool": "signal_before_event",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "BATTERY_OVERHEAT_WARN",
+            "day": "2026-10-05",
+            "minutes_before": 10,
+            "signal": "speed_kmh"
+          },
+          "pred_args": {
+            "event_type": "BATTERY_OVERHEAT_WARN",
+            "start_day": "2026-10-05",
+            "end_day": "2026-10-05"
+          },
+          "tool_ok": false,
+          "slot_ok": false,
+          "dates_ok": false,
+          "call_ok": false,
+          "refused": false,
+          "date_err": true,
+          "tool_err": true,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"BATTERY_OVERHEAT_WARN\", \"start_day\": \"2026-10-05\", \"end_day\": \"2026-10-05\"}}",
+          "ms": 1683.8
+        },
+        {
+          "id": "compare_modes-003::paraphrase",
+          "vtype": "paraphrase",
+          "gold_tool": "compare_modes",
+          "pred_tool": "compare_modes",
+          "gold_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"compare_modes\", \"args\": {\"signal\": \"energy_kwh_100km\", \"start_day\": \"2026-10-17\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1573.0
+        },
+        {
+          "id": "compare_modes-023::paraphrase",
+          "vtype": "paraphrase",
+          "gold_tool": "compare_modes",
+          "pred_tool": "compare_modes",
+          "gold_args": {
+            "signal": "battery_temp_c",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "signal": "battery_temp_c",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"compare_modes\", \"args\": {\"signal\": \"battery_temp_c\", \"start_day\": \"2026-10-17\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1290.3
+        },
+        {
+          "id": "signal_daily_mean-008::indian_english",
+          "vtype": "indian_english",
+          "gold_tool": "signal_daily_mean",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "speed_kmh",
+            "start_day": "2026-10-12",
+            "end_day": "2026-10-16"
+          },
+          "pred_args": {
+            "signal": "speed_kmh",
+            "start_day": "2026-10-12",
+            "end_day": "2026-10-16"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"speed_kmh\", \"start_day\": \"2026-10-12\", \"end_day\": \"2026-10-16\"}}",
+          "ms": 1500.2
+        },
+        {
+          "id": "signal_daily_mean-034::indian_english",
+          "vtype": "indian_english",
+          "gold_tool": "signal_daily_mean",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-05"
+          },
+          "pred_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-05"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"energy_kwh_100km\", \"start_day\": \"2026-10-01\", \"end_day\": \"2026-10-05\"}}",
+          "ms": 1556.5
+        },
+        {
+          "id": "largest_daily_drop-009::indian_english",
+          "vtype": "indian_english",
+          "gold_tool": "largest_daily_drop",
+          "pred_tool": "largest_daily_drop",
+          "gold_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-08",
+            "end_day": "2026-10-10"
+          },
+          "pred_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-08",
+            "end_day": "2026-10-10"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"largest_daily_drop\", \"args\": {\"signal\": \"soc_pct\", \"start_day\": \"2026-10-08\", \"end_day\": \"2026-10-10\"}}",
+          "ms": 1622.0
+        },
+        {
+          "id": "largest_daily_drop-035::indian_english",
+          "vtype": "indian_english",
+          "gold_tool": "largest_daily_drop",
+          "pred_tool": "largest_daily_drop",
+          "gold_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-09"
+          },
+          "pred_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-09"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"largest_daily_drop\", \"args\": {\"signal\": \"soc_pct\", \"start_day\": \"2026-10-01\", \"end_day\": \"2026-10-09\"}}",
+          "ms": 1137.0
+        },
+        {
+          "id": "find_events-022::indian_english",
+          "vtype": "indian_english",
+          "gold_tool": "find_events",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-15",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-15",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-15\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1560.5
+        },
+        {
+          "id": "find_events-002::indian_english",
+          "vtype": "indian_english",
+          "gold_tool": "find_events",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-09",
+            "end_day": "2026-10-15"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-09",
+            "end_day": "2026-10-15"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-09\", \"end_day\": \"2026-10-15\"}}",
+          "ms": 1162.3
+        },
+        {
+          "id": "signal_before_event-014::indian_english",
+          "vtype": "indian_english",
+          "gold_tool": "signal_before_event",
+          "pred_tool": "signal_before_event",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "day": "2026-10-18",
+            "minutes_before": 15,
+            "signal": "speed_kmh"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "day": "2026-10-18",
+            "minutes_before": 15,
+            "signal": "speed_kmh"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_before_event\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"day\": \"2026-10-18\", \"minutes_before\": 15, \"signal\": \"speed_kmh\"}}",
+          "ms": 1896.3
+        },
+        {
+          "id": "signal_before_event-028::indian_english",
+          "vtype": "indian_english",
+          "gold_tool": "signal_before_event",
+          "pred_tool": "signal_before_event",
+          "gold_args": {
+            "event_type": "BATTERY_OVERHEAT_WARN",
+            "day": "2026-10-05",
+            "minutes_before": 10,
+            "signal": "speed_kmh"
+          },
+          "pred_args": {
+            "event_type": "BATTERY_OVERHEAT_WARN",
+            "day": "2026-10-05",
+            "minutes_before": 10,
+            "signal": "speed_kmh"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_before_event\", \"args\": {\"event_type\": \"BATTERY_OVERHEAT_WARN\", \"day\": \"2026-10-05\", \"minutes_before\": 10, \"signal\": \"speed_kmh\"}}",
+          "ms": 1897.4
+        },
+        {
+          "id": "compare_modes-003::indian_english",
+          "vtype": "indian_english",
+          "gold_tool": "compare_modes",
+          "pred_tool": "compare_modes",
+          "gold_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"compare_modes\", \"args\": {\"signal\": \"energy_kwh_100km\", \"start_day\": \"2026-10-17\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1700.6
+        },
+        {
+          "id": "compare_modes-023::indian_english",
+          "vtype": "indian_english",
+          "gold_tool": "compare_modes",
+          "pred_tool": "compare_modes",
+          "gold_args": {
+            "signal": "battery_temp_c",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "signal": "battery_temp_c",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"compare_modes\", \"args\": {\"signal\": \"battery_temp_c\", \"start_day\": \"2026-10-17\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1391.6
+        },
+        {
+          "id": "signal_daily_mean-008::hinglish",
+          "vtype": "hinglish",
+          "gold_tool": "signal_daily_mean",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "speed_kmh",
+            "start_day": "2026-10-12",
+            "end_day": "2026-10-16"
+          },
+          "pred_args": {
+            "signal": "speed_kmh",
+            "start_day": "2026-10-12",
+            "end_day": "2026-10-16"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"speed_kmh\", \"start_day\": \"2026-10-12\", \"end_day\": \"2026-10-16\"}}",
+          "ms": 1405.4
+        },
+        {
+          "id": "signal_daily_mean-034::hinglish",
+          "vtype": "hinglish",
+          "gold_tool": "signal_daily_mean",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-05"
+          },
+          "pred_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-05"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"energy_kwh_100km\", \"start_day\": \"2026-10-01\", \"end_day\": \"2026-10-05\"}}",
+          "ms": 1461.4
+        },
+        {
+          "id": "largest_daily_drop-009::hinglish",
+          "vtype": "hinglish",
+          "gold_tool": "largest_daily_drop",
+          "pred_tool": "largest_daily_drop",
+          "gold_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-08",
+            "end_day": "2026-10-10"
+          },
+          "pred_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-08",
+            "end_day": "2026-10-10"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"largest_daily_drop\", \"args\": {\"signal\": \"soc_pct\", \"start_day\": \"2026-10-08\", \"end_day\": \"2026-10-10\"}}",
+          "ms": 1343.0
+        },
+        {
+          "id": "largest_daily_drop-035::hinglish",
+          "vtype": "hinglish",
+          "gold_tool": "largest_daily_drop",
+          "pred_tool": "largest_daily_drop",
+          "gold_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-09"
+          },
+          "pred_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-09"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"largest_daily_drop\", \"args\": {\"signal\": \"soc_pct\", \"start_day\": \"2026-10-01\", \"end_day\": \"2026-10-09\"}}",
+          "ms": 1345.5
+        },
+        {
+          "id": "find_events-022::hinglish",
+          "vtype": "hinglish",
+          "gold_tool": "find_events",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-15",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-15",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-15\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1405.9
+        },
+        {
+          "id": "find_events-002::hinglish",
+          "vtype": "hinglish",
+          "gold_tool": "find_events",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-09",
+            "end_day": "2026-10-15"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-09",
+            "end_day": "2026-10-15"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-09\", \"end_day\": \"2026-10-15\"}}",
+          "ms": 1406.0
+        },
+        {
+          "id": "signal_before_event-014::hinglish",
+          "vtype": "hinglish",
+          "gold_tool": "signal_before_event",
+          "pred_tool": "signal_before_event",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "day": "2026-10-18",
+            "minutes_before": 15,
+            "signal": "speed_kmh"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "day": "2026-10-18",
+            "minutes_before": 15,
+            "signal": "speed_kmh"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_before_event\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"day\": \"2026-10-18\", \"minutes_before\": 15, \"signal\": \"speed_kmh\"}}",
+          "ms": 1678.6
+        },
+        {
+          "id": "signal_before_event-028::hinglish",
+          "vtype": "hinglish",
+          "gold_tool": "signal_before_event",
+          "pred_tool": "signal_before_event",
+          "gold_args": {
+            "event_type": "BATTERY_OVERHEAT_WARN",
+            "day": "2026-10-05",
+            "minutes_before": 10,
+            "signal": "speed_kmh"
+          },
+          "pred_args": {
+            "event_type": "BATTERY_OVERHEAT_WARN",
+            "day": "2026-10-05",
+            "minutes_before": 10,
+            "signal": "speed_kmh"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_before_event\", \"args\": {\"event_type\": \"BATTERY_OVERHEAT_WARN\", \"day\": \"2026-10-05\", \"minutes_before\": 10, \"signal\": \"speed_kmh\"}}",
+          "ms": 1864.7
+        },
+        {
+          "id": "compare_modes-003::hinglish",
+          "vtype": "hinglish",
+          "gold_tool": "compare_modes",
+          "pred_tool": "compare_modes",
+          "gold_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"compare_modes\", \"args\": {\"signal\": \"energy_kwh_100km\", \"start_day\": \"2026-10-17\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1382.7
+        },
+        {
+          "id": "compare_modes-023::hinglish",
+          "vtype": "hinglish",
+          "gold_tool": "compare_modes",
+          "pred_tool": "compare_modes",
+          "gold_args": {
+            "signal": "battery_temp_c",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "signal": "battery_temp_c",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"compare_modes\", \"args\": {\"signal\": \"battery_temp_c\", \"start_day\": \"2026-10-17\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 896.6
+        },
+        {
+          "id": "signal_daily_mean-008::asr",
+          "vtype": "asr",
+          "gold_tool": "signal_daily_mean",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "speed_kmh",
+            "start_day": "2026-10-12",
+            "end_day": "2026-10-16"
+          },
+          "pred_args": {
+            "signal": "speed_kmh",
+            "start_day": "2026-10-12",
+            "end_day": "2026-10-16"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"speed_kmh\", \"start_day\": \"2026-10-12\", \"end_day\": \"2026-10-16\"}}",
+          "ms": 1467.9
+        },
+        {
+          "id": "signal_daily_mean-034::asr",
+          "vtype": "asr",
+          "gold_tool": "signal_daily_mean",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-05"
+          },
+          "pred_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-05"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"energy_kwh_100km\", \"start_day\": \"2026-10-01\", \"end_day\": \"2026-10-05\"}}",
+          "ms": 1613.4
+        },
+        {
+          "id": "largest_daily_drop-009::asr",
+          "vtype": "asr",
+          "gold_tool": "largest_daily_drop",
+          "pred_tool": "largest_daily_drop",
+          "gold_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-08",
+            "end_day": "2026-10-10"
+          },
+          "pred_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-08",
+            "end_day": "2026-10-10"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"largest_daily_drop\", \"args\": {\"signal\": \"soc_pct\", \"start_day\": \"2026-10-08\", \"end_day\": \"2026-10-10\"}}",
+          "ms": 1401.0
+        },
+        {
+          "id": "largest_daily_drop-035::asr",
+          "vtype": "asr",
+          "gold_tool": "largest_daily_drop",
+          "pred_tool": "largest_daily_drop",
+          "gold_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-09"
+          },
+          "pred_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-09"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"largest_daily_drop\", \"args\": {\"signal\": \"soc_pct\", \"start_day\": \"2026-10-01\", \"end_day\": \"2026-10-09\"}}",
+          "ms": 1401.6
+        },
+        {
+          "id": "find_events-022::asr",
+          "vtype": "asr",
+          "gold_tool": "find_events",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-15",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-15",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-15\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1465.9
+        },
+        {
+          "id": "find_events-002::asr",
+          "vtype": "asr",
+          "gold_tool": "find_events",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-09",
+            "end_day": "2026-10-15"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-09",
+            "end_day": "2026-10-15"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-09\", \"end_day\": \"2026-10-15\"}}",
+          "ms": 1099.7
+        },
+        {
+          "id": "signal_before_event-014::asr",
+          "vtype": "asr",
+          "gold_tool": "signal_before_event",
+          "pred_tool": "signal_before_event",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "day": "2026-10-18",
+            "minutes_before": 15,
+            "signal": "speed_kmh"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "day": "2026-10-18",
+            "minutes_before": 15,
+            "signal": "speed_kmh"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_before_event\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"day\": \"2026-10-18\", \"minutes_before\": 15, \"signal\": \"speed_kmh\"}}",
+          "ms": 1831.4
+        },
+        {
+          "id": "signal_before_event-028::asr",
+          "vtype": "asr",
+          "gold_tool": "signal_before_event",
+          "pred_tool": "signal_before_event",
+          "gold_args": {
+            "event_type": "BATTERY_OVERHEAT_WARN",
+            "day": "2026-10-05",
+            "minutes_before": 10,
+            "signal": "speed_kmh"
+          },
+          "pred_args": {
+            "event_type": "BATTERY_OVERHEAT_WARN",
+            "day": "2026-10-05",
+            "minutes_before": 10,
+            "signal": "speed_kmh"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_before_event\", \"args\": {\"event_type\": \"BATTERY_OVERHEAT_WARN\", \"day\": \"2026-10-05\", \"minutes_before\": 10, \"signal\": \"speed_kmh\"}}",
+          "ms": 2113.3
+        },
+        {
+          "id": "compare_modes-003::asr",
+          "vtype": "asr",
+          "gold_tool": "compare_modes",
+          "pred_tool": "compare_modes",
+          "gold_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"compare_modes\", \"args\": {\"signal\": \"energy_kwh_100km\", \"start_day\": \"2026-10-17\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1567.6
+        },
+        {
+          "id": "compare_modes-023::asr",
+          "vtype": "asr",
+          "gold_tool": "compare_modes",
+          "pred_tool": "compare_modes",
+          "gold_args": {
+            "signal": "battery_temp_c",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "signal": "battery_temp_c",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"compare_modes\", \"args\": {\"signal\": \"battery_temp_c\", \"start_day\": \"2026-10-17\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1260.8
+        },
+        {
+          "id": "signal_daily_mean-008::dm_date",
+          "vtype": "dm_date",
+          "gold_tool": "signal_daily_mean",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "speed_kmh",
+            "start_day": "2026-10-12",
+            "end_day": "2026-10-16"
+          },
+          "pred_args": {
+            "signal": "speed_kmh",
+            "start_day": "2026-10-12",
+            "end_day": "2026-10-16"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"speed_kmh\", \"start_day\": \"2026-10-12\", \"end_day\": \"2026-10-16\"}}",
+          "ms": 1437.1
+        },
+        {
+          "id": "signal_daily_mean-034::dm_date",
+          "vtype": "dm_date",
+          "gold_tool": "signal_daily_mean",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-05"
+          },
+          "pred_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-05"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"energy_kwh_100km\", \"start_day\": \"2026-10-01\", \"end_day\": \"2026-10-05\"}}",
+          "ms": 1494.3
+        },
+        {
+          "id": "largest_daily_drop-009::dm_date",
+          "vtype": "dm_date",
+          "gold_tool": "largest_daily_drop",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-08",
+            "end_day": "2026-10-10"
+          },
+          "pred_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-08",
+            "end_day": "2026-10-10"
+          },
+          "tool_ok": false,
+          "slot_ok": false,
+          "dates_ok": true,
+          "call_ok": false,
+          "refused": false,
+          "date_err": false,
+          "tool_err": true,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"soc_pct\", \"start_day\": \"2026-10-08\", \"end_day\": \"2026-10-10\"}}",
+          "ms": 1579.5
+        },
+        {
+          "id": "largest_daily_drop-035::dm_date",
+          "vtype": "dm_date",
+          "gold_tool": "largest_daily_drop",
+          "pred_tool": "signal_daily_mean",
+          "gold_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-09"
+          },
+          "pred_args": {
+            "signal": "soc_pct",
+            "start_day": "2026-10-01",
+            "end_day": "2026-10-09"
+          },
+          "tool_ok": false,
+          "slot_ok": false,
+          "dates_ok": true,
+          "call_ok": false,
+          "refused": false,
+          "date_err": false,
+          "tool_err": true,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"signal_daily_mean\", \"args\": {\"signal\": \"soc_pct\", \"start_day\": \"2026-10-01\", \"end_day\": \"2026-10-09\"}}",
+          "ms": 1438.7
+        },
+        {
+          "id": "find_events-022::dm_date",
+          "vtype": "dm_date",
+          "gold_tool": "find_events",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-15",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-15",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-15\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1501.0
+        },
+        {
+          "id": "find_events-002::dm_date",
+          "vtype": "dm_date",
+          "gold_tool": "find_events",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-09",
+            "end_day": "2026-10-15"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-09",
+            "end_day": "2026-10-15"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-09\", \"end_day\": \"2026-10-15\"}}",
+          "ms": 1193.6
+        },
+        {
+          "id": "signal_before_event-014::dm_date",
+          "vtype": "dm_date",
+          "gold_tool": "signal_before_event",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "day": "2026-10-18",
+            "minutes_before": 15,
+            "signal": "speed_kmh"
+          },
+          "pred_args": {
+            "event_type": "ADAS_DISENGAGE",
+            "start_day": "2026-10-18",
+            "end_day": "2026-10-18"
+          },
+          "tool_ok": false,
+          "slot_ok": false,
+          "dates_ok": false,
+          "call_ok": false,
+          "refused": false,
+          "date_err": true,
+          "tool_err": true,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"ADAS_DISENGAGE\", \"start_day\": \"2026-10-18\", \"end_day\": \"2026-10-18\"}}",
+          "ms": 1555.9
+        },
+        {
+          "id": "signal_before_event-028::dm_date",
+          "vtype": "dm_date",
+          "gold_tool": "signal_before_event",
+          "pred_tool": "find_events",
+          "gold_args": {
+            "event_type": "BATTERY_OVERHEAT_WARN",
+            "day": "2026-10-05",
+            "minutes_before": 10,
+            "signal": "speed_kmh"
+          },
+          "pred_args": {
+            "event_type": "BATTERY_OVERHEAT_WARN",
+            "start_day": "2026-10-05",
+            "end_day": "2026-10-05"
+          },
+          "tool_ok": false,
+          "slot_ok": false,
+          "dates_ok": false,
+          "call_ok": false,
+          "refused": false,
+          "date_err": true,
+          "tool_err": true,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"find_events\", \"args\": {\"event_type\": \"BATTERY_OVERHEAT_WARN\", \"start_day\": \"2026-10-05\", \"end_day\": \"2026-10-05\"}}",
+          "ms": 1682.7
+        },
+        {
+          "id": "compare_modes-003::dm_date",
+          "vtype": "dm_date",
+          "gold_tool": "compare_modes",
+          "pred_tool": "compare_modes",
+          "gold_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "signal": "energy_kwh_100km",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"compare_modes\", \"args\": {\"signal\": \"energy_kwh_100km\", \"start_day\": \"2026-10-17\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1573.2
+        },
+        {
+          "id": "compare_modes-023::dm_date",
+          "vtype": "dm_date",
+          "gold_tool": "compare_modes",
+          "pred_tool": "compare_modes",
+          "gold_args": {
+            "signal": "battery_temp_c",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "pred_args": {
+            "signal": "battery_temp_c",
+            "start_day": "2026-10-17",
+            "end_day": "2026-10-21"
+          },
+          "tool_ok": true,
+          "slot_ok": true,
+          "dates_ok": true,
+          "call_ok": true,
+          "refused": false,
+          "date_err": false,
+          "tool_err": false,
+          "slot_err": false,
+          "model_chosen": true,
+          "guard_applied": false,
+          "mode": "model",
+          "reason": "",
+          "model_raw": "CALL {\"tool\": \"compare_modes\", \"args\": {\"signal\": \"battery_temp_c\", \"start_day\": \"2026-10-17\", \"end_day\": \"2026-10-21\"}}",
+          "ms": 1290.2
+        }
+      ]
+    }
+  ]
+}

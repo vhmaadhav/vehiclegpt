@@ -1,0 +1,411 @@
+{
+  "schema_version": "qwen3_06b_v3_a55_tier_capped_v1",
+  "generated_utc": "2026-12-05T13:51:00+00:00",
+  "role": "A55-tier parity candidate (MiniCPM5-1B-fastcall-v2-Q4_0 remains locked shipped model)",
+  "model": "qwen3_06b_v3-Q4_0.gguf",
+  "model_sha256": "cbe4e7b5188c5bb434f5d90214e7bfbb31c67e6339f8c8da10e95be7771a095b",
+  "kv_adopted": "q8_0",
+  "adopted_flags": [
+    "-c",
+    "512",
+    "-lm",
+    "dio",
+    "-fa",
+    "on",
+    "--poll",
+    "100",
+    "--cache-reuse",
+    "32",
+    "-b",
+    "64",
+    "-ub",
+    "64",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0"
+  ],
+  "total_wall_s": 1606.3,
+  "thinking_disabled_probe": {
+    "n": 20,
+    "template_has_enable_thinking_false": true,
+    "constrained": {
+      "n": 20,
+      "think_tag_hits_n": 0,
+      "thinking_disabled_verified": true,
+      "hit_indices": []
+    },
+    "unconstrained": {
+      "n": 20,
+      "think_tag_hits_n": 0,
+      "thinking_disabled_verified": true,
+      "hit_indices": []
+    },
+    "all_zero_thinking_tokens": true,
+    "sample_unconstrained": [
+      "signal_daily_mean range_km",
+      "signal_before_event BATTERY_OVERHEAT_WARN battery_temp_c",
+      "find_events ADAS_DISENGAGE",
+      "compare_modes battery_temp_c",
+      "find_events BATTERY_OVERHEAT_WARN"
+    ]
+  },
+  "gate_537": {
+    "q8_vs_f16_dev_byte_identical_n": 300,
+    "q8_vs_f16_dev_mismatches": [],
+    "dev_v2_base_f16": {
+      "n": 300,
+      "tool_exact_n": 300,
+      "tool_exact": 1.0,
+      "slot_exact_n": 300,
+      "slot_exact": 1.0,
+      "call_exact_n": 300,
+      "call_exact": 1.0,
+      "call_exact_wilson95": [
+        0.9874,
+        1.0
+      ],
+      "latency_p50_ms": 1573.04,
+      "latency_p95_ms": 2011.74,
+      "latency_p99_ms": 2198.47,
+      "latency_max_ms": 2410.58,
+      "under_2s_n": 284,
+      "under_2s_rate": 0.9467,
+      "under_2s_wilson95": [
+        0.9151,
+        0.9669
+      ],
+      "arm_telemetry": {
+        "clock_mhz_start": 2000.0,
+        "clock_mhz_end": 1500.0,
+        "temp_c_start": 71.4,
+        "temp_c_end": 73.0,
+        "throttled": "0x0"
+      }
+    },
+    "dev_v2_adopted": {
+      "n": 300,
+      "tool_exact_n": 300,
+      "tool_exact": 1.0,
+      "slot_exact_n": 300,
+      "slot_exact": 1.0,
+      "call_exact_n": 300,
+      "call_exact": 1.0,
+      "call_exact_wilson95": [
+        0.9874,
+        1.0
+      ],
+      "latency_p50_ms": 1145.6,
+      "latency_p95_ms": 1523.76,
+      "latency_p99_ms": 1547.52,
+      "latency_max_ms": 1644.72,
+      "under_2s_n": 300,
+      "under_2s_rate": 1.0,
+      "under_2s_wilson95": [
+        0.9874,
+        1.0
+      ],
+      "arm_telemetry": {
+        "clock_mhz_start": 1500.0,
+        "clock_mhz_end": 1500.0,
+        "temp_c_start": 69.7,
+        "temp_c_end": 75.2,
+        "throttled": "0x0"
+      }
+    },
+    "aug_dev_v2_raw_adopted": {
+      "n": 177,
+      "tool_exact_n": 177,
+      "tool_exact": 1.0,
+      "slot_exact_n": 176,
+      "slot_exact": 0.9944,
+      "call_exact_n": 162,
+      "call_exact": 0.9153,
+      "call_exact_wilson95": [
+        0.8649,
+        0.948
+      ],
+      "latency_p50_ms": 994.21,
+      "latency_p95_ms": 1376.5,
+      "latency_p99_ms": 1484.41,
+      "latency_max_ms": 1513.43,
+      "under_2s_n": 177,
+      "under_2s_rate": 1.0,
+      "under_2s_wilson95": [
+        0.9788,
+        1.0
+      ],
+      "arm_telemetry": {
+        "clock_mhz_start": 1500.0,
+        "clock_mhz_end": 1500.0,
+        "temp_c_start": 74.7,
+        "temp_c_end": 74.7,
+        "throttled": "0x0"
+      }
+    },
+    "aug_dev_v2_corrected_gold_like_for_like": {
+      "n": 177,
+      "call_exact_n": 176,
+      "call_exact": 0.9944,
+      "call_exact_wilson95": [
+        0.9687,
+        0.999
+      ]
+    },
+    "robust_v2_adopted": {
+      "n": 60,
+      "tool_exact_n": 59,
+      "tool_exact": 0.9833,
+      "slot_exact_n": 59,
+      "slot_exact": 0.9833,
+      "call_exact_n": 59,
+      "call_exact": 0.9833,
+      "call_exact_wilson95": [
+        0.9114,
+        0.9971
+      ],
+      "latency_p50_ms": 1117.72,
+      "latency_p95_ms": 1513.02,
+      "latency_p99_ms": 1530.73,
+      "latency_max_ms": 1542.84,
+      "under_2s_n": 60,
+      "under_2s_rate": 1.0,
+      "under_2s_wilson95": [
+        0.9398,
+        1.0
+      ],
+      "arm_telemetry": {
+        "clock_mhz_start": 1500.0,
+        "clock_mhz_end": 1500.0,
+        "temp_c_start": 75.2,
+        "temp_c_end": 75.2,
+        "throttled": "0x0"
+      }
+    },
+    "combined_537_call_exact_n": 535,
+    "combined_537_n": 537,
+    "combined_537_call_exact": 0.9963,
+    "combined_537_wilson95": [
+      0.9865,
+      0.999
+    ]
+  },
+  "latency_abba_n120": {
+    "n_items": 120,
+    "before_old_flags": {
+      "n": 120,
+      "call_exact_n": 120,
+      "call_exact": 1.0,
+      "call_exact_wilson95": [
+        0.969,
+        1.0
+      ],
+      "wall_ms": {
+        "p50": 1591.34,
+        "p95": 2011.19,
+        "p99": 2172.49,
+        "max": 2430.62,
+        "mean": 1614.46
+      },
+      "under_2s_n": 113,
+      "under_2s_rate": 0.9417,
+      "under_2s_wilson95": [
+        0.8845,
+        0.9715
+      ],
+      "predicted_n_mean": 9.21
+    },
+    "after_adopted_flags": {
+      "n": 120,
+      "call_exact_n": 120,
+      "call_exact": 1.0,
+      "call_exact_wilson95": [
+        0.969,
+        1.0
+      ],
+      "wall_ms": {
+        "p50": 1149.82,
+        "p95": 1544.52,
+        "p99": 1546.64,
+        "max": 1646.71,
+        "mean": 1193.46
+      },
+      "under_2s_n": 120,
+      "under_2s_rate": 1.0,
+      "under_2s_wilson95": [
+        0.969,
+        1.0
+      ],
+      "predicted_n_mean": 5.2
+    },
+    "blocks": {
+      "A1": {
+        "optimized": false,
+        "summary": {
+          "n": 60,
+          "call_exact_n": 60,
+          "call_exact": 1.0,
+          "call_exact_wilson95": [
+            0.9398,
+            1.0
+          ],
+          "wall_ms": {
+            "p50": 1582.18,
+            "p95": 2011.2,
+            "p99": 2293.81,
+            "max": 2430.62,
+            "mean": 1620.53
+          },
+          "under_2s_n": 56,
+          "under_2s_rate": 0.9333,
+          "under_2s_wilson95": [
+            0.8407,
+            0.9738
+          ],
+          "predicted_n_mean": 9.33
+        },
+        "board_start": {
+          "clock_mhz": 1500.0,
+          "temp_c": 68.6,
+          "throttled": "0x0"
+        },
+        "board_end": {
+          "clock_mhz": 1500.0,
+          "temp_c": 75.2,
+          "throttled": "0x0"
+        }
+      },
+      "B1": {
+        "optimized": true,
+        "summary": {
+          "n": 60,
+          "call_exact_n": 60,
+          "call_exact": 1.0,
+          "call_exact_wilson95": [
+            0.9398,
+            1.0
+          ],
+          "wall_ms": {
+            "p50": 1119.08,
+            "p95": 1524.13,
+            "p99": 1587.67,
+            "max": 1646.71,
+            "mean": 1187.51
+          },
+          "under_2s_n": 60,
+          "under_2s_rate": 1.0,
+          "under_2s_wilson95": [
+            0.9398,
+            1.0
+          ],
+          "predicted_n_mean": 5.17
+        },
+        "board_start": {
+          "clock_mhz": 1500.0,
+          "temp_c": 69.2,
+          "throttled": "0x0"
+        },
+        "board_end": {
+          "clock_mhz": 1500.0,
+          "temp_c": 74.7,
+          "throttled": "0x0"
+        }
+      },
+      "B2": {
+        "optimized": true,
+        "summary": {
+          "n": 60,
+          "call_exact_n": 60,
+          "call_exact": 1.0,
+          "call_exact_wilson95": [
+            0.9398,
+            1.0
+          ],
+          "wall_ms": {
+            "p50": 1180.18,
+            "p95": 1544.52,
+            "p99": 1546.22,
+            "max": 1546.62,
+            "mean": 1199.41
+          },
+          "under_2s_n": 60,
+          "under_2s_rate": 1.0,
+          "under_2s_wilson95": [
+            0.9398,
+            1.0
+          ],
+          "predicted_n_mean": 5.23
+        },
+        "board_start": {
+          "clock_mhz": 1500.0,
+          "temp_c": 68.6,
+          "throttled": "0x0"
+        },
+        "board_end": {
+          "clock_mhz": 1500.0,
+          "temp_c": 75.2,
+          "throttled": "0x0"
+        }
+      },
+      "A2": {
+        "optimized": false,
+        "summary": {
+          "n": 60,
+          "call_exact_n": 60,
+          "call_exact": 1.0,
+          "call_exact_wilson95": [
+            0.9398,
+            1.0
+          ],
+          "wall_ms": {
+            "p50": 1606.07,
+            "p95": 1987.76,
+            "p99": 2041.49,
+            "max": 2060.59,
+            "mean": 1608.39
+          },
+          "under_2s_n": 57,
+          "under_2s_rate": 0.95,
+          "under_2s_wilson95": [
+            0.863,
+            0.9829
+          ],
+          "predicted_n_mean": 9.08
+        },
+        "board_start": {
+          "clock_mhz": 1500.0,
+          "temp_c": 68.6,
+          "throttled": "0x0"
+        },
+        "board_end": {
+          "clock_mhz": 1500.0,
+          "temp_c": 75.7,
+          "throttled": "0x0"
+        }
+      }
+    }
+  },
+  "telemetry": {
+    "governor": "ondemand",
+    "clock_mhz_start": 2400.0,
+    "clock_mhz_min": 1500.0,
+    "clock_mhz_median": 1500.0,
+    "clock_mhz_max": 2400.0,
+    "clock_mhz_end": 1500.0,
+    "temp_c_start": 51.6,
+    "temp_c_max": 76.8,
+    "temp_c_end": 75.2,
+    "throttled_flags": [
+      "0x0"
+    ],
+    "repack": true,
+    "threads": 2,
+    "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p1264-i1265.scope",
+    "memory_current_mib": 53.7,
+    "memory_peak_mib": 833.3,
+    "memory_max_bytes": 2147483648,
+    "memory_swap_max_bytes": 0,
+    "canonical_cap_verified": true,
+    "run_tier": "canonical_capped_2g_swap0"
+  }
+}

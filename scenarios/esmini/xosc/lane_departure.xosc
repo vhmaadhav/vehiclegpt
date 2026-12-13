@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lane departure: the ego drifts out of its lane with a lateral offset action (no lane change is
+     commanded), then returns to the lane centre. Adapted from esmini's lateral offset example
+     resources/xosc/lane_change.xosc (LaneOffsetAction, Mozilla Public License 2.0, see
+     scenarios/esmini/LICENSE.esmini). Changes: straight_3000m road, inline vehicle, cruise at 100 km/h,
+     drift to the left (+2.6 m from the lane centre, past the 2.0 m half-width of a 4 m lane), return
+     at 16 s. -->
+<OpenSCENARIO>
+   <FileHeader revMajor="1" revMinor="1" date="2026-11-29T10:00:00" description="Lateral drift out of lane and return, no lane change, ego at 100 km/h" author="scenarios/esmini"/>
+   <ParameterDeclarations>
+      <ParameterDeclaration name="EgoSpeed" parameterType="double" value="27.78"/>
+      <ParameterDeclaration name="DriftOffset" parameterType="double" value="2.6"/>
+      <ParameterDeclaration name="DriftStart" parameterType="double" value="8.0"/>
+      <ParameterDeclaration name="ReturnStart" parameterType="double" value="16.0"/>
+   </ParameterDeclarations>
+   <CatalogLocations/>
+   <RoadNetwork>
+      <LogicFile filepath="../xodr/straight_3000m.xodr"/>
+   </RoadNetwork>
+   <Entities>
+      <ScenarioObject name="Ego">
+         <Vehicle name="car_white" vehicleCategory="car">
+            <ParameterDeclarations/>
+            <BoundingBox>
+               <Center x="1.46" y="0.0" z="0.77"/>
+               <Dimensions width="2.04" length="5.04" height="1.49"/>
+            </BoundingBox>
+            <Performance maxSpeed="69.4" maxDeceleration="10.0" maxAcceleration="5.0"/>
+            <Axles>
+               <FrontAxle maxSteering="0.5" wheelDiameter="0.8" trackWidth="1.68" positionX="2.98" positionZ="0.4"/>
+               <RearAxle maxSteering="0.0" wheelDiameter="0.8" trackWidth="1.68" positionX="0.0" positionZ="0.4"/>
+            </Axles>
+            <Properties/>
+         </Vehicle>
+      </ScenarioObject>
+   </Entities>
+   <Storyboard>
+      <Init>
+         <Actions>
+            <Private entityRef="Ego">
+               <PrivateAction>
+                  <LongitudinalAction>
+                     <SpeedAction>
+                        <SpeedActionDynamics dynamicsShape="step" dynamicsDimension="time" value="0.0"/>
+                        <SpeedActionTarget>
+                           <AbsoluteTargetSpeed value="$EgoSpeed"/>
+                        </SpeedActionTarget>
+                     </SpeedAction>
+                  </LongitudinalAction>
+               </PrivateAction>
+               <PrivateAction>
+                  <TeleportAction>
+                     <Position>
+                        <LanePosition roadId="1" laneId="-1" offset="0" s="50"/>
+                     </Position>
+                  </TeleportAction>
+               </PrivateAction>
+            </Private>
+         </Actions>
+      </Init>
+      <Story name="DriftStory">
+         <Act name="DriftAct">
+            <ManeuverGroup maximumExecutionCount="1" name="DriftGroup">
+               <Actors selectTriggeringEntities="false">
+                  <EntityRef entityRef="Ego"/>
+               </Actors>
+               <Maneuver name="DriftManeuver">
+                  <Event name="DriftOutEvent" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="DriftOutAction">
+                        <PrivateAction>
+                           <LateralAction>
+                              <LaneOffsetAction continuous="false">
+                                 <LaneOffsetActionDynamics dynamicsShape="linear" maxLateralAcc="1.0"/>
+                                 <LaneOffsetTarget>
+                                    <AbsoluteTargetLaneOffset value="$DriftOffset"/>
+                                 </LaneOffsetTarget>
+                              </LaneOffsetAction>
+                           </LateralAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="DriftStart" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="$DriftStart" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+                  <Event name="ReturnEvent" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="ReturnAction">
+                        <PrivateAction>
+                           <LateralAction>
+                              <LaneOffsetAction continuous="false">
+                                 <LaneOffsetActionDynamics dynamicsShape="linear" maxLateralAcc="1.0"/>
+                                 <LaneOffsetTarget>
+                                    <AbsoluteTargetLaneOffset value="0.0"/>
+                                 </LaneOffsetTarget>
+                              </LaneOffsetAction>
+                           </LateralAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="ReturnStart" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <SimulationTimeCondition value="$ReturnStart" rule="greaterThan"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>
+            </ManeuverGroup>
+            <StartTrigger>
+               <ConditionGroup>
+                  <Condition name="ActStart" delay="0" conditionEdge="rising">
+                     <ByValueCondition>
+                        <SimulationTimeCondition value="0.0" rule="greaterThan"/>
+                     </ByValueCondition>
+                  </Condition>
+               </ConditionGroup>
+            </StartTrigger>
+         </Act>
+      </Story>
+      <StopTrigger>
+         <ConditionGroup>
+            <Condition name="EndOfRun" delay="0" conditionEdge="rising">
+               <ByValueCondition>
+                  <SimulationTimeCondition value="30.0" rule="greaterThan"/>
+               </ByValueCondition>
+            </Condition>
+         </ConditionGroup>
+      </StopTrigger>
+   </Storyboard>
+</OpenSCENARIO>

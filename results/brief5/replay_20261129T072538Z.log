@@ -1,0 +1,35 @@
+{
+ "replay": {
+  "db": "/home/maadhav/Documents/Development/vsl-wt-int/demo/data/brief5_demo.sqlite",
+  "samples": 2551,
+  "events": 7,
+  "pre_event_frames": 108,
+  "trips_derived": 61,
+  "anomalies_derived": 2,
+  "build_seconds": 16.33
+ },
+ "replay_adapter": {
+  "wall_s": 12.4,
+  "frames_or_units_sent": 312979,
+  "frames_or_units_received": 312979,
+  "dropped_total": 0,
+  "unrouted": 0,
+  "units_per_s": 25237.9
+ },
+ "equality": {
+  "file": "/home/maadhav/Documents/Development/vsl-wt-int/results/brief5/equality.json",
+  "samples_max_abs_diff": {
+   "speed_kmh": 0.593,
+   "soc_pct": 0.005,
+   "battery_temp_c": 0.005,
+   "energy_kwh_100km": 0.005,
+   "range_km": 0.0
+  },
+  "events": {
+   "direct": 80,
+   "replay": 82
+  },
+  "events_only_replay": 9,
+  "events_only_direct": 7
+ }
+}

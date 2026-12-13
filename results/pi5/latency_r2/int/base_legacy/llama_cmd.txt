@@ -1,0 +1,1 @@
+/home/hermoine/vehiclegpt/llama.cpp/build-ref/bin/llama-server -m /home/hermoine/vehiclegpt/models/MiniCPM5-1B-Q4_K_M.gguf --host 127.0.0.1 --port 8095 -c 2048 -ngl 0 -t 2 --jinja -np 1

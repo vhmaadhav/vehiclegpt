@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VehicleGPT · A walkthrough</title>
+<meta name="claude:search" content="An interactive, scroll-driven 3D walkthrough of an offline vehicle assistant that runs on a Raspberry Pi 5. You scroll through eight chapters: a car, its data sources and storage, four answer-checking layers, the claim check, the Pi hardware, a cyber-versus-physical security lab, real-data evidence and the limits. Light paper-white design with a glowing query orb that travels through every scene, in the style of an Apple product page.">
+<meta name="description" content="A scroll-driven 3D walkthrough of VehicleGPT: an offline, on-device vehicle assistant that runs on a Raspberry Pi 5.">
+<meta name="theme-color" content="#F7F6F3">
+<!--STYLE-->
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="vignette" aria-hidden="true"></div>
+<div id="overlay" aria-live="polite"></div>
+<header id="hud-top">
+  <div class="wordmark">VehicleGPT</div>
+  <div class="event">TELIPORT S4 · Case Study 5</div>
+</header>
+<nav id="chapters" aria-label="Chapters"></nav>
+<div id="chapter-now"></div>
+<div id="scroll-cue"><span>Scroll</span><i></i></div>
+<div id="tip" role="tooltip"></div>
+<div id="loader"><div class="ld-mark">VehicleGPT</div><div class="ld-bar"><i></i></div><div class="ld-sub">Preparing the walkthrough</div></div>
+<div id="nogl" hidden>This walkthrough needs WebGL. Please open it in a recent Chrome, Safari, Edge or Firefox.</div>
+<div id="scroller"></div>
+<!--SCRIPT-->
+</body>
+</html>

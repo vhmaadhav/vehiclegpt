@@ -1,0 +1,10 @@
+Scope command line contains environment variable, which is not expanded by default for now, but will be expanded by default in the future. Use --expand-environment=yes/no to explicitly control it as needed.
+Running as unit: run-p3932-i3933.scope; invocation ID: 03ff640ae6a041f7a7e676f875dfdb64
+SCOPE_RC 0
+PEAK_BYTES 2147565568
+low 0
+high 0
+max 399
+oom 0
+oom_kill 0
+oom_group_kill 0

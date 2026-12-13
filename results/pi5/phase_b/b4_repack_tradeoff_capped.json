@@ -1,0 +1,104 @@
+{
+  "schema": "vehiclegpt.phase_b4_repack.v1",
+  "generated_utc": "2026-12-03T02:34:00.701388+00:00",
+  "model_name": "MiniCPM5-1B-fastcall-Q4_0.gguf",
+  "model_sha256": "cd9926366a2935f2b8a22d1804eedf73a15911ac356cc61c44ffa671879243a2",
+  "repack_on": {
+    "repack": true,
+    "n": 10,
+    "p50_ms": 1007.8,
+    "p95_ms": 1251.0,
+    "tg_tok_s_mean": 20.81,
+    "latencies_ms": [
+      1047.2,
+      1004.2,
+      1011.3,
+      1192.4,
+      1112.1,
+      909.1,
+      1298.9,
+      780.7,
+      687.7,
+      737.4
+    ],
+    "telemetry": {
+      "governor": "ondemand",
+      "clock_mhz_start": 2400.0,
+      "clock_mhz_min": 1500.0,
+      "clock_mhz_median": 2400.0,
+      "clock_mhz_max": 2400.0,
+      "clock_mhz_end": 2300.0,
+      "temp_c_start": 52.1,
+      "temp_c_max": 71.4,
+      "temp_c_end": 68.6,
+      "throttled_flags": [
+        "0x0"
+      ],
+      "repack": true,
+      "threads": 2,
+      "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p1171-i1172.scope",
+      "memory_current_mib": 31.5,
+      "memory_peak_mib": 818.6,
+      "memory_max_bytes": 2147483648,
+      "memory_swap_max_bytes": 0,
+      "canonical_cap_verified": true,
+      "run_tier": "canonical_capped_2g_swap0"
+    }
+  },
+  "repack_off": {
+    "repack": false,
+    "n": 10,
+    "p50_ms": 2219.1,
+    "p95_ms": 2716.3,
+    "tg_tok_s_mean": 12.25,
+    "latencies_ms": [
+      2211.2,
+      2226.9,
+      2365.6,
+      2623.9,
+      2531.1,
+      2114.7,
+      2791.9,
+      1918.5,
+      1788.7,
+      1864.5
+    ],
+    "telemetry": {
+      "governor": "ondemand",
+      "clock_mhz_start": 2300.0,
+      "clock_mhz_min": 1500.0,
+      "clock_mhz_median": 1800.0,
+      "clock_mhz_max": 2300.0,
+      "clock_mhz_end": 1600.0,
+      "temp_c_start": 69.7,
+      "temp_c_max": 71.4,
+      "temp_c_end": 67.5,
+      "throttled_flags": [
+        "0x0"
+      ],
+      "repack": false,
+      "threads": 2,
+      "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p1171-i1172.scope",
+      "memory_current_mib": 33.0,
+      "memory_peak_mib": 819.7,
+      "memory_max_bytes": 2147483648,
+      "memory_swap_max_bytes": 0,
+      "canonical_cap_verified": true,
+      "run_tier": "canonical_capped_2g_swap0"
+    }
+  },
+  "paired_bootstrap_ms": {
+    "n": 10,
+    "n_boot": 2000,
+    "seed": 42,
+    "mean_a": 978.1,
+    "mean_b": 2243.7,
+    "diff_b_minus_a": 1265.6,
+    "ci95": [
+      1182.31,
+      1350.87
+    ],
+    "p_value": 0.001,
+    "significant_95": true
+  }
+}

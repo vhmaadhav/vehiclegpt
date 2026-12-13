@@ -1,0 +1,76 @@
+{
+ "answers": {
+  "city": {
+   "distance_km": 235.61,
+   "kwh_per_100km": 18.314,
+   "mean_speed_kmh": 23.588,
+   "trips": 20
+  },
+  "highway": {
+   "distance_km": 1042.362,
+   "kwh_per_100km": 23.897,
+   "mean_speed_kmh": 104.317,
+   "trips": 20
+  },
+  "labels": {
+   "d00-t0": "city",
+   "d00-t1": "highway",
+   "d00-t2": "city",
+   "d00-t3": "highway",
+   "d01-t0": "city",
+   "d01-t1": "highway",
+   "d01-t2": "city",
+   "d01-t3": "highway",
+   "d02-t0": "city",
+   "d02-t1": "highway",
+   "d02-t2": "city",
+   "d02-t3": "highway",
+   "d03-t0": "city",
+   "d03-t1": "highway",
+   "d03-t2": "city",
+   "d03-t3": "highway",
+   "d04-t0": "city",
+   "d04-t1": "highway",
+   "d04-t2": "city",
+   "d04-t3": "highway",
+   "d05-t0": "city",
+   "d05-t1": "highway",
+   "d05-t2": "city",
+   "d05-t3": "highway",
+   "d06-t0": "city",
+   "d06-t1": "highway",
+   "d06-t2": "city",
+   "d06-t3": "highway",
+   "d07-t0": "city",
+   "d07-t1": "highway",
+   "d07-t2": "city",
+   "d07-t3": "highway",
+   "d08-t0": "city",
+   "d08-t1": "highway",
+   "d08-t2": "city",
+   "d08-t3": "highway",
+   "d09-t0": "city",
+   "d09-t1": "highway",
+   "d09-t2": "city",
+   "d09-t3": "highway"
+  },
+  "trip_count_total": 40
+ },
+ "description": "labelled trip mix (city and highway) with a known kWh/100 km per class",
+ "generator": {
+  "days": 10,
+  "emit": {
+   "canfd_period_s": 10,
+   "parked_period_s": 600,
+   "vhal_period_s": 30
+  },
+  "engine_version": "scen-engine-v1",
+  "generation_seconds": 0.524,
+  "records": 62130,
+  "seed": 53,
+  "start": "2026-10-01T00:00:00Z",
+  "timeline": "out/city_vs_highway.jsonl"
+ },
+ "notes": "Computed from the engine's internal state (noise-free truth), not by re-analysing the timeline. The timeline itself carries sensor noise.",
+ "scenario": "city_vs_highway"
+}

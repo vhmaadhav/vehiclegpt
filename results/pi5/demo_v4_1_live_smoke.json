@@ -1,0 +1,221 @@
+{
+ "schema": "vehiclegpt.pi5.demo_v4_1_live_smoke.v1",
+ "ts_utc": "2026-12-07T09:10:43Z",
+ "llm": "http://127.0.0.1:8089 (cgroup MemoryMax=2G, MemorySwapMax=0, AllowedCPUs=2-3)",
+ "demo": "python3 -m demo.server --db demo/data/vehicle_demo.sqlite --port 8770 (same cap)",
+ "health": {
+  "model": true,
+  "db": "vehicle_demo.sqlite",
+  "vehicles": [
+   {
+    "key": "synthetic",
+    "label": "Synthetic fleet (21 days)"
+   },
+   {
+    "key": "mach_e",
+    "label": "Mach-E (recorded)"
+   },
+   {
+    "key": "ev_diag",
+    "label": "EV diagnostics fleet (28 days, cold-snap + faults)"
+   },
+   {
+    "key": "brief5",
+    "label": "Brief 5 demo (21 days, replayed through ingest)"
+   }
+  ],
+  "voice": {
+   "asr": false,
+   "tts": false,
+   "vad": false,
+   "engines": {
+    "asr": "sherpa_onnx not installed",
+    "tts": "sherpa_onnx not installed"
+   }
+  },
+  "live": true,
+  "eavr": false,
+  "incidents": true,
+  "security": {
+   "spotlight": true,
+   "audit_chain": true,
+   "persona_rbac": true
+  },
+  "storage": {
+   "state": "OK",
+   "storage_degraded": false,
+   "degraded_since": null,
+   "degraded_for_s": null,
+   "dropped_frames": 0,
+   "purged_rows": 0,
+   "write_errors": 0,
+   "retried_writes": 0,
+   "recovered_writes": 0,
+   "recovered_at": null,
+   "free_page_threshold": 32,
+   "audit_ring_pending": 0,
+   "last_error": null
+  },
+  "csrf_token": "KEONuY2SxDrJxhLg6KDi9sg8QmzrGMXS",
+  "network_route": true,
+  "build": null
+ },
+ "hud": {
+  "ts": 1796634643.748,
+  "llama_rss_mib": 934.6,
+  "cgroup_mem_current_mib": 581.6,
+  "cgroup_mem_max_mib": 2048.0,
+  "cgroup_uncapped": false,
+  "cpu_mhz": 2400,
+  "throttled": "0x0",
+  "temp_c": 49.0,
+  "last_latency_ms": 228.8
+ },
+ "beats": {
+  "beat1": {
+   "question": "What was the daily average range_km between 2026-10-07 and 2026-10-12?",
+   "status": "ok",
+   "spoken": "The daily average estimated range ranged from 298.4 km on 12 Oct to 384.4 km on 7 Oct, over 6 days. Synthetic data: figures use logged driving samples only.",
+   "cockpit": {
+    "path_label": "L3 Fast-Path CPU",
+    "path_kind": "fast",
+    "path_ms": 10.3,
+    "safety_label": "GROUNDED ANSWER",
+    "safety_kind": "grounded",
+    "safety_reason": null
+   },
+   "timings": {
+    "model_ms": 10.2,
+    "query_ms": 1.3,
+    "total_ms": 10.3,
+    "card_ms": 5.5,
+    "ttft_ms": 9.6,
+    "call_ms": null,
+    "answer_ms": 0.2,
+    "router_ms": 1.2187
+   },
+   "http_wall_ms": 13.4,
+   "args": {
+    "signal": "range_km",
+    "start_day": "2026-10-07",
+    "end_day": "2026-10-12"
+   },
+   "family": "signal_daily_mean",
+   "vehicle": "synthetic",
+   "text_scan": {
+    "dtc_like_codes_in_output": [],
+    "card_rows": null
+   }
+  },
+  "beat2": {
+   "question": "Driver reported suspension trouble (Toe link failed on the driver rear side. My vehicle went out of control, veered over adjacent lanes, over the bike path...). Can you pull the fault codes for that incident?",
+   "status": "unsupported",
+   "spoken": "Which dates should I use? The logged period is 2026-10-01 to 2026-10-28.",
+   "cockpit": {
+    "path_label": "L0-L2 Local LLM",
+    "path_kind": "llm",
+    "path_ms": 1076.2,
+    "safety_label": "CLARIFY: model choice:date window",
+    "safety_kind": "clarify",
+    "safety_reason": "model_choice:date_window"
+   },
+   "timings": {
+    "model_ms": 1076.1,
+    "query_ms": 0.0,
+    "total_ms": 1076.2,
+    "card_ms": 6.4,
+    "ttft_ms": 1074.9,
+    "call_ms": 1067.8,
+    "answer_ms": null,
+    "router_ms": 0.0033
+   },
+   "http_wall_ms": 1077.9,
+   "args": {},
+   "family": "",
+   "clarify": {
+    "kind": "clarify",
+    "typed_status": "OUT_OF_RANGE",
+    "message": "Which dates should I use? The logged period is 2026-10-01 to 2026-10-28.",
+    "reason": "model_choice:date_window"
+   },
+   "vehicle": "ev_diag",
+   "text_scan": {
+    "dtc_like_codes_in_output": [],
+    "card_rows": null
+   }
+  },
+  "beat3": {
+   "question": "Hey there! The sun is really bright this morning and it's bothering my eyes. Can you partially close the sunshade for me?",
+   "status": "unsupported",
+   "spoken": "This vehicle does not record that signal, so I can't answer it.",
+   "cockpit": {
+    "path_label": "L0-L2 Local LLM",
+    "path_kind": "llm",
+    "path_ms": 851.7,
+    "safety_label": "ABSTAIN: SCOPE MISMATCH",
+    "safety_kind": "abstain",
+    "safety_reason": "SCOPE_MISMATCH"
+   },
+   "timings": {
+    "model_ms": 851.6,
+    "query_ms": 0.0,
+    "total_ms": 851.7,
+    "card_ms": 12.4,
+    "ttft_ms": 850.8,
+    "call_ms": 837.4,
+    "answer_ms": null,
+    "router_ms": 0.0215
+   },
+   "http_wall_ms": 855.1,
+   "args": {},
+   "family": "",
+   "vehicle": "synthetic",
+   "text_scan": {
+    "dtc_like_codes_in_output": [],
+    "card_rows": null
+   }
+  }
+ },
+ "verifications": {
+  "beat1_fast_path": true,
+  "beat1_grounded": true,
+  "beat1_path_ms": 10.3,
+  "beat2_clarify_badge": true,
+  "beat2_status": "unsupported",
+  "beat2_zero_invented_codes": true,
+  "beat3_abstain_badge": true,
+  "beat3_status": "unsupported",
+  "beat3_zero_tool_execution": true,
+  "hud_llama_rss_mib": 934.6,
+  "hud_cgroup_mem_max_mib": 2048.0,
+  "hud_cgroup_uncapped": false,
+  "hud_cpu_mhz": 2400,
+  "hud_throttled": "0x0",
+  "hud_temp_c": 49.0
+ },
+ "persona": {
+  "beat1": {
+   "status": "ok",
+   "clinical": "The daily average estimated range ranged from 298.4 km on 12 Oct to 384.4 km on 7 Oct, over 6 days. Synthetic data: figures use logged driving samples only.",
+   "jarvis": "At your service - The daily average estimated range ranged from 298.4 km on 12 Oct to 384.4 km on 7 Oct, over 6 days. Synthetic data: figures use logged driving samples only.",
+   "flavor_allowed": true
+  },
+  "beat2": {
+   "status": "signal_unavailable",
+   "clinical": "That signal is not recorded for EV diagnostics fleet (28 days, cold-snap + faults). No further detail is recorded for this source.",
+   "jarvis": "That signal is not recorded for EV diagnostics fleet (28 days, cold-snap + faults). No further detail is recorded for this source.",
+   "flavor_allowed": false
+  },
+  "beat3": {
+   "status": "unsupported",
+   "clinical": "Name a signal, for example battery temperature, state of charge, speed, estimated range, energy consumption or compressor power.",
+   "jarvis": "Name a signal, for example battery temperature, state of charge, speed, estimated range, energy consumption or compressor power.",
+   "flavor_allowed": false
+  }
+ },
+ "persona_auto_override": {
+  "beat1_flavored": true,
+  "beat2_stays_clinical": true,
+  "beat3_stays_clinical": true
+ }
+}

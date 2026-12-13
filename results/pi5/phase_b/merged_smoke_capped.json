@@ -1,0 +1,415 @@
+{
+  "schema_version": "merged_smoke_capped_v1",
+  "generated_utc": "2026-12-05T13:16:23+00:00",
+  "model": "MiniCPM5-1B-fastcall-v2-Q4_0.gguf",
+  "model_sha256": "306fed4e52d14714a513a3307d06dad60bd5d8754322708c519b6e37a6ce9bc0",
+  "adopted_flags": [
+    "-c",
+    "512",
+    "-lm",
+    "dio",
+    "-fa",
+    "on",
+    "--poll",
+    "100",
+    "--cache-reuse",
+    "32",
+    "-b",
+    "64",
+    "-ub",
+    "64",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0"
+  ],
+  "total_wall_s": 61.0,
+  "health": {
+    "model": true,
+    "voice": {
+      "asr": true,
+      "tts": true,
+      "vad": true,
+      "engines": {
+        "asr": "zipformer-en-int8+hotwords (Apache-2.0)+silero-vad-v5 (MIT)",
+        "tts": "matcha-icefall-en_US-ljspeech (MIT)"
+      }
+    },
+    "live": true,
+    "storage": {
+      "state": "OK",
+      "storage_degraded": false,
+      "degraded_since": null,
+      "degraded_for_s": null,
+      "dropped_frames": 0,
+      "purged_rows": 0,
+      "write_errors": 0,
+      "retried_writes": 0,
+      "recovered_writes": 0,
+      "recovered_at": null,
+      "free_page_threshold": 32,
+      "audit_ring_pending": 0,
+      "last_error": null
+    }
+  },
+  "endpoints_smoke": {
+    "driver_alerts": {
+      "status": 200,
+      "ms": 1.37,
+      "watcher": "running",
+      "last_tick_ts": 1796476559.7845135,
+      "error_count": 0,
+      "storage_degraded": null
+    },
+    "driver_insights": {
+      "status": 200,
+      "ms": 13.27,
+      "has_safety_gate": true,
+      "storage_degraded": null
+    },
+    "driver_preferences": {
+      "get_status": 200,
+      "get_ms": 1.16,
+      "post_status": 200,
+      "post_ms": 1.95,
+      "post_value": 20.0
+    },
+    "whatif_ask": {
+      "status": 200,
+      "ms": 68.25,
+      "family": "whatif_range",
+      "cel_passed": true,
+      "storage_degraded": null
+    },
+    "telltale_ask": {
+      "status": 200,
+      "ms": 24.37,
+      "telltale": "Traction Battery High Temperature Warning",
+      "cel_passed": true,
+      "storage_degraded": null
+    },
+    "service_freeze_frame": {
+      "status": 200,
+      "ms": 1.81,
+      "dtc": "P0A80",
+      "cel_passed": true
+    },
+    "spotlight_refusal": {
+      "status": 200,
+      "mode": "refused",
+      "reason": "prompt_injection_blocked"
+    },
+    "driving_mode": {
+      "status": 200,
+      "driving_mode_enforced": true,
+      "spoken_words": 9
+    },
+    "voice_exercised": {
+      "tts_ms": 933.25,
+      "tts_wav_bytes": 272998,
+      "asr_ms": 364.15,
+      "asr_text": "average battery temperature on october 15 was thirty point four degrees celsis"
+    },
+    "audit_verify": {
+      "status": 200,
+      "ms": 1.36,
+      "ok": true
+    }
+  },
+  "r1_http_ask_dev_v2": {
+    "n": 20,
+    "call_exact_n": 20,
+    "call_exact": 1.0,
+    "call_exact_wilson95": [
+      0.8389,
+      1.0
+    ],
+    "cel_passed_n": 20,
+    "model_path_n": 20,
+    "storage_degraded_clean_when_ok": true,
+    "wall_ms": {
+      "p50": 817.36,
+      "p95": 1230.98,
+      "p99": 1312.55,
+      "max": 1332.94,
+      "mean": 872.3
+    },
+    "under_2s_n": 20,
+    "under_2s_rate": 1.0,
+    "under_2s_wilson95": [
+      0.8389,
+      1.0
+    ],
+    "records": [
+      {
+        "id": "dev-00106",
+        "http_status": 200,
+        "wall_ms": 734.57,
+        "call_ok": true,
+        "cel_ok": true,
+        "storage_degraded_absent_when_ok": true,
+        "path_kind": "model",
+        "model_ms": 730.7
+      },
+      {
+        "id": "dev-00239",
+        "http_status": 200,
+        "wall_ms": 1180.45,
+        "call_ok": true,
+        "cel_ok": true,
+        "storage_degraded_absent_when_ok": true,
+        "path_kind": "model",
+        "model_ms": 1176.4
+      },
+      {
+        "id": "dev-00037",
+        "http_status": 200,
+        "wall_ms": 714.28,
+        "call_ok": true,
+        "cel_ok": true,
+        "storage_degraded_absent_when_ok": true,
+        "path_kind": "model",
+        "model_ms": 710.4
+      },
+      {
+        "id": "dev-00089",
+        "http_status": 200,
+        "wall_ms": 747.47,
+        "call_ok": true,
+        "cel_ok": true,
+        "storage_degraded_absent_when_ok": true,
+        "path_kind": "model",
+        "model_ms": 743.5
+      },
+      {
+        "id": "dev-00032",
+        "http_status": 200,
+        "wall_ms": 651.52,
+        "call_ok": true,
+        "cel_ok": true,
+        "storage_degraded_absent_when_ok": true,
+        "path_kind": "model",
+        "model_ms": 647.9
+      },
+      {
+        "id": "dev-00250",
+        "http_status": 200,
+        "wall_ms": 752.01,
+        "call_ok": true,
+        "cel_ok": true,
+        "storage_degraded_absent_when_ok": true,
+        "path_kind": "model",
+        "model_ms": 748.1
+      },
+      {
+        "id": "dev-00192",
+        "http_status": 200,
+        "wall_ms": 1225.61,
+        "call_ok": true,
+        "cel_ok": true,
+        "storage_degraded_absent_when_ok": true,
+        "path_kind": "model",
+        "model_ms": 1221.6
+      },
+      {
+        "id": "dev-00120",
+        "http_status": 200,
+        "wall_ms": 912.24,
+        "call_ok": true,
+        "cel_ok": true,
+        "storage_degraded_absent_when_ok": true,
+        "path_kind": "model",
+        "model_ms": 908.2
+      },
+      {
+        "id": "dev-00019",
+        "http_status": 200,
+        "wall_ms": 813.47,
+        "call_ok": true,
+        "cel_ok": true,
+        "storage_degraded_absent_when_ok": true,
+        "path_kind": "model",
+        "model_ms": 809.4
+      },
+      {
+        "id": "dev-00225",
+        "http_status": 200,
+        "wall_ms": 750.45,
+        "call_ok": true,
+        "cel_ok": true,
+        "storage_degraded_absent_when_ok": true,
+        "path_kind": "model",
+        "model_ms": 746.8
+      },
+      {
+        "id": "dev-00024",
+        "http_status": 200,
+        "wall_ms": 1332.94,
+        "call_ok": true,
+        "cel_ok": true,
+        "storage_degraded_absent_when_ok": true,
+        "path_kind": "model",
+        "model_ms": 1328.9
+      },
+      {
+        "id": "dev-00295",
+        "http_status": 200,
+        "wall_ms": 1070.98,
+        "call_ok": true,
+        "cel_ok": true,
+        "storage_degraded_absent_when_ok": true,
+        "path_kind": "model",
+        "model_ms": 1067.4
+      },
+      {
+        "id": "dev-00103",
+        "http_status": 200,
+        "wall_ms": 650.71,
+        "call_ok": true,
+        "cel_ok": true,
+        "storage_degraded_absent_when_ok": true,
+        "path_kind": "model",
+        "model_ms": 647.1
+      },
+      {
+        "id": "dev-00220",
+        "http_status": 200,
+        "wall_ms": 1002.45,
+        "call_ok": true,
+        "cel_ok": true,
+        "storage_degraded_absent_when_ok": true,
+        "path_kind": "model",
+        "model_ms": 998.7
+      },
+      {
+        "id": "dev-00205",
+        "http_status": 200,
+        "wall_ms": 1007.6,
+        "call_ok": true,
+        "cel_ok": true,
+        "storage_degraded_absent_when_ok": true,
+        "path_kind": "model",
+        "model_ms": 1003.7
+      },
+      {
+        "id": "dev-00297",
+        "http_status": 200,
+        "wall_ms": 821.25,
+        "call_ok": true,
+        "cel_ok": true,
+        "storage_degraded_absent_when_ok": true,
+        "path_kind": "model",
+        "model_ms": 817.5
+      },
+      {
+        "id": "dev-00291",
+        "http_status": 200,
+        "wall_ms": 729.7,
+        "call_ok": true,
+        "cel_ok": true,
+        "storage_degraded_absent_when_ok": true,
+        "path_kind": "model",
+        "model_ms": 726.4
+      },
+      {
+        "id": "dev-00038",
+        "http_status": 200,
+        "wall_ms": 825.34,
+        "call_ok": true,
+        "cel_ok": true,
+        "storage_degraded_absent_when_ok": true,
+        "path_kind": "model",
+        "model_ms": 821.6
+      },
+      {
+        "id": "dev-00158",
+        "http_status": 200,
+        "wall_ms": 674.74,
+        "call_ok": true,
+        "cel_ok": true,
+        "storage_degraded_absent_when_ok": true,
+        "path_kind": "model",
+        "model_ms": 671.0
+      },
+      {
+        "id": "dev-00173",
+        "http_status": 200,
+        "wall_ms": 848.19,
+        "call_ok": true,
+        "cel_ok": true,
+        "storage_degraded_absent_when_ok": true,
+        "path_kind": "model",
+        "model_ms": 844.3
+      }
+    ]
+  },
+  "coresident_memory_with_copilot_watcher": {
+    "llama_server": {
+      "vm_rss_mib": 708.64,
+      "vm_hwm_mib": 753.94
+    },
+    "demo_server_with_copilot_watcher_and_voice": {
+      "vm_rss_mib": 503.95,
+      "vm_hwm_mib": 503.95
+    },
+    "summed_vm_rss_mib": 1212.59,
+    "summed_vm_hwm_mib": 1257.89,
+    "cgroup_memory_current_mib": 1202.6,
+    "cgroup_memory_peak_mib": 1247.6,
+    "headroom_to_2gib_mib": 800.4,
+    "under_2gib_cap": true
+  },
+  "resilience_and_privacy_overhead": {
+    "n_batches": 200,
+    "rows_per_batch": 10,
+    "sqlite_executemany_baseline_ms": {
+      "p50": 0.03,
+      "p95": 0.03
+    },
+    "resilient_writer_plus_status_flag_ms": {
+      "p50": 0.03,
+      "p95": 0.04
+    },
+    "resilient_writer_overhead_p50_ms": 0.0,
+    "resilient_writer_overhead_p95_ms": 0.01,
+    "audit_ring_record_ms": {
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "n_db_opens": 100,
+    "sqlcipher_available_on_pi5": false,
+    "raw_sqlite_ro_open_ms": {
+      "p50": 0.16,
+      "p95": 0.17
+    },
+    "privacy_db_connect_ro_ms": {
+      "p50": 0.17,
+      "p95": 0.17
+    },
+    "privacy_db_connect_overhead_p50_ms": 0.01,
+    "at_rest_note": "sqlcipher3 Python wheel is absent on Pi 5 arm64 (opt-in VEHICLEGPT_DB_ENCRYPT=1); at-rest confidentiality on Pi 5 uses the live-verified LUKS2 AES-XTS-256 container (1,399.6 MiB/s enc / 1,440.3 MiB/s dec)."
+  },
+  "telemetry": {
+    "governor": "ondemand",
+    "clock_mhz_start": 2400.0,
+    "clock_mhz_min": 1500.0,
+    "clock_mhz_median": 2400.0,
+    "clock_mhz_max": 2400.0,
+    "clock_mhz_end": 2400.0,
+    "temp_c_start": 47.7,
+    "temp_c_max": 66.4,
+    "temp_c_end": 65.3,
+    "throttled_flags": [
+      "0x0"
+    ],
+    "repack": true,
+    "threads": 2,
+    "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p2122-i2123.scope",
+    "memory_current_mib": 30.0,
+    "memory_peak_mib": 1247.6,
+    "memory_max_bytes": 2147483648,
+    "memory_swap_max_bytes": 0,
+    "canonical_cap_verified": true,
+    "run_tier": "canonical_capped_2g_swap0"
+  }
+}

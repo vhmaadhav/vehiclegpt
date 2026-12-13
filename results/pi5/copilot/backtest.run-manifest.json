@@ -1,0 +1,80 @@
+{
+  "schema": "vehiclegpt.run_manifest.v1",
+  "generated_utc": "2026-12-04T03:19:24.871415+00:00",
+  "git_sha": "4388f9d",
+  "binary": {
+    "path": null,
+    "build": null,
+    "sha256": null,
+    "help_sha256": null
+  },
+  "gguf": {
+    "name": null,
+    "bytes": null,
+    "sha256": null
+  },
+  "adapter_sha256": null,
+  "grammar_sha256": null,
+  "dataset": {
+    "path": null,
+    "sha256": null
+  },
+  "harness": {
+    "path": "/home/hermoine/vehiclegpt-copilot/bench/eval_copilot_backtest.py",
+    "sha256": "76130b14c4c1e6bc6ed48372c5f930920b298b3db1333f29c6d6fef39271ed44"
+  },
+  "host": {
+    "kernel": "Linux-6.18.50+rpt-rpi-2712-aarch64-with-glibc2.41",
+    "machine": "aarch64",
+    "firmware": "2026/05/26 16:01:25 \nCopyright (c) 2012 Broadcom\nversion 086b83e3 (release) (embedded)",
+    "cpu_mask": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cgroup_cap": {
+      "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p11234-i11235.scope",
+      "memory_max_bytes": 2147483648,
+      "memory_swap_max_bytes": 0,
+      "current_mib": 34.9,
+      "peak_mib": 40.3,
+      "canonical_cap_verified": true
+    },
+    "swap": {
+      "proc_swaps_lines": [
+        "/dev/zram0                              partition\t2097136\t\t0\t\t100"
+      ],
+      "host_swap_devices": 1
+    },
+    "governor": "ondemand",
+    "clock_mhz": {
+      "start": 2400.0,
+      "min": null,
+      "median": null,
+      "max": null,
+      "end": 2400.0
+    },
+    "throttled_flags": [
+      "0x0"
+    ],
+    "repack": null,
+    "threads": null,
+    "ambient_c": null,
+    "cooler": "none"
+  },
+  "extra": {
+    "inputs": {
+      "store_sqlite_sha256": "603dc4773c009036361c509784b1a92c32c61f97daec86f3e31a261ceb0922af",
+      "copilot_py_sha256": "536f008aa44b1c87ae9a75dd7662d0dc5faca25adf99c4c7b08786b62f4ac6b5",
+      "live_stream_py_sha256": "313972101c63f0505eed4c835ff8de754022da75d22a5cdbfc6edb3c162837b9",
+      "store_build_seed": 42
+    },
+    "host": {
+      "python": "3.13.5"
+    },
+    "output": "results/pi5/copilot/backtest.json"
+  },
+  "dirty": true,
+  "copilot_py_sha256": "536f008aa44b1c87ae9a75dd7662d0dc5faca25adf99c4c7b08786b62f4ac6b5"
+}

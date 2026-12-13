@@ -1,0 +1,121 @@
+test_evaluate_is_deterministic (demo.tests.test_copilot.DeterminismTests.test_evaluate_is_deterministic) ... ok
+/home/hermoine/vehiclegpt-copilot/bench/make_dataset.py:129: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffee94ea2f0>
+  if mode == "highway" and rng.random() < 0.012:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_alerts_endpoint_rejects_unknown_vehicle (demo.tests.test_copilot.EndpointTests.test_alerts_endpoint_rejects_unknown_vehicle) ... ok
+test_alerts_endpoint_shape (demo.tests.test_copilot.EndpointTests.test_alerts_endpoint_shape) ... ok
+test_insights_marks_each_input_source (demo.tests.test_copilot.EndpointTests.test_insights_marks_each_input_source) ... ok
+test_battery_trend_alert_has_fit_quality_and_label (demo.tests.test_copilot.EvaluateFamilyTests.test_battery_trend_alert_has_fit_quality_and_label) ... ok
+test_consumption_changepoint_alert (demo.tests.test_copilot.EvaluateFamilyTests.test_consumption_changepoint_alert) ... ok
+test_dtc_new_code_alert_and_old_code_suppressed (demo.tests.test_copilot.EvaluateFamilyTests.test_dtc_new_code_alert_and_old_code_suppressed) ... ok
+test_nominal_store_has_no_alerts (demo.tests.test_copilot.EvaluateFamilyTests.test_nominal_store_has_no_alerts) ... ok
+test_range_family_off_without_planned_distance (demo.tests.test_copilot.EvaluateFamilyTests.test_range_family_off_without_planned_distance) ... ok
+test_state_alert_matches_safety_gate_tiers (demo.tests.test_copilot.EvaluateFamilyTests.test_state_alert_matches_safety_gate_tiers) ... ok
+test_wording_never_predicts_or_asserts_future (demo.tests.test_copilot.EvaluateFamilyTests.test_wording_never_predicts_or_asserts_future) ... ok
+test_cooldown_after_clear (demo.tests.test_copilot.FilterTests.test_cooldown_after_clear) ... ok
+test_dedup_while_active (demo.tests.test_copilot.FilterTests.test_dedup_while_active) ... ok
+test_driving_mode_not_limited_when_parked (demo.tests.test_copilot.FilterTests.test_driving_mode_not_limited_when_parked) ... ok
+test_driving_mode_one_spoken_per_two_minutes (demo.tests.test_copilot.FilterTests.test_driving_mode_one_spoken_per_two_minutes) ... ok
+test_hysteresis_arms_after_consecutive_evaluations (demo.tests.test_copilot.FilterTests.test_hysteresis_arms_after_consecutive_evaluations) ... ok
+test_lower_tier_suppressed_while_higher_active (demo.tests.test_copilot.FilterTests.test_lower_tier_suppressed_while_higher_active) ... ok
+test_red_bypasses_arming_and_cooldown (demo.tests.test_copilot.FilterTests.test_red_bypasses_arming_and_cooldown) ... ok
+test_injected_untraceable_number_fails_verification (demo.tests.test_copilot.GroundingTests.test_injected_untraceable_number_fails_verification) ... ok
+test_normal_telemetry_raises_no_live_alert (demo.tests.test_copilot.LiveFeedTests.test_normal_telemetry_raises_no_live_alert) ... ok
+test_overheat_injection_raises_battery_alert_at_crossing (demo.tests.test_copilot.LiveFeedTests.test_overheat_injection_raises_battery_alert_at_crossing) ... ok
+test_watcher_tick_caches_live_feed_alert (demo.tests.test_copilot.LiveFeedTests.test_watcher_tick_caches_live_feed_alert) ... /home/hermoine/vehiclegpt-copilot/demo/synth_diag.py:111: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffee941a980>
+  sd_r = math.sqrt(sum((x - mu_r) ** 2 for x in raw_sp) / length) or 1.0
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/hermoine/vehiclegpt-copilot/demo/synth_diag.py:111: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffee941aa70>
+  sd_r = math.sqrt(sum((x - mu_r) ** 2 for x in raw_sp) / length) or 1.0
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/hermoine/vehiclegpt-copilot/demo/synth_diag.py:111: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffee92b8310>
+  sd_r = math.sqrt(sum((x - mu_r) ** 2 for x in raw_sp) / length) or 1.0
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/hermoine/vehiclegpt-copilot/demo/synth_diag.py:111: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffee92b87c0>
+  sd_r = math.sqrt(sum((x - mu_r) ** 2 for x in raw_sp) / length) or 1.0
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/hermoine/vehiclegpt-copilot/demo/synth_diag.py:111: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffee92b8130>
+  sd_r = math.sqrt(sum((x - mu_r) ** 2 for x in raw_sp) / length) or 1.0
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/hermoine/vehiclegpt-copilot/demo/synth_diag.py:111: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffee92b8220>
+  sd_r = math.sqrt(sum((x - mu_r) ** 2 for x in raw_sp) / length) or 1.0
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/hermoine/vehiclegpt-copilot/demo/synth_diag.py:111: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffee92b8040>
+  sd_r = math.sqrt(sum((x - mu_r) ** 2 for x in raw_sp) / length) or 1.0
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/hermoine/vehiclegpt-copilot/demo/synth_diag.py:111: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffee92b89a0>
+  sd_r = math.sqrt(sum((x - mu_r) ** 2 for x in raw_sp) / length) or 1.0
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/hermoine/vehiclegpt-copilot/demo/synth_diag.py:111: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffee92b8b80>
+  sd_r = math.sqrt(sum((x - mu_r) ** 2 for x in raw_sp) / length) or 1.0
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/hermoine/vehiclegpt-copilot/demo/synth_diag.py:111: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffee92b8c70>
+  sd_r = math.sqrt(sum((x - mu_r) ** 2 for x in raw_sp) / length) or 1.0
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/hermoine/vehiclegpt-copilot/demo/synth_diag.py:111: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffee92b88b0>
+  sd_r = math.sqrt(sum((x - mu_r) ** 2 for x in raw_sp) / length) or 1.0
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_clean_rising_trend_gives_eta (demo.tests.test_copilot.SuppressionTests.test_clean_rising_trend_gives_eta) ... ok
+test_falling_trend_not_used_for_up (demo.tests.test_copilot.SuppressionTests.test_falling_trend_not_used_for_up) ... ok
+test_fewer_than_k_samples_suppressed (demo.tests.test_copilot.SuppressionTests.test_fewer_than_k_samples_suppressed) ... ok
+test_horizon_over_30_min_suppressed (demo.tests.test_copilot.SuppressionTests.test_horizon_over_30_min_suppressed) ... ok
+test_low_r2_suppressed (demo.tests.test_copilot.SuppressionTests.test_low_r2_suppressed) ... ok
+test_equal_x_returns_none (demo.tests.test_copilot.TheilSenTests.test_equal_x_returns_none) ... ok
+test_r_squared_perfect_and_flat (demo.tests.test_copilot.TheilSenTests.test_r_squared_perfect_and_flat) ... ok
+test_recovers_line_with_outlier (demo.tests.test_copilot.TheilSenTests.test_recovers_line_with_outlier) ... ok
+test_import_and_make_server_do_not_start_watcher (demo.tests.test_copilot.WatcherLifecycleTests.test_import_and_make_server_do_not_start_watcher) ... /home/hermoine/vehiclegpt-copilot/demo/synth_diag.py:177: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffee92b8c70>
+  if sp["mode"] == "highway" and m > 5 and rng.random() < 0.015:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/hermoine/vehiclegpt-copilot/demo/synth_diag.py:177: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffee92b8b80>
+  if sp["mode"] == "highway" and m > 5 and rng.random() < 0.015:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_watcher_can_be_stopped (demo.tests.test_copilot.WatcherLifecycleTests.test_watcher_can_be_stopped) ... ok
+test_watcher_tick_caches_shown_alerts_without_thread (demo.tests.test_copilot.WatcherLifecycleTests.test_watcher_tick_caches_shown_alerts_without_thread) ... ok
+test_vehicle_spec_drives_the_prior (demo.tests.test_whatif.AnalyticsConstantsTests.test_vehicle_spec_drives_the_prior) ... ok
+/home/hermoine/vehiclegpt-copilot/demo/synth_diag.py:177: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffee92b9030>
+  if sp["mode"] == "highway" and m > 5 and rng.random() < 0.015:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/hermoine/vehiclegpt-copilot/demo/synth_diag.py:177: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7ffee92b88b0>
+  if sp["mode"] == "highway" and m > 5 and rng.random() < 0.015:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_assumptions_list_has_required_items (demo.tests.test_whatif.AnswerTests.test_assumptions_list_has_required_items) ... ok
+test_feasibility_answer_reports_arrival_and_interval (demo.tests.test_whatif.AnswerTests.test_feasibility_answer_reports_arrival_and_interval) ... ok
+test_infeasible_trip_reports_shortfall (demo.tests.test_whatif.AnswerTests.test_infeasible_trip_reports_shortfall) ... ok
+test_max_speed_answer (demo.tests.test_whatif.AnswerTests.test_max_speed_answer) ... ok
+test_max_speed_grid_top_wording (demo.tests.test_whatif.AnswerTests.test_max_speed_grid_top_wording) ... ok
+test_missing_floor_is_default_and_stated (demo.tests.test_whatif.AnswerTests.test_missing_floor_is_default_and_stated) ... ok
+test_missing_slot_returns_unsupported (demo.tests.test_whatif.AnswerTests.test_missing_slot_returns_unsupported) ... ok
+test_no_case_states_shortfall_and_max_distance_without_negative_percent (demo.tests.test_whatif.AnswerTests.test_no_case_states_shortfall_and_max_distance_without_negative_percent) ... ok
+test_no_forbidden_certainty_words (demo.tests.test_whatif.AnswerTests.test_no_forbidden_certainty_words) ... ok
+test_no_store_soc_falls_back_to_100_and_says_so (demo.tests.test_whatif.AnswerTests.test_no_store_soc_falls_back_to_100_and_says_so) ... ok
+test_range_gain_answer (demo.tests.test_whatif.AnswerTests.test_range_gain_answer) ... ok
+test_store_soc_is_default_start_state (demo.tests.test_whatif.AnswerTests.test_store_soc_is_default_start_state) ... ok
+test_ambient_defaults_to_logged_median (demo.tests.test_whatif.ModelFitTests.test_ambient_defaults_to_logged_median) ... ok
+test_bootstrap_is_deterministic (demo.tests.test_whatif.ModelFitTests.test_bootstrap_is_deterministic) ... ok
+test_fit_bins_follow_logged_trips (demo.tests.test_whatif.ModelFitTests.test_fit_bins_follow_logged_trips) ... ok
+test_fit_without_trips_falls_back_to_prior (demo.tests.test_whatif.ModelFitTests.test_fit_without_trips_falls_back_to_prior) ... ok
+test_interval_ordering (demo.tests.test_whatif.ModelFitTests.test_interval_ordering) ... ok
+test_prior_is_colder_air_denser (demo.tests.test_whatif.ModelFitTests.test_prior_is_colder_air_denser) ... ok
+test_prior_rises_with_speed_and_is_positive (demo.tests.test_whatif.ModelFitTests.test_prior_rises_with_speed_and_is_positive) ... ok
+test_sparse_data_flags_prior_dominance (demo.tests.test_whatif.ModelFitTests.test_sparse_data_flags_prior_dominance) ... ok
+test_injected_text_is_stripped_then_answered (demo.tests.test_whatif.PipelineRoutingTests.test_injected_text_is_stripped_then_answered) ... ok
+test_routes_to_whatif_without_llm (demo.tests.test_whatif.PipelineRoutingTests.test_routes_to_whatif_without_llm) ... ok
+test_rules_mode_also_routes (demo.tests.test_whatif.PipelineRoutingTests.test_rules_mode_also_routes) ... ok
+test_unrelated_question_is_not_routed (demo.tests.test_whatif.PipelineRoutingTests.test_unrelated_question_is_not_routed) ... ok
+test_classify_types (demo.tests.test_whatif.SlotParsingTests.test_classify_types) ... ok
+test_km_per_hour_is_a_speed_not_distance (demo.tests.test_whatif.SlotParsingTests.test_km_per_hour_is_a_speed_not_distance) ... ok
+test_matches_only_numeric_what_ifs (demo.tests.test_whatif.SlotParsingTests.test_matches_only_numeric_what_ifs) ... ok
+test_missing_distance_asks_for_it (demo.tests.test_whatif.SlotParsingTests.test_missing_distance_asks_for_it) ... ok
+test_missing_floor_still_classifies_feasibility (demo.tests.test_whatif.SlotParsingTests.test_missing_floor_still_classifies_feasibility) ... ok
+test_range_gain_speeds (demo.tests.test_whatif.SlotParsingTests.test_range_gain_speeds) ... ok
+test_start_and_floor_phrasings (demo.tests.test_whatif.SlotParsingTests.test_start_and_floor_phrasings) ... ok
+test_start_soc_is_not_reserve (demo.tests.test_whatif.SlotParsingTests.test_start_soc_is_not_reserve) ... ok
+test_with_percent_left_is_start_soc_not_floor (demo.tests.test_whatif.SlotParsingTests.test_with_percent_left_is_start_soc_not_floor) ... ok
+
+----------------------------------------------------------------------
+Ran 67 tests in 5.566s
+
+OK
+CAP_MEMORY_MAX=2147483648 CAP_SWAP_MAX=0 CAP_MEMORY_PEAK=46858240 RC=0

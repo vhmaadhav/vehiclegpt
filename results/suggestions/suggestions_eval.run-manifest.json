@@ -1,0 +1,38 @@
+{
+  "schema": "vehiclegpt.run_manifest.v1",
+  "generated_utc": "2026-12-04T08:33:05.348638+00:00",
+  "git_sha": "e3b4825de91de2119e76aa56958a6249e21dac66",
+  "git_dirty": true,
+  "binary": {
+    "path": null,
+    "build": null,
+    "sha256": null,
+    "help_sha256": null
+  },
+  "gguf": {
+    "name": null,
+    "bytes": null,
+    "sha256": null
+  },
+  "adapter_sha256": null,
+  "grammar_sha256": null,
+  "dataset": {
+    "path": "demo.store.build_store (generated in a temp folder)",
+    "sha256": "45bf71a211cc6f9f87b879c8eadce72f0f014defb3f1c6ca22636b25991f27a2"
+  },
+  "harness": {
+    "path": "/home/maadhav/Documents/Development/vsl-wt-claude3/bench/eval_suggestions.py",
+    "sha256": "e054f062c5207c5448d54f5b4fde8e0d4b1c8b5297f8e6aedfa706c86ed17861"
+  },
+  "inputs": {
+    "demo/preferences.py": "d1b8b834b25b2c05f3510d5e7cbf0ce9a304a4d3d924b66f9416066f648932d5",
+    "demo/copilot.py": "8c4cb390afe7c72d1574a11bd861d3785ef65a68260c63bcd19bb33dfcc5b656"
+  },
+  "host": {
+    "kernel": "Linux-7.2.15-4-omarchy-x86_64-with-glibc2.44",
+    "machine": "x86_64",
+    "python": "3.14.8",
+    "cpu_mask": null
+  },
+  "tmp_dir": "TMPDIR (removed after the run)"
+}

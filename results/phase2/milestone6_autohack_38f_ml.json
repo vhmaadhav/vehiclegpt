@@ -1,0 +1,1019 @@
+{
+  "dataset": "AutoHack 9.63M Frames (Official 38-Feature Benchmark & Arch A/B/C Ablation)",
+  "evaluated_utc": "2026-11-26T13:43:48.272236+00:00",
+  "train_frames": 6922600,
+  "test_frames": 2711497,
+  "peak_rss_mib": 7923.95,
+  "total_elapsed_s": 1139.1,
+  "models": {
+    "XGB": {
+      "Arch_B_Unified_Pooled": {
+        "elapsed_s": 165.67,
+        "overall": {
+          "macro_f1": 0.7602,
+          "weighted_f1": 0.9765,
+          "macro_auc": 0.9867,
+          "per_class": {
+            "Normal": {
+              "precision": 0.9832,
+              "recall": 0.9983,
+              "f1": 0.9907,
+              "auc": 0.9849,
+              "support": 2557180
+            },
+            "DoS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "auc": 1.0,
+              "support": 35629
+            },
+            "Fuzzing": {
+              "precision": 0.9962,
+              "recall": 0.9991,
+              "f1": 0.9976,
+              "auc": 1.0,
+              "support": 53164
+            },
+            "Replay": {
+              "precision": 0.7932,
+              "recall": 0.4584,
+              "f1": 0.581,
+              "auc": 0.9885,
+              "support": 42030
+            },
+            "Spoofing": {
+              "precision": 0.1671,
+              "recall": 0.0032,
+              "f1": 0.0063,
+              "auc": 0.9574,
+              "support": 22270
+            },
+            "UDS_Spoofing": {
+              "precision": 0.9885,
+              "recall": 0.982,
+              "f1": 0.9852,
+              "auc": 0.9894,
+              "support": 1224
+            }
+          }
+        },
+        "per_bus": {
+          "B-CAN": {
+            "macro_f1": 0.7276,
+            "weighted_f1": 0.8418,
+            "macro_auc": 0.9782,
+            "per_class": {
+              "Normal": {
+                "precision": 0.8335,
+                "recall": 0.9903,
+                "f1": 0.9051,
+                "auc": 0.9764,
+                "support": 79929
+              },
+              "DoS": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "auc": 1.0,
+                "support": 19492
+              },
+              "Fuzzing": {
+                "precision": 0.9995,
+                "recall": 0.9993,
+                "f1": 0.9994,
+                "auc": 1.0,
+                "support": 29698
+              },
+              "Replay": {
+                "precision": 0.6529,
+                "recall": 0.3804,
+                "f1": 0.4807,
+                "auc": 0.9577,
+                "support": 8408
+              },
+              "Spoofing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "auc": 0.9478,
+                "support": 11698
+              },
+              "UDS_Spoofing": {
+                "precision": 0.9846,
+                "recall": 0.9761,
+                "f1": 0.9803,
+                "auc": 0.9872,
+                "support": 460
+              }
+            }
+          },
+          "C-CAN": {
+            "macro_f1": 0.7549,
+            "weighted_f1": 0.9873,
+            "macro_auc": 0.9786,
+            "per_class": {
+              "Normal": {
+                "precision": 0.9908,
+                "recall": 0.999,
+                "f1": 0.9949,
+                "auc": 0.975,
+                "support": 1634172
+              },
+              "DoS": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "auc": 1.0,
+                "support": 8490
+              },
+              "Fuzzing": {
+                "precision": 0.9876,
+                "recall": 0.9988,
+                "f1": 0.9932,
+                "auc": 1.0,
+                "support": 13147
+              },
+              "Replay": {
+                "precision": 0.828,
+                "recall": 0.4208,
+                "f1": 0.558,
+                "auc": 0.99,
+                "support": 16876
+              },
+              "Spoofing": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "auc": 0.9235,
+                "support": 5384
+              },
+              "UDS_Spoofing": {
+                "precision": 0.9927,
+                "recall": 0.9738,
+                "f1": 0.9832,
+                "auc": 0.9833,
+                "support": 420
+              }
+            }
+          },
+          "P-CAN": {
+            "macro_f1": 0.7769,
+            "weighted_f1": 0.9794,
+            "macro_auc": 0.9929,
+            "per_class": {
+              "Normal": {
+                "precision": 0.9851,
+                "recall": 0.9978,
+                "f1": 0.9914,
+                "auc": 0.9886,
+                "support": 843079
+              },
+              "DoS": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "auc": 1.0,
+                "support": 7647
+              },
+              "Fuzzing": {
+                "precision": 0.9979,
+                "recall": 0.9987,
+                "f1": 0.9983,
+                "auc": 1.0,
+                "support": 10319
+              },
+              "Replay": {
+                "precision": 0.8291,
+                "recall": 0.5355,
+                "f1": 0.6507,
+                "auc": 0.9907,
+                "support": 16746
+              },
+              "Spoofing": {
+                "precision": 0.3186,
+                "recall": 0.0139,
+                "f1": 0.0266,
+                "auc": 0.9784,
+                "support": 5188
+              },
+              "UDS_Spoofing": {
+                "precision": 0.9885,
+                "recall": 1.0,
+                "f1": 0.9942,
+                "auc": 1.0,
+                "support": 344
+              }
+            }
+          }
+        }
+      },
+      "Arch_A_PerBus_Specialists": {
+        "elapsed_s": 169.7,
+        "overall": {
+          "macro_f1": 0.8243,
+          "weighted_f1": 0.9836,
+          "macro_auc": 0.9964,
+          "per_class": {
+            "Normal": {
+              "precision": 0.9879,
+              "recall": 0.9985,
+              "f1": 0.9932,
+              "auc": 0.9981,
+              "support": 2557180
+            },
+            "DoS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "auc": 1.0,
+              "support": 35629
+            },
+            "Fuzzing": {
+              "precision": 0.9865,
+              "recall": 0.9986,
+              "f1": 0.9925,
+              "auc": 0.9998,
+              "support": 53164
+            },
+            "Replay": {
+              "precision": 0.8561,
+              "recall": 0.6447,
+              "f1": 0.7355,
+              "auc": 0.9959,
+              "support": 42030
+            },
+            "Spoofing": {
+              "precision": 0.9148,
+              "recall": 0.1836,
+              "f1": 0.3058,
+              "auc": 0.9939,
+              "support": 22270
+            },
+            "UDS_Spoofing": {
+              "precision": 0.8745,
+              "recall": 0.9681,
+              "f1": 0.919,
+              "auc": 0.991,
+              "support": 1224
+            }
+          }
+        },
+        "per_bus": {
+          "B-CAN": {
+            "macro_f1": 0.764,
+            "weighted_f1": 0.8592,
+            "macro_auc": 0.9899,
+            "per_class": {
+              "Normal": {
+                "precision": 0.8486,
+                "recall": 0.9907,
+                "f1": 0.9142,
+                "auc": 0.9924,
+                "support": 79929
+              },
+              "DoS": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "auc": 1.0,
+                "support": 19492
+              },
+              "Fuzzing": {
+                "precision": 0.9787,
+                "recall": 1.0,
+                "f1": 0.9892,
+                "auc": 1.0,
+                "support": 29698
+              },
+              "Replay": {
+                "precision": 0.7507,
+                "recall": 0.4617,
+                "f1": 0.5718,
+                "auc": 0.9622,
+                "support": 8408
+              },
+              "Spoofing": {
+                "precision": 0.8308,
+                "recall": 0.0646,
+                "f1": 0.1199,
+                "auc": 0.9845,
+                "support": 11698
+              },
+              "UDS_Spoofing": {
+                "precision": 0.9956,
+                "recall": 0.9826,
+                "f1": 0.9891,
+                "auc": 1.0,
+                "support": 460
+              }
+            }
+          },
+          "C-CAN": {
+            "macro_f1": 0.8896,
+            "weighted_f1": 0.9935,
+            "macro_auc": 0.9928,
+            "per_class": {
+              "Normal": {
+                "precision": 0.9952,
+                "recall": 0.9988,
+                "f1": 0.997,
+                "auc": 0.9983,
+                "support": 1634172
+              },
+              "DoS": {
+                "precision": 1.0,
+                "recall": 0.9999,
+                "f1": 0.9999,
+                "auc": 1.0,
+                "support": 8490
+              },
+              "Fuzzing": {
+                "precision": 0.9954,
+                "recall": 0.9955,
+                "f1": 0.9955,
+                "auc": 0.9993,
+                "support": 13147
+              },
+              "Replay": {
+                "precision": 0.8457,
+                "recall": 0.6713,
+                "f1": 0.7485,
+                "auc": 0.9979,
+                "support": 16876
+              },
+              "Spoofing": {
+                "precision": 0.9884,
+                "recall": 0.5383,
+                "f1": 0.697,
+                "auc": 0.9871,
+                "support": 5384
+              },
+              "UDS_Spoofing": {
+                "precision": 0.8725,
+                "recall": 0.9286,
+                "f1": 0.8997,
+                "auc": 0.974,
+                "support": 420
+              }
+            }
+          },
+          "P-CAN": {
+            "macro_f1": 0.7997,
+            "weighted_f1": 0.9853,
+            "macro_auc": 0.9992,
+            "per_class": {
+              "Normal": {
+                "precision": 0.9892,
+                "recall": 0.9987,
+                "f1": 0.9939,
+                "auc": 0.9984,
+                "support": 843079
+              },
+              "DoS": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "auc": 1.0,
+                "support": 7647
+              },
+              "Fuzzing": {
+                "precision": 0.9978,
+                "recall": 0.9984,
+                "f1": 0.9981,
+                "auc": 1.0,
+                "support": 10319
+              },
+              "Replay": {
+                "precision": 0.9084,
+                "recall": 0.7097,
+                "f1": 0.7968,
+                "auc": 0.9977,
+                "support": 16746
+              },
+              "Spoofing": {
+                "precision": 0.6927,
+                "recall": 0.0838,
+                "f1": 0.1496,
+                "auc": 0.9989,
+                "support": 5188
+              },
+              "UDS_Spoofing": {
+                "precision": 0.7555,
+                "recall": 0.9971,
+                "f1": 0.8596,
+                "auc": 0.9999,
+                "support": 344
+              }
+            }
+          }
+        }
+      },
+      "Arch_C_Hierarchical_Fusion": {
+        "elapsed_s": 407.55,
+        "overall": {
+          "macro_f1": 0.7785,
+          "weighted_f1": 0.9759,
+          "macro_auc": 0.9949,
+          "per_class": {
+            "Normal": {
+              "precision": 0.9814,
+              "recall": 0.9981,
+              "f1": 0.9897,
+              "auc": 0.9957,
+              "support": 2557180
+            },
+            "DoS": {
+              "precision": 0.9966,
+              "recall": 0.9995,
+              "f1": 0.9981,
+              "auc": 1.0,
+              "support": 35629
+            },
+            "Fuzzing": {
+              "precision": 0.9979,
+              "recall": 0.8063,
+              "f1": 0.8919,
+              "auc": 0.9983,
+              "support": 53164
+            },
+            "Replay": {
+              "precision": 0.7787,
+              "recall": 0.5119,
+              "f1": 0.6177,
+              "auc": 0.9929,
+              "support": 42030
+            },
+            "Spoofing": {
+              "precision": 0.9372,
+              "recall": 0.1339,
+              "f1": 0.2344,
+              "auc": 0.9907,
+              "support": 22270
+            },
+            "UDS_Spoofing": {
+              "precision": 0.9282,
+              "recall": 0.951,
+              "f1": 0.9395,
+              "auc": 0.9917,
+              "support": 1224
+            }
+          }
+        },
+        "per_bus": {
+          "B-CAN": {
+            "macro_f1": 0.7605,
+            "weighted_f1": 0.8571,
+            "macro_auc": 0.9841,
+            "per_class": {
+              "Normal": {
+                "precision": 0.8507,
+                "recall": 0.9785,
+                "f1": 0.9102,
+                "auc": 0.976,
+                "support": 79929
+              },
+              "DoS": {
+                "precision": 0.9981,
+                "recall": 0.9999,
+                "f1": 0.999,
+                "auc": 1.0,
+                "support": 19492
+              },
+              "Fuzzing": {
+                "precision": 0.9994,
+                "recall": 0.9999,
+                "f1": 0.9996,
+                "auc": 1.0,
+                "support": 29698
+              },
+              "Replay": {
+                "precision": 0.6101,
+                "recall": 0.5395,
+                "f1": 0.5726,
+                "auc": 0.9532,
+                "support": 8408
+              },
+              "Spoofing": {
+                "precision": 0.941,
+                "recall": 0.0504,
+                "f1": 0.0957,
+                "auc": 0.9798,
+                "support": 11698
+              },
+              "UDS_Spoofing": {
+                "precision": 0.9956,
+                "recall": 0.9761,
+                "f1": 0.9857,
+                "auc": 0.9958,
+                "support": 460
+              }
+            }
+          },
+          "C-CAN": {
+            "macro_f1": 0.8635,
+            "weighted_f1": 0.9921,
+            "macro_auc": 0.9943,
+            "per_class": {
+              "Normal": {
+                "precision": 0.994,
+                "recall": 0.999,
+                "f1": 0.9965,
+                "auc": 0.9985,
+                "support": 1634172
+              },
+              "DoS": {
+                "precision": 0.9982,
+                "recall": 0.9982,
+                "f1": 0.9982,
+                "auc": 1.0,
+                "support": 8490
+              },
+              "Fuzzing": {
+                "precision": 0.9949,
+                "recall": 0.9973,
+                "f1": 0.9961,
+                "auc": 1.0,
+                "support": 13147
+              },
+              "Replay": {
+                "precision": 0.8486,
+                "recall": 0.5855,
+                "f1": 0.6929,
+                "auc": 0.9968,
+                "support": 16876
+              },
+              "Spoofing": {
+                "precision": 0.9667,
+                "recall": 0.4151,
+                "f1": 0.5808,
+                "auc": 0.9884,
+                "support": 5384
+              },
+              "UDS_Spoofing": {
+                "precision": 0.9444,
+                "recall": 0.8905,
+                "f1": 0.9167,
+                "auc": 0.9823,
+                "support": 420
+              }
+            }
+          },
+          "P-CAN": {
+            "macro_f1": 0.5865,
+            "weighted_f1": 0.9599,
+            "macro_auc": 0.9947,
+            "per_class": {
+              "Normal": {
+                "precision": 0.9715,
+                "recall": 0.9983,
+                "f1": 0.9847,
+                "auc": 0.9905,
+                "support": 843079
+              },
+              "DoS": {
+                "precision": 0.9912,
+                "recall": 0.9999,
+                "f1": 0.9955,
+                "auc": 1.0,
+                "support": 7647
+              },
+              "Fuzzing": {
+                "precision": 0.9508,
+                "recall": 0.0056,
+                "f1": 0.0112,
+                "auc": 0.9903,
+                "support": 10319
+              },
+              "Replay": {
+                "precision": 0.83,
+                "recall": 0.4239,
+                "f1": 0.5612,
+                "auc": 0.9938,
+                "support": 16746
+              },
+              "Spoofing": {
+                "precision": 0.6475,
+                "recall": 0.0305,
+                "f1": 0.0582,
+                "auc": 0.9937,
+                "support": 5188
+              },
+              "UDS_Spoofing": {
+                "precision": 0.8378,
+                "recall": 0.9913,
+                "f1": 0.9081,
+                "auc": 0.9999,
+                "support": 344
+              }
+            }
+          }
+        }
+      }
+    },
+    "RF": {
+      "Arch_B_Unified_Pooled": {
+        "elapsed_s": 270.38,
+        "overall": {
+          "macro_f1": 0.7483,
+          "weighted_f1": 0.9742,
+          "macro_auc": 0.9842,
+          "per_class": {
+            "Normal": {
+              "precision": 0.9806,
+              "recall": 0.9991,
+              "f1": 0.9898,
+              "auc": 0.9857,
+              "support": 2557180
+            },
+            "DoS": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "auc": 1.0,
+              "support": 35629
+            },
+            "Fuzzing": {
+              "precision": 0.9985,
+              "recall": 0.9951,
+              "f1": 0.9968,
+              "auc": 1.0,
+              "support": 53164
+            },
+            "Replay": {
+              "precision": 0.8715,
+              "recall": 0.3159,
+              "f1": 0.4637,
+              "auc": 0.9791,
+              "support": 42030
+            },
+            "Spoofing": {
+              "precision": 0.5334,
+              "recall": 0.0265,
+              "f1": 0.0506,
+              "auc": 0.9404,
+              "support": 22270
+            },
+            "UDS_Spoofing": {
+              "precision": 0.995,
+              "recall": 0.9828,
+              "f1": 0.9889,
+              "auc": 1.0,
+              "support": 1224
+            }
+          }
+        },
+        "per_bus": {
+          "B-CAN": {
+            "macro_f1": 0.6979,
+            "weighted_f1": 0.8268,
+            "macro_auc": 0.9834,
+            "per_class": {
+              "Normal": {
+                "precision": 0.8112,
+                "recall": 0.9984,
+                "f1": 0.8951,
+                "auc": 0.9888,
+                "support": 79929
+              },
+              "DoS": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "auc": 1.0,
+                "support": 19492
+              },
+              "Fuzzing": {
+                "precision": 0.9995,
+                "recall": 0.9958,
+                "f1": 0.9976,
+                "auc": 1.0,
+                "support": 29698
+              },
+              "Replay": {
+                "precision": 0.9311,
+                "recall": 0.1817,
+                "f1": 0.3041,
+                "auc": 0.9469,
+                "support": 8408
+              },
+              "Spoofing": {
+                "precision": 0.3282,
+                "recall": 0.0037,
+                "f1": 0.0073,
+                "auc": 0.965,
+                "support": 11698
+              },
+              "UDS_Spoofing": {
+                "precision": 0.9933,
+                "recall": 0.9739,
+                "f1": 0.9835,
+                "auc": 1.0,
+                "support": 460
+              }
+            }
+          },
+          "C-CAN": {
+            "macro_f1": 0.7452,
+            "weighted_f1": 0.9856,
+            "macro_auc": 0.9728,
+            "per_class": {
+              "Normal": {
+                "precision": 0.9892,
+                "recall": 0.9997,
+                "f1": 0.9944,
+                "auc": 0.9761,
+                "support": 1634172
+              },
+              "DoS": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "auc": 1.0,
+                "support": 8490
+              },
+              "Fuzzing": {
+                "precision": 0.996,
+                "recall": 0.9943,
+                "f1": 0.9952,
+                "auc": 1.0,
+                "support": 13147
+              },
+              "Replay": {
+                "precision": 0.908,
+                "recall": 0.2525,
+                "f1": 0.3952,
+                "auc": 0.9823,
+                "support": 16876
+              },
+              "Spoofing": {
+                "precision": 0.9465,
+                "recall": 0.0526,
+                "f1": 0.0996,
+                "auc": 0.8784,
+                "support": 5384
+              },
+              "UDS_Spoofing": {
+                "precision": 0.9952,
+                "recall": 0.9786,
+                "f1": 0.9868,
+                "auc": 1.0,
+                "support": 420
+              }
+            }
+          },
+          "P-CAN": {
+            "macro_f1": 0.7767,
+            "weighted_f1": 0.9779,
+            "macro_auc": 0.9921,
+            "per_class": {
+              "Normal": {
+                "precision": 0.9835,
+                "recall": 0.998,
+                "f1": 0.9907,
+                "auc": 0.9868,
+                "support": 843079
+              },
+              "DoS": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "auc": 1.0,
+                "support": 7647
+              },
+              "Fuzzing": {
+                "precision": 0.9987,
+                "recall": 0.9941,
+                "f1": 0.9964,
+                "auc": 1.0,
+                "support": 10319
+              },
+              "Replay": {
+                "precision": 0.8413,
+                "recall": 0.4471,
+                "f1": 0.5839,
+                "auc": 0.9823,
+                "support": 16746
+              },
+              "Spoofing": {
+                "precision": 0.3909,
+                "recall": 0.0511,
+                "f1": 0.0904,
+                "auc": 0.9833,
+                "support": 5188
+              },
+              "UDS_Spoofing": {
+                "precision": 0.9971,
+                "recall": 1.0,
+                "f1": 0.9985,
+                "auc": 1.0,
+                "support": 344
+              }
+            }
+          }
+        }
+      },
+      "Arch_A_PerBus_Specialists": {
+        "elapsed_s": 255.36,
+        "overall": {
+          "macro_f1": 0.8519,
+          "weighted_f1": 0.9835,
+          "macro_auc": 0.9938,
+          "per_class": {
+            "Normal": {
+              "precision": 0.9872,
+              "recall": 0.9988,
+              "f1": 0.993,
+              "auc": 0.9978,
+              "support": 2557180
+            },
+            "DoS": {
+              "precision": 1.0,
+              "recall": 0.9999,
+              "f1": 1.0,
+              "auc": 1.0,
+              "support": 35629
+            },
+            "Fuzzing": {
+              "precision": 0.9981,
+              "recall": 0.9975,
+              "f1": 0.9978,
+              "auc": 1.0,
+              "support": 53164
+            },
+            "Replay": {
+              "precision": 0.8375,
+              "recall": 0.5139,
+              "f1": 0.637,
+              "auc": 0.9931,
+              "support": 42030
+            },
+            "Spoofing": {
+              "precision": 0.8981,
+              "recall": 0.3379,
+              "f1": 0.491,
+              "auc": 0.9716,
+              "support": 22270
+            },
+            "UDS_Spoofing": {
+              "precision": 0.9959,
+              "recall": 0.9894,
+              "f1": 0.9926,
+              "auc": 1.0,
+              "support": 1224
+            }
+          }
+        },
+        "per_bus": {
+          "B-CAN": {
+            "macro_f1": 0.8334,
+            "weighted_f1": 0.904,
+            "macro_auc": 0.984,
+            "per_class": {
+              "Normal": {
+                "precision": 0.8904,
+                "recall": 0.9861,
+                "f1": 0.9358,
+                "auc": 0.9903,
+                "support": 79929
+              },
+              "DoS": {
+                "precision": 1.0,
+                "recall": 0.9999,
+                "f1": 1.0,
+                "auc": 1.0,
+                "support": 19492
+              },
+              "Fuzzing": {
+                "precision": 0.9995,
+                "recall": 0.9999,
+                "f1": 0.9997,
+                "auc": 1.0,
+                "support": 29698
+              },
+              "Replay": {
+                "precision": 0.614,
+                "recall": 0.4609,
+                "f1": 0.5265,
+                "auc": 0.9526,
+                "support": 8408
+              },
+              "Spoofing": {
+                "precision": 0.896,
+                "recall": 0.3984,
+                "f1": 0.5515,
+                "auc": 0.9612,
+                "support": 11698
+              },
+              "UDS_Spoofing": {
+                "precision": 0.9934,
+                "recall": 0.9804,
+                "f1": 0.9869,
+                "auc": 1.0,
+                "support": 460
+              }
+            }
+          },
+          "C-CAN": {
+            "macro_f1": 0.7849,
+            "weighted_f1": 0.9884,
+            "macro_auc": 0.9918,
+            "per_class": {
+              "Normal": {
+                "precision": 0.9912,
+                "recall": 0.9993,
+                "f1": 0.9953,
+                "auc": 0.9979,
+                "support": 1634172
+              },
+              "DoS": {
+                "precision": 1.0,
+                "recall": 0.9999,
+                "f1": 0.9999,
+                "auc": 1.0,
+                "support": 8490
+              },
+              "Fuzzing": {
+                "precision": 0.9953,
+                "recall": 0.9933,
+                "f1": 0.9943,
+                "auc": 1.0,
+                "support": 13147
+              },
+              "Replay": {
+                "precision": 0.8806,
+                "recall": 0.4397,
+                "f1": 0.5865,
+                "auc": 0.9957,
+                "support": 16876
+              },
+              "Spoofing": {
+                "precision": 0.768,
+                "recall": 0.0775,
+                "f1": 0.1407,
+                "auc": 0.957,
+                "support": 5384
+              },
+              "UDS_Spoofing": {
+                "precision": 0.9952,
+                "recall": 0.9905,
+                "f1": 0.9928,
+                "auc": 1.0,
+                "support": 420
+              }
+            }
+          },
+          "P-CAN": {
+            "macro_f1": 0.893,
+            "weighted_f1": 0.9874,
+            "macro_auc": 0.9987,
+            "per_class": {
+              "Normal": {
+                "precision": 0.9894,
+                "recall": 0.9991,
+                "f1": 0.9943,
+                "auc": 0.9986,
+                "support": 843079
+              },
+              "DoS": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "auc": 1.0,
+                "support": 7647
+              },
+              "Fuzzing": {
+                "precision": 0.9977,
+                "recall": 0.9956,
+                "f1": 0.9967,
+                "auc": 1.0,
+                "support": 10319
+              },
+              "Replay": {
+                "precision": 0.9322,
+                "recall": 0.6153,
+                "f1": 0.7413,
+                "auc": 0.9971,
+                "support": 16746
+              },
+              "Spoofing": {
+                "precision": 0.929,
+                "recall": 0.4717,
+                "f1": 0.6257,
+                "auc": 0.9965,
+                "support": 5188
+              },
+              "UDS_Spoofing": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "auc": 1.0,
+                "support": 344
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

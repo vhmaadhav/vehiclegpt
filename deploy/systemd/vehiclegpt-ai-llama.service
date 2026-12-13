@@ -1,0 +1,63 @@
+# VehicleGPT AI partition (QM) running real llama-server over AF_UNIX (zero IP, zero CAN).
+# User unit: install to ~/.config/systemd/user/ (no sudo), or /etc/systemd/system/ for PrivateNetwork=yes.
+# Data flow is strictly one way: ingest writes store.sqlite, this unit only reads it (mode=ro).
+# llama-server binds strictly to an AF_UNIX socket (--host .../llama.sock); AF_INET/AF_CAN/AF_PACKET are denied.
+[Unit]
+Description=VehicleGPT AI partition (real llama-server over AF_UNIX, no CAN, no IP, bounded memory/CPU)
+Documentation=file:///home/maadhav/Documents/Development/vsl-wt-int/safety/isolation/__init__.py
+
+[Service]
+Type=notify
+NotifyAccess=main
+WorkingDirectory=%h/vehiclegpt-iso
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStartPre=-/usr/bin/python3 -m safety.isolation.probe --out %h/vehiclegpt-iso/data/ai_socket_probe.jsonl
+ExecStart=/usr/bin/python3 -m safety.isolation.ai_worker --store %h/vehiclegpt-iso/data/store.sqlite --llama-bin %h/vehiclegpt/llama.cpp/build-ref/bin/llama-server --model /opt/vehiclegpt/models/current/model.gguf --unix-sock %h/vehiclegpt-iso/data/llama.sock --threads 2 --ctx 1024
+Restart=on-failure
+RestartSec=2
+StartLimitIntervalSec=120
+StartLimitBurst=10
+WatchdogSec=10
+TimeoutStartSec=90
+TimeoutAbortSec=5
+
+# Resources: 2 GiB zero-swap memory cap and two dedicated cores (cores 2-3 on Pi 5)
+MemoryMax=2G
+MemorySwapMax=0
+CPUQuota=200%
+AllowedCPUs=2-3
+
+# Privilege and filesystem
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/vehiclegpt-iso/data
+InaccessiblePaths=%h/vehiclegpt-iso/keys
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+UMask=0077
+
+# Network: no network namespace interfaces (when run as system unit), AF_UNIX only
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+
+# Syscalls and execution
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,523 @@
+{
+ "rows": [
+  {
+   "scenario": "range_drop_2wk",
+   "check": "total range drop (km)",
+   "tool": "explain_change",
+   "expected": 153.208,
+   "observed": 153.0,
+   "rule": "within 2 %",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "range_drop_2wk",
+   "check": "largest factor",
+   "tool": "explain_change",
+   "expected": "speed_profile",
+   "observed": "speed_profile",
+   "rule": "same component as the generator's largest change",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "range_drop_2wk",
+   "check": "HVAC share of change (%)",
+   "tool": "explain_change",
+   "expected": 22.9,
+   "observed": 22.9,
+   "rule": "within 10 points",
+   "status": "PASS",
+   "note": "same component definition as the generator's accounting (oracle energy_decomposition)"
+  },
+  {
+   "scenario": "range_drop_2wk",
+   "check": "cold-battery share of change (%)",
+   "tool": "explain_change",
+   "expected": 19.9,
+   "observed": 19.9,
+   "rule": "within 10 points",
+   "status": "PASS",
+   "note": "same component definition as the generator's accounting (oracle energy_decomposition)"
+  },
+  {
+   "scenario": "range_drop_2wk",
+   "check": "speed-profile (motion) share of change (%)",
+   "tool": "explain_change",
+   "expected": 101.0,
+   "observed": 101.3,
+   "rule": "within 10 points",
+   "status": "PASS",
+   "note": "same component definition as the generator's accounting (oracle energy_decomposition)"
+  },
+  {
+   "scenario": "range_drop_2wk",
+   "check": "acceleration share of change (%)",
+   "tool": "explain_change",
+   "expected": -30.3,
+   "observed": -30.2,
+   "rule": "within 10 points",
+   "status": "PASS",
+   "note": "same component definition as the generator's accounting (oracle energy_decomposition)"
+  },
+  {
+   "scenario": "range_drop_2wk",
+   "check": "auxiliary share of change (%)",
+   "tool": "explain_change",
+   "expected": -13.5,
+   "observed": -13.5,
+   "rule": "within 10 points",
+   "status": "PASS",
+   "note": "same component definition as the generator's accounting (oracle energy_decomposition)"
+  },
+  {
+   "scenario": "range_drop_2wk",
+   "check": "energy closure: unexplained share of measured change (%)",
+   "tool": "explain_change",
+   "expected": 0.0,
+   "observed": -0.4,
+   "rule": "at most 5 %",
+   "status": "PASS",
+   "note": "modelled components against SOC-measured energy, both weeks"
+  },
+  {
+   "scenario": "range_drop_2wk",
+   "check": "spurious factor: SoC difference in the cause set",
+   "tool": "explain_change",
+   "expected": false,
+   "observed": false,
+   "rule": "not a cause",
+   "status": "PASS",
+   "note": "SoC is a consequence of consumption (no charge within the week)"
+  },
+  {
+   "scenario": "range_drop_2wk",
+   "check": "week-1 mean range (km)",
+   "tool": "signal_daily_mean",
+   "expected": 336.311,
+   "observed": 337.3,
+   "rule": "within 5 %",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "range_drop_2wk",
+   "check": "week-2 mean range (km)",
+   "tool": "signal_daily_mean",
+   "expected": 183.103,
+   "observed": 182.5,
+   "rule": "within 5 %",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "efficiency_drop",
+   "check": "day of largest range drop",
+   "tool": "largest_daily_drop(range_km)",
+   "expected": "2026-10-07",
+   "observed": "2026-10-07",
+   "rule": "exact date",
+   "status": "PASS",
+   "note": "the range drop is the efficiency drop on the same day (see oracle)"
+  },
+  {
+   "scenario": "efficiency_drop",
+   "check": "size of largest range drop (km)",
+   "tool": "largest_daily_drop(range_km)",
+   "expected": 74.994,
+   "observed": 74.74,
+   "rule": "within 5 %",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "efficiency_drop",
+   "check": "day of largest efficiency drop, on energy (kWh/100 km)",
+   "tool": "largest_daily_drop(energy_kwh_100km, direction=rise)",
+   "expected": "2026-10-07",
+   "observed": "2026-10-07",
+   "rule": "exact date",
+   "status": "PASS",
+   "note": "energy is worse when higher: direction rise; the day reached is reported"
+  },
+  {
+   "scenario": "adas_disengagements_yesterday",
+   "check": "disengagements yesterday (count)",
+   "tool": "find_events",
+   "expected": 4,
+   "observed": 4,
+   "rule": "exact",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "adas_disengagements_yesterday",
+   "check": "disengagement times (minute)",
+   "tool": "find_events",
+   "expected": [
+    "2026-10-03 10:20",
+    "2026-10-03 10:33",
+    "2026-10-03 10:41",
+    "2026-10-03 15:25"
+   ],
+   "observed": [
+    "2026-10-03 10:20",
+    "2026-10-03 10:33",
+    "2026-10-03 10:41",
+    "2026-10-03 15:25"
+   ],
+   "rule": "exact to the minute",
+   "status": "PASS",
+   "note": "the tool does not return reasons; reasons are checked from the oracle only"
+  },
+  {
+   "scenario": "battery_overheat",
+   "check": "overheat warning time (minute)",
+   "tool": "pre_event_replay",
+   "expected": "2026-10-01 15:36",
+   "observed": "2026-10-01 15:36",
+   "rule": "exact to the minute",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "battery_overheat",
+   "check": "pre-event window frames at 1 Hz",
+   "tool": "pre_event_replay",
+   "expected": 181,
+   "observed": 181,
+   "rule": "exact",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "battery_overheat",
+   "check": "pack temperature at warning (C)",
+   "tool": "pre_event_replay",
+   "expected": 55.0,
+   "observed": 55.2,
+   "rule": "peak at or above 55, within 0.5 C",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "battery_overheat",
+   "check": "temperature anomaly start (minute, vs 52 C DTC)",
+   "tool": "list_anomalies",
+   "expected": "2026-10-01 15:32",
+   "observed": "2026-10-01 15:32",
+   "rule": "within 1 minute",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "battery_overheat",
+   "check": "coolant pump service down before the warning",
+   "tool": "pre_event_replay (chain)",
+   "expected": "2026-10-01 15:08",
+   "observed": "2026-10-01 15:08",
+   "rule": "exact to the minute",
+   "status": "PASS",
+   "note": "SOME/IP StopOffer of BatteryManagement, from the service records in the chain"
+  },
+  {
+   "scenario": "battery_overheat",
+   "check": "BMS DTC P0A80 set",
+   "tool": "list_dtcs",
+   "expected": "2026-10-01 15:32",
+   "observed": "2026-10-01 15:32",
+   "rule": "exact to the minute",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "city_vs_highway",
+   "check": "city kWh/100 km",
+   "tool": "compare_modes",
+   "expected": 18.314,
+   "observed": 19.09,
+   "rule": "within 5 %",
+   "status": "PASS",
+   "note": "tool averages per-minute values; oracle is distance-weighted"
+  },
+  {
+   "scenario": "city_vs_highway",
+   "check": "highway kWh/100 km",
+   "tool": "compare_modes",
+   "expected": 23.897,
+   "observed": 23.99,
+   "rule": "within 5 %",
+   "status": "PASS",
+   "note": "tool averages per-minute values; oracle is distance-weighted"
+  },
+  {
+   "scenario": "city_vs_highway",
+   "check": "city-like trips (count)",
+   "tool": "trip_summary",
+   "expected": 20,
+   "observed": 20,
+   "rule": "exact",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "city_vs_highway",
+   "check": "highway-like trips (count)",
+   "tool": "trip_summary",
+   "expected": 20,
+   "observed": 20,
+   "rule": "exact",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "dtc_storm_someip_outage",
+   "check": "U-code DTCs set",
+   "tool": "list_dtcs",
+   "expected": [
+    "U0073",
+    "U0100",
+    "U0121",
+    "U0140",
+    "U0155",
+    "U0415"
+   ],
+   "observed": [
+    "U0073",
+    "U0100",
+    "U0121",
+    "U0140",
+    "U0155",
+    "U0415"
+   ],
+   "rule": "same set of codes",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "dtc_storm_someip_outage",
+   "check": "active DTCs at end",
+   "tool": "list_dtcs",
+   "expected": [
+    "U0073",
+    "U0100",
+    "U0121",
+    "U0140",
+    "U0155",
+    "U0415"
+   ],
+   "observed": [
+    "U0073",
+    "U0100",
+    "U0121",
+    "U0140",
+    "U0155",
+    "U0415"
+   ],
+   "rule": "same set of codes",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "dtc_storm_someip_outage",
+   "check": "QNX slog2 error burst (lines)",
+   "tool": "system_log_errors",
+   "expected": 37,
+   "observed": 37,
+   "rule": "exact",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "dtc_storm_someip_outage",
+   "check": "SOME/IP ChassisControl down (start)",
+   "tool": "service_availability",
+   "expected": "2026-10-01 09:20",
+   "observed": "2026-10-01 09:20",
+   "rule": "exact to the minute",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "dtc_storm_someip_outage",
+   "check": "SOME/IP BatteryManagement down (start)",
+   "tool": "service_availability",
+   "expected": "2026-10-01 09:25",
+   "observed": "2026-10-01 09:25",
+   "rule": "exact to the minute",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "dtc_storm_someip_outage",
+   "check": "SOME/IP BatteryManagement outage end",
+   "tool": "service_availability",
+   "expected": "2026-10-01 09:40",
+   "observed": "2026-10-01 09:40",
+   "rule": "exact to the minute",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "eight_weeks",
+   "check": "trips over 56 days",
+   "tool": "trip_summary",
+   "expected": 168,
+   "observed": 168,
+   "rule": "exact",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "scenario": "eight_weeks",
+   "check": "highway-like trips",
+   "tool": "trip_summary",
+   "expected": 28,
+   "observed": 28,
+   "rule": "exact",
+   "status": "PASS",
+   "note": "one highway run per day in days 14-41 (28 trips)"
+  },
+  {
+   "scenario": "eight_weeks",
+   "check": "days with data in the store",
+   "tool": "signal_daily_mean",
+   "expected": 56,
+   "observed": 56,
+   "rule": "exact",
+   "status": "PASS",
+   "note": ""
+  }
+ ],
+ "summary": {
+  "range_drop_2wk": {
+   "PASS": 11,
+   "FAIL": 0,
+   "NOT COVERED": 0
+  },
+  "efficiency_drop": {
+   "PASS": 3,
+   "FAIL": 0,
+   "NOT COVERED": 0
+  },
+  "adas_disengagements_yesterday": {
+   "PASS": 2,
+   "FAIL": 0,
+   "NOT COVERED": 0
+  },
+  "battery_overheat": {
+   "PASS": 6,
+   "FAIL": 0,
+   "NOT COVERED": 0
+  },
+  "city_vs_highway": {
+   "PASS": 4,
+   "FAIL": 0,
+   "NOT COVERED": 0
+  },
+  "dtc_storm_someip_outage": {
+   "PASS": 6,
+   "FAIL": 0,
+   "NOT COVERED": 0
+  },
+  "eight_weeks": {
+   "PASS": 3,
+   "FAIL": 0,
+   "NOT COVERED": 0
+  }
+ },
+ "loads": {
+  "range_drop_2wk": {
+   "scenario": "range_drop_2wk",
+   "db": "/home/maadhav/Documents/Development/vsl-wt-int/scenarios/out/store_range_drop_2wk.sqlite",
+   "vehicle_key": "scn_range_drop_2wk",
+   "source_id": "scn-range_drop_2wk",
+   "timeline_records": 190113,
+   "samples": 1778,
+   "events": 0,
+   "pre_event_frames": 0,
+   "trips_derived": 42,
+   "anomalies_derived": 1,
+   "load_seconds": 1.49
+  },
+  "efficiency_drop": {
+   "scenario": "efficiency_drop",
+   "db": "/home/maadhav/Documents/Development/vsl-wt-int/scenarios/out/store_efficiency_drop.sqlite",
+   "vehicle_key": "scn_efficiency_drop",
+   "source_id": "scn-efficiency_drop",
+   "timeline_records": 117578,
+   "samples": 1090,
+   "events": 0,
+   "pre_event_frames": 0,
+   "trips_derived": 30,
+   "anomalies_derived": 0,
+   "load_seconds": 0.94
+  },
+  "adas_disengagements_yesterday": {
+   "scenario": "adas_disengagements_yesterday",
+   "db": "/home/maadhav/Documents/Development/vsl-wt-int/scenarios/out/store_adas_disengagements_yesterday.sqlite",
+   "vehicle_key": "scn_adas_disengagements_yesterday",
+   "source_id": "scn-adas_disengagements_yesterday",
+   "timeline_records": 324139,
+   "samples": 321,
+   "events": 6,
+   "pre_event_frames": 0,
+   "trips_derived": 6,
+   "anomalies_derived": 0,
+   "load_seconds": 2.72
+  },
+  "battery_overheat": {
+   "scenario": "battery_overheat",
+   "db": "/home/maadhav/Documents/Development/vsl-wt-int/scenarios/out/store_battery_overheat.sqlite",
+   "vehicle_key": "scn_battery_overheat",
+   "source_id": "scn-battery_overheat",
+   "timeline_records": 137786,
+   "samples": 41,
+   "events": 1,
+   "pre_event_frames": 181,
+   "trips_derived": 1,
+   "anomalies_derived": 1,
+   "load_seconds": 1.04
+  },
+  "city_vs_highway": {
+   "scenario": "city_vs_highway",
+   "db": "/home/maadhav/Documents/Development/vsl-wt-int/scenarios/out/store_city_vs_highway.sqlite",
+   "vehicle_key": "scn_city_vs_highway",
+   "source_id": "scn-city_vs_highway",
+   "timeline_records": 62130,
+   "samples": 1240,
+   "events": 0,
+   "pre_event_frames": 0,
+   "trips_derived": 40,
+   "anomalies_derived": 0,
+   "load_seconds": 0.53
+  },
+  "dtc_storm_someip_outage": {
+   "scenario": "dtc_storm_someip_outage",
+   "db": "/home/maadhav/Documents/Development/vsl-wt-int/scenarios/out/store_dtc_storm_someip_outage.sqlite",
+   "vehicle_key": "scn_dtc_storm_someip_outage",
+   "source_id": "scn-dtc_storm_someip_outage",
+   "timeline_records": 41829,
+   "samples": 41,
+   "events": 0,
+   "pre_event_frames": 0,
+   "trips_derived": 1,
+   "anomalies_derived": 0,
+   "load_seconds": 0.36
+  },
+  "eight_weeks": {
+   "scenario": "eight_weeks",
+   "db": "/home/maadhav/Documents/Development/vsl-wt-int/scenarios/out/store_eight_weeks.sqlite",
+   "vehicle_key": "scn_eight_weeks",
+   "source_id": "scn-eight_weeks",
+   "timeline_records": 170191,
+   "samples": 7112,
+   "events": 0,
+   "pre_event_frames": 0,
+   "trips_derived": 168,
+   "anomalies_derived": 1,
+   "load_seconds": 1.51
+  }
+ },
+ "mode": "direct"
+}

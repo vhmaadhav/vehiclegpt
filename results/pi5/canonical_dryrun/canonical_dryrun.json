@@ -1,0 +1,178 @@
+{
+  "schema": "vehiclegpt.canonical_pi5.v1",
+  "generated_utc": "2026-12-04T05:37:20.718673+00:00",
+  "dry_run": true,
+  "headline_eligible": false,
+  "model_name": "MiniCPM5-1B-fastcall-v2-Q4_0.gguf",
+  "model_sha256": "306fed4e52d14714a513a3307d06dad60bd5d8754322708c519b6e37a6ce9bc0",
+  "server_cmd": [
+    "/home/hermoine/vehiclegpt/llama.cpp/build-ref/bin/llama-server",
+    "-m",
+    "/home/hermoine/vehiclegpt-v2/models/MiniCPM5-1B-fastcall-v2-Q4_0.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8097",
+    "-c",
+    "512",
+    "-ngl",
+    "0",
+    "-t",
+    "2",
+    "--jinja",
+    "-np",
+    "1",
+    "-lm",
+    "dio",
+    "-fa",
+    "on",
+    "--poll",
+    "100",
+    "--cache-reuse",
+    "32",
+    "-b",
+    "64",
+    "-ub",
+    "64",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "--slot-save-path",
+    "/tmp/vgpt-canon-slots"
+  ],
+  "slot_restored": false,
+  "warm_prefix_ms": 5913.1,
+  "stage_durations_s": {
+    "rollups_4w_s": 0.68,
+    "server_boot_s": 22.56,
+    "r1_r3_block_s": 148.67,
+    "soak_s": 121.54,
+    "total_wall_s": 302.75
+  },
+  "telemetry": {
+    "governor": "ondemand",
+    "clock_mhz_start": 1500.0,
+    "clock_mhz_min": 1500.0,
+    "clock_mhz_median": 1500.0,
+    "clock_mhz_max": 1500.0,
+    "clock_mhz_end": 1500.0,
+    "temp_c_start": 63.7,
+    "temp_c_max": 76.3,
+    "temp_c_end": 66.4,
+    "throttled_flags": [
+      "0x0"
+    ],
+    "repack": true,
+    "threads": 2,
+    "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p34017-i34018.scope",
+    "memory_current_mib": 33.9,
+    "memory_peak_mib": 771.2,
+    "memory_max_bytes": 2147483648,
+    "memory_swap_max_bytes": 0,
+    "canonical_cap_verified": true,
+    "run_tier": "canonical_capped_2g_swap0"
+  },
+  "rollups_4w_capped": {
+    "n_queries": 40,
+    "points_returned": 500,
+    "raw_rows_read": 672,
+    "injected_spikes_retained": 9,
+    "injected_spikes_total": 9,
+    "p50_ms": 3.8,
+    "p95_ms": 3.9,
+    "max_ms": 4.32
+  },
+  "r1_warm": {
+    "n": 50,
+    "ok_rate": 0.88,
+    "p50_ms": 898.6,
+    "p95_ms": 1264.7,
+    "p99_ms": 1269.3,
+    "under_2s_rate": 1.0
+  },
+  "r3_incident_compact": {
+    "n": 100,
+    "ok_rate": 0.66,
+    "p50_ms": 1078.5,
+    "p95_ms": 1658.6,
+    "p99_ms": 1662.5,
+    "under_2s_rate": 1.0
+  },
+  "ood_v2": {
+    "skipped": true,
+    "reason": "dry_run_placeholder_flag"
+  },
+  "soak": {
+    "requested_minutes": 2.0,
+    "queries_completed": 40,
+    "p50_ms": 1084.3,
+    "p95_ms": 1660.7,
+    "telemetry_snapshots": [
+      {
+        "ts_utc": "2026-12-04T05:35:31.968455+00:00",
+        "clock_mhz": 1500.0,
+        "temp_c": 69.7,
+        "throttled": "0x0",
+        "memory_current_mib": 724.1,
+        "memory_peak_mib": 771.2
+      },
+      {
+        "ts_utc": "2026-12-04T05:35:47.688243+00:00",
+        "clock_mhz": 1500.0,
+        "temp_c": 71.4,
+        "throttled": "0x0",
+        "memory_current_mib": 724.1,
+        "memory_peak_mib": 771.2
+      },
+      {
+        "ts_utc": "2026-12-04T05:36:02.057207+00:00",
+        "clock_mhz": 1500.0,
+        "temp_c": 69.2,
+        "throttled": "0x0",
+        "memory_current_mib": 723.7,
+        "memory_peak_mib": 771.2
+      },
+      {
+        "ts_utc": "2026-12-04T05:36:18.062276+00:00",
+        "clock_mhz": 1500.0,
+        "temp_c": 68.6,
+        "throttled": "0x0",
+        "memory_current_mib": 724.7,
+        "memory_peak_mib": 771.2
+      },
+      {
+        "ts_utc": "2026-12-04T05:36:32.694350+00:00",
+        "clock_mhz": 1500.0,
+        "temp_c": 68.6,
+        "throttled": "0x0",
+        "memory_current_mib": 723.6,
+        "memory_peak_mib": 771.2
+      },
+      {
+        "ts_utc": "2026-12-04T05:36:47.783685+00:00",
+        "clock_mhz": 1500.0,
+        "temp_c": 68.1,
+        "throttled": "0x0",
+        "memory_current_mib": 724.2,
+        "memory_peak_mib": 771.2
+      },
+      {
+        "ts_utc": "2026-12-04T05:37:03.716117+00:00",
+        "clock_mhz": 1500.0,
+        "temp_c": 68.6,
+        "throttled": "0x0",
+        "memory_current_mib": 724.0,
+        "memory_peak_mib": 771.2
+      },
+      {
+        "ts_utc": "2026-12-04T05:37:18.474322+00:00",
+        "clock_mhz": 1500.0,
+        "temp_c": 68.6,
+        "throttled": "0x0",
+        "memory_current_mib": 724.4,
+        "memory_peak_mib": 771.2
+      }
+    ]
+  }
+}

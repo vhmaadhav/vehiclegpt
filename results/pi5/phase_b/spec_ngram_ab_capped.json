@@ -1,0 +1,120 @@
+{
+  "schema": "vehiclegpt.spec_ab.v1",
+  "model": "/home/hermoine/vehiclegpt-v2/models/MiniCPM5-1B-fastcall-v2-Q4_0.gguf",
+  "dataset": "/home/hermoine/vehiclegpt-v2/bench/dev_items_v1.jsonl",
+  "design": "ABBA counterbalanced same-session shuffled (seed=42, n=120 per arm)",
+  "spec_type_tested": "ngram-cache",
+  "spec_supported_with_gbnf": true,
+  "off": {
+    "n": 120,
+    "call_exact_n": 120,
+    "call_exact": 1.0,
+    "call_exact_wilson95": [
+      0.969,
+      1.0
+    ],
+    "p50_ms": 1860.8,
+    "p95_ms": 2302.5,
+    "mean_ms": 1790.4
+  },
+  "ngram_cache": {
+    "n": 120,
+    "call_exact_n": 120,
+    "call_exact": 1.0,
+    "call_exact_wilson95": [
+      0.969,
+      1.0
+    ],
+    "p50_ms": 1953.1,
+    "p95_ms": 2347.2,
+    "mean_ms": 1931.2
+  },
+  "comparison": {
+    "call_exact_identical": true,
+    "p50_delta_ms": 92.3,
+    "p95_delta_ms": 44.7,
+    "adopted": false,
+    "decision_reason": "Not adopted: call_exact_identical=True, p95_delta_ms=+44.7 ms"
+  },
+  "telemetry": {
+    "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p8748-i8749.scope",
+    "memory_max_bytes": 2147483648,
+    "memory_swap_max_bytes": 0,
+    "memory_peak_mib": 800.4,
+    "canonical_cap_verified": true
+  },
+  "blocks": [
+    {
+      "block": "A1_off_first60",
+      "spec_type": "none",
+      "env_before": {
+        "utc": "2026-12-04T02:55:30.596996+00:00",
+        "temp": "temp=50.5'C",
+        "clock_arm": "frequency(0)=2400033792",
+        "throttled": "throttled=0x0",
+        "governor": "ondemand"
+      },
+      "env_after": {
+        "utc": "2026-12-04T02:57:48.462189+00:00",
+        "temp": "temp=67.5'C",
+        "clock_arm": "frequency(0)=1500016128",
+        "throttled": "throttled=0x0",
+        "governor": "ondemand"
+      }
+    },
+    {
+      "block": "B1_ngram_cache_first60",
+      "spec_type": "ngram-cache",
+      "env_before": {
+        "utc": "2026-12-04T02:57:48.482096+00:00",
+        "temp": "temp=67.0'C",
+        "clock_arm": "frequency(0)=1500012800",
+        "throttled": "throttled=0x0",
+        "governor": "ondemand"
+      },
+      "env_after": {
+        "utc": "2026-12-04T03:00:31.622193+00:00",
+        "temp": "temp=67.0'C",
+        "clock_arm": "frequency(0)=1500019456",
+        "throttled": "throttled=0x0",
+        "governor": "ondemand"
+      }
+    },
+    {
+      "block": "B2_ngram_cache_second60",
+      "spec_type": "ngram-cache",
+      "env_before": {
+        "utc": "2026-12-04T03:00:31.637875+00:00",
+        "temp": "temp=68.1'C",
+        "clock_arm": "frequency(0)=1500016128",
+        "throttled": "throttled=0x0",
+        "governor": "ondemand"
+      },
+      "env_after": {
+        "utc": "2026-12-04T03:03:09.500934+00:00",
+        "temp": "temp=66.4'C",
+        "clock_arm": "frequency(0)=1500009472",
+        "throttled": "throttled=0x0",
+        "governor": "ondemand"
+      }
+    },
+    {
+      "block": "A2_off_second60",
+      "spec_type": "none",
+      "env_before": {
+        "utc": "2026-12-04T03:03:09.516600+00:00",
+        "temp": "temp=65.9'C",
+        "clock_arm": "frequency(0)=1500012800",
+        "throttled": "throttled=0x0",
+        "governor": "ondemand"
+      },
+      "env_after": {
+        "utc": "2026-12-04T03:05:47.180153+00:00",
+        "temp": "temp=69.2'C",
+        "clock_arm": "frequency(0)=1500016128",
+        "throttled": "throttled=0x0",
+        "governor": "ondemand"
+      }
+    }
+  ]
+}

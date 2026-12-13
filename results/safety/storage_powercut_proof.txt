@@ -1,0 +1,28 @@
+Proof 5: SQLite WAL + synchronous=FULL SIGKILL power-cut recovery, retention & latency
+date (UTC): 2026-12-02T11:13:53+00:00
+repo HEAD: 8f1f634
+re-run: python3 -B safety/storage_powercut_proof.py
+
+== Check A: SIGKILL mid-transaction power-cut test ==
+  committed batches before SIGKILL : 25 (0..24)
+  PRAGMA integrity_check           : ok
+  recovered batches                : 25 (matches committed=True)
+  uncommitted orphan rows          : 0
+  verdict                          : PASS
+
+== Check B: Raw sample retention pruning (keep last 3 days raw + full 21-day rollups) ==
+  synthetic-v1 raw samples         : 2280 -> 301
+  21-day daily mean match          : True (21 days)
+  pre_event_frames preserved       : 1005 -> 1005
+  verdict                          : PASS
+
+== Check C: Query latency gates (n=50 indexed, n=50 rollup/attribution) ==
+  indexed queries  (gate p95<100ms): p50=0.43 ms, p95=0.51 ms, max=1.31 ms
+  rollup/OLS query (gate p95<250ms): p50=1.40 ms, p95=1.49 ms, max=1.73 ms
+  verdict                          : PASS
+
+== Check D: Measured SQLite store footprint ==
+  vehicle_demo.sqlite size         : 5.41 MiB (5668864 bytes)
+  row counts                       : {'samples': 5903, 'rollups_1min': 32418, 'events': 36, 'trips': 138, 'pre_event_frames': 1005, 'detected_anomalies': 8}
+
+RESULT PASS: SIGKILL recovery intact (25/25 batches, 0 orphans); retention preserves 21-day rollups; indexed p95=0.51ms, rollup p95=1.49ms

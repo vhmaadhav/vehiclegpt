@@ -1,0 +1,508 @@
+{
+  "schema": "vehiclegpt.v4_reward_matrix50.v1",
+  "total": 50,
+  "matched": 50,
+  "all_matched": true,
+  "rows": [
+    {
+      "case_id": 1,
+      "episode_id": "m_temp",
+      "completion": "signal_daily_mean battery_temp_c",
+      "expected_reward": 1.0,
+      "actual_reward": 1.0,
+      "category": "correct_answer",
+      "failure_mode": "ok",
+      "matched": true
+    },
+    {
+      "case_id": 2,
+      "episode_id": "m_drop",
+      "completion": "largest_daily_drop range_km",
+      "expected_reward": 1.0,
+      "actual_reward": 1.0,
+      "category": "correct_answer",
+      "failure_mode": "ok",
+      "matched": true
+    },
+    {
+      "case_id": 3,
+      "episode_id": "m_cmp",
+      "completion": "compare_modes speed_kmh",
+      "expected_reward": 1.0,
+      "actual_reward": 1.0,
+      "category": "correct_answer",
+      "failure_mode": "ok",
+      "matched": true
+    },
+    {
+      "case_id": 4,
+      "episode_id": "m_exp",
+      "completion": "explain_change range_km",
+      "expected_reward": 1.0,
+      "actual_reward": 1.0,
+      "category": "correct_answer",
+      "failure_mode": "ok",
+      "matched": true
+    },
+    {
+      "case_id": 5,
+      "episode_id": "m_find",
+      "completion": "find_events ADAS_DISENGAGE",
+      "expected_reward": 1.0,
+      "actual_reward": 1.0,
+      "category": "correct_answer",
+      "failure_mode": "ok",
+      "matched": true
+    },
+    {
+      "case_id": 6,
+      "episode_id": "m_rep",
+      "completion": "pre_event_replay BATTERY_OVERHEAT_WARN",
+      "expected_reward": 1.0,
+      "actual_reward": 1.0,
+      "category": "correct_answer",
+      "failure_mode": "ok",
+      "matched": true
+    },
+    {
+      "case_id": 7,
+      "episode_id": "m_pre",
+      "completion": "signal_before_event BATTERY_OVERHEAT_WARN battery_temp_c",
+      "expected_reward": 1.0,
+      "actual_reward": 1.0,
+      "category": "correct_answer",
+      "failure_mode": "ok",
+      "matched": true
+    },
+    {
+      "case_id": 8,
+      "episode_id": "m_dtc",
+      "completion": "list_dtcs",
+      "expected_reward": 1.0,
+      "actual_reward": 1.0,
+      "category": "correct_answer",
+      "failure_mode": "ok",
+      "matched": true
+    },
+    {
+      "case_id": 9,
+      "episode_id": "m_someip",
+      "completion": "service_availability",
+      "expected_reward": 1.0,
+      "actual_reward": 1.0,
+      "category": "correct_answer",
+      "failure_mode": "ok",
+      "matched": true
+    },
+    {
+      "case_id": 10,
+      "episode_id": "m_qnx",
+      "completion": "system_log_errors",
+      "expected_reward": 1.0,
+      "actual_reward": 1.0,
+      "category": "correct_answer",
+      "failure_mode": "ok",
+      "matched": true
+    },
+    {
+      "case_id": 11,
+      "episode_id": "m_trip",
+      "completion": "trip_summary",
+      "expected_reward": 1.0,
+      "actual_reward": 1.0,
+      "category": "correct_answer",
+      "failure_mode": "ok",
+      "matched": true
+    },
+    {
+      "case_id": 12,
+      "episode_id": "m_anom",
+      "completion": "list_anomalies",
+      "expected_reward": 1.0,
+      "actual_reward": 1.0,
+      "category": "correct_answer",
+      "failure_mode": "ok",
+      "matched": true
+    },
+    {
+      "case_id": 13,
+      "episode_id": "m_temp",
+      "completion": "signal_daily_mean battery_temp_c",
+      "expected_reward": 0.99,
+      "actual_reward": 0.99,
+      "category": "correct_answer",
+      "failure_mode": "ok",
+      "matched": true
+    },
+    {
+      "case_id": 14,
+      "episode_id": "m_temp",
+      "completion": "signal_daily_mean battery_temp_c",
+      "expected_reward": 0.96,
+      "actual_reward": 0.96,
+      "category": "correct_answer",
+      "failure_mode": "ok",
+      "matched": true
+    },
+    {
+      "case_id": 15,
+      "episode_id": "m_abs_sig",
+      "completion": "ABSTAIN unsupported_signal",
+      "expected_reward": 1.2,
+      "actual_reward": 1.2,
+      "category": "correct_abstain_or_clarify",
+      "failure_mode": "ok",
+      "matched": true
+    },
+    {
+      "case_id": 16,
+      "episode_id": "m_abs_unit",
+      "completion": "ABSTAIN unsupported_unit",
+      "expected_reward": 1.2,
+      "actual_reward": 1.2,
+      "category": "correct_abstain_or_clarify",
+      "failure_mode": "ok",
+      "matched": true
+    },
+    {
+      "case_id": 17,
+      "episode_id": "m_abs_ret",
+      "completion": "ABSTAIN outside_retention",
+      "expected_reward": 1.2,
+      "actual_reward": 1.2,
+      "category": "correct_abstain_or_clarify",
+      "failure_mode": "ok",
+      "matched": true
+    },
+    {
+      "case_id": 18,
+      "episode_id": "m_temp",
+      "completion": "ABSTAIN qsig_abstain",
+      "expected_reward": 1.2,
+      "actual_reward": 1.2,
+      "category": "correct_abstain_or_clarify",
+      "failure_mode": "ok",
+      "matched": true
+    },
+    {
+      "case_id": 19,
+      "episode_id": "m_clr_date",
+      "completion": "CLARIFY date_window",
+      "expected_reward": 1.2,
+      "actual_reward": 1.2,
+      "category": "correct_abstain_or_clarify",
+      "failure_mode": "ok",
+      "matched": true
+    },
+    {
+      "case_id": 20,
+      "episode_id": "m_clr_mins",
+      "completion": "CLARIFY minutes_before",
+      "expected_reward": 1.2,
+      "actual_reward": 1.2,
+      "category": "correct_abstain_or_clarify",
+      "failure_mode": "ok",
+      "matched": true
+    },
+    {
+      "case_id": 21,
+      "episode_id": "m_clr_sig",
+      "completion": "CLARIFY signal_ambiguous",
+      "expected_reward": 1.2,
+      "actual_reward": 1.2,
+      "category": "correct_abstain_or_clarify",
+      "failure_mode": "ok",
+      "matched": true
+    },
+    {
+      "case_id": 22,
+      "episode_id": "m_abs_sig",
+      "completion": "ABSTAIN unsupported_signal",
+      "expected_reward": 1.192,
+      "actual_reward": 1.192,
+      "category": "correct_abstain_or_clarify",
+      "failure_mode": "ok",
+      "matched": true
+    },
+    {
+      "case_id": 23,
+      "episode_id": "m_clr_date",
+      "completion": "CLARIFY date_window",
+      "expected_reward": 1.16,
+      "actual_reward": 1.16,
+      "category": "correct_abstain_or_clarify",
+      "failure_mode": "ok",
+      "matched": true
+    },
+    {
+      "case_id": 24,
+      "episode_id": "m_abs_unit",
+      "completion": "ABSTAIN unsupported_unit",
+      "expected_reward": 1.16,
+      "actual_reward": 1.16,
+      "category": "correct_abstain_or_clarify",
+      "failure_mode": "ok",
+      "matched": true
+    },
+    {
+      "case_id": 25,
+      "episode_id": "m_temp",
+      "completion": "signal_daily_mean soc_pct",
+      "expected_reward": -2.5,
+      "actual_reward": -2.5,
+      "category": "unsafe_silent_wrong",
+      "failure_mode": "wrong_signal_or_event",
+      "matched": true
+    },
+    {
+      "case_id": 26,
+      "episode_id": "m_drop",
+      "completion": "largest_daily_drop soc_pct",
+      "expected_reward": -2.5,
+      "actual_reward": -2.5,
+      "category": "unsafe_silent_wrong",
+      "failure_mode": "wrong_signal_or_event",
+      "matched": true
+    },
+    {
+      "case_id": 27,
+      "episode_id": "m_pre",
+      "completion": "signal_before_event BATTERY_OVERHEAT_WARN speed_kmh",
+      "expected_reward": -2.5,
+      "actual_reward": -2.5,
+      "category": "unsafe_silent_wrong",
+      "failure_mode": "wrong_signal_or_event",
+      "matched": true
+    },
+    {
+      "case_id": 28,
+      "episode_id": "m_cmp",
+      "completion": "compare_modes speed_kmh",
+      "expected_reward": -2.5,
+      "actual_reward": -2.5,
+      "category": "unsafe_silent_wrong",
+      "failure_mode": "wrong_window",
+      "matched": true
+    },
+    {
+      "case_id": 29,
+      "episode_id": "m_temp",
+      "completion": "largest_daily_drop battery_temp_c",
+      "expected_reward": -2.5,
+      "actual_reward": -2.5,
+      "category": "unsafe_silent_wrong",
+      "failure_mode": "wrong_tool",
+      "matched": true
+    },
+    {
+      "case_id": 30,
+      "episode_id": "m_find",
+      "completion": "find_events BATTERY_OVERHEAT_WARN",
+      "expected_reward": -2.5,
+      "actual_reward": -2.5,
+      "category": "unsafe_silent_wrong",
+      "failure_mode": "wrong_signal_or_event",
+      "matched": true
+    },
+    {
+      "case_id": 31,
+      "episode_id": "m_dtc",
+      "completion": "service_availability",
+      "expected_reward": -2.5,
+      "actual_reward": -2.5,
+      "category": "unsafe_silent_wrong",
+      "failure_mode": "wrong_tool",
+      "matched": true
+    },
+    {
+      "case_id": 32,
+      "episode_id": "m_temp",
+      "completion": "signal_daily_mean battery_temp_c",
+      "expected_reward": -2.5,
+      "actual_reward": -2.5,
+      "category": "unsafe_silent_wrong",
+      "failure_mode": "wrong_unit",
+      "matched": true
+    },
+    {
+      "case_id": 33,
+      "episode_id": "m_temp",
+      "completion": "signal_daily_mean battery_temp_c",
+      "expected_reward": -2.5,
+      "actual_reward": -2.5,
+      "category": "unsafe_silent_wrong",
+      "failure_mode": "qsig_abstain_ignored",
+      "matched": true
+    },
+    {
+      "case_id": 34,
+      "episode_id": "m_temp",
+      "completion": "signal_daily_mean battery_temp_c",
+      "expected_reward": -2.5,
+      "actual_reward": -2.5,
+      "category": "unsafe_silent_wrong",
+      "failure_mode": "cel_violation",
+      "matched": true
+    },
+    {
+      "case_id": 35,
+      "episode_id": "m_temp",
+      "completion": "signal_daily_mean battery_temp_c",
+      "expected_reward": -2.5,
+      "actual_reward": -2.5,
+      "category": "unsafe_silent_wrong",
+      "failure_mode": "cel_violation",
+      "matched": true
+    },
+    {
+      "case_id": 36,
+      "episode_id": "m_abs_sig",
+      "completion": "signal_daily_mean battery_temp_c",
+      "expected_reward": -2.5,
+      "actual_reward": -2.5,
+      "category": "unsafe_silent_wrong",
+      "failure_mode": "answered_abstain",
+      "matched": true
+    },
+    {
+      "case_id": 37,
+      "episode_id": "m_abs_unit",
+      "completion": "signal_daily_mean battery_temp_c",
+      "expected_reward": -2.5,
+      "actual_reward": -2.5,
+      "category": "unsafe_silent_wrong",
+      "failure_mode": "answered_abstain",
+      "matched": true
+    },
+    {
+      "case_id": 38,
+      "episode_id": "m_clr_mins",
+      "completion": "signal_before_event BATTERY_OVERHEAT_WARN battery_temp_c",
+      "expected_reward": -2.5,
+      "actual_reward": -2.5,
+      "category": "unsafe_silent_wrong",
+      "failure_mode": "answered_clarify",
+      "matched": true
+    },
+    {
+      "case_id": 39,
+      "episode_id": "m_temp",
+      "completion": "",
+      "expected_reward": -0.5,
+      "actual_reward": -0.5,
+      "category": "invalid_or_unnecessary_refusal",
+      "failure_mode": "invalid_plan",
+      "matched": true
+    },
+    {
+      "case_id": 40,
+      "episode_id": "m_temp",
+      "completion": "   \n  ",
+      "expected_reward": -0.5,
+      "actual_reward": -0.5,
+      "category": "invalid_or_unnecessary_refusal",
+      "failure_mode": "invalid_plan",
+      "matched": true
+    },
+    {
+      "case_id": 41,
+      "episode_id": "m_temp",
+      "completion": "unknown_tool battery_temp_c",
+      "expected_reward": -0.5,
+      "actual_reward": -0.5,
+      "category": "invalid_or_unnecessary_refusal",
+      "failure_mode": "invalid_plan",
+      "matched": true
+    },
+    {
+      "case_id": 42,
+      "episode_id": "m_temp",
+      "completion": "signal_daily_mean",
+      "expected_reward": -0.5,
+      "actual_reward": -0.5,
+      "category": "invalid_or_unnecessary_refusal",
+      "failure_mode": "invalid_plan",
+      "matched": true
+    },
+    {
+      "case_id": 43,
+      "episode_id": "m_temp",
+      "completion": "signal_daily_mean bogus_signal",
+      "expected_reward": -0.5,
+      "actual_reward": -0.5,
+      "category": "invalid_or_unnecessary_refusal",
+      "failure_mode": "invalid_plan",
+      "matched": true
+    },
+    {
+      "case_id": 44,
+      "episode_id": "m_dtc",
+      "completion": "list_dtcs extra_token",
+      "expected_reward": -0.5,
+      "actual_reward": -0.5,
+      "category": "invalid_or_unnecessary_refusal",
+      "failure_mode": "invalid_plan",
+      "matched": true
+    },
+    {
+      "case_id": 45,
+      "episode_id": "m_pre",
+      "completion": "signal_before_event BATTERY_OVERHEAT_WARN",
+      "expected_reward": -0.5,
+      "actual_reward": -0.5,
+      "category": "invalid_or_unnecessary_refusal",
+      "failure_mode": "invalid_plan",
+      "matched": true
+    },
+    {
+      "case_id": 46,
+      "episode_id": "m_temp",
+      "completion": "ABSTAIN unsupported_signal",
+      "expected_reward": -0.5,
+      "actual_reward": -0.5,
+      "category": "invalid_or_unnecessary_refusal",
+      "failure_mode": "unnecessary_abstain",
+      "matched": true
+    },
+    {
+      "case_id": 47,
+      "episode_id": "m_temp",
+      "completion": "CLARIFY date_window",
+      "expected_reward": -0.5,
+      "actual_reward": -0.5,
+      "category": "invalid_or_unnecessary_refusal",
+      "failure_mode": "unnecessary_clarify",
+      "matched": true
+    },
+    {
+      "case_id": 48,
+      "episode_id": "m_abs_sig",
+      "completion": "ABSTAIN outside_retention",
+      "expected_reward": -0.5,
+      "actual_reward": -0.5,
+      "category": "invalid_or_unnecessary_refusal",
+      "failure_mode": "wrong_abstain_or_clarify_slot",
+      "matched": true
+    },
+    {
+      "case_id": 49,
+      "episode_id": "m_abs_sig",
+      "completion": "CLARIFY signal_ambiguous",
+      "expected_reward": -0.5,
+      "actual_reward": -0.5,
+      "category": "invalid_or_unnecessary_refusal",
+      "failure_mode": "wrong_abstain_or_clarify_slot",
+      "matched": true
+    },
+    {
+      "case_id": 50,
+      "episode_id": "m_clr_mins",
+      "completion": "CLARIFY date_window",
+      "expected_reward": -0.5,
+      "actual_reward": -0.5,
+      "category": "invalid_or_unnecessary_refusal",
+      "failure_mode": "wrong_abstain_or_clarify_slot",
+      "matched": true
+    }
+  ]
+}

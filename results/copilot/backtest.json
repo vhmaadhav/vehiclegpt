@@ -1,0 +1,127 @@
+{
+  "schema": "vehiclegpt.copilot_backtest.v1",
+  "seed": 20261204,
+  "evaluation_split": {
+    "unit": "drive (index in load_drives output)",
+    "seed": 20261205,
+    "tuning_drives": 69,
+    "held_out_drives": 69,
+    "reported_on": "held_out_only",
+    "disclosure": "Thresholds were revised three times on the same null drives before this run, i.e. tuned on all drives. They are frozen here; the held-out half is used only for the numbers reported below, which are therefore not a fully independent estimate for the tuning-era choices."
+  },
+  "thresholds_fixed_before_run": {
+    "trend_window_min": 10.0,
+    "min_samples": 6,
+    "min_r2": 0.6,
+    "max_horizon_min": 30.0,
+    "arm_n": 2,
+    "clear_n": 3,
+    "key_cooldown_s": 300,
+    "spoken_gap_s": 120,
+    "battery_tiers_c": [
+      45.0,
+      50.0,
+      60.0
+    ]
+  },
+  "data": {
+    "drives_total": 138,
+    "drives_used": 69,
+    "driving_hours_null": 47.467,
+    "drives_excluded_no_in_drive_crossing_or_implausible_slope": 88,
+    "max_ramp_c_per_min_plausibility_cap": 1.0,
+    "ramp_slope_c_per_min_min_max": [
+      0.564,
+      0.999
+    ]
+  },
+  "thermal_ramp": {
+    "episodes": 29,
+    "recall": {
+      "k": 29,
+      "n": 29,
+      "value": 1.0,
+      "wilson95": [
+        0.8830302015002593,
+        1.0
+      ]
+    },
+    "lead_time_note": "Lead time is set by the seeded ramp design (ramp starts ~17 min before crossing), not a detection result.",
+    "median_lead_min": 17.0,
+    "median_lead_ci95_bootstrap": [
+      16.0,
+      18.0
+    ],
+    "lead_min_detected": [
+      17.0,
+      17.0,
+      15.0,
+      24.0,
+      16.0,
+      16.0,
+      20.0,
+      17.0,
+      21.0,
+      18.0,
+      20.0,
+      19.0,
+      18.0,
+      25.0,
+      14.0,
+      18.0,
+      14.0,
+      16.0,
+      7.0,
+      18.0,
+      15.0,
+      22.0,
+      18.0,
+      17.0,
+      14.0,
+      13.0,
+      18.0,
+      17.0,
+      13.0
+    ],
+    "precision_on_fault_drives": {
+      "tp": 67,
+      "fp_before_onset": 0,
+      "value": 1.0,
+      "wilson95": [
+        0.9457738606086981,
+        0.9999999999999998
+      ]
+    }
+  },
+  "null_drives": {
+    "false_alerts": 2,
+    "false_alerts_per_driving_hour": 0.042134831460674156,
+    "false_alerts_per_hour_ci95_bootstrap": [
+      0.0,
+      0.10818608005769924
+    ],
+    "by_family": {
+      "battery_temp": 2
+    },
+    "state_alerts_on_real_hot_or_low_readings": 2,
+    "trend_only_false_alerts_per_driving_hour": 0.0
+  },
+  "live_injector": {
+    "crossing_50c_seq": 10,
+    "first_alert_seq": 10,
+    "first_alert_temp_c": 51.22,
+    "first_alert_tier": "amber",
+    "first_alert_kind": "state",
+    "first_alert_source": "live_feed",
+    "lead_s_before_50c": 0,
+    "lead_min": 0.0,
+    "note": "12 s ramp, evaluated every 5 s on the 1 Hz ring. Negative or zero lead means the alert came at or after the crossing. Time axis is the frame sequence (1 s per frame)."
+  },
+  "targets": {
+    "false_alerts_per_h_lt": 0.5,
+    "recall_ge": 0.9,
+    "median_lead_min_ge": 3.0
+  },
+  "runtime_s": 1.6,
+  "note": "Held-out half only (see evaluation_split). Thermal ramp episodes: one seeded linear ramp per real store drive, crossing 50 C inside the drive. Only the ramp is synthetic; the rest of the drive is logged data, so the ramp carries the store's own battery-temperature noise and no extra sensor noise. Recall is therefore likely optimistic. Precision counts every battery alert on a fault drive from onset onwards as a true positive, including state alerts after the crossing. Null-drive false alerts include state alerts for real readings above a tier (9 cases), which are reported separately as trend-only false alerts."
+}

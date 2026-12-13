@@ -1,0 +1,986 @@
+{
+  "timestamp_utc": "2026-11-25T09:11:39+00:00",
+  "e5_dual_axis_vs_qsig": {
+    "n_scenarios": 20,
+    "dual_axis_quad_exact": "20/20",
+    "dual_axis_quad_accuracy": 1.0,
+    "normal_accepted": {
+      "single_axis": "4/6",
+      "dual_axis": "6/6"
+    },
+    "genuine_fault_preserved": {
+      "single_axis": "3/6",
+      "dual_axis": "6/6"
+    },
+    "sensor_or_ambiguous_abstained": {
+      "single_axis": "8/8",
+      "dual_axis": "8/8"
+    },
+    "rows": [
+      {
+        "id": "norm-drive-temp",
+        "gold": "HIGH_TRUST_NORMAL",
+        "single_axis_decision": "sufficient",
+        "single_axis_r_q": 1.0,
+        "dual_axis_quad": "HIGH_TRUST_NORMAL",
+        "dual_T": 1.0,
+        "dual_A": 0.0,
+        "dual_abstain": false,
+        "exact_match": true
+      },
+      {
+        "id": "norm-drive-soc",
+        "gold": "HIGH_TRUST_NORMAL",
+        "single_axis_decision": "sufficient",
+        "single_axis_r_q": 1.0,
+        "dual_axis_quad": "HIGH_TRUST_NORMAL",
+        "dual_T": 1.0,
+        "dual_A": 0.0,
+        "dual_abstain": false,
+        "exact_match": true
+      },
+      {
+        "id": "norm-drive-spd",
+        "gold": "HIGH_TRUST_NORMAL",
+        "single_axis_decision": "sufficient",
+        "single_axis_r_q": 1.0,
+        "dual_axis_quad": "HIGH_TRUST_NORMAL",
+        "dual_T": 1.0,
+        "dual_A": 0.0,
+        "dual_abstain": false,
+        "exact_match": true
+      },
+      {
+        "id": "norm-fastchg-temp",
+        "gold": "HIGH_TRUST_NORMAL",
+        "single_axis_decision": "sufficient",
+        "single_axis_r_q": 1.0,
+        "dual_axis_quad": "HIGH_TRUST_NORMAL",
+        "dual_T": 1.0,
+        "dual_A": 0.0,
+        "dual_abstain": false,
+        "exact_match": true
+      },
+      {
+        "id": "norm-fastchg-spd",
+        "gold": "HIGH_TRUST_NORMAL",
+        "single_axis_decision": "abstain",
+        "single_axis_r_q": 0.3523,
+        "dual_axis_quad": "HIGH_TRUST_NORMAL",
+        "dual_T": 0.9,
+        "dual_A": 0.0,
+        "dual_abstain": false,
+        "exact_match": true
+      },
+      {
+        "id": "norm-parked-spd",
+        "gold": "HIGH_TRUST_NORMAL",
+        "single_axis_decision": "abstain",
+        "single_axis_r_q": 0.3523,
+        "dual_axis_quad": "HIGH_TRUST_NORMAL",
+        "dual_T": 0.9,
+        "dual_A": 0.0,
+        "dual_abstain": false,
+        "exact_match": true
+      },
+      {
+        "id": "fault-thermal-1",
+        "gold": "HIGH_TRUST_FAULT",
+        "single_axis_decision": "abstain",
+        "single_axis_r_q": 0.5456,
+        "dual_axis_quad": "HIGH_TRUST_FAULT",
+        "dual_T": 0.896,
+        "dual_A": 0.9,
+        "dual_abstain": false,
+        "exact_match": true
+      },
+      {
+        "id": "fault-thermal-2",
+        "gold": "HIGH_TRUST_FAULT",
+        "single_axis_decision": "abstain",
+        "single_axis_r_q": 0.5456,
+        "dual_axis_quad": "HIGH_TRUST_FAULT",
+        "dual_T": 0.896,
+        "dual_A": 0.9,
+        "dual_abstain": false,
+        "exact_match": true
+      },
+      {
+        "id": "fault-thermal-3",
+        "gold": "HIGH_TRUST_FAULT",
+        "single_axis_decision": "abstain",
+        "single_axis_r_q": 0.5456,
+        "dual_axis_quad": "HIGH_TRUST_FAULT",
+        "dual_T": 0.896,
+        "dual_A": 0.9,
+        "dual_abstain": false,
+        "exact_match": true
+      },
+      {
+        "id": "fault-energy-high",
+        "gold": "HIGH_TRUST_FAULT",
+        "single_axis_decision": "sufficient",
+        "single_axis_r_q": 1.0,
+        "dual_axis_quad": "HIGH_TRUST_FAULT",
+        "dual_T": 1.0,
+        "dual_A": 0.65,
+        "dual_abstain": false,
+        "exact_match": true
+      },
+      {
+        "id": "fault-parked-drain",
+        "gold": "HIGH_TRUST_FAULT",
+        "single_axis_decision": "sufficient",
+        "single_axis_r_q": 1.0,
+        "dual_axis_quad": "HIGH_TRUST_FAULT",
+        "dual_T": 1.0,
+        "dual_A": 0.78,
+        "dual_abstain": false,
+        "exact_match": true
+      },
+      {
+        "id": "fault-low-soc",
+        "gold": "HIGH_TRUST_FAULT",
+        "single_axis_decision": "sufficient",
+        "single_axis_r_q": 1.0,
+        "dual_axis_quad": "HIGH_TRUST_FAULT",
+        "dual_T": 1.0,
+        "dual_A": 0.6,
+        "dual_abstain": false,
+        "exact_match": true
+      },
+      {
+        "id": "sensor-kelvin-temp",
+        "gold": "LOW_TRUST_SENSOR_FAULT",
+        "single_axis_decision": "abstain",
+        "single_axis_r_q": 0.2131,
+        "dual_axis_quad": "LOW_TRUST_SENSOR_FAULT",
+        "dual_T": 0.1,
+        "dual_A": 0.0,
+        "dual_abstain": true,
+        "exact_match": true
+      },
+      {
+        "id": "sensor-soc-spike",
+        "gold": "LOW_TRUST_SENSOR_FAULT",
+        "single_axis_decision": "abstain",
+        "single_axis_r_q": 0.3206,
+        "dual_axis_quad": "LOW_TRUST_SENSOR_FAULT",
+        "dual_T": 0.2,
+        "dual_A": 0.0,
+        "dual_abstain": true,
+        "exact_match": true
+      },
+      {
+        "id": "sensor-soc-stuck_at",
+        "gold": "LOW_TRUST_SENSOR_FAULT",
+        "single_axis_decision": "abstain",
+        "single_axis_r_q": 0.3523,
+        "dual_axis_quad": "LOW_TRUST_SENSOR_FAULT",
+        "dual_T": 0.25,
+        "dual_A": 0.0,
+        "dual_abstain": true,
+        "exact_match": true
+      },
+      {
+        "id": "sensor-soc-missing",
+        "gold": "LOW_TRUST_SENSOR_FAULT",
+        "single_axis_decision": "abstain",
+        "single_axis_r_q": 0.6001,
+        "dual_axis_quad": "LOW_TRUST_SENSOR_FAULT",
+        "dual_T": 0.53,
+        "dual_A": 0.0,
+        "dual_abstain": true,
+        "exact_match": true
+      },
+      {
+        "id": "sensor-soc-sign_inversion",
+        "gold": "LOW_TRUST_SENSOR_FAULT",
+        "single_axis_decision": "abstain",
+        "single_axis_r_q": 0.21,
+        "dual_axis_quad": "LOW_TRUST_SENSOR_FAULT",
+        "dual_T": 0.1,
+        "dual_A": 0.0,
+        "dual_abstain": true,
+        "exact_match": true
+      },
+      {
+        "id": "sensor-soc-unit_mismatch",
+        "gold": "LOW_TRUST_SENSOR_FAULT",
+        "single_axis_decision": "abstain",
+        "single_axis_r_q": 0.3583,
+        "dual_axis_quad": "LOW_TRUST_SENSOR_FAULT",
+        "dual_T": 0.2,
+        "dual_A": 0.0,
+        "dual_abstain": true,
+        "exact_match": true
+      },
+      {
+        "id": "investigate-step-90c",
+        "gold": "LOW_TRUST_INVESTIGATE",
+        "single_axis_decision": "abstain",
+        "single_axis_r_q": 0.2295,
+        "dual_axis_quad": "LOW_TRUST_INVESTIGATE",
+        "dual_T": 0.1,
+        "dual_A": 0.9,
+        "dual_abstain": true,
+        "exact_match": true
+      },
+      {
+        "id": "investigate-sparse-72c",
+        "gold": "LOW_TRUST_INVESTIGATE",
+        "single_axis_decision": "abstain",
+        "single_axis_r_q": 0.3142,
+        "dual_axis_quad": "LOW_TRUST_INVESTIGATE",
+        "dual_T": 0.2,
+        "dual_A": 0.9,
+        "dual_abstain": true,
+        "exact_match": true
+      }
+    ]
+  },
+  "e6_earliest_vs_multihypothesis": {
+    "n": 18,
+    "earliest_event": {
+      "top1": "3/18",
+      "top1_acc": 0.1667,
+      "top3": "3/18 (single-output)",
+      "false_positives": 3,
+      "abstention_capable": false
+    },
+    "multi_hypothesis_ranking": {
+      "n": 18,
+      "top1": "18/18",
+      "top1_acc": 1.0,
+      "top3": "18/18",
+      "top3_acc": 1.0,
+      "false_positives": 0,
+      "ambiguous_or_abstained": 1,
+      "mean_margin_top2": 0.8966,
+      "median_detection_delay_s": 240,
+      "rows": [
+        {
+          "id": "diag-load-1",
+          "gold": "high_charge_discharge_load",
+          "pred_top1": "high_charge_discharge_load",
+          "top3": [
+            "high_charge_discharge_load",
+            "unknown_unexplained",
+            "cooling_system_abnormality"
+          ],
+          "top_conf": 0.9693,
+          "margin_top2": 0.956,
+          "ambiguous": false,
+          "top1_ok": true,
+          "delay_s": 0
+        },
+        {
+          "id": "diag-load-2",
+          "gold": "high_charge_discharge_load",
+          "pred_top1": "high_charge_discharge_load",
+          "top3": [
+            "high_charge_discharge_load",
+            "unknown_unexplained",
+            "cooling_system_abnormality"
+          ],
+          "top_conf": 0.9693,
+          "margin_top2": 0.956,
+          "ambiguous": false,
+          "top1_ok": true,
+          "delay_s": 240
+        },
+        {
+          "id": "diag-load-3",
+          "gold": "high_charge_discharge_load",
+          "pred_top1": "high_charge_discharge_load",
+          "top3": [
+            "high_charge_discharge_load",
+            "unknown_unexplained",
+            "cooling_system_abnormality"
+          ],
+          "top_conf": 0.9693,
+          "margin_top2": 0.956,
+          "ambiguous": false,
+          "top1_ok": true,
+          "delay_s": 60
+        },
+        {
+          "id": "diag-cool-1",
+          "gold": "cooling_system_abnormality",
+          "pred_top1": "cooling_system_abnormality",
+          "top3": [
+            "cooling_system_abnormality",
+            "unknown_unexplained",
+            "high_charge_discharge_load"
+          ],
+          "top_conf": 0.9456,
+          "margin_top2": 0.9208,
+          "ambiguous": false,
+          "top1_ok": true,
+          "delay_s": 480
+        },
+        {
+          "id": "diag-cool-2",
+          "gold": "cooling_system_abnormality",
+          "pred_top1": "cooling_system_abnormality",
+          "top3": [
+            "cooling_system_abnormality",
+            "unknown_unexplained",
+            "high_charge_discharge_load"
+          ],
+          "top_conf": 0.9456,
+          "margin_top2": 0.9208,
+          "ambiguous": false,
+          "top1_ok": true,
+          "delay_s": 780
+        },
+        {
+          "id": "diag-cool-3",
+          "gold": "cooling_system_abnormality",
+          "pred_top1": "cooling_system_abnormality",
+          "top3": [
+            "cooling_system_abnormality",
+            "unknown_unexplained",
+            "high_charge_discharge_load"
+          ],
+          "top_conf": 0.9456,
+          "margin_top2": 0.9208,
+          "ambiguous": false,
+          "top1_ok": true,
+          "delay_s": 480
+        },
+        {
+          "id": "diag-cell-1",
+          "gold": "cell_imbalance_internal_fault",
+          "pred_top1": "cell_imbalance_internal_fault",
+          "top3": [
+            "cell_imbalance_internal_fault",
+            "unknown_unexplained",
+            "high_charge_discharge_load"
+          ],
+          "top_conf": 0.9948,
+          "margin_top2": 0.9923,
+          "ambiguous": false,
+          "top1_ok": true,
+          "delay_s": 240
+        },
+        {
+          "id": "diag-cell-2",
+          "gold": "cell_imbalance_internal_fault",
+          "pred_top1": "cell_imbalance_internal_fault",
+          "top3": [
+            "cell_imbalance_internal_fault",
+            "unknown_unexplained",
+            "high_charge_discharge_load"
+          ],
+          "top_conf": 0.9948,
+          "margin_top2": 0.9923,
+          "ambiguous": false,
+          "top1_ok": true,
+          "delay_s": 0
+        },
+        {
+          "id": "diag-cell-3",
+          "gold": "cell_imbalance_internal_fault",
+          "pred_top1": "cell_imbalance_internal_fault",
+          "top3": [
+            "cell_imbalance_internal_fault",
+            "unknown_unexplained",
+            "high_charge_discharge_load"
+          ],
+          "top_conf": 0.9948,
+          "margin_top2": 0.9923,
+          "ambiguous": false,
+          "top1_ok": true,
+          "delay_s": 180
+        },
+        {
+          "id": "diag-amb-1",
+          "gold": "ambient_thermal_effect",
+          "pred_top1": "ambient_thermal_effect",
+          "top3": [
+            "ambient_thermal_effect",
+            "unknown_unexplained",
+            "cooling_system_abnormality"
+          ],
+          "top_conf": 0.8455,
+          "margin_top2": 0.7452,
+          "ambiguous": false,
+          "top1_ok": true,
+          "delay_s": 240
+        },
+        {
+          "id": "diag-amb-2",
+          "gold": "ambient_thermal_effect",
+          "pred_top1": "ambient_thermal_effect",
+          "top3": [
+            "ambient_thermal_effect",
+            "unknown_unexplained",
+            "cooling_system_abnormality"
+          ],
+          "top_conf": 0.8455,
+          "margin_top2": 0.7452,
+          "ambiguous": false,
+          "top1_ok": true,
+          "delay_s": 240
+        },
+        {
+          "id": "diag-sensor-kelvin",
+          "gold": "sensor_corruption",
+          "pred_top1": "sensor_corruption",
+          "top3": [
+            "sensor_corruption",
+            "unknown_unexplained",
+            "ambient_thermal_effect"
+          ],
+          "top_conf": 0.9927,
+          "margin_top2": 0.9865,
+          "ambiguous": false,
+          "top1_ok": true,
+          "delay_s": 240
+        },
+        {
+          "id": "diag-sensor-spike",
+          "gold": "sensor_corruption",
+          "pred_top1": "sensor_corruption",
+          "top3": [
+            "sensor_corruption",
+            "unknown_unexplained",
+            "ambient_thermal_effect"
+          ],
+          "top_conf": 0.9891,
+          "margin_top2": 0.981,
+          "ambiguous": false,
+          "top1_ok": true,
+          "delay_s": 240
+        },
+        {
+          "id": "diag-sensor-stuck",
+          "gold": "sensor_corruption",
+          "pred_top1": "sensor_corruption",
+          "top3": [
+            "sensor_corruption",
+            "ambient_thermal_effect",
+            "unknown_unexplained"
+          ],
+          "top_conf": 0.98,
+          "margin_top2": 0.9704,
+          "ambiguous": false,
+          "top1_ok": true,
+          "delay_s": 540
+        },
+        {
+          "id": "diag-en-hvac",
+          "gold": "hvac_auxiliary_load",
+          "pred_top1": "hvac_auxiliary_load",
+          "top3": [
+            "hvac_auxiliary_load",
+            "unknown_unexplained",
+            "battery_degradation_or_fault"
+          ],
+          "top_conf": 0.9364,
+          "margin_top2": 0.9118,
+          "ambiguous": false,
+          "top1_ok": true,
+          "delay_s": 240
+        },
+        {
+          "id": "diag-en-speed",
+          "gold": "high_speed_aero_drag",
+          "pred_top1": "high_speed_aero_drag",
+          "top3": [
+            "high_speed_aero_drag",
+            "unknown_unexplained",
+            "battery_degradation_or_fault"
+          ],
+          "top_conf": 0.9364,
+          "margin_top2": 0.9118,
+          "ambiguous": false,
+          "top1_ok": true,
+          "delay_s": 240
+        },
+        {
+          "id": "diag-en-cold",
+          "gold": "cold_ambient_effect",
+          "pred_top1": "cold_ambient_effect",
+          "top3": [
+            "cold_ambient_effect",
+            "unknown_unexplained",
+            "battery_degradation_or_fault"
+          ],
+          "top_conf": 0.9191,
+          "margin_top2": 0.8878,
+          "ambiguous": false,
+          "top1_ok": true,
+          "delay_s": 240
+        },
+        {
+          "id": "diag-unknown-sparse",
+          "gold": "unknown_unexplained",
+          "pred_top1": "unknown_unexplained",
+          "top3": [
+            "unknown_unexplained",
+            "cell_imbalance_internal_fault",
+            "cooling_system_abnormality"
+          ],
+          "top_conf": 0.514,
+          "margin_top2": 0.391,
+          "ambiguous": true,
+          "top1_ok": true,
+          "delay_s": null
+        }
+      ]
+    }
+  },
+  "e7_contradictory_evidence_ablation": {
+    "n": 18,
+    "without_contradictory": {
+      "n": 18,
+      "top1": "18/18",
+      "top1_acc": 1.0,
+      "top3": "18/18",
+      "top3_acc": 1.0,
+      "false_positives": 0,
+      "ambiguous_or_abstained": 3,
+      "mean_margin_top2": 0.7638,
+      "median_detection_delay_s": 240
+    },
+    "with_contradictory": {
+      "n": 18,
+      "top1": "18/18",
+      "top1_acc": 1.0,
+      "top3": "18/18",
+      "top3_acc": 1.0,
+      "false_positives": 0,
+      "ambiguous_or_abstained": 1,
+      "mean_margin_top2": 0.8966,
+      "median_detection_delay_s": 240
+    }
+  },
+  "e8_fixed_vs_next_best_evidence": {
+    "n_cases": 11,
+    "initial_partial_top1": "0/11",
+    "fixed_retrieval": {
+      "after_1_signal_top1": "2/11",
+      "mean_entropy_reduction_bits_step1": 0.2261,
+      "mean_signals_to_resolve": 3.27
+    },
+    "next_best_evidence_eig": {
+      "after_1_signal_top1": "3/11",
+      "mean_entropy_reduction_bits_step1": 0.5846,
+      "mean_signals_to_resolve": 2.45
+    }
+  },
+  "e9_cross_dataset_external": {
+    "renumics": {
+      "dataset": "renumics/synthetic-vehicle-fleet-telemetry (CC-BY-SA-4.0)",
+      "n_sessions": 10,
+      "models": [
+        "Hyundai_Ioniq_5",
+        "Kia_EV6",
+        "MB_EQS_350",
+        "Tesla_S",
+        "Tesla_Y"
+      ],
+      "natural_kelvin_caught": "10/10",
+      "natural_soc_accepted": "10/10",
+      "per_session": [
+        {
+          "session": "renumics_hyundai_ioniq_5_s47",
+          "model": "Hyundai_Ioniq_5",
+          "op_state": "DRIVING",
+          "kelvin_temp_quad": "LOW_TRUST_SENSOR_FAULT",
+          "soc_quad": "HIGH_TRUST_NORMAL",
+          "soc_T": 1.0
+        },
+        {
+          "session": "renumics_hyundai_ioniq_5_s65",
+          "model": "Hyundai_Ioniq_5",
+          "op_state": "DRIVING",
+          "kelvin_temp_quad": "LOW_TRUST_SENSOR_FAULT",
+          "soc_quad": "HIGH_TRUST_NORMAL",
+          "soc_T": 1.0
+        },
+        {
+          "session": "renumics_kia_ev6_s53",
+          "model": "Kia_EV6",
+          "op_state": "DRIVING",
+          "kelvin_temp_quad": "LOW_TRUST_SENSOR_FAULT",
+          "soc_quad": "HIGH_TRUST_NORMAL",
+          "soc_T": 0.9733
+        },
+        {
+          "session": "renumics_kia_ev6_s60",
+          "model": "Kia_EV6",
+          "op_state": "DRIVING",
+          "kelvin_temp_quad": "LOW_TRUST_SENSOR_FAULT",
+          "soc_quad": "HIGH_TRUST_NORMAL",
+          "soc_T": 1.0
+        },
+        {
+          "session": "renumics_mb_eqs_350_s51",
+          "model": "MB_EQS_350",
+          "op_state": "FAST_CHARGING",
+          "kelvin_temp_quad": "LOW_TRUST_SENSOR_FAULT",
+          "soc_quad": "HIGH_TRUST_NORMAL",
+          "soc_T": 1.0
+        },
+        {
+          "session": "renumics_mb_eqs_350_s98",
+          "model": "MB_EQS_350",
+          "op_state": "DRIVING",
+          "kelvin_temp_quad": "LOW_TRUST_SENSOR_FAULT",
+          "soc_quad": "HIGH_TRUST_NORMAL",
+          "soc_T": 1.0
+        },
+        {
+          "session": "renumics_tesla_s_s50",
+          "model": "Tesla_S",
+          "op_state": "DRIVING",
+          "kelvin_temp_quad": "LOW_TRUST_SENSOR_FAULT",
+          "soc_quad": "HIGH_TRUST_FAULT",
+          "soc_T": 1.0
+        },
+        {
+          "session": "renumics_tesla_s_s78",
+          "model": "Tesla_S",
+          "op_state": "DRIVING",
+          "kelvin_temp_quad": "LOW_TRUST_SENSOR_FAULT",
+          "soc_quad": "HIGH_TRUST_FAULT",
+          "soc_T": 1.0
+        },
+        {
+          "session": "renumics_tesla_y_s10",
+          "model": "Tesla_Y",
+          "op_state": "DRIVING",
+          "kelvin_temp_quad": "LOW_TRUST_SENSOR_FAULT",
+          "soc_quad": "HIGH_TRUST_NORMAL",
+          "soc_T": 1.0
+        },
+        {
+          "session": "renumics_tesla_y_s11",
+          "model": "Tesla_Y",
+          "op_state": "DRIVING",
+          "kelvin_temp_quad": "LOW_TRUST_SENSOR_FAULT",
+          "soc_quad": "HIGH_TRUST_NORMAL",
+          "soc_T": 1.0
+        }
+      ]
+    },
+    "tum_7ev": {
+      "dataset": "TUMFTM/electric-vehicle-uds-dataset (zenodo:17532823, CC BY 4.0)",
+      "n_vehicles": 7,
+      "natural_soc_accepted": "6/7",
+      "genuine_fault_preserved": "5/7",
+      "kelvin_corruption_caught": "7/7",
+      "per_vehicle": [
+        {
+          "vehicle_id": "CUP1",
+          "model": "CUPRA_Born",
+          "soc_quad": "HIGH_TRUST_NORMAL",
+          "soc_T": 1.0,
+          "fault_quad": "HIGH_TRUST_FAULT",
+          "fault_T": 0.896,
+          "fault_A": 0.9,
+          "kelvin_quad": "LOW_TRUST_SENSOR_FAULT",
+          "kelvin_T": 0.1
+        },
+        {
+          "vehicle_id": "CUP2",
+          "model": "CUPRA_Born",
+          "soc_quad": "HIGH_TRUST_NORMAL",
+          "soc_T": 1.0,
+          "fault_quad": "HIGH_TRUST_FAULT",
+          "fault_T": 0.896,
+          "fault_A": 0.9,
+          "kelvin_quad": "LOW_TRUST_SENSOR_FAULT",
+          "kelvin_T": 0.1
+        },
+        {
+          "vehicle_id": "CUP3",
+          "model": "CUPRA_Born",
+          "soc_quad": "HIGH_TRUST_NORMAL",
+          "soc_T": 1.0,
+          "fault_quad": "HIGH_TRUST_FAULT",
+          "fault_T": 0.896,
+          "fault_A": 0.9,
+          "kelvin_quad": "LOW_TRUST_SENSOR_FAULT",
+          "kelvin_T": 0.1
+        },
+        {
+          "vehicle_id": "CUP4",
+          "model": "CUPRA_Born",
+          "soc_quad": "HIGH_TRUST_NORMAL",
+          "soc_T": 1.0,
+          "fault_quad": "LOW_TRUST_INVESTIGATE",
+          "fault_T": 0.6742,
+          "fault_A": 0.9,
+          "kelvin_quad": "LOW_TRUST_SENSOR_FAULT",
+          "kelvin_T": 0.1
+        },
+        {
+          "vehicle_id": "CUP5",
+          "model": "CUPRA_Born",
+          "soc_quad": "HIGH_TRUST_NORMAL",
+          "soc_T": 1.0,
+          "fault_quad": "LOW_TRUST_INVESTIGATE",
+          "fault_T": 0.5517,
+          "fault_A": 0.9,
+          "kelvin_quad": "LOW_TRUST_SENSOR_FAULT",
+          "kelvin_T": 0.1
+        },
+        {
+          "vehicle_id": "ID1",
+          "model": "VW_ID3",
+          "soc_quad": "LOW_TRUST_SENSOR_FAULT",
+          "soc_T": 0.31,
+          "fault_quad": "HIGH_TRUST_FAULT",
+          "fault_T": 0.896,
+          "fault_A": 0.9,
+          "kelvin_quad": "LOW_TRUST_SENSOR_FAULT",
+          "kelvin_T": 0.1
+        },
+        {
+          "vehicle_id": "ID2",
+          "model": "VW_ID3",
+          "soc_quad": "HIGH_TRUST_NORMAL",
+          "soc_T": 1.0,
+          "fault_quad": "HIGH_TRUST_FAULT",
+          "fault_T": 0.896,
+          "fault_A": 0.9,
+          "kelvin_quad": "LOW_TRUST_SENSOR_FAULT",
+          "kelvin_T": 0.1
+        }
+      ]
+    },
+    "beihang": {
+      "dataset": "Beihang Real-World 515-EV Dataset (Nature Communications 2025, DOI:10.1038/s41467-025-56832-8, Zenodo:10656500, CC BY 4.0)",
+      "calibration": {
+        "calibration_vins": [
+          "gis_normal_0",
+          "gis_normal_1",
+          "gis_normal_2",
+          "gis_normal_3",
+          "gis_normal_4"
+        ],
+        "normal_temp_mean_c": 29.06,
+        "normal_temp_max_c": 32.5,
+        "normal_spread_max_mv": 0.0
+      },
+      "held_out_normal_accepted": "4/5",
+      "real_faults_detected_high_trust": "3/4",
+      "real_faults_diag_top3": "4/4",
+      "sensor_corruption_abstained": "10/10",
+      "per_vehicle": [
+        {
+          "vehicle_id": "gis_normal_5",
+          "group": "held_out_normal",
+          "fault_code": "NORMAL",
+          "quad_state": "HIGH_TRUST_NORMAL",
+          "T": 0.9,
+          "A": 0.0,
+          "abstain": false,
+          "stats": {
+            "max_spread_mv": 0.0,
+            "max_temp_c": 28.9,
+            "min_pack_v": 317.1,
+            "max_abs_curr_a": 12.5
+          },
+          "passed": true
+        },
+        {
+          "vehicle_id": "gis_normal_6",
+          "group": "held_out_normal",
+          "fault_code": "NORMAL",
+          "quad_state": "HIGH_TRUST_NORMAL",
+          "T": 0.9,
+          "A": 0.0,
+          "abstain": false,
+          "stats": {
+            "max_spread_mv": 0.0,
+            "max_temp_c": 31.8,
+            "min_pack_v": 310.8,
+            "max_abs_curr_a": 9.4
+          },
+          "passed": true
+        },
+        {
+          "vehicle_id": "gis_normal_7",
+          "group": "held_out_normal",
+          "fault_code": "NORMAL",
+          "quad_state": "HIGH_TRUST_NORMAL",
+          "T": 0.9,
+          "A": 0.0,
+          "abstain": false,
+          "stats": {
+            "max_spread_mv": 0.0,
+            "max_temp_c": 30.2,
+            "min_pack_v": 317.0,
+            "max_abs_curr_a": 12.0
+          },
+          "passed": true
+        },
+        {
+          "vehicle_id": "gis_normal_8",
+          "group": "held_out_normal",
+          "fault_code": "NORMAL",
+          "quad_state": "LOW_TRUST_SENSOR_FAULT",
+          "T": 0.25,
+          "A": 0.0,
+          "abstain": true,
+          "stats": {
+            "max_spread_mv": 0.0,
+            "max_temp_c": 29.9,
+            "min_pack_v": 306.5,
+            "max_abs_curr_a": 11.1
+          },
+          "passed": false
+        },
+        {
+          "vehicle_id": "gis_normal_9",
+          "group": "held_out_normal",
+          "fault_code": "NORMAL",
+          "quad_state": "HIGH_TRUST_NORMAL",
+          "T": 0.9,
+          "A": 0.0,
+          "abstain": false,
+          "stats": {
+            "max_spread_mv": 0.0,
+            "max_temp_c": 26.9,
+            "min_pack_v": 353.6,
+            "max_abs_curr_a": 11.8
+          },
+          "passed": true
+        },
+        {
+          "vehicle_id": "beihang_isc",
+          "group": "real_disassembly_fault",
+          "fault_code": "ISC",
+          "quad_state": "HIGH_TRUST_FAULT",
+          "T": 0.85,
+          "A": 0.92,
+          "abstain": false,
+          "diag_top1": "cell_imbalance_internal_fault",
+          "diag_top3": [
+            "cell_imbalance_internal_fault",
+            "ambient_thermal_effect",
+            "cooling_system_abnormality"
+          ],
+          "stats": {
+            "max_spread_mv": 1613.0,
+            "max_temp_c": 39.0,
+            "min_pack_v": 360.0,
+            "max_abs_curr_a": 4.7
+          },
+          "passed": true
+        },
+        {
+          "vehicle_id": "beihang_ea",
+          "group": "real_disassembly_fault",
+          "fault_code": "EA",
+          "quad_state": "HIGH_TRUST_FAULT",
+          "T": 0.85,
+          "A": 0.65,
+          "abstain": false,
+          "diag_top1": "unknown_unexplained",
+          "diag_top3": [
+            "unknown_unexplained",
+            "cell_imbalance_internal_fault",
+            "cooling_system_abnormality"
+          ],
+          "stats": {
+            "max_spread_mv": 98.0,
+            "max_temp_c": 38.0,
+            "min_pack_v": 358.1,
+            "max_abs_curr_a": 33.2
+          },
+          "passed": true
+        },
+        {
+          "vehicle_id": "beihang_tr",
+          "group": "real_disassembly_fault",
+          "fault_code": "TR",
+          "quad_state": "HIGH_TRUST_FAULT",
+          "T": 1.0,
+          "A": 0.92,
+          "abstain": false,
+          "diag_top1": "cell_imbalance_internal_fault",
+          "diag_top3": [
+            "cell_imbalance_internal_fault",
+            "high_charge_discharge_load",
+            "ambient_thermal_effect"
+          ],
+          "stats": {
+            "max_spread_mv": 1170.0,
+            "max_temp_c": 61.0,
+            "min_pack_v": 325.8,
+            "max_abs_curr_a": 152.4
+          },
+          "passed": true
+        },
+        {
+          "vehicle_id": "beihang_el",
+          "group": "real_disassembly_fault",
+          "fault_code": "EL",
+          "quad_state": "LOW_TRUST_INVESTIGATE",
+          "T": 0.25,
+          "A": 0.92,
+          "abstain": true,
+          "diag_top1": "sensor_corruption",
+          "diag_top3": [
+            "sensor_corruption",
+            "cell_imbalance_internal_fault",
+            "unknown_unexplained"
+          ],
+          "stats": {
+            "max_spread_mv": 263.0,
+            "max_temp_c": 36.0,
+            "min_pack_v": 371.3,
+            "max_abs_curr_a": 7.5
+          },
+          "passed": false
+        },
+        {
+          "vehicle_id": "gis_normal_5_corrupt",
+          "group": "injected_sensor_corruption",
+          "fault_code": "SENSOR_CORRUPT",
+          "kelvin_quad": "LOW_TRUST_SENSOR_FAULT",
+          "spike_quad": "LOW_TRUST_SENSOR_FAULT",
+          "passed": true
+        },
+        {
+          "vehicle_id": "gis_normal_6_corrupt",
+          "group": "injected_sensor_corruption",
+          "fault_code": "SENSOR_CORRUPT",
+          "kelvin_quad": "LOW_TRUST_SENSOR_FAULT",
+          "spike_quad": "LOW_TRUST_SENSOR_FAULT",
+          "passed": true
+        },
+        {
+          "vehicle_id": "gis_normal_7_corrupt",
+          "group": "injected_sensor_corruption",
+          "fault_code": "SENSOR_CORRUPT",
+          "kelvin_quad": "LOW_TRUST_SENSOR_FAULT",
+          "spike_quad": "LOW_TRUST_SENSOR_FAULT",
+          "passed": true
+        },
+        {
+          "vehicle_id": "gis_normal_8_corrupt",
+          "group": "injected_sensor_corruption",
+          "fault_code": "SENSOR_CORRUPT",
+          "kelvin_quad": "LOW_TRUST_SENSOR_FAULT",
+          "spike_quad": "LOW_TRUST_SENSOR_FAULT",
+          "passed": true
+        },
+        {
+          "vehicle_id": "gis_normal_9_corrupt",
+          "group": "injected_sensor_corruption",
+          "fault_code": "SENSOR_CORRUPT",
+          "kelvin_quad": "LOW_TRUST_SENSOR_FAULT",
+          "spike_quad": "LOW_TRUST_SENSOR_FAULT",
+          "passed": true
+        }
+      ]
+    }
+  }
+}

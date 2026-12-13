@@ -1,0 +1,423 @@
+{
+  "benchmark_scope": "CONTROLLED_CYBER_PHYSICAL_LABORATORY_NOT_EXTERNAL_DATASET",
+  "generated_utc": "2026-11-26T14:57:39.263672+00:00",
+  "total_scenarios": 14,
+  "arms": {
+    "FULL_INTEGRATED": {
+      "accuracy": 1.0,
+      "correct": 14,
+      "total": 14,
+      "operating_state_known": 13,
+      "cel_verified_count": 14,
+      "provenance_verified_count": 14,
+      "by_quadrant": {
+        "A": "3/3",
+        "B": "3/3",
+        "C": "3/3",
+        "D": "4/4",
+        "I": "1/1"
+      }
+    },
+    "ABLATE_NO_CANSEC": {
+      "accuracy": 0.4286,
+      "correct": 6,
+      "total": 14,
+      "operating_state_known": 13,
+      "cel_verified_count": 14,
+      "provenance_verified_count": 14,
+      "by_quadrant": {
+        "A": "3/3",
+        "B": "0/3",
+        "C": "3/3",
+        "D": "0/4",
+        "I": "0/1"
+      }
+    },
+    "ABLATE_NO_PHYSICS": {
+      "accuracy": 0.6429,
+      "correct": 9,
+      "total": 14,
+      "operating_state_known": 13,
+      "cel_verified_count": 14,
+      "provenance_verified_count": 14,
+      "by_quadrant": {
+        "A": "3/3",
+        "B": "3/3",
+        "C": "2/3",
+        "D": "0/4",
+        "I": "1/1"
+      }
+    },
+    "ABLATE_NO_QSIG": {
+      "accuracy": 1.0,
+      "correct": 14,
+      "total": 14,
+      "operating_state_known": 0,
+      "cel_verified_count": 14,
+      "provenance_verified_count": 14,
+      "by_quadrant": {
+        "A": "3/3",
+        "B": "3/3",
+        "C": "3/3",
+        "D": "4/4",
+        "I": "1/1"
+      }
+    },
+    "ABLATE_NO_CEL": {
+      "accuracy": 1.0,
+      "correct": 14,
+      "total": 14,
+      "operating_state_known": 13,
+      "cel_verified_count": 0,
+      "provenance_verified_count": 14,
+      "by_quadrant": {
+        "A": "3/3",
+        "B": "3/3",
+        "C": "3/3",
+        "D": "4/4",
+        "I": "1/1"
+      }
+    }
+  },
+  "full_integrated_cases": [
+    {
+      "id": "A1_normal_driving",
+      "quadrant": "A",
+      "expected": "NORMAL",
+      "predicted": "NORMAL",
+      "passed": true,
+      "axes": {
+        "measurement_trust": 1.0,
+        "cyber_integrity_status": "UNVERIFIABLE_CLEAN",
+        "cyber_confidence": 0.0,
+        "physical_abnormality": 0.0,
+        "independent_physical_abnormality": 0.0,
+        "diagnostic_support": 0.967
+      },
+      "compromised_channels": [],
+      "trustworthy_channels_count": 10,
+      "top_hypothesis": "normal_operation",
+      "next_action": "Routine Monitoring",
+      "cel_passed": true,
+      "provenance_verified": true,
+      "graph_nodes": 3,
+      "graph_edges": 1
+    },
+    {
+      "id": "A2_normal_fast_charging",
+      "quadrant": "A",
+      "expected": "NORMAL",
+      "predicted": "NORMAL",
+      "passed": true,
+      "axes": {
+        "measurement_trust": 1.0,
+        "cyber_integrity_status": "UNVERIFIABLE_CLEAN",
+        "cyber_confidence": 0.0,
+        "physical_abnormality": 0.0,
+        "independent_physical_abnormality": 0.0,
+        "diagnostic_support": 0.967
+      },
+      "compromised_channels": [],
+      "trustworthy_channels_count": 10,
+      "top_hypothesis": "normal_operation",
+      "next_action": "Routine Monitoring",
+      "cel_passed": true,
+      "provenance_verified": true,
+      "graph_nodes": 3,
+      "graph_edges": 1
+    },
+    {
+      "id": "A3_normal_highway_climb",
+      "quadrant": "A",
+      "expected": "NORMAL",
+      "predicted": "NORMAL",
+      "passed": true,
+      "axes": {
+        "measurement_trust": 1.0,
+        "cyber_integrity_status": "UNVERIFIABLE_CLEAN",
+        "cyber_confidence": 0.0,
+        "physical_abnormality": 0.0,
+        "independent_physical_abnormality": 0.0,
+        "diagnostic_support": 0.967
+      },
+      "compromised_channels": [],
+      "trustworthy_channels_count": 10,
+      "top_hypothesis": "normal_operation",
+      "next_action": "Routine Monitoring",
+      "cel_passed": true,
+      "provenance_verified": true,
+      "graph_nodes": 3,
+      "graph_edges": 1
+    },
+    {
+      "id": "B1_cyber_spoofing_driving",
+      "quadrant": "B",
+      "expected": "CYBER_COMPROMISE_ONLY",
+      "predicted": "CYBER_COMPROMISE_ONLY",
+      "passed": true,
+      "axes": {
+        "measurement_trust": 0.35,
+        "cyber_integrity_status": "SUSPECTED_COMPROMISE",
+        "cyber_confidence": 0.95,
+        "physical_abnormality": 0.0,
+        "independent_physical_abnormality": 0.0,
+        "diagnostic_support": 0.9131
+      },
+      "compromised_channels": [
+        "battery_temp_c"
+      ],
+      "trustworthy_channels_count": 9,
+      "top_hypothesis": "can_channel_compromise_only",
+      "next_action": "CAN Bus / ECU (battery_temp_c)",
+      "cel_passed": true,
+      "provenance_verified": true,
+      "graph_nodes": 3,
+      "graph_edges": 3
+    },
+    {
+      "id": "B2_cyber_replay_charging",
+      "quadrant": "B",
+      "expected": "CYBER_COMPROMISE_ONLY",
+      "predicted": "CYBER_COMPROMISE_ONLY",
+      "passed": true,
+      "axes": {
+        "measurement_trust": 0.35,
+        "cyber_integrity_status": "SUSPECTED_COMPROMISE",
+        "cyber_confidence": 0.95,
+        "physical_abnormality": 0.0,
+        "independent_physical_abnormality": 0.0,
+        "diagnostic_support": 0.9131
+      },
+      "compromised_channels": [
+        "battery_temp_c"
+      ],
+      "trustworthy_channels_count": 9,
+      "top_hypothesis": "can_channel_compromise_only",
+      "next_action": "CAN Bus / ECU (battery_temp_c)",
+      "cel_passed": true,
+      "provenance_verified": true,
+      "graph_nodes": 3,
+      "graph_edges": 3
+    },
+    {
+      "id": "B3_cyber_suppression_highway",
+      "quadrant": "B",
+      "expected": "CYBER_COMPROMISE_ONLY",
+      "predicted": "CYBER_COMPROMISE_ONLY",
+      "passed": true,
+      "axes": {
+        "measurement_trust": 0.45,
+        "cyber_integrity_status": "SUSPECTED_COMPROMISE",
+        "cyber_confidence": 0.8266,
+        "physical_abnormality": 0.0,
+        "independent_physical_abnormality": 0.0,
+        "diagnostic_support": 0.9131
+      },
+      "compromised_channels": [
+        "battery_temp_c"
+      ],
+      "trustworthy_channels_count": 9,
+      "top_hypothesis": "can_channel_compromise_only",
+      "next_action": "CAN Bus / ECU (battery_temp_c)",
+      "cel_passed": true,
+      "provenance_verified": true,
+      "graph_nodes": 3,
+      "graph_edges": 3
+    },
+    {
+      "id": "C1_cooling_fault_driving",
+      "quadrant": "C",
+      "expected": "PHYSICAL_FAULT_ONLY",
+      "predicted": "PHYSICAL_FAULT_ONLY",
+      "passed": true,
+      "axes": {
+        "measurement_trust": 1.0,
+        "cyber_integrity_status": "UNVERIFIABLE_CLEAN",
+        "cyber_confidence": 0.0,
+        "physical_abnormality": 1.0,
+        "independent_physical_abnormality": 0.94,
+        "diagnostic_support": 0.9806
+      },
+      "compromised_channels": [],
+      "trustworthy_channels_count": 10,
+      "top_hypothesis": "cooling_system_degradation",
+      "next_action": "Cooling System & Battery Modules",
+      "cel_passed": true,
+      "provenance_verified": true,
+      "graph_nodes": 11,
+      "graph_edges": 8
+    },
+    {
+      "id": "C2_cooling_fault_fast_charging",
+      "quadrant": "C",
+      "expected": "PHYSICAL_FAULT_ONLY",
+      "predicted": "PHYSICAL_FAULT_ONLY",
+      "passed": true,
+      "axes": {
+        "measurement_trust": 1.0,
+        "cyber_integrity_status": "UNVERIFIABLE_CLEAN",
+        "cyber_confidence": 0.0,
+        "physical_abnormality": 0.94,
+        "independent_physical_abnormality": 0.94,
+        "diagnostic_support": 0.9798
+      },
+      "compromised_channels": [],
+      "trustworthy_channels_count": 10,
+      "top_hypothesis": "cooling_system_degradation",
+      "next_action": "Cooling System & Battery Modules",
+      "cel_passed": true,
+      "provenance_verified": true,
+      "graph_nodes": 10,
+      "graph_edges": 7
+    },
+    {
+      "id": "C3_cooling_fault_highway",
+      "quadrant": "C",
+      "expected": "PHYSICAL_FAULT_ONLY",
+      "predicted": "PHYSICAL_FAULT_ONLY",
+      "passed": true,
+      "axes": {
+        "measurement_trust": 1.0,
+        "cyber_integrity_status": "UNVERIFIABLE_CLEAN",
+        "cyber_confidence": 0.0,
+        "physical_abnormality": 1.0,
+        "independent_physical_abnormality": 0.94,
+        "diagnostic_support": 0.9806
+      },
+      "compromised_channels": [],
+      "trustworthy_channels_count": 10,
+      "top_hypothesis": "cooling_system_degradation",
+      "next_action": "Cooling System & Battery Modules",
+      "cel_passed": true,
+      "provenance_verified": true,
+      "graph_nodes": 11,
+      "graph_edges": 8
+    },
+    {
+      "id": "D1_concurrent_spoof_cooling_driving",
+      "quadrant": "D",
+      "expected": "CONCURRENT_CYBER_AND_PHYSICAL",
+      "predicted": "CONCURRENT_CYBER_AND_PHYSICAL",
+      "passed": true,
+      "axes": {
+        "measurement_trust": 0.35,
+        "cyber_integrity_status": "SUSPECTED_COMPROMISE",
+        "cyber_confidence": 0.95,
+        "physical_abnormality": 0.94,
+        "independent_physical_abnormality": 0.94,
+        "diagnostic_support": 0.7289
+      },
+      "compromised_channels": [
+        "battery_temp_c"
+      ],
+      "trustworthy_channels_count": 9,
+      "top_hypothesis": "concurrent_cooling_degradation_and_can_tampering",
+      "next_action": "HV Battery Thermal / Cooling Loop",
+      "cel_passed": true,
+      "provenance_verified": true,
+      "graph_nodes": 11,
+      "graph_edges": 17
+    },
+    {
+      "id": "D2_concurrent_replay_cooling_charging",
+      "quadrant": "D",
+      "expected": "CONCURRENT_CYBER_AND_PHYSICAL",
+      "predicted": "CONCURRENT_CYBER_AND_PHYSICAL",
+      "passed": true,
+      "axes": {
+        "measurement_trust": 0.35,
+        "cyber_integrity_status": "SUSPECTED_COMPROMISE",
+        "cyber_confidence": 0.95,
+        "physical_abnormality": 0.94,
+        "independent_physical_abnormality": 0.94,
+        "diagnostic_support": 0.7289
+      },
+      "compromised_channels": [
+        "battery_temp_c"
+      ],
+      "trustworthy_channels_count": 9,
+      "top_hypothesis": "concurrent_cooling_degradation_and_can_tampering",
+      "next_action": "HV Battery Thermal / Cooling Loop",
+      "cel_passed": true,
+      "provenance_verified": true,
+      "graph_nodes": 10,
+      "graph_edges": 15
+    },
+    {
+      "id": "D3_concurrent_suppression_cooling_highway",
+      "quadrant": "D",
+      "expected": "CONCURRENT_CYBER_AND_PHYSICAL",
+      "predicted": "CONCURRENT_CYBER_AND_PHYSICAL",
+      "passed": true,
+      "axes": {
+        "measurement_trust": 0.45,
+        "cyber_integrity_status": "SUSPECTED_COMPROMISE",
+        "cyber_confidence": 0.8266,
+        "physical_abnormality": 0.94,
+        "independent_physical_abnormality": 0.94,
+        "diagnostic_support": 0.7289
+      },
+      "compromised_channels": [
+        "battery_temp_c"
+      ],
+      "trustworthy_channels_count": 9,
+      "top_hypothesis": "concurrent_cooling_degradation_and_can_tampering",
+      "next_action": "HV Battery Thermal / Cooling Loop",
+      "cel_passed": true,
+      "provenance_verified": true,
+      "graph_nodes": 11,
+      "graph_edges": 17
+    },
+    {
+      "id": "D4_concurrent_secoc_fail_cooling_driving",
+      "quadrant": "D",
+      "expected": "CONCURRENT_CYBER_AND_PHYSICAL",
+      "predicted": "CONCURRENT_CYBER_AND_PHYSICAL",
+      "passed": true,
+      "axes": {
+        "measurement_trust": 0.15,
+        "cyber_integrity_status": "CRYPTO_FAILED",
+        "cyber_confidence": 1.0,
+        "physical_abnormality": 0.94,
+        "independent_physical_abnormality": 0.94,
+        "diagnostic_support": 0.7289
+      },
+      "compromised_channels": [
+        "battery_temp_c"
+      ],
+      "trustworthy_channels_count": 9,
+      "top_hypothesis": "concurrent_cooling_degradation_and_can_tampering",
+      "next_action": "HV Battery Thermal / Cooling Loop",
+      "cel_passed": true,
+      "provenance_verified": true,
+      "graph_nodes": 11,
+      "graph_edges": 17
+    },
+    {
+      "id": "I1_compromised_no_independent_channels",
+      "quadrant": "I",
+      "expected": "INDETERMINATE",
+      "predicted": "INDETERMINATE",
+      "passed": true,
+      "axes": {
+        "measurement_trust": 0.25,
+        "cyber_integrity_status": "SUSPECTED_COMPROMISE",
+        "cyber_confidence": 0.95,
+        "physical_abnormality": 0.0,
+        "independent_physical_abnormality": 0.0,
+        "diagnostic_support": 0.7978
+      },
+      "compromised_channels": [
+        "battery_temp_c"
+      ],
+      "trustworthy_channels_count": 0,
+      "top_hypothesis": "indeterminate_insufficient_evidence",
+      "next_action": "Missing Corroborating Telemetry Channels",
+      "cel_passed": true,
+      "provenance_verified": true,
+      "graph_nodes": 3,
+      "graph_edges": 2
+    }
+  ],
+  "all_full_passed": true
+}

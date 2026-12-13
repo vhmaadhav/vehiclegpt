@@ -1,0 +1,69 @@
+{
+  "schema": "vehiclegpt.run_manifest.v1",
+  "generated_utc": "2026-12-04T06:07:05.450502+00:00",
+  "git_sha": "f6075e8cde245f15b1e2ff2b2e4e61035f255340",
+  "binary": {
+    "path": null,
+    "build": null,
+    "sha256": null,
+    "help_sha256": null
+  },
+  "gguf": {
+    "name": null,
+    "bytes": null,
+    "sha256": null
+  },
+  "adapter_sha256": null,
+  "grammar_sha256": null,
+  "dataset": {
+    "path": "/home/hermoine/vehiclegpt-v2/bench/ood_r2/ood_v1_spoken_en.jsonl",
+    "sha256": "19bba96b41da554fafcb4edd47a7d1b8374a864402dc44e4607374e96dee8fd6"
+  },
+  "harness": {
+    "path": "bench/eval_voice_accuracy_and_ttfa_pi5.py",
+    "sha256": "31190abbf2cb96fc67f06d910491a22e30e6c3b753e219d871e9a08df0870f79"
+  },
+  "host": {
+    "kernel": "Linux-6.18.50+rpt-rpi-2712-aarch64-with-glibc2.41",
+    "machine": "aarch64",
+    "firmware": "2026/05/26 16:01:25 \nCopyright (c) 2012 Broadcom\nversion 086b83e3 (release) (embedded)",
+    "cpu_mask": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cgroup_cap": {
+      "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p39522-i39523.scope",
+      "memory_max_bytes": 2147483648,
+      "memory_swap_max_bytes": 0,
+      "current_mib": 656.2,
+      "peak_mib": 705.1,
+      "canonical_cap_verified": true
+    },
+    "swap": {
+      "proc_swaps_lines": [
+        "/dev/zram0                              partition\t2097136\t\t0\t\t100"
+      ],
+      "host_swap_devices": 1
+    },
+    "governor": "ondemand",
+    "clock_mhz": {
+      "start": 1500.0,
+      "min": 1500.0,
+      "median": 1500.0,
+      "max": 1500.0,
+      "end": 1500.0
+    },
+    "throttled_flags": [
+      "0x0"
+    ],
+    "repack": true,
+    "threads": 2,
+    "ambient_c": null,
+    "cooler": "none"
+  },
+  "extra": {
+    "stage": "voice_hotwords_overbias_and_3dec_cost"
+  }
+}

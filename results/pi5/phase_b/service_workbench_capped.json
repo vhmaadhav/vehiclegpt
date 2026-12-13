@@ -1,0 +1,33 @@
+{
+  "endpoint": "/api/service/workbench?vehicle=synthetic&role=engineer",
+  "vehicle": "SYN-FLEET-01",
+  "data_window": {
+    "start_ts": 1790839800.0,
+    "end_ts": 1791290340.0,
+    "points": 600
+  },
+  "f5_source": "store_samples",
+  "uncached": {
+    "n": 15,
+    "p50_ms": 26.22,
+    "p95_ms": 30.64,
+    "max_ms": 40.57
+  },
+  "cached": {
+    "n": 50,
+    "p50_ms": 0.84,
+    "p95_ms": 0.91,
+    "max_ms": 1.09
+  },
+  "peak_rss_mib": 33.44,
+  "telemetry": {
+    "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p4317-i4318.scope",
+    "memory_max_bytes": 2147483648,
+    "memory_swap_max_bytes": 0,
+    "memory_peak_mib": 25.5,
+    "canonical_cap_verified": true,
+    "governor": "ondemand",
+    "clock_mhz": 2400.0,
+    "throttled": "0x0"
+  }
+}

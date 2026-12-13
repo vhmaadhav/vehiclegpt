@@ -1,0 +1,33 @@
+# 56-day composite for the retention test. Four 14-day blocks alternate mild and cold weeks and
+# highway and urban midday trips. Decimated for speed: CAN-FD every 30 s, VHAL every 60 s.
+name: eight_weeks
+description: 56-day composite for retention and faster-than-real-time output
+seed: 97
+days: 56
+emit: {canfd_period_s: 30, vhal_period_s: 60, parked_period_s: 600}
+templates:
+  am_commute: {start: "07:45", segments: [{profile: urban, minutes: 35}]}
+  pm_commute: {start: "18:15", segments: [{profile: urban, minutes: 40}]}
+  midday_urban: {start: "12:30", segments: [{profile: urban, minutes: 50}]}
+  midday_highway:
+    start: "12:30"
+    segments:
+      - {profile: urban, minutes: 8}
+      - {profile: highway, minutes: 40, cruise_kmh: [100, 110]}
+phases:
+  - days: [0, 13]
+    ambient_c: [15, 22]
+    hvac_kw: [0.3, 0.7]
+    trips: [am_commute, midday_urban, pm_commute]
+  - days: [14, 27]
+    ambient_c: [-2, 5]
+    hvac_kw: [1.9, 2.8]
+    trips: [am_commute, midday_highway, pm_commute]
+  - days: [28, 41]
+    ambient_c: [12, 18]
+    hvac_kw: [0.3, 0.6]
+    trips: [am_commute, midday_highway, pm_commute]
+  - days: [42, 55]
+    ambient_c: [-1, 6]
+    hvac_kw: [1.8, 2.6]
+    trips: [am_commute, midday_urban, pm_commute]

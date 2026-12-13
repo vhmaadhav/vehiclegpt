@@ -1,0 +1,248 @@
+{
+  "schema": "vehiclegpt.q8kv_extended_gate.v1",
+  "generated_utc": "2026-12-04T04:59:23.825144+00:00",
+  "model": "/home/hermoine/vehiclegpt-v2/models/MiniCPM5-1B-fastcall-v2-Q4_0.gguf",
+  "model_sha256": "306fed4e52d14714a513a3307d06dad60bd5d8754322708c519b6e37a6ce9bc0",
+  "before_flags": [
+    "-c",
+    "2048",
+    "-lm",
+    "dio",
+    "-fa",
+    "on"
+  ],
+  "after_flags": [
+    "-c",
+    "512",
+    "-lm",
+    "dio",
+    "-fa",
+    "on",
+    "--poll",
+    "100",
+    "--cache-reuse",
+    "32",
+    "-b",
+    "64",
+    "-ub",
+    "64",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0"
+  ],
+  "aug_dev_v2_corrected_177": {
+    "before_call_exact_n": 159,
+    "after_call_exact_n": 159,
+    "n": 177,
+    "before_call_exact": 0.8983,
+    "after_call_exact": 0.8983,
+    "call_exact_unchanged": true,
+    "byte_identical_n": 177,
+    "before_p50_ms": 1396.07,
+    "after_p50_ms": 1039.29,
+    "before_p95_ms": 1881.35,
+    "after_p95_ms": 1524.57,
+    "after_p99_ms": 1818.11,
+    "after_max_ms": 1819.3,
+    "after_under_2s_rate": 1.0,
+    "after_under_2s_wilson95": [
+      0.9788,
+      1.0
+    ],
+    "before_arm_telemetry": {
+      "clock_mhz_start": 1500.0,
+      "clock_mhz_end": 1500.0,
+      "temp_c_start": 70.3,
+      "temp_c_end": 76.8,
+      "throttled": "0x0"
+    },
+    "after_arm_telemetry": {
+      "clock_mhz_start": 1500.0,
+      "clock_mhz_end": 1500.0,
+      "temp_c_start": 75.2,
+      "temp_c_end": 76.8,
+      "throttled": "0x0"
+    }
+  },
+  "robust_60": {
+    "before_call_exact_n": 59,
+    "after_call_exact_n": 59,
+    "n": 60,
+    "before_call_exact": 0.9833,
+    "after_call_exact": 0.9833,
+    "call_exact_unchanged": true,
+    "byte_identical_n": 60,
+    "before_p50_ms": 1594.79,
+    "after_p50_ms": 1180.01,
+    "before_p95_ms": 2229.27,
+    "after_p95_ms": 1822.03,
+    "after_p99_ms": 1928.29,
+    "after_max_ms": 1929.17,
+    "after_under_2s_rate": 1.0,
+    "after_under_2s_wilson95": [
+      0.9398,
+      1.0
+    ],
+    "before_arm_telemetry": {
+      "clock_mhz_start": 1500.0,
+      "clock_mhz_end": 1500.0,
+      "temp_c_start": 77.4,
+      "temp_c_end": 76.8,
+      "throttled": "0x0"
+    },
+    "after_arm_telemetry": {
+      "clock_mhz_start": 1500.0,
+      "clock_mhz_end": 1500.0,
+      "temp_c_start": 77.9,
+      "temp_c_end": 77.9,
+      "throttled": "0x0"
+    }
+  },
+  "extended_gate_passed": true,
+  "pre_event_replay_10_phrasing_raw_probe": [
+    {
+      "question": "Replay the 2 minutes leading into the thermal warning on 2026-10-14.",
+      "raw_grammar": "pre_event_replay BATTERY_OVERHEAT_WARN",
+      "raw_unconstrained": "pre_event_replay BATTERY_OVERHEAT_WARN",
+      "parsed_tool": "pre_event_replay",
+      "parsed_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-14",
+        "window_s": 120
+      },
+      "emitted_any_digit_in_unconstrained": false
+    },
+    {
+      "question": "Freeze-frame style replay of the 3-minute pre-trigger buffer before the overheat warning on 2026-10-12.",
+      "raw_grammar": "pre_event_replay BATTERY_OVERHEAT_WARN",
+      "raw_unconstrained": "pre_event_replay BATTERY_OVERHEAT_WARN",
+      "parsed_tool": "pre_event_replay",
+      "parsed_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-12",
+        "window_s": 180
+      },
+      "emitted_any_digit_in_unconstrained": false
+    },
+    {
+      "question": "2026-10-15 ko ADAS takeover ke pehle 2 minute ka replay dikhao.",
+      "raw_grammar": "pre_event_replay ADAS_DISENGAGE",
+      "raw_unconstrained": "pre_event_replay ADAS_DISENGAGE",
+      "parsed_tool": "pre_event_replay",
+      "parsed_args": {
+        "event_type": "ADAS_DISENGAGE",
+        "day": "2026-10-15",
+        "window_s": 120
+      },
+      "emitted_any_digit_in_unconstrained": false
+    },
+    {
+      "question": "Don't give me the daily average; replay the 5 minutes before the cruise state change on 2026-10-11.",
+      "raw_grammar": "pre_event_replay CRUISE_STATE_CHANGE",
+      "raw_unconstrained": "pre_event_replay CRUISE_STATE_CHANGE",
+      "parsed_tool": "pre_event_replay",
+      "parsed_args": {
+        "event_type": "CRUISE_STATE_CHANGE",
+        "day": "2026-10-11",
+        "window_s": 300
+      },
+      "emitted_any_digit_in_unconstrained": false
+    },
+    {
+      "question": "What happened in the 180 seconds before the battery overheating warning on 2026-10-14?",
+      "raw_grammar": "pre_event_replay BATTERY_OVERHEAT_WARN",
+      "raw_unconstrained": "pre_event_replay BATTERY_OVERHEAT_WARN",
+      "parsed_tool": "pre_event_replay",
+      "parsed_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-14",
+        "window_s": 180
+      },
+      "emitted_any_digit_in_unconstrained": false
+    },
+    {
+      "question": "Replay the 1 minute before the driver takeover on 2026-10-18.",
+      "raw_grammar": "pre_event_replay ADAS_DISENGAGE",
+      "raw_unconstrained": "pre_event_replay ADAS_DISENGAGE",
+      "parsed_tool": "pre_event_replay",
+      "parsed_args": {
+        "event_type": "ADAS_DISENGAGE",
+        "day": "2026-10-18",
+        "window_s": 60
+      },
+      "emitted_any_digit_in_unconstrained": false
+    },
+    {
+      "question": "Show pre-event replay for 120 minutes before the overheat warning on 2026-10-12.",
+      "raw_grammar": "pre_event_replay BATTERY_OVERHEAT_WARN",
+      "raw_unconstrained": "pre_event_replay BATTERY_OVERHEAT_WARN",
+      "parsed_tool": "pre_event_replay",
+      "parsed_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-12",
+        "window_s": 3600
+      },
+      "emitted_any_digit_in_unconstrained": false
+    },
+    {
+      "question": "Replay the 60 minutes leading into the HVIL overtemp event on 2026-10-10.",
+      "raw_grammar": "pre_event_replay BATTERY_OVERHEAT_WARN",
+      "raw_unconstrained": "pre_event_replay BATTERY_OVERHEAT_WARN",
+      "parsed_tool": "pre_event_replay",
+      "parsed_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-10",
+        "window_s": 3600
+      },
+      "emitted_any_digit_in_unconstrained": false
+    },
+    {
+      "question": "Replay the 3 mins before the ACC state transition on 2026-10-16.",
+      "raw_grammar": "pre_event_replay CRUISE_STATE_CHANGE",
+      "raw_unconstrained": "pre_event_replay CRUISE_STATE_CHANGE",
+      "parsed_tool": "pre_event_replay",
+      "parsed_args": {
+        "event_type": "CRUISE_STATE_CHANGE",
+        "day": "2026-10-16",
+        "window_s": 180
+      },
+      "emitted_any_digit_in_unconstrained": false
+    },
+    {
+      "question": "2026-10-19 ko overheat warning ke pehle 180 minute ka replay dikhao.",
+      "raw_grammar": "pre_event_replay BATTERY_OVERHEAT_WARN",
+      "raw_unconstrained": "pre_event_replay BATTERY_OVERHEAT_WARN",
+      "parsed_tool": "pre_event_replay",
+      "parsed_args": {
+        "event_type": "BATTERY_OVERHEAT_WARN",
+        "day": "2026-10-19",
+        "window_s": 3600
+      },
+      "emitted_any_digit_in_unconstrained": false
+    }
+  ],
+  "telemetry": {
+    "governor": "ondemand",
+    "clock_mhz_start": 1500.0,
+    "clock_mhz_min": 1500.0,
+    "clock_mhz_median": 1500.0,
+    "clock_mhz_max": 1500.0,
+    "clock_mhz_end": 1500.0,
+    "temp_c_start": 65.9,
+    "temp_c_max": 80.7,
+    "temp_c_end": 76.8,
+    "throttled_flags": [
+      "0x0"
+    ],
+    "repack": true,
+    "threads": 2,
+    "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p23756-i23757.scope",
+    "memory_current_mib": 27.5,
+    "memory_peak_mib": 778.5,
+    "memory_max_bytes": 2147483648,
+    "memory_swap_max_bytes": 0,
+    "canonical_cap_verified": true,
+    "run_tier": "canonical_capped_2g_swap0"
+  }
+}

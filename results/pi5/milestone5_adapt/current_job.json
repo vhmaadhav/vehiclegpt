@@ -1,0 +1,22 @@
+{
+ "cmd": "systemd-run --user --scope -p MemoryMax=2G -p MemorySwapMax=0 -- taskset -c 2,3 unshare -r -n bash -lc '\n       set -euo pipefail\n       ip link set lo up\n       export PYTHONPATH=~/vehiclegpt/voice/site-packages:${PYTHONPATH:-}\n       export VEHICLEGPT_VOICE_DIR=~/vehiclegpt/voice/models\n       cd ~/vehiclegpt/repo\n       python3 safety/pi5_coresidency_proof.py          --binary ~/vehiclegpt/llama.cpp/build-kai/bin/llama-server          --model ~/vehiclegpt/models/MiniCPM5-1B-Q4_K_M.gguf          --voice-dir ~/vehiclegpt/voice/models          --threads 2 --voice-threads 2          --ctx 1024 --batch-size 256 --load-mode dio --eavr          --out ~/vehiclegpt/results/milestone5_adapt/m5_coresidency_pi5.json\n     '",
+ "csv": "/home/hermoine/vehiclegpt/results/milestone5_adapt/milestone5-pi5-coresidency-20261126-133442.csv",
+ "elapsed_s": 58.8,
+ "exit_code": 0,
+ "kill_at_c": 80.0,
+ "log": "/home/hermoine/vehiclegpt/results/milestone5_adapt/milestone5-pi5-coresidency-20261126-133442.log",
+ "max_temp_c": 67.75,
+ "name": "milestone5-pi5-coresidency",
+ "pause_at_c": 75.0,
+ "paused": false,
+ "paused_s": 0.0,
+ "pauses": 0,
+ "pid": 3302,
+ "resume_at_c": 65.0,
+ "started": 1795680282.0650213,
+ "state": "done",
+ "temp_c": 65.0,
+ "throttled_after": "0x0",
+ "throttled_before": "0x0",
+ "updated": 1795680340.8690174
+}

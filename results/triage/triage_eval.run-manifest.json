@@ -1,0 +1,88 @@
+{
+  "schema": "vehiclegpt.run_manifest.v1",
+  "generated_utc": "2026-12-04T07:45:24.394216+00:00",
+  "git_sha": "3b1856d6d5020a1ad55e0d0d9bbde6b014bc47e3",
+  "binary": {
+    "path": null,
+    "build": null,
+    "sha256": null,
+    "help_sha256": null
+  },
+  "gguf": {
+    "name": null,
+    "bytes": null,
+    "sha256": null
+  },
+  "adapter_sha256": null,
+  "grammar_sha256": null,
+  "dataset": {
+    "path": null,
+    "sha256": null
+  },
+  "harness": {
+    "path": "/home/maadhav/Documents/Development/vsl-wt-claude3/bench/eval_triage_session.py",
+    "sha256": "982b1327e44258e8b62197bcc56505ccc3704fe431de5bc511abb24d4897ab3b"
+  },
+  "host": {
+    "kernel": "Linux-7.2.15-4-omarchy-x86_64-with-glibc2.44",
+    "machine": "x86_64",
+    "firmware": null,
+    "cpu_mask": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "cgroup_cap": {
+      "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/app-com.anthropic.Claude-5282.scope",
+      "memory_max_bytes": "max",
+      "memory_swap_max_bytes": "max",
+      "current_mib": 5085.3,
+      "peak_mib": 7481.2,
+      "canonical_cap_verified": false
+    },
+    "swap": {
+      "proc_swaps_lines": [
+        "/swap/swapfile                          file\t\t15450776\t0\t\t0",
+        "/dev/zram0                              partition\t15446012\t5258728\t\t100"
+      ],
+      "host_swap_devices": 2
+    },
+    "governor": "powersave",
+    "clock_mhz": {
+      "start": 1991.4,
+      "min": null,
+      "median": null,
+      "max": null,
+      "end": 1991.4
+    },
+    "throttled_flags": [],
+    "repack": null,
+    "threads": null,
+    "ambient_c": null,
+    "cooler": "none"
+  },
+  "extra": {
+    "input_sha256": {
+      "bench/eval_triage_session.py": "982b1327e44258e8b62197bcc56505ccc3704fe431de5bc511abb24d4897ab3b",
+      "demo/triage_session.py": "354192e6626fbc4539b8372040e9514f565e2a2c15e831572b89a903f9228e4e",
+      "demo/service_features.py": "47f79a24382a9e2938ce86f270ce0fc49e19603089c5ccaf1a5b31567b036b73",
+      "demo/catalogue.py": "ad98506744064884ea0ec7bd6efcb33d58835553f2b2f0a21a7845cdc9650c9f",
+      "cel/verifier.py": "cbf5379be51b0d8a86176e7e06982a77047da38a6f275d5b89bd66f0162913f6"
+    },
+    "eval": "triage_session",
+    "episodes_per_class": 80
+  }
+}

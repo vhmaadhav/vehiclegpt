@@ -1,0 +1,12 @@
+{
+  "complete": true,
+  "expected_job": "agent-eval-k0-off",
+  "expected_sha": "3b40dec",
+  "events": [
+    {
+      "id": "QeZELRkuX6OI",
+      "time": 1795966168,
+      "message": "dtg custom 3b40dec exit=0 runtime=1444.8s job=agent-eval-k0-off"
+    }
+  ]
+}

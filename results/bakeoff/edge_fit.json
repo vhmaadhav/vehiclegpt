@@ -1,0 +1,58 @@
+{
+ "MiniCPM5-1B (control)": {
+  "total_params": 1080557568,
+  "block_params": 679477248,
+  "q4_0_bytes": 667904000.0,
+  "kv_2048_bytes": 50331648,
+  "q4_plus_kv_gib": 0.669,
+  "head_params": 200540160,
+  "pi_decode_tok_s_est": 19.0,
+  "pi_prefill_tok_s_est": 82.0,
+  "q4_0_mib": 637.0,
+  "kv_2048_mib": 48.0,
+  "flag_over_1_3_gib": false,
+  "total_params_b": 1.081
+ },
+ "Qwen2.5-1.5B-Instruct": {
+  "total_params": 1543569408,
+  "block_params": 1310195712,
+  "q4_0_bytes": 936813056.0,
+  "kv_2048_bytes": 58720256,
+  "q4_plus_kv_gib": 0.927,
+  "head_params": 233373696,
+  "pi_decode_tok_s_est": 11.2,
+  "pi_prefill_tok_s_est": 42.5,
+  "q4_0_mib": 893.0,
+  "kv_2048_mib": 56.0,
+  "flag_over_1_3_gib": false,
+  "total_params_b": 1.544
+ },
+ "Qwen3-1.7B": {
+  "total_params": 1720451072,
+  "block_params": 1409286144,
+  "q4_0_bytes": 1056364544.0,
+  "kv_2048_bytes": 234881024,
+  "q4_plus_kv_gib": 1.203,
+  "head_params": 311164928,
+  "pi_decode_tok_s_est": 9.9,
+  "pi_prefill_tok_s_est": 39.5,
+  "q4_0_mib": 1007.0,
+  "kv_2048_mib": 224.0,
+  "flag_over_1_3_gib": false,
+  "total_params_b": 1.72
+ },
+ "SmolLM2-1.7B-Instruct": {
+  "total_params": 1711276032,
+  "block_params": 1610612736,
+  "q4_0_bytes": 996933632.0,
+  "kv_2048_bytes": 402653184,
+  "q4_plus_kv_gib": 1.303,
+  "head_params": 100663296,
+  "pi_decode_tok_s_est": 10.5,
+  "pi_prefill_tok_s_est": 34.6,
+  "q4_0_mib": 951.0,
+  "kv_2048_mib": 384.0,
+  "flag_over_1_3_gib": true,
+  "total_params_b": 1.711
+ }
+}

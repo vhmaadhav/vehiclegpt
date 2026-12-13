@@ -1,0 +1,333 @@
+{
+  "timestamp_utc": "2026-11-26T07:59:19+00:00",
+  "origin_note": "Controlled deterministic fault injections derived from healthy baselines (never described as naturally observed faults).",
+  "total_trajectories": 30,
+  "summary": {
+    "detected_count": 14,
+    "median_delay_s": 210.0,
+    "p95_delay_s": 510.0,
+    "false_alarms_per_vehicle_hour": 0.0,
+    "fault_detection_recall": 0.9333,
+    "missed_faults": [
+      "intermittent_fault__severe"
+    ],
+    "corruption_detected": "5/5",
+    "missing_data_indeterminate": "5/5",
+    "by_severity": {
+      "mild": {
+        "detected": "5/5",
+        "median_delay_s": 330.0
+      },
+      "moderate": {
+        "detected": "5/5",
+        "median_delay_s": 210.0
+      },
+      "severe": {
+        "detected": "4/5",
+        "median_delay_s": 210.0
+      }
+    }
+  },
+  "trajectories": [
+    {
+      "trajectory_id": "gradual_sensor_drift__clean",
+      "scenario": "gradual_sensor_drift",
+      "variant": "clean",
+      "origin": "clean_baseline",
+      "expected_outcome": "NORMAL",
+      "final_temporal_state": "NORMAL",
+      "detection_delay_s": null,
+      "passed": true
+    },
+    {
+      "trajectory_id": "gradual_sensor_drift__mild",
+      "scenario": "gradual_sensor_drift",
+      "variant": "mild",
+      "origin": "deterministic_injection",
+      "expected_outcome": "FAULT_OR_DRIFT",
+      "final_temporal_state": "CONFIRMED_EVIDENCE",
+      "detection_delay_s": 510,
+      "passed": true
+    },
+    {
+      "trajectory_id": "gradual_sensor_drift__moderate",
+      "scenario": "gradual_sensor_drift",
+      "variant": "moderate",
+      "origin": "deterministic_injection",
+      "expected_outcome": "FAULT_OR_DRIFT",
+      "final_temporal_state": "CONFIRMED_EVIDENCE",
+      "detection_delay_s": 330,
+      "passed": true
+    },
+    {
+      "trajectory_id": "gradual_sensor_drift__severe",
+      "scenario": "gradual_sensor_drift",
+      "variant": "severe",
+      "origin": "deterministic_injection",
+      "expected_outcome": "FAULT_OR_DRIFT",
+      "final_temporal_state": "CONFIRMED_EVIDENCE",
+      "detection_delay_s": 210,
+      "passed": true
+    },
+    {
+      "trajectory_id": "gradual_sensor_drift__sensor_corruption",
+      "scenario": "gradual_sensor_drift",
+      "variant": "sensor_corruption",
+      "origin": "deterministic_injection",
+      "expected_outcome": "SENSOR_CORRUPTION",
+      "final_temporal_state": "INDETERMINATE",
+      "detection_delay_s": null,
+      "passed": true
+    },
+    {
+      "trajectory_id": "gradual_sensor_drift__missing_data",
+      "scenario": "gradual_sensor_drift",
+      "variant": "missing_data",
+      "origin": "deterministic_injection",
+      "expected_outcome": "INDETERMINATE",
+      "final_temporal_state": "INDETERMINATE",
+      "detection_delay_s": null,
+      "passed": true
+    },
+    {
+      "trajectory_id": "sudden_step_change__clean",
+      "scenario": "sudden_step_change",
+      "variant": "clean",
+      "origin": "clean_baseline",
+      "expected_outcome": "NORMAL",
+      "final_temporal_state": "NORMAL",
+      "detection_delay_s": null,
+      "passed": true
+    },
+    {
+      "trajectory_id": "sudden_step_change__mild",
+      "scenario": "sudden_step_change",
+      "variant": "mild",
+      "origin": "deterministic_injection",
+      "expected_outcome": "FAULT_OR_DRIFT",
+      "final_temporal_state": "CONFIRMED_EVIDENCE",
+      "detection_delay_s": 90,
+      "passed": true
+    },
+    {
+      "trajectory_id": "sudden_step_change__moderate",
+      "scenario": "sudden_step_change",
+      "variant": "moderate",
+      "origin": "deterministic_injection",
+      "expected_outcome": "FAULT_OR_DRIFT",
+      "final_temporal_state": "CONFIRMED_EVIDENCE",
+      "detection_delay_s": 90,
+      "passed": true
+    },
+    {
+      "trajectory_id": "sudden_step_change__severe",
+      "scenario": "sudden_step_change",
+      "variant": "severe",
+      "origin": "deterministic_injection",
+      "expected_outcome": "FAULT_OR_DRIFT",
+      "final_temporal_state": "CONFIRMED_EVIDENCE",
+      "detection_delay_s": 330,
+      "passed": true
+    },
+    {
+      "trajectory_id": "sudden_step_change__sensor_corruption",
+      "scenario": "sudden_step_change",
+      "variant": "sensor_corruption",
+      "origin": "deterministic_injection",
+      "expected_outcome": "SENSOR_CORRUPTION",
+      "final_temporal_state": "INDETERMINATE",
+      "detection_delay_s": null,
+      "passed": true
+    },
+    {
+      "trajectory_id": "sudden_step_change__missing_data",
+      "scenario": "sudden_step_change",
+      "variant": "missing_data",
+      "origin": "deterministic_injection",
+      "expected_outcome": "INDETERMINATE",
+      "final_temporal_state": "INDETERMINATE",
+      "detection_delay_s": null,
+      "passed": true
+    },
+    {
+      "trajectory_id": "intermittent_fault__clean",
+      "scenario": "intermittent_fault",
+      "variant": "clean",
+      "origin": "clean_baseline",
+      "expected_outcome": "NORMAL",
+      "final_temporal_state": "NORMAL",
+      "detection_delay_s": null,
+      "passed": true
+    },
+    {
+      "trajectory_id": "intermittent_fault__mild",
+      "scenario": "intermittent_fault",
+      "variant": "mild",
+      "origin": "deterministic_injection",
+      "expected_outcome": "FAULT_OR_DRIFT",
+      "final_temporal_state": "CONFIRMED_EVIDENCE",
+      "detection_delay_s": 90,
+      "passed": true
+    },
+    {
+      "trajectory_id": "intermittent_fault__moderate",
+      "scenario": "intermittent_fault",
+      "variant": "moderate",
+      "origin": "deterministic_injection",
+      "expected_outcome": "FAULT_OR_DRIFT",
+      "final_temporal_state": "INVESTIGATE",
+      "detection_delay_s": 90,
+      "passed": true
+    },
+    {
+      "trajectory_id": "intermittent_fault__severe",
+      "scenario": "intermittent_fault",
+      "variant": "severe",
+      "origin": "deterministic_injection",
+      "expected_outcome": "FAULT_OR_DRIFT",
+      "final_temporal_state": "INDETERMINATE",
+      "detection_delay_s": null,
+      "passed": false
+    },
+    {
+      "trajectory_id": "intermittent_fault__sensor_corruption",
+      "scenario": "intermittent_fault",
+      "variant": "sensor_corruption",
+      "origin": "deterministic_injection",
+      "expected_outcome": "SENSOR_CORRUPTION",
+      "final_temporal_state": "INDETERMINATE",
+      "detection_delay_s": null,
+      "passed": true
+    },
+    {
+      "trajectory_id": "intermittent_fault__missing_data",
+      "scenario": "intermittent_fault",
+      "variant": "missing_data",
+      "origin": "deterministic_injection",
+      "expected_outcome": "INDETERMINATE",
+      "final_temporal_state": "INDETERMINATE",
+      "detection_delay_s": null,
+      "passed": true
+    },
+    {
+      "trajectory_id": "progressive_cell_imbalance__clean",
+      "scenario": "progressive_cell_imbalance",
+      "variant": "clean",
+      "origin": "clean_baseline",
+      "expected_outcome": "NORMAL",
+      "final_temporal_state": "NORMAL",
+      "detection_delay_s": null,
+      "passed": true
+    },
+    {
+      "trajectory_id": "progressive_cell_imbalance__mild",
+      "scenario": "progressive_cell_imbalance",
+      "variant": "mild",
+      "origin": "deterministic_injection",
+      "expected_outcome": "FAULT_OR_DRIFT",
+      "final_temporal_state": "CONFIRMED_EVIDENCE",
+      "detection_delay_s": 330,
+      "passed": true
+    },
+    {
+      "trajectory_id": "progressive_cell_imbalance__moderate",
+      "scenario": "progressive_cell_imbalance",
+      "variant": "moderate",
+      "origin": "deterministic_injection",
+      "expected_outcome": "FAULT_OR_DRIFT",
+      "final_temporal_state": "CONFIRMED_EVIDENCE",
+      "detection_delay_s": 210,
+      "passed": true
+    },
+    {
+      "trajectory_id": "progressive_cell_imbalance__severe",
+      "scenario": "progressive_cell_imbalance",
+      "variant": "severe",
+      "origin": "deterministic_injection",
+      "expected_outcome": "FAULT_OR_DRIFT",
+      "final_temporal_state": "CONFIRMED_EVIDENCE",
+      "detection_delay_s": 150,
+      "passed": true
+    },
+    {
+      "trajectory_id": "progressive_cell_imbalance__sensor_corruption",
+      "scenario": "progressive_cell_imbalance",
+      "variant": "sensor_corruption",
+      "origin": "deterministic_injection",
+      "expected_outcome": "SENSOR_CORRUPTION",
+      "final_temporal_state": "INDETERMINATE",
+      "detection_delay_s": null,
+      "passed": true
+    },
+    {
+      "trajectory_id": "progressive_cell_imbalance__missing_data",
+      "scenario": "progressive_cell_imbalance",
+      "variant": "missing_data",
+      "origin": "deterministic_injection",
+      "expected_outcome": "INDETERMINATE",
+      "final_temporal_state": "INDETERMINATE",
+      "detection_delay_s": null,
+      "passed": true
+    },
+    {
+      "trajectory_id": "thermal_degradation__clean",
+      "scenario": "thermal_degradation",
+      "variant": "clean",
+      "origin": "clean_baseline",
+      "expected_outcome": "NORMAL",
+      "final_temporal_state": "NORMAL",
+      "detection_delay_s": null,
+      "passed": true
+    },
+    {
+      "trajectory_id": "thermal_degradation__mild",
+      "scenario": "thermal_degradation",
+      "variant": "mild",
+      "origin": "deterministic_injection",
+      "expected_outcome": "FAULT_OR_DRIFT",
+      "final_temporal_state": "CONFIRMED_EVIDENCE",
+      "detection_delay_s": 510,
+      "passed": true
+    },
+    {
+      "trajectory_id": "thermal_degradation__moderate",
+      "scenario": "thermal_degradation",
+      "variant": "moderate",
+      "origin": "deterministic_injection",
+      "expected_outcome": "FAULT_OR_DRIFT",
+      "final_temporal_state": "CONFIRMED_EVIDENCE",
+      "detection_delay_s": 270,
+      "passed": true
+    },
+    {
+      "trajectory_id": "thermal_degradation__severe",
+      "scenario": "thermal_degradation",
+      "variant": "severe",
+      "origin": "deterministic_injection",
+      "expected_outcome": "FAULT_OR_DRIFT",
+      "final_temporal_state": "CONFIRMED_EVIDENCE",
+      "detection_delay_s": 210,
+      "passed": true
+    },
+    {
+      "trajectory_id": "thermal_degradation__sensor_corruption",
+      "scenario": "thermal_degradation",
+      "variant": "sensor_corruption",
+      "origin": "deterministic_injection",
+      "expected_outcome": "SENSOR_CORRUPTION",
+      "final_temporal_state": "INDETERMINATE",
+      "detection_delay_s": null,
+      "passed": true
+    },
+    {
+      "trajectory_id": "thermal_degradation__missing_data",
+      "scenario": "thermal_degradation",
+      "variant": "missing_data",
+      "origin": "deterministic_injection",
+      "expected_outcome": "INDETERMINATE",
+      "final_temporal_state": "INDETERMINATE",
+      "detection_delay_s": null,
+      "passed": true
+    }
+  ]
+}

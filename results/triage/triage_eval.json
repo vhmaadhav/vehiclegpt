@@ -1,0 +1,201 @@
+{
+  "schema": "vehiclegpt.triage_session_eval.v1",
+  "method": "planted-fault oracle; deterministic dialogue; no LLM; F5 rules via service_features",
+  "classes": [
+    "cooling_loop",
+    "cell_imbalance",
+    "hv_isolation",
+    "supply_12v",
+    "low_soc",
+    "can_physical",
+    "ntc_sensor",
+    "cooling_subthreshold",
+    "other_unmapped"
+  ],
+  "episodes_per_class": 80,
+  "clean": {
+    "flip_probability": 0.0,
+    "seed": 20261204,
+    "summary": {
+      "episodes": 720,
+      "top1_accuracy": 0.8889,
+      "top1_wilson95": [
+        0.8638,
+        0.9098
+      ],
+      "top2_share": 0.8889,
+      "top2_wilson95": [
+        0.8638,
+        0.9098
+      ],
+      "mean_turns_to_conclusion": 1.219,
+      "confident_wrong_share": 0.0,
+      "confident_wrong_wilson95": [
+        0.0,
+        0.0053
+      ],
+      "rules_only_top1_baseline": 0.6694,
+      "cel_pass_share_of_replies": 1.0,
+      "per_class": {
+        "cooling_loop": {
+          "n": 80,
+          "top1_correct": 80,
+          "top2_correct": 80,
+          "confident_wrong": 0,
+          "mean_turns": 1.375
+        },
+        "cell_imbalance": {
+          "n": 80,
+          "top1_correct": 80,
+          "top2_correct": 80,
+          "confident_wrong": 0,
+          "mean_turns": 1.0
+        },
+        "hv_isolation": {
+          "n": 80,
+          "top1_correct": 80,
+          "top2_correct": 80,
+          "confident_wrong": 0,
+          "mean_turns": 1.0
+        },
+        "supply_12v": {
+          "n": 80,
+          "top1_correct": 80,
+          "top2_correct": 80,
+          "confident_wrong": 0,
+          "mean_turns": 1.6
+        },
+        "low_soc": {
+          "n": 80,
+          "top1_correct": 80,
+          "top2_correct": 80,
+          "confident_wrong": 0,
+          "mean_turns": 1.0
+        },
+        "can_physical": {
+          "n": 80,
+          "top1_correct": 80,
+          "top2_correct": 80,
+          "confident_wrong": 0,
+          "mean_turns": 1.0
+        },
+        "ntc_sensor": {
+          "n": 80,
+          "top1_correct": 80,
+          "top2_correct": 80,
+          "confident_wrong": 0,
+          "mean_turns": 2.0
+        },
+        "cooling_subthreshold": {
+          "n": 80,
+          "top1_correct": 0,
+          "top2_correct": 0,
+          "confident_wrong": 0,
+          "mean_turns": 1.0
+        },
+        "other_unmapped": {
+          "n": 80,
+          "top1_correct": 80,
+          "top2_correct": 80,
+          "confident_wrong": 0,
+          "mean_turns": 1.0
+        }
+      }
+    }
+  },
+  "noisy": {
+    "flip_probability": 0.1,
+    "seed": 20261205,
+    "summary": {
+      "episodes": 720,
+      "top1_accuracy": 0.7736,
+      "top1_wilson95": [
+        0.7416,
+        0.8027
+      ],
+      "top2_share": 0.8889,
+      "top2_wilson95": [
+        0.8638,
+        0.9098
+      ],
+      "mean_turns_to_conclusion": 1.212,
+      "confident_wrong_share": 0.0389,
+      "confident_wrong_wilson95": [
+        0.027,
+        0.0556
+      ],
+      "rules_only_top1_baseline": 0.6625,
+      "cel_pass_share_of_replies": 1.0,
+      "per_class": {
+        "cooling_loop": {
+          "n": 80,
+          "top1_correct": 71,
+          "top2_correct": 80,
+          "confident_wrong": 2,
+          "mean_turns": 1.488
+        },
+        "cell_imbalance": {
+          "n": 80,
+          "top1_correct": 76,
+          "top2_correct": 80,
+          "confident_wrong": 0,
+          "mean_turns": 1.025
+        },
+        "hv_isolation": {
+          "n": 80,
+          "top1_correct": 70,
+          "top2_correct": 80,
+          "confident_wrong": 1,
+          "mean_turns": 1.05
+        },
+        "supply_12v": {
+          "n": 80,
+          "top1_correct": 71,
+          "top2_correct": 80,
+          "confident_wrong": 4,
+          "mean_turns": 1.475
+        },
+        "low_soc": {
+          "n": 80,
+          "top1_correct": 71,
+          "top2_correct": 80,
+          "confident_wrong": 0,
+          "mean_turns": 1.0
+        },
+        "can_physical": {
+          "n": 80,
+          "top1_correct": 67,
+          "top2_correct": 80,
+          "confident_wrong": 0,
+          "mean_turns": 1.0
+        },
+        "ntc_sensor": {
+          "n": 80,
+          "top1_correct": 60,
+          "top2_correct": 80,
+          "confident_wrong": 10,
+          "mean_turns": 1.875
+        },
+        "cooling_subthreshold": {
+          "n": 80,
+          "top1_correct": 0,
+          "top2_correct": 0,
+          "confident_wrong": 11,
+          "mean_turns": 1.0
+        },
+        "other_unmapped": {
+          "n": 80,
+          "top1_correct": 71,
+          "top2_correct": 80,
+          "confident_wrong": 0,
+          "mean_turns": 1.0
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Truthful oracle: measures dialogue logic and ranking updates, not real technician behaviour.",
+    "cooling_subthreshold is a missed candidate by design; the loop cannot recover it.",
+    "Freeze frames are synthetic; F5 thresholds are the shipped ones."
+  ]
+}

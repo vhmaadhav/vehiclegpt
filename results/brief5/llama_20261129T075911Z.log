@@ -1,0 +1,20 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.002.521 I srv  llama_server: initializing ...
+0.00.002.534 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.004.086 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.005.635 I srv    load_model: loading model '/home/maadhav/Documents/Development/teliport-s4/round2/models/MiniCPM5-1B-Q8_0.gguf'
+0.00.434.838 I cmn          init: llama threadpool init, n_threads = 2
+0.00.545.412 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 2048, kv_unified = 'false'
+0.00.548.137 I srv  server_run_i: model loaded
+0.00.548.147 I srv  server_on_li: listening on http://127.0.0.1:8081
+0.01.464.790 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.01.464.839 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.05.206.494 I slot print_timing: id  0 | task 0 | prompt eval time =    3741.60 ms /   362 tokens (   10.34 ms per token,    96.75 tokens per second)
+0.05.206.501 I slot print_timing: id  0 | task 0 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token,     0.00 tokens per second)
+0.05.206.503 I slot print_timing: id  0 | task 0 |       total time =    3741.61 ms /   363 tokens
+0.05.206.506 I slot print_timing: id  0 | task 0 |    graphs reused =          1
+0.05.206.507 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.05.206.569 I slot      release: id  0 | task 0 | stop processing: n_tokens = 362, truncated = 0
+0.06.490.539 I srv    operator(): operator(): cleaning up before exit...

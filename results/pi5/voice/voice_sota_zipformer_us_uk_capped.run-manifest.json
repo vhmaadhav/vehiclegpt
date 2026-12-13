@@ -1,0 +1,72 @@
+{
+  "schema": "vehiclegpt.run_manifest.v1",
+  "generated_utc": "2026-12-03T03:30:13.391642+00:00",
+  "git_sha": "4d22028ffec6054bf14d55f4c96979ba037a853f",
+  "binary": {
+    "path": "/home/hermoine/vehiclegpt-r2perf/llama-server",
+    "build": "version: 1.0.0-dev (build 1, commit 1848628)\nbuilt with GNU 14.2.0 for Linux aarch64",
+    "sha256": "90cce4e7f935c0fd5c0c4c24936522034d2019d50747e1f3eeb4612126855937",
+    "help_sha256": "1ada8af063c035d0"
+  },
+  "gguf": {
+    "name": "MiniCPM5-1B-fastcall-Q4_0.gguf",
+    "bytes": 664952128,
+    "sha256": "cd9926366a2935f2b8a22d1804eedf73a15911ac356cc61c44ffa671879243a2"
+  },
+  "adapter_sha256": null,
+  "grammar_sha256": "cc8895a08300d9f611d9aa4577e7997c3c9c3968647088250fc2094137493114",
+  "dataset": {
+    "path": "bench/ood_r2/ood_v1_spoken_en.jsonl",
+    "sha256": "19bba96b41da554fafcb4edd47a7d1b8374a864402dc44e4607374e96dee8fd6"
+  },
+  "harness": {
+    "path": "/home/hermoine/vehiclegpt-int/bench/eval_voice_sota_pi5.py",
+    "sha256": "14815711f86ecc22e3a32027988be38af77bb340cbcdde9f38968eb884d28e1c"
+  },
+  "host": {
+    "kernel": "Linux-6.18.50+rpt-rpi-2712-aarch64-with-glibc2.41",
+    "machine": "aarch64",
+    "firmware": "2026/05/26 16:01:25 \nCopyright (c) 2012 Broadcom\nversion 086b83e3 (release) (embedded)",
+    "cpu_mask": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cgroup_cap": {
+      "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p10648-i10649.scope",
+      "memory_max_bytes": 2147483648,
+      "memory_swap_max_bytes": 0,
+      "current_mib": 720.9,
+      "peak_mib": 1525.4,
+      "canonical_cap_verified": true
+    },
+    "swap": {
+      "proc_swaps_lines": [
+        "/dev/zram0                              partition\t2097136\t\t0\t\t100"
+      ],
+      "host_swap_devices": 1
+    },
+    "governor": "ondemand",
+    "clock_mhz": {
+      "start": 2400.0,
+      "min": 1500.0,
+      "median": 1500.0,
+      "max": 2400.0,
+      "end": 1500.0
+    },
+    "throttled_flags": [
+      "0x0"
+    ],
+    "repack": true,
+    "threads": 2,
+    "ambient_c": null,
+    "cooler": "none"
+  },
+  "extra": {
+    "stage": "SOTA_voice_2speaker",
+    "audio_source": "synthetic_audio",
+    "asr": "zipformer-en-int8+hotwords",
+    "vad": "silero_vad"
+  }
+}

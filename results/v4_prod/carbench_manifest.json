@@ -1,0 +1,32 @@
+{
+  "schema": "vehiclegpt.carbench_external.v1",
+  "source_repo": "https://github.com/CAR-bench/car-bench",
+  "source_hf": "johanneskirmayr/car-bench-dataset",
+  "upstream_commit": "ce6dc9d08f4ff81eb4c1a5c317aff25112ee950b",
+  "licence": "MIT",
+  "citation": "Kirmayr et al., CAR-bench, ACL 2026 (arXiv:2601.22027)",
+  "total_episodes": 75,
+  "by_slice": {
+    "carbench_disambiguation_internal": 13,
+    "carbench_disambiguation_user": 12,
+    "carbench_hallucination_missing_tool": 29,
+    "carbench_hallucination_missing_tool_parameter": 10,
+    "carbench_hallucination_missing_tool_response": 11
+  },
+  "train_overlap_check": {
+    "schema": "vehiclegpt.v4_custodian_overlap.v1",
+    "embedding_backend": "hashed-multilingual-char-word-ngrams-v1",
+    "cosine_threshold": 0.85,
+    "custodian_blind": true,
+    "n_candidates": 75,
+    "reference_corpus_sizes": {
+      "v4_sft_train_clean": 1825
+    },
+    "exact_matches": 0,
+    "normalized_matches": 0,
+    "ngram8_overlaps": 0,
+    "cosine_flagged_count": 0,
+    "total_flagged": 0,
+    "zero_leakage_gate_passed": true
+  }
+}

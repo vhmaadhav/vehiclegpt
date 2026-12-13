@@ -1,0 +1,12 @@
+=== 1. Creating isolated network namespaces: vgpt_cap and vgpt_ai ===
+=== 2. Placing vcan0 exclusively inside vgpt_cap ===
+Virtual vcan0 created exclusively inside vgpt_cap.
+=== 3. Self-test: verify vgpt_ai CANNOT see or open vcan0 ===
+PASS: ip netns exec vgpt_ai ip link show vcan0 -> FAILED as expected (no CAN interface in AI namespace).
+NOTE: candump not installed; verified via ip link show + Python AF_CAN socket bind test.
+PASS: AI netns AF_CAN bind('vcan0') raised OSError: [Errno 19] No such device
+=== 4. Self-test: verify vgpt_cap CAN read vcan0 ===
+2: vcan0: <NOARP,UP,LOWER_UP> mtu 2060 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/can  promiscuity 0 allmulti 0 minmtu 0 maxmtu 0 
+    vcan addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 
+ALL PHASE B5 NAMESPACE SPLIT SELF-TESTS PASSED.

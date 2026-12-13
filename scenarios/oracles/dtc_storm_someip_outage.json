@@ -1,0 +1,81 @@
+{
+ "answers": {
+  "active_dtcs_at_end": [
+   "U0073",
+   "U0100",
+   "U0121",
+   "U0140",
+   "U0155",
+   "U0415"
+  ],
+  "coolant_pump_down_ts": "2026-10-01T09:25:00Z",
+  "date": "2026-10-01",
+  "dtc_set": [
+   {
+    "dtc": "U0100",
+    "kind": "U",
+    "ts": "2026-10-01T09:20:00Z"
+   },
+   {
+    "dtc": "U0121",
+    "kind": "U",
+    "ts": "2026-10-01T09:20:00Z"
+   },
+   {
+    "dtc": "U0155",
+    "kind": "U",
+    "ts": "2026-10-01T09:20:00Z"
+   },
+   {
+    "dtc": "U0140",
+    "kind": "U",
+    "ts": "2026-10-01T09:20:00Z"
+   },
+   {
+    "dtc": "U0073",
+    "kind": "U",
+    "ts": "2026-10-01T09:20:00Z"
+   },
+   {
+    "dtc": "U0415",
+    "kind": "U",
+    "ts": "2026-10-01T09:20:00Z"
+   }
+  ],
+  "qnx_slog2_error_lines": 37,
+  "someip": [
+   {
+    "service": "ChassisControl",
+    "state": "down",
+    "ts": "2026-10-01T09:20:05Z"
+   },
+   {
+    "service": "BatteryManagement",
+    "state": "down",
+    "ts": "2026-10-01T09:25:00Z"
+   },
+   {
+    "service": "BatteryManagement",
+    "state": "up",
+    "ts": "2026-10-01T09:40:00Z"
+   }
+  ]
+ },
+ "description": "DTC storm from lost communication, QNX slog2 error burst, SOME/IP StopOffer and outage",
+ "generator": {
+  "days": 1,
+  "emit": {
+   "canfd_period_s": 0.5,
+   "parked_period_s": 600,
+   "vhal_period_s": 1
+  },
+  "engine_version": "scen-engine-v1",
+  "generation_seconds": 0.102,
+  "records": 41829,
+  "seed": 67,
+  "start": "2026-10-01T00:00:00Z",
+  "timeline": "out/dtc_storm_someip_outage.jsonl"
+ },
+ "notes": "Computed from the engine's internal state (noise-free truth), not by re-analysing the timeline. The timeline itself carries sensor noise.",
+ "scenario": "dtc_storm_someip_outage"
+}

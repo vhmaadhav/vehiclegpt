@@ -1,0 +1,72 @@
+{
+  "scope": "M7_WP4_OPERATIONAL_INCIDENT_LIFECYCLE",
+  "generated_utc": "2026-11-26T15:04:51.708285+00:00",
+  "elapsed_ms": 81.1,
+  "total_experiments": 8,
+  "passed_experiments": 8,
+  "all_passed": true,
+  "experiments": [
+    {
+      "id": "exp1_duplicate_event_ingestion",
+      "passed": true,
+      "incidents": 1,
+      "observations": 1
+    },
+    {
+      "id": "exp2_repeated_can_alerts_same_attack",
+      "passed": true,
+      "transitions": [
+        "OPEN",
+        "CONFIRMED",
+        "CONFIRMED",
+        "CONFIRMED",
+        "CONFIRMED"
+      ],
+      "severity": "HIGH"
+    },
+    {
+      "id": "exp3_concurrent_cooling_and_temp_manipulation",
+      "passed": true,
+      "state": "CONFIRMED",
+      "severity": "CRITICAL",
+      "contradictory_edges": 7
+    },
+    {
+      "id": "exp4_multiple_unrelated_incidents_same_vehicle",
+      "passed": true,
+      "distinct_incidents": 2
+    },
+    {
+      "id": "exp5_vehicle_restart_during_open_incident",
+      "passed": true,
+      "post_restart_state": "CONFIRMED",
+      "integrity_verified": true
+    },
+    {
+      "id": "exp6_recovery_after_temporary_sensor_dropout",
+      "passed": true,
+      "states": [
+        "OPEN",
+        "INVESTIGATING",
+        "INVESTIGATING",
+        "RESOLVED"
+      ]
+    },
+    {
+      "id": "exp7_resolution_followed_by_recurrence",
+      "passed": true,
+      "timeline": [
+        "DETECTED",
+        "EVIDENCE_ADDED",
+        "RESOLVED",
+        "REOPENED"
+      ],
+      "reopen_count": 1
+    },
+    {
+      "id": "exp8_tampered_or_invalid_provenance",
+      "passed": true,
+      "rejected_reason": "tampered_or_invalid_provenance: provenance_sha256 mismatch: stored=5cb1efcdb5bf computed=b7db545d45ff"
+    }
+  ]
+}

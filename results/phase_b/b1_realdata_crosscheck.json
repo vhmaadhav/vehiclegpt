@@ -1,0 +1,81 @@
+{
+  "schema": "vehiclegpt.phase_b1_realdata.v1",
+  "generated_utc": "2026-12-03T02:12:03.136065+00:00",
+  "data_1_cantools_10k": {
+    "cantools_version": "45.3.0",
+    "dbc": "ingest/dbc/bms_fd.dbc",
+    "frames_checked": 10000,
+    "bit_exact_encode_matches": 10000,
+    "decode_exact_matches": 10000,
+    "agreement_rate": 1.0,
+    "disagreements": []
+  },
+  "data_10_udsoncan_crosscheck": {
+    "udsoncan_version": "1.26.1",
+    "n_dtcs_tested": 5,
+    "dtc_code_matches": 5,
+    "status_byte_matches": 5,
+    "agreement_rate": 1.0,
+    "prefixes_covered": [
+      "P",
+      "C",
+      "B",
+      "U"
+    ],
+    "own_descriptions_only": true
+  },
+  "data_3_someip_attack_scoring": {
+    "provenance": "simulated_someip_attack_stream (figshare 30970450 CC BY 4.0 offline pcap pending)",
+    "clean_tn": 50,
+    "clean_fp": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "median_detection_latency_ms": 0.0037,
+    "per_class": {
+      "DoS_flood": {
+        "tp": 20,
+        "fn": 0,
+        "recall": 1.0
+      },
+      "SD_fuzz_malformed": {
+        "tp": 20,
+        "fn": 0,
+        "recall": 1.0
+      },
+      "MITM_stop_offer": {
+        "tp": 20,
+        "fn": 0,
+        "recall": 1.0
+      }
+    }
+  },
+  "data_7_quality_flags": {
+    "clean_samples": 1000,
+    "clean_false_flags": 0,
+    "injected_faults": 25,
+    "caught_faults": 25,
+    "catch_rate": 1.0,
+    "caught_by_class": {
+      "stale": 5,
+      "gap": 5,
+      "range": 5,
+      "duplicate": 5,
+      "clock_residual": 5
+    }
+  },
+  "data_8_9_qnx8_and_vhal": {
+    "qnx8_5col_parsed_events": 2,
+    "qnx8_5col_dropped_info": 1,
+    "qnx8_event_names": [
+      "QNX_ERROR",
+      "QNX_WARNING"
+    ],
+    "vhal_decoded_signals": 4,
+    "vhal_vss_paths": [
+      "Vehicle.Speed",
+      "Vehicle.Powertrain.TractionBattery.StateOfCharge.Current",
+      "Vehicle.Powertrain.Range",
+      "GEAR_CHANGE"
+    ]
+  }
+}

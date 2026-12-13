@@ -1,0 +1,97 @@
+# Brief 5 composite demo vehicle: 21 days ending at the reference time 2026-10-21 23:59 UTC.
+# "Today" is 2026-10-21 (day 20) and "yesterday" is 2026-10-20 (day 19). The reference time is
+# the same convention as the synthetic fleet (BASE_TS + days*DAY_S - 60).
+#
+# Storyline (each part is checked by demo/brief5/build.py, the oracle):
+#   days 0-8    mild weeks, urban midday trips (city energy baseline)
+#   day 9       headwind day (7 m/s) with a 115-120 km/h highway run (efficiency spike)
+#   days 10-12  mild again (first half of the last two weeks, 2026-10-07..10-13 is days 6-12)
+#   days 13-18  cold snap (ambient -2..5 C), heavy cabin HVAC, highway midday (range drop)
+#   day 17      two ADAS takeovers on a highway run (distractors, not yesterday)
+#   day 19      yesterday: four ADAS disengagements with distinct reasons
+#   day 20      today: morning comms loss (6 U-codes, 37 QNX errors, ChassisControl StopOffer,
+#               coolant pump service outage 09:25-09:40); afternoon 6 % climb with the pump
+#               service down at 15:08, a 25-line QNX burst at 15:12, pack overheat (P0A80 at 52 C
+#               held 30 s, warning at 55 C)
+name: brief5_demo
+description: >-
+  21 days; reference 2026-10-21 23:59 UTC. Range drop over the last two weeks (cold, HVAC,
+  highway), a day-6 efficiency drop, yesterday's ADAS takeovers, today's comms loss, coolant
+  pump outage, QNX error burst and battery overheat, city and highway trips
+seed: 52
+days: 21
+reference_ts: "2026-10-21T23:59:00Z"
+emit: {canfd_period_s: 2, vhal_period_s: 5, parked_period_s: 600}
+templates:
+  am_commute: {start: "07:45", segments: [{profile: urban, minutes: 35}]}
+  pm_commute: {start: "18:15", segments: [{profile: urban, minutes: 40}]}
+  midday_urban: {start: "12:30", segments: [{profile: urban, minutes: 50}]}
+  midday_highway: {start: "12:30", segments: [{profile: highway, minutes: 40, cruise_kmh: [100, 110]}]}
+  fast_highway: {start: "12:30", segments: [{profile: highway, minutes: 40, cruise_kmh: [115, 120]}]}
+  morning_highway:
+    start: "10:00"
+    segments:
+      - {profile: urban, minutes: 10}
+      - {profile: highway, minutes: 45, cruise_kmh: [100, 110]}
+  afternoon_highway:
+    start: "15:00"
+    segments:
+      - {profile: urban, minutes: 10}
+      - {profile: highway, minutes: 40, cruise_kmh: [95, 105]}
+  service_drive:
+    start: "09:00"
+    segments:
+      - {profile: urban, minutes: 20}
+      - {profile: highway, minutes: 20, cruise_kmh: [90, 100]}
+  climb_run:
+    start: "15:00"
+    segments:
+      - {profile: highway, minutes: 5, cruise_kmh: [118, 120]}
+      - {profile: climb, minutes: 35, cruise_kmh: [118, 120], grade_pct: 6}
+phases:
+  - days: [0, 8]
+    ambient_c: [16, 21]
+    hvac_kw: [0.3, 0.6]
+    headwind_ms: [0, 0]
+    trips: [am_commute, midday_urban, pm_commute]
+  - days: [9, 9]
+    ambient_c: [17, 19]
+    hvac_kw: [0.4, 0.6]
+    headwind_ms: [7, 7]
+    trips: [am_commute, fast_highway, pm_commute]
+  - days: [10, 12]
+    ambient_c: [14, 18]
+    hvac_kw: [0.4, 0.8]
+    headwind_ms: [0, 0]
+    trips: [am_commute, midday_urban, pm_commute]
+  - days: [13, 18]
+    ambient_c: [-2, 5]
+    hvac_kw: [1.9, 2.8]
+    headwind_ms: [0, 0]
+    trips: [am_commute, midday_highway, pm_commute]
+  - days: [19, 19]
+    ambient_c: [12, 15]
+    hvac_kw: [0.4, 0.6]
+    headwind_ms: [0, 0]
+    trips: [morning_highway, afternoon_highway]
+  - days: [20, 20]
+    ambient_c: [22, 24]
+    hvac_kw: [0.8, 0.8]
+    headwind_ms: [0, 0]
+    trips: [service_drive, climb_run]
+faults:
+  # day 17 (distractors, 2026-10-18): two takeovers on the midday highway run
+  - {type: adas_disengage, day: 17, time: "12:45", feature: LKA, reason: lane_lines_lost}
+  - {type: adas_disengage, day: 17, time: "12:58", feature: ACC, reason: driver_override}
+  # day 19 (yesterday, 2026-10-20): four takeovers with distinct reasons
+  - {type: adas_disengage, day: 19, time: "10:20", feature: LKA, reason: driver_override}
+  - {type: adas_disengage, day: 19, time: "10:33", feature: ACC, reason: sensor_blocked}
+  - {type: adas_disengage, day: 19, time: "10:41", feature: LKA, reason: lane_lines_lost}
+  - {type: adas_disengage, day: 19, time: "15:25", feature: ACC, reason: driver_override}
+  # day 20 (today, 2026-10-21): morning comms loss, SOME/IP outages, afternoon overheat chain
+  - {type: comms_loss, day: 20, time: "09:20", ecus: [U0100, U0121, U0155, U0140, U0073, U0415], slog_errors: 37}
+  - {type: someip_stopoffer, day: 20, time: "09:20:05", service: ChassisControl}
+  - {type: coolant_pump_outage, day: 20, time: "09:25", service: BatteryManagement}
+  - {type: coolant_pump_restore, day: 20, time: "09:40"}
+  - {type: coolant_pump_outage, day: 20, time: "15:08", service: BatteryManagement}
+  - {type: comms_loss, day: 20, time: "15:12", ecus: [], slog_errors: 25}

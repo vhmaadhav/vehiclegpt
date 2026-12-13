@@ -1,0 +1,10 @@
+=== 1. Creating 64 MiB LUKS2 container (AES-XTS-256) ===
+=== 2. Marker grep proof (plaintext marker MUST NOT appear in raw image) ===
+PASS: Plaintext marker absent from raw LUKS2 backing image.
+=== 3. cryptsetup benchmark (AES-XTS-256) & 4 KB random write check ===
+# Tests are approximate using memory only (no storage IO).
+# Algorithm |       Key |      Encryption |      Decryption
+    aes-xts        512b      1399.6 MiB/s      1440.3 MiB/s
+1024+0 records out
+4194304 bytes (4.2 MB, 4.0 MiB) copied, 0.1197 s, 35.0 MB/s
+ALL PHASE C4 LUKS2 SELF-TESTS PASSED.

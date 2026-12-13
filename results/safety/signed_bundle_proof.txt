@@ -1,0 +1,38 @@
+Proof 3: signed bundle accepted when intact, rejected when corrupted
+date (UTC): 2026-12-02T11:13:52+00:00
+repo HEAD: 8f1f634
+re-run: python3 -B safety/signed_bundle_proof.py
+
+signing tool: OpenSSL 3.6.5 29 Sep 2026 (Library: OpenSSL 3.6.5 29 Sep 2026) (Ed25519 via pkeyutl -rawin)
+python cryptography package: NOT INSTALLED on this interpreter; OpenSSL CLI used instead
+
+throwaway keys generated into the work folder, never committed:
+  trusted public key: /tmp/safety-2kt96o26/signed-bundle/keys/trusted_test_ed25519_pub.pem
+bundle files (read-only sources copied in):
+  demo/catalogue.py  (7098 bytes)
+  demo/tools.py  (58411 bytes)
+  demo/render.py  (27023 bytes)
+  demo/pipeline.py  (57591 bytes)
+  results/summary.csv  (3924 bytes)
+
+built bundle_base: manifest.json + manifest.sig written.
+
+== results ==
+case                                          expected  observed  reasons
+A intact bundle                               ACCEPT    ACCEPT    -
+                                              as expected
+B one byte flipped in a file                  REJECT    REJECT    sha256 mismatch: demo/tools.py
+                                              note: demo/tools.py byte 29205: 0x61 -> 0x60
+                                              as expected
+C flip + manifest hash edited to match        REJECT    REJECT    signature check failed for manifest.json under the trusted key
+                                              note: manifest.sig not redone
+                                              as expected
+D manifest tampered, files untouched          REJECT    REJECT    signature check failed for manifest.json under the trusted key; sha256 mismatch: demo/catalogue.py
+                                              note: demo/catalogue.py hash replaced
+                                              as expected
+E manifest edited, re-signed by attacker key  REJECT    REJECT    signature check failed for manifest.json under the trusted key; missing file: demo/evil.py
+                                              note: extra entry demo/evil.py added
+                                              as expected
+
+
+RESULT PASS: intact bundle accepted; flipped byte, edited manifest and attacker re-signed manifest all rejected

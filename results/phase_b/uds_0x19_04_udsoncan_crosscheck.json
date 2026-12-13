@@ -1,0 +1,61 @@
+{
+  "schema": "vehiclegpt.uds_0x19_04_crosscheck.v1",
+  "provenance": "synthetic",
+  "fixture": "tests/fixtures/uds_0x19_04_synthetic.json",
+  "udsoncan_version": "1.26.1",
+  "total_responses": 5,
+  "exact_matches": 5,
+  "total_dids_checked": 19,
+  "rows": [
+    {
+      "id": "synth-0x1904-p0a80",
+      "dtc": "P0A80",
+      "udsoncan_dtc": "P0A80",
+      "status_match": true,
+      "record_number_match": true,
+      "did_bytes_match": true,
+      "exact_match": true,
+      "n_dids": 6
+    },
+    {
+      "id": "synth-0x1904-p0113",
+      "dtc": "P0113",
+      "udsoncan_dtc": "P0113",
+      "status_match": true,
+      "record_number_match": true,
+      "did_bytes_match": true,
+      "exact_match": true,
+      "n_dids": 4
+    },
+    {
+      "id": "synth-0x1904-p0aa6",
+      "dtc": "P0AA6",
+      "udsoncan_dtc": "P0AA6",
+      "status_match": true,
+      "record_number_match": true,
+      "did_bytes_match": true,
+      "exact_match": true,
+      "n_dids": 4
+    },
+    {
+      "id": "synth-0x1904-u0100",
+      "dtc": "U0100",
+      "udsoncan_dtc": "U0100",
+      "status_match": true,
+      "record_number_match": true,
+      "did_bytes_match": true,
+      "exact_match": true,
+      "n_dids": 3
+    },
+    {
+      "id": "synth-0x1904-c0750",
+      "dtc": "C0750",
+      "udsoncan_dtc": "C0750",
+      "status_match": true,
+      "record_number_match": true,
+      "did_bytes_match": true,
+      "exact_match": true,
+      "n_dids": 2
+    }
+  ]
+}

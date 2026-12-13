@@ -1,0 +1,163 @@
+{
+  "schema": "vehiclegpt.suggestions_eval.v1",
+  "generated_utc": "2026-12-04T08:33:05.348638+00:00",
+  "store": {
+    "builder": "demo.store.build_store",
+    "samples": 5903,
+    "latest_ts": 1792607940,
+    "sha256": "45bf71a211cc6f9f87b879c8eadce72f0f014defb3f1c6ca22636b25991f27a2"
+  },
+  "profiles": {
+    "p_commuter": {
+      "reserve_pct": 20.0,
+      "typical_daily_km": 45.0
+    },
+    "p_long_eco": {
+      "reserve_pct": 10.0,
+      "typical_daily_km": 120.0,
+      "eco_preference": true
+    },
+    "p_short": {
+      "reserve_pct": 35.0,
+      "typical_daily_km": 15.0
+    },
+    "p_heavy": {
+      "reserve_pct": 25.0,
+      "typical_daily_km": 300.0
+    },
+    "p_eco_only": {
+      "eco_preference": true
+    },
+    "p_quiet": {
+      "reserve_pct": 20.0,
+      "typical_daily_km": 45.0,
+      "alert_verbosity": "quiet",
+      "eco_preference": true
+    },
+    "p_high_reserve": {
+      "reserve_pct": 50.0,
+      "typical_daily_km": 60.0
+    }
+  },
+  "cel": {
+    "total": 855,
+    "cel_passed": 855,
+    "cel_pass_share": 1.0,
+    "by_family": {
+      "daily_distance": 342,
+      "reserve_watch": 342,
+      "eco_tip": 171
+    },
+    "by_profile": {
+      "p_commuter": {
+        "suggestions": 114,
+        "cel_passed": 114
+      },
+      "p_long_eco": {
+        "suggestions": 171,
+        "cel_passed": 171
+      },
+      "p_short": {
+        "suggestions": 114,
+        "cel_passed": 114
+      },
+      "p_heavy": {
+        "suggestions": 114,
+        "cel_passed": 114
+      },
+      "p_eco_only": {
+        "suggestions": 57,
+        "cel_passed": 57
+      },
+      "p_quiet": {
+        "suggestions": 171,
+        "cel_passed": 171
+      },
+      "p_high_reserve": {
+        "suggestions": 114,
+        "cel_passed": 114
+      }
+    }
+  },
+  "driving_replay": {
+    "replay_ticks": 228,
+    "driving_ticks": 156,
+    "parked_ticks": 72,
+    "emitted_while_driving": 0,
+    "emitted_while_parked": 58,
+    "profile": "p_commuter",
+    "parked_source": "injected: 1 h of every 3 h forced to speed 0 (the demo store has no stops)"
+  },
+  "rate_limit": {
+    "gap_pairs": 3024,
+    "gaps_ok": 3024,
+    "adherence": 1.0,
+    "max_first_shows_in_any_rate_window_per_family": 1,
+    "first_shows_by_family": {
+      "daily_distance": 1009,
+      "eco_tip": 1009,
+      "reserve_watch": 1009
+    },
+    "profile": "p_long_eco",
+    "rate_limit_s": 1800,
+    "display_s": 600,
+    "parked_ticks": 6049,
+    "display_persistence": {
+      "eligible_parked_ticks": 6049,
+      "share_of_eligible_ticks_with_card_visible": 0.33344354438750207,
+      "share_visible_inside_display_window": 1.0,
+      "episode_length_ticks_min": 2,
+      "episode_length_ticks_median": 2.0,
+      "episode_length_ticks_max": 2,
+      "tick_s": 300
+    }
+  },
+  "forget": {
+    "fields_before": 6,
+    "deleted": 6,
+    "rows_left_for_profile": 0,
+    "get_after": {},
+    "export_after": {},
+    "other_profile_rows": 1,
+    "other_profile_intact": true,
+    "forget_wipes_everything": true
+  },
+  "latency": {
+    "ticks": 200,
+    "parked_ticks": 200,
+    "store": "demo store, last 2 min parked (copy)",
+    "tick_without_prefs_ms": {
+      "p50": 1.026,
+      "p95": 1.085
+    },
+    "tick_with_prefs_ms": {
+      "p50": 2.451,
+      "p95": 2.605
+    },
+    "added_per_tick_ms": {
+      "p50": 1.422,
+      "p95": 1.547
+    },
+    "suggestion_step_ms": {
+      "p50": 1.5,
+      "p95": 1.556
+    },
+    "note": "watcher ticks on the laptop; the Pi 5 is not used for this eval"
+  },
+  "gates": {
+    "cel_pass_share_is_100pct": true,
+    "zero_emitted_while_driving": true,
+    "rate_limit_adherence_100pct": true,
+    "display_persistence_inside_window_100pct": true,
+    "forget_wipes_everything": true
+  },
+  "suggestion_gate": {
+    "display_only": true,
+    "shown_when": "UI mode == 'parked' (the Parked view sent as &mode=parked on /api/driver/alerts); with no mode sent, the store speed decides (not driving)",
+    "never_shown_when": "UI mode == 'driving', or store speed > 0.5 km/h when no mode is sent",
+    "alert_speech_limit": "strict: driving if speed > 0.5 km/h OR UI mode == 'driving'",
+    "display": "sticky: a shown family stays while its candidate exists, parked, and within SUGGESTION_DISPLAY_S; dropped immediately on driving; SUGGESTION_RATE_S from first show",
+    "note": "the demo store never stops, so the driving replay injects parked stretches (see driving_replay)"
+  },
+  "wall_s": 14.9
+}

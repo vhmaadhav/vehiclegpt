@@ -1,0 +1,63 @@
+{
+ "copilot_store": {
+  "store_now_ts": 1792607940,
+  "planned_km": null,
+  "warmup": {
+   "n": 20,
+   "p50_ms": 0.843,
+   "p95_ms": 0.909,
+   "p99_ms": 1.059,
+   "max_ms": 1.097,
+   "mean_ms": 0.861
+  },
+  "timed": {
+   "n": 200,
+   "p50_ms": 0.829,
+   "p95_ms": 0.841,
+   "p99_ms": 0.845,
+   "max_ms": 0.869,
+   "mean_ms": 0.831
+  },
+  "alerts_per_call_min_max": [
+   0,
+   0
+  ]
+ },
+ "copilot_live": {
+  "ramp_start_tick": 20,
+  "warmup": {
+   "n": 20,
+   "p50_ms": 1.467,
+   "p95_ms": 1.51,
+   "p99_ms": 1.511,
+   "max_ms": 1.511,
+   "mean_ms": 1.465
+  },
+  "timed": {
+   "n": 200,
+   "p50_ms": 1.679,
+   "p95_ms": 1.794,
+   "p99_ms": 2.361,
+   "max_ms": 13.731,
+   "mean_ms": 1.78
+  },
+  "evaluate_live_only": {
+   "n": 200,
+   "p50_ms": 0.231,
+   "p95_ms": 0.239,
+   "p99_ms": 0.246,
+   "max_ms": 0.268,
+   "mean_ms": 0.232
+  },
+  "ticks_with_live_feed_alert": 194,
+  "first_live_feed_alert": {
+   "tick_index": 25,
+   "sim_seconds_after_ramp_start": 5,
+   "battery_temp_c_at_alert": 47.9,
+   "keys": [
+    "battery_temp:caution"
+   ]
+  },
+  "pre_ramp_live_feed_alert_ticks": [],
+  "note": "watcher.tick() back-to-back, not every 5 s. The 1 Hz sim advances once per call. The AlertFilter cooldo
+CAP_MEMORY_MAX=2147483648 CAP_SWAP_MAX=0 CAP_MEMORY_PEAK=74792960 RC=0

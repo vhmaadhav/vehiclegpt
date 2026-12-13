@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Cut-in with hard braking, adapted from esmini's resources/xosc/cut-in_simple.xosc
+     (Mozilla Public License 2.0, see scenarios/esmini/LICENSE.esmini). Changes: the road is
+     xodr/straight_3000m.xodr (esmini Unittest road), the vehicles are inline definitions (no catalog
+     or 3D models, so the run is headless), the ego cruises at 100 km/h and brakes hard (rate 7 m/s^2)
+     once the target is inside the emergency-brake gap. The target cuts from lane -2 into lane -1,
+     then brakes hard (rate 6 m/s^2 to 5 m/s). -->
+<OpenSCENARIO>
+   <FileHeader revMajor="1" revMinor="1" date="2026-11-29T10:00:00" description="Cut-in and hard brake on a straight highway, ego at 100 km/h" author="scenarios/esmini"/>
+   <ParameterDeclarations>
+      <ParameterDeclaration name="EgoSpeed" parameterType="double" value="27.78"/>
+      <ParameterDeclaration name="TargetSpeed" parameterType="double" value="22.0"/>
+      <ParameterDeclaration name="CutInGap" parameterType="double" value="40.0"/>
+      <ParameterDeclaration name="BrakeGap" parameterType="double" value="28.0"/>
+      <ParameterDeclaration name="EgoBrakeRate" parameterType="double" value="7.0"/>
+      <ParameterDeclaration name="TargetBrakeRate" parameterType="double" value="6.0"/>
+   </ParameterDeclarations>
+   <CatalogLocations/>
+   <RoadNetwork>
+      <LogicFile filepath="../xodr/straight_3000m.xodr"/>
+   </RoadNetwork>
+   <Entities>
+      <ScenarioObject name="Ego">
+         <Vehicle name="car_white" vehicleCategory="car">
+            <ParameterDeclarations/>
+            <BoundingBox>
+               <Center x="1.46" y="0.0" z="0.77"/>
+               <Dimensions width="2.04" length="5.04" height="1.49"/>
+            </BoundingBox>
+            <Performance maxSpeed="69.4" maxDeceleration="10.0" maxAcceleration="5.0"/>
+            <Axles>
+               <FrontAxle maxSteering="0.5" wheelDiameter="0.8" trackWidth="1.68" positionX="2.98" positionZ="0.4"/>
+               <RearAxle maxSteering="0.0" wheelDiameter="0.8" trackWidth="1.68" positionX="0.0" positionZ="0.4"/>
+            </Axles>
+            <Properties/>
+         </Vehicle>
+      </ScenarioObject>
+      <ScenarioObject name="OverTaker">
+         <Vehicle name="car_red" vehicleCategory="car">
+            <ParameterDeclarations/>
+            <BoundingBox>
+               <Center x="1.46" y="0.0" z="0.77"/>
+               <Dimensions width="2.04" length="5.04" height="1.49"/>
+            </BoundingBox>
+            <Performance maxSpeed="69.4" maxDeceleration="10.0" maxAcceleration="5.0"/>
+            <Axles>
+               <FrontAxle maxSteering="0.5" wheelDiameter="0.8" trackWidth="1.68" positionX="2.98" positionZ="0.4"/>
+               <RearAxle maxSteering="0.0" wheelDiameter="0.8" trackWidth="1.68" positionX="0.0" positionZ="0.4"/>
+            </Axles>
+            <Properties/>
+         </Vehicle>
+      </ScenarioObject>
+   </Entities>
+   <Storyboard>
+      <Init>
+         <Actions>
+            <Private entityRef="Ego">
+               <PrivateAction>
+                  <LongitudinalAction>
+                     <SpeedAction>
+                        <SpeedActionDynamics dynamicsShape="step" dynamicsDimension="time" value="0.0"/>
+                        <SpeedActionTarget>
+                           <AbsoluteTargetSpeed value="$EgoSpeed"/>
+                        </SpeedActionTarget>
+                     </SpeedAction>
+                  </LongitudinalAction>
+               </PrivateAction>
+               <PrivateAction>
+                  <TeleportAction>
+                     <Position>
+                        <LanePosition roadId="1" laneId="-1" offset="0" s="50"/>
+                     </Position>
+                  </TeleportAction>
+               </PrivateAction>
+            </Private>
+            <Private entityRef="OverTaker">
+               <PrivateAction>
+                  <LongitudinalAction>
+                     <SpeedAction>
+                        <SpeedActionDynamics dynamicsShape="step" dynamicsDimension="time" value="0.0"/>
+                        <SpeedActionTarget>
+                           <AbsoluteTargetSpeed value="$TargetSpeed"/>
+                        </SpeedActionTarget>
+                     </SpeedAction>
+                  </LongitudinalAction>
+               </PrivateAction>
+               <PrivateAction>
+                  <TeleportAction>
+                     <Position>
+                        <LanePosition roadId="1" laneId="-2" offset="0" s="140"/>
+                     </Position>
+                  </TeleportAction>
+               </PrivateAction>
+            </Private>
+         </Actions>
+      </Init>
+      <Story name="CutInAndBrakeStory">
+         <Act name="CutInAndBrakeAct">
+            <ManeuverGroup maximumExecutionCount="1" name="CutInGroup">
+               <Actors selectTriggeringEntities="false">
+                  <EntityRef entityRef="OverTaker"/>
+               </Actors>
+               <Maneuver name="CutInManeuver">
+                  <Event name="CutInEvent" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="CutInAction">
+                        <PrivateAction>
+                           <LateralAction>
+                              <LaneChangeAction targetLaneOffset="0.0">
+                                 <LaneChangeActionDynamics dynamicsShape="sinusoidal" value="3.0" dynamicsDimension="time"/>
+                                 <LaneChangeTarget>
+                                    <AbsoluteTargetLane value="-1"/>
+                                 </LaneChangeTarget>
+                              </LaneChangeAction>
+                           </LateralAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="CutInStart" delay="0" conditionEdge="rising">
+                              <ByEntityCondition>
+                                 <TriggeringEntities triggeringEntitiesRule="any">
+                                    <EntityRef entityRef="Ego"/>
+                                 </TriggeringEntities>
+                                 <EntityCondition>
+                                    <RelativeDistanceCondition entityRef="OverTaker" value="$CutInGap" freespace="false" rule="lessThan"/>
+                                 </EntityCondition>
+                              </ByEntityCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>
+               <Maneuver name="TargetBrakeManeuver">
+                  <Event name="TargetBrakeEvent" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="TargetBrakeAction">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="$TargetBrakeRate"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="5.0"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="TargetBrakeStart" delay="0" conditionEdge="rising">
+                              <ByValueCondition>
+                                 <StoryboardElementStateCondition storyboardElementType="action" storyboardElementRef="CutInAction" state="endTransition"/>
+                              </ByValueCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>
+            </ManeuverGroup>
+            <StartTrigger>
+               <ConditionGroup>
+                  <Condition name="ActStart" delay="0" conditionEdge="rising">
+                     <ByValueCondition>
+                        <SimulationTimeCondition value="0.0" rule="greaterThan"/>
+                     </ByValueCondition>
+                  </Condition>
+               </ConditionGroup>
+            </StartTrigger>
+         </Act>
+      </Story>
+      <Story name="EgoEmergencyStory">
+         <Act name="EgoEmergencyAct">
+            <ManeuverGroup maximumExecutionCount="1" name="EgoEmergencyGroup">
+               <Actors selectTriggeringEntities="false">
+                  <EntityRef entityRef="Ego"/>
+               </Actors>
+               <Maneuver name="EgoEmergencyManeuver">
+                  <Event name="EgoEmergencyBrakeEvent" priority="overwrite" maximumExecutionCount="1">
+                     <Action name="EgoEmergencyBrakeAction">
+                        <PrivateAction>
+                           <LongitudinalAction>
+                              <SpeedAction>
+                                 <SpeedActionDynamics dynamicsShape="linear" dynamicsDimension="rate" value="$EgoBrakeRate"/>
+                                 <SpeedActionTarget>
+                                    <AbsoluteTargetSpeed value="5.0"/>
+                                 </SpeedActionTarget>
+                              </SpeedAction>
+                           </LongitudinalAction>
+                        </PrivateAction>
+                     </Action>
+                     <StartTrigger>
+                        <ConditionGroup>
+                           <Condition name="EgoBrakeStart" delay="0" conditionEdge="rising">
+                              <ByEntityCondition>
+                                 <TriggeringEntities triggeringEntitiesRule="any">
+                                    <EntityRef entityRef="Ego"/>
+                                 </TriggeringEntities>
+                                 <EntityCondition>
+                                    <RelativeDistanceCondition entityRef="OverTaker" value="$BrakeGap" freespace="false" rule="lessThan"/>
+                                 </EntityCondition>
+                              </ByEntityCondition>
+                           </Condition>
+                        </ConditionGroup>
+                     </StartTrigger>
+                  </Event>
+               </Maneuver>
+            </ManeuverGroup>
+            <StartTrigger>
+               <ConditionGroup>
+                  <Condition name="EgoActStart" delay="0" conditionEdge="rising">
+                     <ByValueCondition>
+                        <SimulationTimeCondition value="0.0" rule="greaterThan"/>
+                     </ByValueCondition>
+                  </Condition>
+               </ConditionGroup>
+            </StartTrigger>
+         </Act>
+      </Story>
+      <StopTrigger>
+         <ConditionGroup>
+            <Condition name="EndOfRun" delay="0" conditionEdge="rising">
+               <ByValueCondition>
+                  <SimulationTimeCondition value="40.0" rule="greaterThan"/>
+               </ByValueCondition>
+            </Condition>
+         </ConditionGroup>
+      </StopTrigger>
+   </Storyboard>
+</OpenSCENARIO>

@@ -1,0 +1,53 @@
+{
+  "label": "pi5",
+  "machine": "aarch64",
+  "maxrss_mb": 37.1,
+  "python": "3.13.5",
+  "runs": [
+    {
+      "mode": "off",
+      "read_p50_ms": 5.948,
+      "read_p95_ms": 7.875,
+      "records": 50000,
+      "repeat": 0,
+      "store_bytes": 8761344,
+      "stored_signal_rows": 50000,
+      "write_records_per_s": 219367.0,
+      "write_s": 0.228
+    },
+    {
+      "mode": "pseudonym_scrub",
+      "read_p50_ms": 6.068,
+      "read_p95_ms": 8.252,
+      "records": 50000,
+      "repeat": 0,
+      "store_bytes": 8761344,
+      "stored_signal_rows": 50000,
+      "write_records_per_s": 198445.0,
+      "write_s": 0.252
+    },
+    {
+      "mode": "pseudonym_scrub_sqlcipher",
+      "repeat": 0,
+      "skipped": "sqlcipher3 not installed"
+    }
+  ],
+  "sqlcipher": false,
+  "summary": {
+    "off": {
+      "read_p50_ms_median": 5.948,
+      "read_p95_ms_median": 7.875,
+      "store_bytes": 8761344,
+      "write_records_per_s_median": 219367.0
+    },
+    "pseudonym_scrub": {
+      "read_p50_ms_median": 6.068,
+      "read_p95_ms_median": 8.252,
+      "store_bytes": 8761344,
+      "write_records_per_s_median": 198445.0
+    },
+    "pseudonym_scrub_sqlcipher": {
+      "skipped": "not run on this machine"
+    }
+  }
+}

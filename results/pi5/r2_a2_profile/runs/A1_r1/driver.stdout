@@ -1,0 +1,4 @@
+{"stress_errors": 0, "can_errors": 0, "stress_status_match": 100}
+STAGES {"launch_to_entry_s": 0.119, "imports_done": 0.388, "router_init_ms": 142.3, "retriever_init_ms": 5.8, "router_retriever_done": 0.537, "store_open_ms": 4.0, "store_first_read_ms": 0.0, "store_done": 0.541, "product_init_ms": 14.3, "product_init_done": 0.555, "llama_spawn_s": 0.556, "llama_ready_s": 37.758, "llama_ready": 38.313, "first_answer_done": 41.917, "first_answer_ms": 3567.5, "first_answer_status": "ok", "stress_done": 152.791, "can_done": 218.22}
+DONE
+EXIT 0

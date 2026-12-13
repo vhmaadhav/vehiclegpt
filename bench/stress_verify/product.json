@@ -1,0 +1,2781 @@
+{
+  "stress-049": {
+    "status": "ok",
+    "family": "explain_change",
+    "args": {
+      "signal": "range_km",
+      "start_day": "2026-10-08",
+      "end_day": "2026-10-15"
+    },
+    "expected_args": {
+      "signal": "range_km",
+      "start_day": "2026-10-08",
+      "end_day": "2026-10-15"
+    },
+    "expected_tool": "explain_change",
+    "value": {
+      "target": "range_km",
+      "target_label": "estimated range",
+      "unit": "km",
+      "delta": -30.4,
+      "delta_range_km": -30.4,
+      "unexplained": 3.1,
+      "unexplained_km": 3.1,
+      "breakdown": "partial",
+      "factor_sum": -33.5,
+      "trip_count_total": 24,
+      "trip_count_a": 12,
+      "trip_count_b": 12,
+      "period_a": {
+        "trips": 12,
+        "mean_target": 308.6,
+        "mean_range_km": 308.6,
+        "mean_energy_kwh_100km": 16.5,
+        "start": "2026-10-08",
+        "end": "2026-10-11"
+      },
+      "period_b": {
+        "trips": 12,
+        "mean_target": 278.2,
+        "mean_range_km": 278.2,
+        "mean_energy_kwh_100km": 18.2,
+        "start": "2026-10-12",
+        "end": "2026-10-15"
+      },
+      "mean_target_a": 308.6,
+      "mean_target_b": 278.2,
+      "mean_range_a": 308.6,
+      "mean_range_b": 278.2,
+      "mean_energy_a": 16.5,
+      "mean_energy_b": 18.2,
+      "delta_energy": 1.7,
+      "r_squared": 1.0,
+      "r_squared_pct": 100.0,
+      "max_covariate_corr": 0.848,
+      "collinearity_note": "well-conditioned",
+      "coefficients": {
+        "intercept": 13.427,
+        "cold_deg": 0.1732,
+        "hvac_kw": 1.6543,
+        "speed_excess": 0.0938,
+        "speed_std_kmh": 0.2526,
+        "drift_days": 0.0832
+      },
+      "factors": [
+        {
+          "id": "hvac_kw",
+          "label": "Cabin HVAC load",
+          "unit": "kW",
+          "beta": 1.6543,
+          "mean_a": 1.0,
+          "mean_b": 1.57,
+          "delta_energy": 0.95,
+          "delta": -16.0,
+          "ci95_km": 1.0,
+          "delta_range_km": -16.0,
+          "share_pct": 52.6
+        },
+        {
+          "id": "cold_deg",
+          "label": "Ambient temperature (cold)",
+          "unit": "°C",
+          "beta": 0.1732,
+          "mean_a": 18.01,
+          "mean_b": 16.1,
+          "delta_energy": 0.36,
+          "delta": -6.1,
+          "ci95_km": 0.5,
+          "delta_range_km": -6.1,
+          "share_pct": 20.1
+        },
+        {
+          "id": "soc_shift",
+          "label": "State-of-charge difference",
+          "unit": "%",
+          "beta": 0.0,
+          "mean_a": 77.5,
+          "mean_b": 76.3,
+          "delta_energy": 0.0,
+          "delta": -4.4,
+          "delta_range_km": -4.4,
+          "ci95_km": 0.0,
+          "share_pct": 14.5
+        },
+        {
+          "id": "drift_days",
+          "label": "Battery efficiency drift",
+          "unit": "days",
+          "beta": 0.0832,
+          "mean_a": 0.0,
+          "mean_b": 2.5,
+          "delta_energy": 0.21,
+          "delta": -3.5,
+          "ci95_km": 1.0,
+          "delta_range_km": -3.5,
+          "share_pct": 11.5
+        },
+        {
+          "id": "speed_std_kmh",
+          "label": "Speed variability",
+          "unit": "km/h",
+          "beta": 0.2526,
+          "mean_a": 5.74,
+          "mean_b": 6.53,
+          "delta_energy": 0.2,
+          "delta": -3.4,
+          "ci95_km": 0.3,
+          "delta_range_km": -3.4,
+          "share_pct": 11.2
+        },
+        {
+          "id": "speed_excess",
+          "label": "Driving speed",
+          "unit": "km/h",
+          "beta": 0.0938,
+          "mean_a": 44.86,
+          "mean_b": 44.94,
+          "delta_energy": 0.01,
+          "delta": -0.1,
+          "ci95_km": 0.0,
+          "delta_range_km": -0.1,
+          "share_pct": 0.3
+        }
+      ],
+      "counterfactuals": [
+        {
+          "factor_id": "hvac_kw",
+          "label": "Cabin HVAC load",
+          "baseline_val": 1.0,
+          "current_val": 1.57,
+          "unit": "kW",
+          "recoverable_km": 16.0
+        },
+        {
+          "factor_id": "cold_deg",
+          "label": "Ambient temperature (cold)",
+          "baseline_val": 18.01,
+          "current_val": 16.1,
+          "unit": "°C",
+          "recoverable_km": 6.1
+        },
+        {
+          "factor_id": "drift_days",
+          "label": "Battery efficiency drift",
+          "baseline_val": 0.0,
+          "current_val": 2.5,
+          "unit": "days",
+          "recoverable_km": 3.5
+        }
+      ]
+    }
+  },
+  "stress-051": {
+    "status": "ok",
+    "family": "explain_change",
+    "args": {
+      "signal": "range_km",
+      "start_day": "2026-10-01",
+      "end_day": "2026-10-28"
+    },
+    "expected_args": {
+      "signal": "range_km",
+      "start_day": "2026-10-01",
+      "end_day": "2026-10-28"
+    },
+    "expected_tool": "explain_change",
+    "value": {
+      "target": "range_km",
+      "target_label": "estimated range",
+      "unit": "km",
+      "delta": -112.9,
+      "delta_range_km": -112.9,
+      "unexplained": -1.6,
+      "unexplained_km": -1.6,
+      "breakdown": "full",
+      "factor_sum": -111.3,
+      "trip_count_total": 84,
+      "trip_count_a": 42,
+      "trip_count_b": 42,
+      "period_a": {
+        "trips": 42,
+        "mean_target": 309.9,
+        "mean_range_km": 309.9,
+        "mean_energy_kwh_100km": 16.4,
+        "start": "2026-10-01",
+        "end": "2026-10-14"
+      },
+      "period_b": {
+        "trips": 42,
+        "mean_target": 197.0,
+        "mean_range_km": 197.0,
+        "mean_energy_kwh_100km": 22.7,
+        "start": "2026-10-15",
+        "end": "2026-10-28"
+      },
+      "mean_target_a": 309.9,
+      "mean_target_b": 197.0,
+      "mean_range_a": 309.9,
+      "mean_range_b": 197.0,
+      "mean_energy_a": 16.4,
+      "mean_energy_b": 22.7,
+      "delta_energy": 6.3,
+      "r_squared": 1.0,
+      "r_squared_pct": 100.0,
+      "max_covariate_corr": 0.822,
+      "collinearity_note": "well-conditioned",
+      "coefficients": {
+        "intercept": 13.5562,
+        "cold_deg": 0.1802,
+        "hvac_kw": 1.6054,
+        "speed_excess": 0.0954,
+        "speed_std_kmh": 0.2401,
+        "drift_days": 0.0775
+      },
+      "factors": [
+        {
+          "id": "cold_deg",
+          "label": "Ambient temperature (cold)",
+          "unit": "°C",
+          "beta": 0.1802,
+          "mean_a": 19.93,
+          "mean_b": 5.62,
+          "delta_energy": 2.32,
+          "delta": -30.2,
+          "ci95_km": 1.1,
+          "delta_range_km": -30.2,
+          "share_pct": 26.7
+        },
+        {
+          "id": "soc_shift",
+          "label": "State-of-charge difference",
+          "unit": "%",
+          "beta": 0.0,
+          "mean_a": 77.3,
+          "mean_b": 68.7,
+          "delta_energy": 0.0,
+          "delta": -30.2,
+          "delta_range_km": -30.2,
+          "ci95_km": 0.0,
+          "share_pct": 26.7
+        },
+        {
+          "id": "hvac_kw",
+          "label": "Cabin HVAC load",
+          "unit": "kW",
+          "beta": 1.6054,
+          "mean_a": 1.01,
+          "mean_b": 2.45,
+          "delta_energy": 2.31,
+          "delta": -29.9,
+          "ci95_km": 0.8,
+          "delta_range_km": -29.9,
+          "share_pct": 26.5
+        },
+        {
+          "id": "drift_days",
+          "label": "Battery efficiency drift",
+          "unit": "days",
+          "beta": 0.0775,
+          "mean_a": 0.43,
+          "mean_b": 10.5,
+          "delta_energy": 0.78,
+          "delta": -10.1,
+          "ci95_km": 0.8,
+          "delta_range_km": -10.1,
+          "share_pct": 8.9
+        },
+        {
+          "id": "speed_excess",
+          "label": "Driving speed",
+          "unit": "km/h",
+          "beta": 0.0954,
+          "mean_a": 44.97,
+          "mean_b": 52.08,
+          "delta_energy": 0.68,
+          "delta": -8.8,
+          "ci95_km": 0.1,
+          "delta_range_km": -8.8,
+          "share_pct": 7.8
+        },
+        {
+          "id": "speed_std_kmh",
+          "label": "Speed variability",
+          "unit": "km/h",
+          "beta": 0.2401,
+          "mean_a": 5.88,
+          "mean_b": 6.56,
+          "delta_energy": 0.16,
+          "delta": -2.1,
+          "ci95_km": 0.1,
+          "delta_range_km": -2.1,
+          "share_pct": 1.9
+        }
+      ],
+      "counterfactuals": [
+        {
+          "factor_id": "cold_deg",
+          "label": "Ambient temperature (cold)",
+          "baseline_val": 19.93,
+          "current_val": 5.62,
+          "unit": "°C",
+          "recoverable_km": 30.2
+        },
+        {
+          "factor_id": "hvac_kw",
+          "label": "Cabin HVAC load",
+          "baseline_val": 1.01,
+          "current_val": 2.45,
+          "unit": "kW",
+          "recoverable_km": 29.9
+        },
+        {
+          "factor_id": "drift_days",
+          "label": "Battery efficiency drift",
+          "baseline_val": 0.43,
+          "current_val": 10.5,
+          "unit": "days",
+          "recoverable_km": 10.1
+        }
+      ]
+    }
+  },
+  "stress-052": {
+    "status": "ok",
+    "family": "explain_change",
+    "args": {
+      "signal": "energy_kwh_100km",
+      "start_day": "2026-10-01",
+      "end_day": "2026-10-28"
+    },
+    "expected_args": {
+      "signal": "energy_kwh_100km",
+      "start_day": "2026-10-01",
+      "end_day": "2026-10-28"
+    },
+    "expected_tool": "explain_change",
+    "value": {
+      "target": "energy_kwh_100km",
+      "target_label": "energy consumption",
+      "unit": "kWh/100 km",
+      "delta": 6.3,
+      "delta_range_km": -112.9,
+      "unexplained": 0.0,
+      "unexplained_km": 0.0,
+      "breakdown": "full",
+      "factor_sum": 6.3,
+      "trip_count_total": 84,
+      "trip_count_a": 42,
+      "trip_count_b": 42,
+      "period_a": {
+        "trips": 42,
+        "mean_target": 16.4,
+        "mean_range_km": 309.9,
+        "mean_energy_kwh_100km": 16.4,
+        "start": "2026-10-01",
+        "end": "2026-10-14"
+      },
+      "period_b": {
+        "trips": 42,
+        "mean_target": 22.7,
+        "mean_range_km": 197.0,
+        "mean_energy_kwh_100km": 22.7,
+        "start": "2026-10-15",
+        "end": "2026-10-28"
+      },
+      "mean_target_a": 16.4,
+      "mean_target_b": 22.7,
+      "mean_range_a": 309.9,
+      "mean_range_b": 197.0,
+      "mean_energy_a": 16.4,
+      "mean_energy_b": 22.7,
+      "delta_energy": 6.3,
+      "r_squared": 1.0,
+      "r_squared_pct": 100.0,
+      "max_covariate_corr": 0.822,
+      "collinearity_note": "well-conditioned",
+      "coefficients": {
+        "intercept": 13.5562,
+        "cold_deg": 0.1802,
+        "hvac_kw": 1.6054,
+        "speed_excess": 0.0954,
+        "speed_std_kmh": 0.2401,
+        "drift_days": 0.0775
+      },
+      "factors": [
+        {
+          "id": "cold_deg",
+          "label": "Ambient temperature (cold)",
+          "unit": "°C",
+          "beta": 0.1802,
+          "mean_a": 19.93,
+          "mean_b": 5.62,
+          "delta_energy": 2.32,
+          "delta": 2.3,
+          "ci95_km": 0.1,
+          "share_pct": 36.5
+        },
+        {
+          "id": "hvac_kw",
+          "label": "Cabin HVAC load",
+          "unit": "kW",
+          "beta": 1.6054,
+          "mean_a": 1.01,
+          "mean_b": 2.45,
+          "delta_energy": 2.31,
+          "delta": 2.3,
+          "ci95_km": 0.1,
+          "share_pct": 36.5
+        },
+        {
+          "id": "drift_days",
+          "label": "Battery efficiency drift",
+          "unit": "days",
+          "beta": 0.0775,
+          "mean_a": 0.43,
+          "mean_b": 10.5,
+          "delta_energy": 0.78,
+          "delta": 0.8,
+          "ci95_km": 0.1,
+          "share_pct": 12.7
+        },
+        {
+          "id": "speed_excess",
+          "label": "Driving speed",
+          "unit": "km/h",
+          "beta": 0.0954,
+          "mean_a": 44.97,
+          "mean_b": 52.08,
+          "delta_energy": 0.68,
+          "delta": 0.7,
+          "ci95_km": 0.0,
+          "share_pct": 11.1
+        },
+        {
+          "id": "speed_std_kmh",
+          "label": "Speed variability",
+          "unit": "km/h",
+          "beta": 0.2401,
+          "mean_a": 5.88,
+          "mean_b": 6.56,
+          "delta_energy": 0.16,
+          "delta": 0.2,
+          "ci95_km": 0.0,
+          "share_pct": 3.2
+        }
+      ],
+      "counterfactuals": []
+    }
+  },
+  "stress-053": {
+    "status": "ok",
+    "family": "explain_change",
+    "args": {
+      "signal": "range_km",
+      "start_day": "2026-10-01",
+      "end_day": "2026-10-28"
+    },
+    "expected_args": {
+      "signal": "range_km",
+      "start_day": "2026-10-01",
+      "end_day": "2026-10-28"
+    },
+    "expected_tool": "explain_change",
+    "value": {
+      "target": "range_km",
+      "target_label": "estimated range",
+      "unit": "km",
+      "delta": -112.9,
+      "delta_range_km": -112.9,
+      "unexplained": -1.6,
+      "unexplained_km": -1.6,
+      "breakdown": "full",
+      "factor_sum": -111.3,
+      "trip_count_total": 84,
+      "trip_count_a": 42,
+      "trip_count_b": 42,
+      "period_a": {
+        "trips": 42,
+        "mean_target": 309.9,
+        "mean_range_km": 309.9,
+        "mean_energy_kwh_100km": 16.4,
+        "start": "2026-10-01",
+        "end": "2026-10-14"
+      },
+      "period_b": {
+        "trips": 42,
+        "mean_target": 197.0,
+        "mean_range_km": 197.0,
+        "mean_energy_kwh_100km": 22.7,
+        "start": "2026-10-15",
+        "end": "2026-10-28"
+      },
+      "mean_target_a": 309.9,
+      "mean_target_b": 197.0,
+      "mean_range_a": 309.9,
+      "mean_range_b": 197.0,
+      "mean_energy_a": 16.4,
+      "mean_energy_b": 22.7,
+      "delta_energy": 6.3,
+      "r_squared": 1.0,
+      "r_squared_pct": 100.0,
+      "max_covariate_corr": 0.822,
+      "collinearity_note": "well-conditioned",
+      "coefficients": {
+        "intercept": 13.5562,
+        "cold_deg": 0.1802,
+        "hvac_kw": 1.6054,
+        "speed_excess": 0.0954,
+        "speed_std_kmh": 0.2401,
+        "drift_days": 0.0775
+      },
+      "factors": [
+        {
+          "id": "cold_deg",
+          "label": "Ambient temperature (cold)",
+          "unit": "°C",
+          "beta": 0.1802,
+          "mean_a": 19.93,
+          "mean_b": 5.62,
+          "delta_energy": 2.32,
+          "delta": -30.2,
+          "ci95_km": 1.1,
+          "delta_range_km": -30.2,
+          "share_pct": 26.7
+        },
+        {
+          "id": "soc_shift",
+          "label": "State-of-charge difference",
+          "unit": "%",
+          "beta": 0.0,
+          "mean_a": 77.3,
+          "mean_b": 68.7,
+          "delta_energy": 0.0,
+          "delta": -30.2,
+          "delta_range_km": -30.2,
+          "ci95_km": 0.0,
+          "share_pct": 26.7
+        },
+        {
+          "id": "hvac_kw",
+          "label": "Cabin HVAC load",
+          "unit": "kW",
+          "beta": 1.6054,
+          "mean_a": 1.01,
+          "mean_b": 2.45,
+          "delta_energy": 2.31,
+          "delta": -29.9,
+          "ci95_km": 0.8,
+          "delta_range_km": -29.9,
+          "share_pct": 26.5
+        },
+        {
+          "id": "drift_days",
+          "label": "Battery efficiency drift",
+          "unit": "days",
+          "beta": 0.0775,
+          "mean_a": 0.43,
+          "mean_b": 10.5,
+          "delta_energy": 0.78,
+          "delta": -10.1,
+          "ci95_km": 0.8,
+          "delta_range_km": -10.1,
+          "share_pct": 8.9
+        },
+        {
+          "id": "speed_excess",
+          "label": "Driving speed",
+          "unit": "km/h",
+          "beta": 0.0954,
+          "mean_a": 44.97,
+          "mean_b": 52.08,
+          "delta_energy": 0.68,
+          "delta": -8.8,
+          "ci95_km": 0.1,
+          "delta_range_km": -8.8,
+          "share_pct": 7.8
+        },
+        {
+          "id": "speed_std_kmh",
+          "label": "Speed variability",
+          "unit": "km/h",
+          "beta": 0.2401,
+          "mean_a": 5.88,
+          "mean_b": 6.56,
+          "delta_energy": 0.16,
+          "delta": -2.1,
+          "ci95_km": 0.1,
+          "delta_range_km": -2.1,
+          "share_pct": 1.9
+        }
+      ],
+      "counterfactuals": [
+        {
+          "factor_id": "cold_deg",
+          "label": "Ambient temperature (cold)",
+          "baseline_val": 19.93,
+          "current_val": 5.62,
+          "unit": "°C",
+          "recoverable_km": 30.2
+        },
+        {
+          "factor_id": "hvac_kw",
+          "label": "Cabin HVAC load",
+          "baseline_val": 1.01,
+          "current_val": 2.45,
+          "unit": "kW",
+          "recoverable_km": 29.9
+        },
+        {
+          "factor_id": "drift_days",
+          "label": "Battery efficiency drift",
+          "baseline_val": 0.43,
+          "current_val": 10.5,
+          "unit": "days",
+          "recoverable_km": 10.1
+        }
+      ]
+    }
+  },
+  "stress-054": {
+    "status": "ok",
+    "family": "explain_change",
+    "args": {
+      "signal": "range_km",
+      "start_day": "2026-10-05",
+      "end_day": "2026-10-25"
+    },
+    "expected_args": {
+      "signal": "range_km",
+      "start_day": "2026-10-05",
+      "end_day": "2026-10-25"
+    },
+    "expected_tool": "explain_change",
+    "value": {
+      "target": "range_km",
+      "target_label": "estimated range",
+      "unit": "km",
+      "delta": -114.2,
+      "delta_range_km": -114.2,
+      "unexplained": -2.4,
+      "unexplained_km": -2.4,
+      "breakdown": "full",
+      "factor_sum": -111.8,
+      "trip_count_total": 63,
+      "trip_count_a": 30,
+      "trip_count_b": 33,
+      "period_a": {
+        "trips": 30,
+        "mean_target": 312.9,
+        "mean_range_km": 312.9,
+        "mean_energy_kwh_100km": 16.4,
+        "start": "2026-10-05",
+        "end": "2026-10-14"
+      },
+      "period_b": {
+        "trips": 33,
+        "mean_target": 198.7,
+        "mean_range_km": 198.7,
+        "mean_energy_kwh_100km": 22.5,
+        "start": "2026-10-15",
+        "end": "2026-10-25"
+      },
+      "mean_target_a": 312.9,
+      "mean_target_b": 198.7,
+      "mean_range_a": 312.9,
+      "mean_range_b": 198.7,
+      "mean_energy_a": 16.4,
+      "mean_energy_b": 22.5,
+      "delta_energy": 6.1,
+      "r_squared": 1.0,
+      "r_squared_pct": 100.0,
+      "max_covariate_corr": 0.846,
+      "collinearity_note": "well-conditioned",
+      "coefficients": {
+        "intercept": 13.5561,
+        "cold_deg": 0.1868,
+        "hvac_kw": 1.5723,
+        "speed_excess": 0.0954,
+        "speed_std_kmh": 0.2455,
+        "drift_days": 0.0714
+      },
+      "factors": [
+        {
+          "id": "cold_deg",
+          "label": "Ambient temperature (cold)",
+          "unit": "°C",
+          "beta": 0.1868,
+          "mean_a": 20.27,
+          "mean_b": 5.41,
+          "delta_energy": 2.45,
+          "delta": -32.3,
+          "ci95_km": 1.6,
+          "delta_range_km": -32.3,
+          "share_pct": 28.3
+        },
+        {
+          "id": "soc_shift",
+          "label": "State-of-charge difference",
+          "unit": "%",
+          "beta": 0.0,
+          "mean_a": 77.7,
+          "mean_b": 68.8,
+          "delta_energy": 0.0,
+          "delta": -31.1,
+          "delta_range_km": -31.1,
+          "ci95_km": 0.0,
+          "share_pct": 27.2
+        },
+        {
+          "id": "hvac_kw",
+          "label": "Cabin HVAC load",
+          "unit": "kW",
+          "beta": 1.5723,
+          "mean_a": 1.01,
+          "mean_b": 2.42,
+          "delta_energy": 2.2,
+          "delta": -29.0,
+          "ci95_km": 1.0,
+          "delta_range_km": -29.0,
+          "share_pct": 25.4
+        },
+        {
+          "id": "speed_excess",
+          "label": "Driving speed",
+          "unit": "km/h",
+          "beta": 0.0954,
+          "mean_a": 44.22,
+          "mean_b": 51.8,
+          "delta_energy": 0.72,
+          "delta": -9.5,
+          "ci95_km": 0.1,
+          "delta_range_km": -9.5,
+          "share_pct": 8.3
+        },
+        {
+          "id": "drift_days",
+          "label": "Battery efficiency drift",
+          "unit": "days",
+          "beta": 0.0714,
+          "mean_a": 0.6,
+          "mean_b": 9.0,
+          "delta_energy": 0.6,
+          "delta": -7.9,
+          "ci95_km": 1.1,
+          "delta_range_km": -7.9,
+          "share_pct": 6.9
+        },
+        {
+          "id": "speed_std_kmh",
+          "label": "Speed variability",
+          "unit": "km/h",
+          "beta": 0.2455,
+          "mean_a": 5.92,
+          "mean_b": 6.53,
+          "delta_energy": 0.15,
+          "delta": -2.0,
+          "ci95_km": 0.1,
+          "delta_range_km": -2.0,
+          "share_pct": 1.8
+        }
+      ],
+      "counterfactuals": [
+        {
+          "factor_id": "cold_deg",
+          "label": "Ambient temperature (cold)",
+          "baseline_val": 20.27,
+          "current_val": 5.41,
+          "unit": "°C",
+          "recoverable_km": 32.3
+        },
+        {
+          "factor_id": "hvac_kw",
+          "label": "Cabin HVAC load",
+          "baseline_val": 1.01,
+          "current_val": 2.42,
+          "unit": "kW",
+          "recoverable_km": 29.0
+        },
+        {
+          "factor_id": "speed_excess",
+          "label": "Driving speed",
+          "baseline_val": 44.22,
+          "current_val": 51.8,
+          "unit": "km/h",
+          "recoverable_km": 9.5
+        }
+      ]
+    }
+  },
+  "stress-055": {
+    "status": "ok",
+    "family": "explain_change",
+    "args": {
+      "signal": "range_km",
+      "start_day": "2026-10-01",
+      "end_day": "2026-10-21"
+    },
+    "expected_args": {
+      "signal": "range_km",
+      "start_day": "2026-10-01",
+      "end_day": "2026-10-21"
+    },
+    "expected_tool": "explain_change",
+    "value": {
+      "target": "range_km",
+      "target_label": "estimated range",
+      "unit": "km",
+      "delta": -26.5,
+      "delta_range_km": -26.5,
+      "unexplained": -15.7,
+      "unexplained_km": -15.7,
+      "breakdown": "partial",
+      "factor_sum": -10.8,
+      "trip_count_total": 52,
+      "trip_count_a": 25,
+      "trip_count_b": 27,
+      "period_a": {
+        "trips": 25,
+        "mean_target": 343.4,
+        "mean_range_km": 343.4,
+        "mean_energy_kwh_100km": 15.0,
+        "start": "2026-10-01",
+        "end": "2026-10-10"
+      },
+      "period_b": {
+        "trips": 27,
+        "mean_target": 316.9,
+        "mean_range_km": 316.9,
+        "mean_energy_kwh_100km": 15.4,
+        "start": "2026-10-11",
+        "end": "2026-10-21"
+      },
+      "mean_target_a": 343.4,
+      "mean_target_b": 316.9,
+      "mean_range_a": 343.4,
+      "mean_range_b": 316.9,
+      "mean_energy_a": 15.0,
+      "mean_energy_b": 15.4,
+      "delta_energy": 0.4,
+      "r_squared": 0.998,
+      "r_squared_pct": 99.8,
+      "max_covariate_corr": 0.874,
+      "collinearity_note": "moderate collinearity",
+      "coefficients": {
+        "intercept": 15.4935,
+        "speed_excess": 0.075,
+        "speed_std_kmh": 0.0257,
+        "drift_days": 0.06
+      },
+      "factors": [
+        {
+          "id": "drift_days",
+          "label": "Battery efficiency drift",
+          "unit": "days",
+          "beta": 0.06,
+          "mean_a": 0.32,
+          "mean_b": 8.0,
+          "delta_energy": 0.46,
+          "delta": -10.0,
+          "ci95_km": 0.9,
+          "delta_range_km": -10.0,
+          "share_pct": 37.7
+        },
+        {
+          "id": "soc_shift",
+          "label": "State-of-charge difference",
+          "unit": "%",
+          "beta": 0.0,
+          "mean_a": 84.0,
+          "mean_b": 83.3,
+          "delta_energy": 0.0,
+          "delta": -2.5,
+          "delta_range_km": -2.5,
+          "ci95_km": 0.0,
+          "share_pct": 9.4
+        },
+        {
+          "id": "speed_excess",
+          "label": "Driving speed",
+          "unit": "km/h",
+          "beta": 0.075,
+          "mean_a": 41.25,
+          "mean_b": 40.25,
+          "delta_energy": -0.07,
+          "delta": 1.6,
+          "ci95_km": 0.0,
+          "delta_range_km": 1.6,
+          "share_pct": 6.0
+        },
+        {
+          "id": "speed_std_kmh",
+          "label": "Speed variability",
+          "unit": "km/h",
+          "beta": 0.0257,
+          "mean_a": 6.37,
+          "mean_b": 6.25,
+          "delta_energy": -0.0,
+          "delta": 0.1,
+          "ci95_km": 0.1,
+          "delta_range_km": 0.1,
+          "share_pct": 0.4
+        }
+      ],
+      "counterfactuals": [
+        {
+          "factor_id": "drift_days",
+          "label": "Battery efficiency drift",
+          "baseline_val": 0.32,
+          "current_val": 8.0,
+          "unit": "days",
+          "recoverable_km": 10.0
+        }
+      ]
+    }
+  },
+  "stress-056": {
+    "status": "ok",
+    "family": "explain_change",
+    "args": {
+      "signal": "energy_kwh_100km",
+      "start_day": "2026-10-01",
+      "end_day": "2026-10-21"
+    },
+    "expected_args": {
+      "signal": "energy_kwh_100km",
+      "start_day": "2026-10-01",
+      "end_day": "2026-10-21"
+    },
+    "expected_tool": "explain_change",
+    "value": {
+      "target": "energy_kwh_100km",
+      "target_label": "energy consumption",
+      "unit": "kWh/100 km",
+      "delta": 0.4,
+      "delta_range_km": -26.5,
+      "unexplained": 0.0,
+      "unexplained_km": 0.0,
+      "breakdown": "full",
+      "factor_sum": 0.4,
+      "trip_count_total": 52,
+      "trip_count_a": 25,
+      "trip_count_b": 27,
+      "period_a": {
+        "trips": 25,
+        "mean_target": 15.0,
+        "mean_range_km": 343.4,
+        "mean_energy_kwh_100km": 15.0,
+        "start": "2026-10-01",
+        "end": "2026-10-10"
+      },
+      "period_b": {
+        "trips": 27,
+        "mean_target": 15.4,
+        "mean_range_km": 316.9,
+        "mean_energy_kwh_100km": 15.4,
+        "start": "2026-10-11",
+        "end": "2026-10-21"
+      },
+      "mean_target_a": 15.0,
+      "mean_target_b": 15.4,
+      "mean_range_a": 343.4,
+      "mean_range_b": 316.9,
+      "mean_energy_a": 15.0,
+      "mean_energy_b": 15.4,
+      "delta_energy": 0.4,
+      "r_squared": 0.998,
+      "r_squared_pct": 99.8,
+      "max_covariate_corr": 0.874,
+      "collinearity_note": "moderate collinearity",
+      "coefficients": {
+        "intercept": 15.4935,
+        "speed_excess": 0.075,
+        "speed_std_kmh": 0.0257,
+        "drift_days": 0.06
+      },
+      "factors": [
+        {
+          "id": "drift_days",
+          "label": "Battery efficiency drift",
+          "unit": "days",
+          "beta": 0.06,
+          "mean_a": 0.32,
+          "mean_b": 8.0,
+          "delta_energy": 0.46,
+          "delta": 0.5,
+          "ci95_km": 0.0,
+          "share_pct": 125.0
+        },
+        {
+          "id": "speed_excess",
+          "label": "Driving speed",
+          "unit": "km/h",
+          "beta": 0.075,
+          "mean_a": 41.25,
+          "mean_b": 40.25,
+          "delta_energy": -0.07,
+          "delta": -0.1,
+          "ci95_km": 0.0,
+          "share_pct": 25.0
+        },
+        {
+          "id": "speed_std_kmh",
+          "label": "Speed variability",
+          "unit": "km/h",
+          "beta": 0.0257,
+          "mean_a": 6.37,
+          "mean_b": 6.25,
+          "delta_energy": -0.0,
+          "delta": -0.0,
+          "ci95_km": 0.0,
+          "share_pct": 0.0
+        }
+      ],
+      "counterfactuals": []
+    }
+  },
+  "stress-062": {
+    "status": "ok",
+    "family": "list_anomalies",
+    "args": {
+      "start_day": "2026-10-01",
+      "end_day": "2026-10-28"
+    },
+    "expected_args": {
+      "start_day": "2026-10-01",
+      "end_day": "2026-10-28"
+    },
+    "expected_tool": "list_anomalies",
+    "value": {
+      "detector_version": "v1.0-hyst-cusum",
+      "hysteresis_count": 3,
+      "cusum_count": 1,
+      "anomaly_events": [
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-06 18:39",
+          "end_time": "2026-10-06 18:47",
+          "detected_time": "2026-10-06 18:40",
+          "peak_value": 57.7,
+          "threshold": 52.0
+        },
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-14 18:39",
+          "end_time": "2026-10-14 18:47",
+          "detected_time": "2026-10-14 18:40",
+          "peak_value": 57.6,
+          "threshold": 52.0
+        },
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-23 18:39",
+          "end_time": "2026-10-23 18:47",
+          "detected_time": "2026-10-23 18:40",
+          "peak_value": 57.7,
+          "threshold": 52.0
+        }
+      ],
+      "drift_trends": [
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "residual_cusum_drift",
+          "category": "drift/trend",
+          "metric": "energy_kwh_100km",
+          "start_time": "2026-10-11 07:45",
+          "end_time": "2026-10-28 18:54",
+          "detected_time": "2026-10-15 13:19",
+          "peak_value": 181.5,
+          "threshold": 5.0
+        }
+      ],
+      "items": [
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-06 18:39",
+          "end_time": "2026-10-06 18:47",
+          "detected_time": "2026-10-06 18:40",
+          "peak_value": 57.7,
+          "threshold": 52.0
+        },
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "residual_cusum_drift",
+          "category": "drift/trend",
+          "metric": "energy_kwh_100km",
+          "start_time": "2026-10-11 07:45",
+          "end_time": "2026-10-28 18:54",
+          "detected_time": "2026-10-15 13:19",
+          "peak_value": 181.5,
+          "threshold": 5.0
+        },
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-14 18:39",
+          "end_time": "2026-10-14 18:47",
+          "detected_time": "2026-10-14 18:40",
+          "peak_value": 57.6,
+          "threshold": 52.0
+        },
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-23 18:39",
+          "end_time": "2026-10-23 18:47",
+          "detected_time": "2026-10-23 18:40",
+          "peak_value": 57.7,
+          "threshold": 52.0
+        }
+      ],
+      "cusum_series": [
+        {
+          "day": "2026-10-01",
+          "cusum_sigma": 0.23,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-01",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-02",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-03",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-03",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-04",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-05",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-05",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-06",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-07",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-07",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-08",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-09",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-09",
+          "cusum_sigma": 0.03,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-10",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-11",
+          "cusum_sigma": 0.36,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-11",
+          "cusum_sigma": 0.06,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-12",
+          "cusum_sigma": 0.43,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-13",
+          "cusum_sigma": 0.96,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-13",
+          "cusum_sigma": 0.81,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-14",
+          "cusum_sigma": 1.44,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-15",
+          "cusum_sigma": 4.62,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-15",
+          "cusum_sigma": 9.53,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-16",
+          "cusum_sigma": 15.58,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-17",
+          "cusum_sigma": 19.64,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-17",
+          "cusum_sigma": 24.42,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-18",
+          "cusum_sigma": 31.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-19",
+          "cusum_sigma": 37.52,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-19",
+          "cusum_sigma": 44.34,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-20",
+          "cusum_sigma": 53.11,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-21",
+          "cusum_sigma": 61.83,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-21",
+          "cusum_sigma": 70.71,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-22",
+          "cusum_sigma": 79.78,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-23",
+          "cusum_sigma": 89.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-23",
+          "cusum_sigma": 96.36,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-24",
+          "cusum_sigma": 106.61,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-25",
+          "cusum_sigma": 117.02,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-25",
+          "cusum_sigma": 128.21,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-26",
+          "cusum_sigma": 139.29,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-27",
+          "cusum_sigma": 150.04,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-27",
+          "cusum_sigma": 162.77,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-28",
+          "cusum_sigma": 175.14,
+          "threshold": 5.0
+        }
+      ]
+    }
+  },
+  "stress-063": {
+    "status": "ok",
+    "family": "list_anomalies",
+    "args": {
+      "start_day": "2026-10-10",
+      "end_day": "2026-10-28"
+    },
+    "expected_args": {
+      "start_day": "2026-10-10",
+      "end_day": "2026-10-28"
+    },
+    "expected_tool": "list_anomalies",
+    "value": {
+      "detector_version": "v1.0-hyst-cusum",
+      "hysteresis_count": 2,
+      "cusum_count": 1,
+      "anomaly_events": [
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-14 18:39",
+          "end_time": "2026-10-14 18:47",
+          "detected_time": "2026-10-14 18:40",
+          "peak_value": 57.6,
+          "threshold": 52.0
+        },
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-23 18:39",
+          "end_time": "2026-10-23 18:47",
+          "detected_time": "2026-10-23 18:40",
+          "peak_value": 57.7,
+          "threshold": 52.0
+        }
+      ],
+      "drift_trends": [
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "residual_cusum_drift",
+          "category": "drift/trend",
+          "metric": "energy_kwh_100km",
+          "start_time": "2026-10-11 07:45",
+          "end_time": "2026-10-28 18:54",
+          "detected_time": "2026-10-15 13:19",
+          "peak_value": 181.5,
+          "threshold": 5.0
+        }
+      ],
+      "items": [
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "residual_cusum_drift",
+          "category": "drift/trend",
+          "metric": "energy_kwh_100km",
+          "start_time": "2026-10-11 07:45",
+          "end_time": "2026-10-28 18:54",
+          "detected_time": "2026-10-15 13:19",
+          "peak_value": 181.5,
+          "threshold": 5.0
+        },
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-14 18:39",
+          "end_time": "2026-10-14 18:47",
+          "detected_time": "2026-10-14 18:40",
+          "peak_value": 57.6,
+          "threshold": 52.0
+        },
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-23 18:39",
+          "end_time": "2026-10-23 18:47",
+          "detected_time": "2026-10-23 18:40",
+          "peak_value": 57.7,
+          "threshold": 52.0
+        }
+      ],
+      "cusum_series": [
+        {
+          "day": "2026-10-10",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-10",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-10",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-11",
+          "cusum_sigma": 0.36,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-11",
+          "cusum_sigma": 0.36,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-11",
+          "cusum_sigma": 0.06,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-12",
+          "cusum_sigma": 0.19,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-12",
+          "cusum_sigma": 0.43,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-12",
+          "cusum_sigma": 0.77,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-13",
+          "cusum_sigma": 0.96,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-13",
+          "cusum_sigma": 0.95,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-13",
+          "cusum_sigma": 0.81,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-14",
+          "cusum_sigma": 1.25,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-14",
+          "cusum_sigma": 1.44,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-14",
+          "cusum_sigma": 2.37,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-15",
+          "cusum_sigma": 4.62,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-15",
+          "cusum_sigma": 6.83,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-15",
+          "cusum_sigma": 9.53,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-16",
+          "cusum_sigma": 12.42,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-16",
+          "cusum_sigma": 15.58,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-16",
+          "cusum_sigma": 17.36,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-17",
+          "cusum_sigma": 19.64,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-17",
+          "cusum_sigma": 21.67,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-17",
+          "cusum_sigma": 24.42,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-18",
+          "cusum_sigma": 28.29,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-18",
+          "cusum_sigma": 31.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-18",
+          "cusum_sigma": 33.89,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-19",
+          "cusum_sigma": 37.52,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-19",
+          "cusum_sigma": 41.31,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-19",
+          "cusum_sigma": 44.34,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-20",
+          "cusum_sigma": 48.91,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-20",
+          "cusum_sigma": 53.11,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-20",
+          "cusum_sigma": 57.38,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-21",
+          "cusum_sigma": 61.83,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-21",
+          "cusum_sigma": 66.17,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-21",
+          "cusum_sigma": 70.71,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-22",
+          "cusum_sigma": 74.8,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-22",
+          "cusum_sigma": 79.78,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-22",
+          "cusum_sigma": 84.8,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-23",
+          "cusum_sigma": 89.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-23",
+          "cusum_sigma": 92.92,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-23",
+          "cusum_sigma": 96.36,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-24",
+          "cusum_sigma": 102.31,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-24",
+          "cusum_sigma": 106.61,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-24",
+          "cusum_sigma": 111.57,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-25",
+          "cusum_sigma": 117.02,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-25",
+          "cusum_sigma": 122.72,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-25",
+          "cusum_sigma": 128.21,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-26",
+          "cusum_sigma": 133.93,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-26",
+          "cusum_sigma": 139.29,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-26",
+          "cusum_sigma": 144.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-27",
+          "cusum_sigma": 150.04,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-27",
+          "cusum_sigma": 156.04,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-27",
+          "cusum_sigma": 162.77,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-28",
+          "cusum_sigma": 169.17,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-28",
+          "cusum_sigma": 175.14,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-28",
+          "cusum_sigma": 181.46,
+          "threshold": 5.0
+        }
+      ]
+    }
+  },
+  "stress-064": {
+    "status": "ok",
+    "family": "list_anomalies",
+    "args": {
+      "start_day": "2026-10-01",
+      "end_day": "2026-10-28"
+    },
+    "expected_args": {
+      "start_day": "2026-10-01",
+      "end_day": "2026-10-28"
+    },
+    "expected_tool": "list_anomalies",
+    "value": {
+      "detector_version": "v1.0-hyst-cusum",
+      "hysteresis_count": 3,
+      "cusum_count": 1,
+      "anomaly_events": [
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-06 18:39",
+          "end_time": "2026-10-06 18:47",
+          "detected_time": "2026-10-06 18:40",
+          "peak_value": 57.7,
+          "threshold": 52.0
+        },
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-14 18:39",
+          "end_time": "2026-10-14 18:47",
+          "detected_time": "2026-10-14 18:40",
+          "peak_value": 57.6,
+          "threshold": 52.0
+        },
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-23 18:39",
+          "end_time": "2026-10-23 18:47",
+          "detected_time": "2026-10-23 18:40",
+          "peak_value": 57.7,
+          "threshold": 52.0
+        }
+      ],
+      "drift_trends": [
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "residual_cusum_drift",
+          "category": "drift/trend",
+          "metric": "energy_kwh_100km",
+          "start_time": "2026-10-11 07:45",
+          "end_time": "2026-10-28 18:54",
+          "detected_time": "2026-10-15 13:19",
+          "peak_value": 181.5,
+          "threshold": 5.0
+        }
+      ],
+      "items": [
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-06 18:39",
+          "end_time": "2026-10-06 18:47",
+          "detected_time": "2026-10-06 18:40",
+          "peak_value": 57.7,
+          "threshold": 52.0
+        },
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "residual_cusum_drift",
+          "category": "drift/trend",
+          "metric": "energy_kwh_100km",
+          "start_time": "2026-10-11 07:45",
+          "end_time": "2026-10-28 18:54",
+          "detected_time": "2026-10-15 13:19",
+          "peak_value": 181.5,
+          "threshold": 5.0
+        },
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-14 18:39",
+          "end_time": "2026-10-14 18:47",
+          "detected_time": "2026-10-14 18:40",
+          "peak_value": 57.6,
+          "threshold": 52.0
+        },
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-23 18:39",
+          "end_time": "2026-10-23 18:47",
+          "detected_time": "2026-10-23 18:40",
+          "peak_value": 57.7,
+          "threshold": 52.0
+        }
+      ],
+      "cusum_series": [
+        {
+          "day": "2026-10-01",
+          "cusum_sigma": 0.23,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-01",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-02",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-03",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-03",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-04",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-05",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-05",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-06",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-07",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-07",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-08",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-09",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-09",
+          "cusum_sigma": 0.03,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-10",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-11",
+          "cusum_sigma": 0.36,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-11",
+          "cusum_sigma": 0.06,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-12",
+          "cusum_sigma": 0.43,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-13",
+          "cusum_sigma": 0.96,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-13",
+          "cusum_sigma": 0.81,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-14",
+          "cusum_sigma": 1.44,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-15",
+          "cusum_sigma": 4.62,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-15",
+          "cusum_sigma": 9.53,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-16",
+          "cusum_sigma": 15.58,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-17",
+          "cusum_sigma": 19.64,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-17",
+          "cusum_sigma": 24.42,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-18",
+          "cusum_sigma": 31.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-19",
+          "cusum_sigma": 37.52,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-19",
+          "cusum_sigma": 44.34,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-20",
+          "cusum_sigma": 53.11,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-21",
+          "cusum_sigma": 61.83,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-21",
+          "cusum_sigma": 70.71,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-22",
+          "cusum_sigma": 79.78,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-23",
+          "cusum_sigma": 89.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-23",
+          "cusum_sigma": 96.36,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-24",
+          "cusum_sigma": 106.61,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-25",
+          "cusum_sigma": 117.02,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-25",
+          "cusum_sigma": 128.21,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-26",
+          "cusum_sigma": 139.29,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-27",
+          "cusum_sigma": 150.04,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-27",
+          "cusum_sigma": 162.77,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-28",
+          "cusum_sigma": 175.14,
+          "threshold": 5.0
+        }
+      ]
+    }
+  },
+  "stress-065": {
+    "status": "ok",
+    "family": "list_anomalies",
+    "args": {
+      "start_day": "2026-10-01",
+      "end_day": "2026-10-21"
+    },
+    "expected_args": {
+      "start_day": "2026-10-01",
+      "end_day": "2026-10-21"
+    },
+    "expected_tool": "list_anomalies",
+    "value": {
+      "detector_version": "v1.0-hyst-cusum",
+      "hysteresis_count": 3,
+      "cusum_count": 1,
+      "anomaly_events": [
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-05 18:25",
+          "end_time": "2026-10-05 18:39",
+          "detected_time": "2026-10-05 18:26",
+          "peak_value": 59.0,
+          "threshold": 52.0
+        },
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-13 18:25",
+          "end_time": "2026-10-13 18:39",
+          "detected_time": "2026-10-13 18:26",
+          "peak_value": 59.1,
+          "threshold": 52.0
+        },
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-19 18:25",
+          "end_time": "2026-10-19 18:39",
+          "detected_time": "2026-10-19 18:26",
+          "peak_value": 59.3,
+          "threshold": 52.0
+        }
+      ],
+      "drift_trends": [
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "residual_cusum_drift",
+          "category": "drift/trend",
+          "metric": "energy_kwh_100km",
+          "start_time": "2026-10-10 07:30",
+          "end_time": "2026-10-21 18:39",
+          "detected_time": "2026-10-14 18:39",
+          "peak_value": 37.2,
+          "threshold": 5.0
+        }
+      ],
+      "items": [
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-05 18:25",
+          "end_time": "2026-10-05 18:39",
+          "detected_time": "2026-10-05 18:26",
+          "peak_value": 59.0,
+          "threshold": 52.0
+        },
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "residual_cusum_drift",
+          "category": "drift/trend",
+          "metric": "energy_kwh_100km",
+          "start_time": "2026-10-10 07:30",
+          "end_time": "2026-10-21 18:39",
+          "detected_time": "2026-10-14 18:39",
+          "peak_value": 37.2,
+          "threshold": 5.0
+        },
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-13 18:25",
+          "end_time": "2026-10-13 18:39",
+          "detected_time": "2026-10-13 18:26",
+          "peak_value": 59.1,
+          "threshold": 52.0
+        },
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-19 18:25",
+          "end_time": "2026-10-19 18:39",
+          "detected_time": "2026-10-19 18:26",
+          "peak_value": 59.3,
+          "threshold": 52.0
+        }
+      ],
+      "cusum_series": [
+        {
+          "day": "2026-10-01",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-01",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-02",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-02",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-02",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-03",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-03",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-04",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-04",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-04",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-05",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-05",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-06",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-06",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-06",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-07",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-07",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-08",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-08",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-08",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-09",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-09",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-10",
+          "cusum_sigma": 0.21,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-10",
+          "cusum_sigma": 0.63,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-10",
+          "cusum_sigma": 0.22,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-11",
+          "cusum_sigma": 0.57,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-11",
+          "cusum_sigma": 1.02,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-12",
+          "cusum_sigma": 1.26,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-12",
+          "cusum_sigma": 2.35,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-12",
+          "cusum_sigma": 2.38,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-13",
+          "cusum_sigma": 2.68,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-13",
+          "cusum_sigma": 3.15,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-14",
+          "cusum_sigma": 3.61,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-14",
+          "cusum_sigma": 4.86,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-14",
+          "cusum_sigma": 5.52,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-15",
+          "cusum_sigma": 6.61,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-15",
+          "cusum_sigma": 7.66,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-16",
+          "cusum_sigma": 9.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-16",
+          "cusum_sigma": 11.13,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-16",
+          "cusum_sigma": 12.38,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-17",
+          "cusum_sigma": 13.49,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-17",
+          "cusum_sigma": 14.68,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-18",
+          "cusum_sigma": 16.16,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-18",
+          "cusum_sigma": 18.96,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-18",
+          "cusum_sigma": 20.67,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-19",
+          "cusum_sigma": 22.97,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-19",
+          "cusum_sigma": 24.66,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-20",
+          "cusum_sigma": 26.6,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-20",
+          "cusum_sigma": 30.23,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-20",
+          "cusum_sigma": 32.19,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-21",
+          "cusum_sigma": 34.78,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-21",
+          "cusum_sigma": 37.18,
+          "threshold": 5.0
+        }
+      ]
+    }
+  },
+  "stress-066": {
+    "status": "ok",
+    "family": "list_anomalies",
+    "args": {
+      "start_day": "2026-10-01",
+      "end_day": "2026-10-28"
+    },
+    "expected_args": {
+      "start_day": "2026-10-01",
+      "end_day": "2026-10-28"
+    },
+    "expected_tool": "list_anomalies",
+    "value": {
+      "detector_version": "v1.0-hyst-cusum",
+      "hysteresis_count": 3,
+      "cusum_count": 1,
+      "anomaly_events": [
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-06 18:39",
+          "end_time": "2026-10-06 18:47",
+          "detected_time": "2026-10-06 18:40",
+          "peak_value": 57.7,
+          "threshold": 52.0
+        },
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-14 18:39",
+          "end_time": "2026-10-14 18:47",
+          "detected_time": "2026-10-14 18:40",
+          "peak_value": 57.6,
+          "threshold": 52.0
+        },
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-23 18:39",
+          "end_time": "2026-10-23 18:47",
+          "detected_time": "2026-10-23 18:40",
+          "peak_value": 57.7,
+          "threshold": 52.0
+        }
+      ],
+      "drift_trends": [
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "residual_cusum_drift",
+          "category": "drift/trend",
+          "metric": "energy_kwh_100km",
+          "start_time": "2026-10-11 07:45",
+          "end_time": "2026-10-28 18:54",
+          "detected_time": "2026-10-15 13:19",
+          "peak_value": 181.5,
+          "threshold": 5.0
+        }
+      ],
+      "items": [
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-06 18:39",
+          "end_time": "2026-10-06 18:47",
+          "detected_time": "2026-10-06 18:40",
+          "peak_value": 57.7,
+          "threshold": 52.0
+        },
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "residual_cusum_drift",
+          "category": "drift/trend",
+          "metric": "energy_kwh_100km",
+          "start_time": "2026-10-11 07:45",
+          "end_time": "2026-10-28 18:54",
+          "detected_time": "2026-10-15 13:19",
+          "peak_value": 181.5,
+          "threshold": 5.0
+        },
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-14 18:39",
+          "end_time": "2026-10-14 18:47",
+          "detected_time": "2026-10-14 18:40",
+          "peak_value": 57.6,
+          "threshold": 52.0
+        },
+        {
+          "detector_version": "v1.0-hyst-cusum",
+          "detector_kind": "hysteresis_threshold",
+          "category": "anomaly event",
+          "metric": "battery_temp_c",
+          "start_time": "2026-10-23 18:39",
+          "end_time": "2026-10-23 18:47",
+          "detected_time": "2026-10-23 18:40",
+          "peak_value": 57.7,
+          "threshold": 52.0
+        }
+      ],
+      "cusum_series": [
+        {
+          "day": "2026-10-01",
+          "cusum_sigma": 0.23,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-01",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-02",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-03",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-03",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-04",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-05",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-05",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-06",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-07",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-07",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-08",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-09",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-09",
+          "cusum_sigma": 0.03,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-10",
+          "cusum_sigma": 0.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-11",
+          "cusum_sigma": 0.36,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-11",
+          "cusum_sigma": 0.06,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-12",
+          "cusum_sigma": 0.43,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-13",
+          "cusum_sigma": 0.96,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-13",
+          "cusum_sigma": 0.81,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-14",
+          "cusum_sigma": 1.44,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-15",
+          "cusum_sigma": 4.62,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-15",
+          "cusum_sigma": 9.53,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-16",
+          "cusum_sigma": 15.58,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-17",
+          "cusum_sigma": 19.64,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-17",
+          "cusum_sigma": 24.42,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-18",
+          "cusum_sigma": 31.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-19",
+          "cusum_sigma": 37.52,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-19",
+          "cusum_sigma": 44.34,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-20",
+          "cusum_sigma": 53.11,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-21",
+          "cusum_sigma": 61.83,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-21",
+          "cusum_sigma": 70.71,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-22",
+          "cusum_sigma": 79.78,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-23",
+          "cusum_sigma": 89.0,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-23",
+          "cusum_sigma": 96.36,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-24",
+          "cusum_sigma": 106.61,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-25",
+          "cusum_sigma": 117.02,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-25",
+          "cusum_sigma": 128.21,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-26",
+          "cusum_sigma": 139.29,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-27",
+          "cusum_sigma": 150.04,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-27",
+          "cusum_sigma": 162.77,
+          "threshold": 5.0
+        },
+        {
+          "day": "2026-10-28",
+          "cusum_sigma": 175.14,
+          "threshold": 5.0
+        }
+      ]
+    }
+  },
+  "stress-098": {
+    "status": "partial_coverage",
+    "family": "list_anomalies",
+    "args": {
+      "start_day": "2026-10-01",
+      "end_day": "2026-10-02"
+    },
+    "expected_args": {
+      "start_day": "2026-10-01",
+      "end_day": "2026-10-02"
+    },
+    "expected_tool": "list_anomalies",
+    "value": {
+      "detector_version": "v1.0-hyst-cusum",
+      "hysteresis_count": 0,
+      "cusum_count": 0,
+      "anomaly_events": [],
+      "drift_trends": [],
+      "items": [],
+      "cusum_series": []
+    }
+  }
+}

@@ -1,0 +1,549 @@
+{
+ "MiniCPM5-1B-Q8_0": {
+  "C": {
+   "n": 200,
+   "valid": 100.0,
+   "tool": 95.5,
+   "args": 83.5,
+   "ans": 83.5,
+   "p50": 5.26,
+   "p95": 6.17,
+   "wall_p50": 5.26,
+   "prompt_n": 44.0,
+   "pred_n": 47.0,
+   "prompt_ms": 790.0,
+   "pred_ms": 4486.1,
+   "fb": 0
+  },
+  "D": {
+   "n": 200,
+   "valid": 100.0,
+   "tool": 95.5,
+   "args": 42.0,
+   "ans": 42.0,
+   "p50": 1.3,
+   "p95": 2.56,
+   "wall_p50": 1.3,
+   "prompt_n": 50.0,
+   "pred_n": 5.0,
+   "prompt_ms": 813.3,
+   "pred_ms": 449.5,
+   "fb": 0
+  },
+  "E": {
+   "n": 200,
+   "valid": 100.0,
+   "tool": 95.5,
+   "args": 82.5,
+   "ans": 82.5,
+   "p50": 1.78,
+   "p95": 3.22,
+   "wall_p50": 1.78,
+   "prompt_n": 60.0,
+   "pred_n": 9.0,
+   "prompt_ms": 1091.4,
+   "pred_ms": 781.3,
+   "fb": 0
+  },
+  "vsC_D": {
+   "C_right_other_wrong": 93,
+   "other_right_C_wrong": 10,
+   "both_wrong": 23,
+   "pred_differs": 124,
+   "examples": [
+    [
+     "compare_modes-034",
+     {
+      "tool": "compare_modes",
+      "arguments": {
+       "signal": "soc_pct",
+       "start_day": "2026-10-14",
+       "end_day": "2026-10-19"
+      }
+     },
+     {
+      "tool": "compare_modes",
+      "arguments": {
+       "signal": "speed_kmh",
+       "start_day": "2026-10-14",
+       "end_day": "2026-10-19"
+      }
+     },
+     {
+      "signal": "soc_pct",
+      "start_day": "2026-10-14",
+      "end_day": "2026-10-19"
+     }
+    ],
+    [
+     "compare_modes-009",
+     {
+      "tool": "compare_modes",
+      "arguments": {
+       "signal": "battery_temp_c",
+       "start_day": "2026-10-18",
+       "end_day": "2026-10-21"
+      }
+     },
+     {
+      "tool": "compare_modes",
+      "arguments": {
+       "signal": "speed_kmh",
+       "start_day": "2026-10-18",
+       "end_day": "2026-10-21"
+      }
+     },
+     {
+      "signal": "battery_temp_c",
+      "start_day": "2026-10-18",
+      "end_day": "2026-10-21"
+     }
+    ],
+    [
+     "signal_before_event-017",
+     {
+      "tool": "signal_before_event",
+      "arguments": {
+       "event_type": "BATTERY_OVERHEAT_WARN",
+       "day": "2026-10-19",
+       "minutes_before": 15,
+       "signal": "range_km"
+      }
+     },
+     {
+      "tool": "signal_before_event",
+      "arguments": {
+       "event_type": "BATTERY_OVERHEAT_WARN",
+       "day": "2026-10-19",
+       "minutes_before": 15,
+       "signal": "energy_kwh_100km"
+      }
+     },
+     {
+      "event_type": "BATTERY_OVERHEAT_WARN",
+      "day": "2026-10-19",
+      "minutes_before": 15,
+      "signal": "range_km"
+     }
+    ],
+    [
+     "signal_before_event-013",
+     {
+      "tool": "signal_before_event",
+      "arguments": {
+       "event_type": "BATTERY_OVERHEAT_WARN",
+       "day": "2026-10-19",
+       "minutes_before": 30,
+       "signal": "speed_kmh"
+      }
+     },
+     {
+      "tool": "signal_before_event",
+      "arguments": {
+       "event_type": "BATTERY_OVERHEAT_WARN",
+       "day": "2026-10-19",
+       "minutes_before": 30,
+       "signal": "energy_kwh_100km"
+      }
+     },
+     {
+      "event_type": "BATTERY_OVERHEAT_WARN",
+      "day": "2026-10-19",
+      "minutes_before": 30,
+      "signal": "speed_kmh"
+     }
+    ],
+    [
+     "largest_daily_drop-036",
+     {
+      "tool": "largest_daily_drop",
+      "arguments": {
+       "signal": "energy_kwh_100km",
+       "start_day": "2026-10-14",
+       "end_day": "2026-10-19"
+      }
+     },
+     {
+      "tool": "largest_daily_drop",
+      "arguments": {
+       "signal": "soc_pct",
+       "start_day": "2026-10-14",
+       "end_day": "2026-10-19"
+      }
+     },
+     {
+      "signal": "energy_kwh_100km",
+      "start_day": "2026-10-14",
+      "end_day": "2026-10-19"
+     }
+    ]
+   ]
+  },
+  "vsC_E": {
+   "C_right_other_wrong": 2,
+   "other_right_C_wrong": 0,
+   "both_wrong": 33,
+   "pred_differs": 4,
+   "examples": [
+    [
+     "signal_before_event-037",
+     {
+      "tool": "signal_before_event",
+      "arguments": {
+       "event_type": "BATTERY_OVERHEAT_WARN",
+       "day": "2026-10-19",
+       "minutes_before": 20,
+       "signal": "soc_pct"
+      }
+     },
+     {
+      "tool": "signal_before_event",
+      "arguments": {
+       "event_type": "BATTERY_OVERHEAT_WARN",
+       "day": "2026-10-19",
+       "minutes_before": 20,
+       "signal": "speed_kmh"
+      }
+     },
+     {
+      "event_type": "BATTERY_OVERHEAT_WARN",
+      "day": "2026-10-19",
+      "minutes_before": 20,
+      "signal": "soc_pct"
+     }
+    ],
+    [
+     "signal_before_event-036",
+     {
+      "tool": "signal_before_event",
+      "arguments": {
+       "event_type": "BATTERY_OVERHEAT_WARN",
+       "day": "2026-10-05",
+       "minutes_before": 15,
+       "signal": "battery_temp_c"
+      }
+     },
+     {
+      "tool": "signal_before_event",
+      "arguments": {
+       "event_type": "BATTERY_OVERHEAT_WARN",
+       "day": "2026-10-05",
+       "minutes_before": 15,
+       "signal": "speed_kmh"
+      }
+     },
+     {
+      "event_type": "BATTERY_OVERHEAT_WARN",
+      "day": "2026-10-05",
+      "minutes_before": 15,
+      "signal": "battery_temp_c"
+     }
+    ]
+   ]
+  }
+ },
+ "MiniCPM5-1B-Q4_K_M": {
+  "C": {
+   "n": 200,
+   "valid": 100.0,
+   "tool": 95.5,
+   "args": 77.5,
+   "ans": 77.5,
+   "p50": 5.36,
+   "p95": 6.14,
+   "wall_p50": 5.36,
+   "prompt_n": 44.0,
+   "pred_n": 49.0,
+   "prompt_ms": 1545.2,
+   "pred_ms": 3845.4,
+   "fb": 0
+  },
+  "D": {
+   "n": 200,
+   "valid": 100.0,
+   "tool": 95.5,
+   "args": 37.0,
+   "ans": 37.0,
+   "p50": 1.9,
+   "p95": 2.89,
+   "wall_p50": 1.9,
+   "prompt_n": 50.0,
+   "pred_n": 5.0,
+   "prompt_ms": 1496.7,
+   "pred_ms": 314.0,
+   "fb": 0
+  },
+  "E": {
+   "n": 200,
+   "valid": 100.0,
+   "tool": 95.5,
+   "args": 78.0,
+   "ans": 78.0,
+   "p50": 2.44,
+   "p95": 4.03,
+   "wall_p50": 2.44,
+   "prompt_n": 60.0,
+   "pred_n": 9.0,
+   "prompt_ms": 1856.0,
+   "pred_ms": 659.3,
+   "fb": 0
+  },
+  "vsC_D": {
+   "C_right_other_wrong": 84,
+   "other_right_C_wrong": 3,
+   "both_wrong": 42,
+   "pred_differs": 115,
+   "examples": [
+    [
+     "compare_modes-034",
+     {
+      "tool": "compare_modes",
+      "arguments": {
+       "signal": "soc_pct",
+       "start_day": "2026-10-14",
+       "end_day": "2026-10-19"
+      }
+     },
+     {
+      "tool": "compare_modes",
+      "arguments": {
+       "signal": "speed_kmh",
+       "start_day": "2026-10-14",
+       "end_day": "2026-10-19"
+      }
+     },
+     {
+      "signal": "soc_pct",
+      "start_day": "2026-10-14",
+      "end_day": "2026-10-19"
+     }
+    ],
+    [
+     "compare_modes-009",
+     {
+      "tool": "compare_modes",
+      "arguments": {
+       "signal": "battery_temp_c",
+       "start_day": "2026-10-18",
+       "end_day": "2026-10-21"
+      }
+     },
+     {
+      "tool": "compare_modes",
+      "arguments": {
+       "signal": "speed_kmh",
+       "start_day": "2026-10-18",
+       "end_day": "2026-10-21"
+      }
+     },
+     {
+      "signal": "battery_temp_c",
+      "start_day": "2026-10-18",
+      "end_day": "2026-10-21"
+     }
+    ],
+    [
+     "signal_before_event-013",
+     {
+      "tool": "signal_before_event",
+      "arguments": {
+       "event_type": "BATTERY_OVERHEAT_WARN",
+       "day": "2026-10-19",
+       "minutes_before": 30,
+       "signal": "speed_kmh"
+      }
+     },
+     {
+      "tool": "signal_before_event",
+      "arguments": {
+       "event_type": "BATTERY_OVERHEAT_WARN",
+       "day": "2026-10-19",
+       "minutes_before": 30,
+       "signal": "energy_kwh_100km"
+      }
+     },
+     {
+      "event_type": "BATTERY_OVERHEAT_WARN",
+      "day": "2026-10-19",
+      "minutes_before": 30,
+      "signal": "speed_kmh"
+     }
+    ],
+    [
+     "largest_daily_drop-036",
+     {
+      "tool": "largest_daily_drop",
+      "arguments": {
+       "signal": "energy_kwh_100km",
+       "start_day": "2026-10-14",
+       "end_day": "2026-10-19"
+      }
+     },
+     {
+      "tool": "largest_daily_drop",
+      "arguments": {
+       "signal": "speed_kmh",
+       "start_day": "2026-10-14",
+       "end_day": "2026-10-19"
+      }
+     },
+     {
+      "signal": "energy_kwh_100km",
+      "start_day": "2026-10-14",
+      "end_day": "2026-10-19"
+     }
+    ],
+    [
+     "signal_before_event-025",
+     {
+      "tool": "signal_before_event",
+      "arguments": {
+       "event_type": "ADAS_DISENGAGE",
+       "day": "2026-10-10",
+       "minutes_before": 15,
+       "signal": "speed_kmh"
+      }
+     },
+     {
+      "tool": "signal_before_event",
+      "arguments": {
+       "event_type": "BATTERY_OVERHEAT_WARN",
+       "day": "2026-10-10",
+       "minutes_before": 15,
+       "signal": "energy_kwh_100km"
+      }
+     },
+     {
+      "event_type": "ADAS_DISENGAGE",
+      "day": "2026-10-10",
+      "minutes_before": 15,
+      "signal": "speed_kmh"
+     }
+    ]
+   ]
+  },
+  "vsC_E": {
+   "C_right_other_wrong": 1,
+   "other_right_C_wrong": 2,
+   "both_wrong": 43,
+   "pred_differs": 4,
+   "examples": [
+    [
+     "signal_before_event-018",
+     {
+      "tool": "signal_before_event",
+      "arguments": {
+       "event_type": "BATTERY_OVERHEAT_WARN",
+       "day": "2026-10-13",
+       "minutes_before": 10,
+       "signal": "energy_kwh_100km"
+      }
+     },
+     {
+      "tool": "signal_before_event",
+      "arguments": {
+       "event_type": "BATTERY_OVERHEAT_WARN",
+       "day": "2026-10-13",
+       "minutes_before": 10,
+       "signal": "speed_kmh"
+      }
+     },
+     {
+      "event_type": "BATTERY_OVERHEAT_WARN",
+      "day": "2026-10-13",
+      "minutes_before": 10,
+      "signal": "energy_kwh_100km"
+     }
+    ],
+    [
+     "signal_before_event-021",
+     {
+      "tool": "signal_before_event",
+      "arguments": {
+       "event_type": "BATTERY_OVERHEAT_WARN",
+       "day": "2026-10-19",
+       "minutes_before": 15,
+       "signal": "speed_kmh"
+      }
+     },
+     {
+      "tool": "signal_before_event",
+      "arguments": {
+       "event_type": "BATTERY_OVERHEAT_WARN",
+       "day": "2026-10-19",
+       "minutes_before": 15,
+       "signal": "range_km"
+      }
+     },
+     {
+      "event_type": "BATTERY_OVERHEAT_WARN",
+      "day": "2026-10-19",
+      "minutes_before": 15,
+      "signal": "range_km"
+     }
+    ],
+    [
+     "compare_modes-031",
+     {
+      "tool": "compare_modes",
+      "arguments": {
+       "signal": "speed_kmh",
+       "start_day": "2026-10-05",
+       "end_day": "2026-10-10"
+      }
+     },
+     {
+      "tool": "compare_modes",
+      "arguments": {
+       "signal": "soc_pct",
+       "start_day": "2026-10-05",
+       "end_day": "2026-10-10"
+      }
+     },
+     {
+      "signal": "soc_pct",
+      "start_day": "2026-10-05",
+      "end_day": "2026-10-10"
+     }
+    ]
+   ]
+  }
+ },
+ "ablation_first40": {
+  "E_v1_strip_oldboundary_nokw": {
+   "n": 200,
+   "ans": 41.0,
+   "p50": 1.66,
+   "C_same": 83.5,
+   "C_same_p50": 5.26
+  },
+  "E2_kw_strip_oldboundary": {
+   "n": 40,
+   "ans": 35.0,
+   "p50": 1.39,
+   "C_same": 82.5,
+   "C_same_p50": 4.79
+  },
+  "E3_kw_keepBOS_oldboundary": {
+   "n": 40,
+   "ans": 40.0,
+   "p50": 1.55,
+   "C_same": 82.5,
+   "C_same_p50": 4.79
+  },
+  "E4_kw_strip_colon": {
+   "n": 40,
+   "ans": 37.5,
+   "p50": 1.71,
+   "C_same": 82.5,
+   "C_same_p50": 4.79
+  },
+  "E5_kw_keepBOS_colon": {
+   "n": 40,
+   "ans": 80.0,
+   "p50": 1.59,
+   "C_same": 82.5,
+   "C_same_p50": 4.79
+  }
+ }
+}

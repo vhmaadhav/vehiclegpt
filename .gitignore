@@ -1,0 +1,66 @@
+# Python caches & build outputs
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Local secrets, environment files & private keys (NEVER commit)
+.env
+.env.*
+!.env.example
+*_key.json
+*secret*.json
+*.pem
+*.key
+
+# Local scratch & temp directories
+scratch/
+tmp/
+.DS_Store
+
+# Model weights, binaries & raw eval dumps
+models/
+bin/
+*.gguf
+results/raw/
+
+# Demo runtime artifacts
+demo/data/*.sqlite*
+demo/data/*.log
+demo/data/vehicle_incidents.sqlite*
+
+# Keep blind benchmark answer keys strictly outside git
+gold/generated/answer_key*.jsonl
+
+# Issue #17 guardrails: blind-review answer key and large synthetic train JSONLs never enter git
+results/v4_prod/blind_review_100_key.json
+results/v4_prod/synth/*.jsonl
+
+# Scenario generated outputs (timelines, truth, stores); oracles and YAML are tracked
+scenarios/out/
+
+# esmini: release binaries and run logs live under ESMINI_HOME (/data), not in the repo
+scenarios/esmini/bin/
+scenarios/esmini/runs/
+scenarios/esmini/**/*.osgb
+
+# Human-voice evaluation audio (never committed; see docs/r2/VOICE_HUMAN_EVAL_PROTOCOL.md)
+data/voice_human/*.wav
+
+# Frontend builds & local node dependencies
+showcase/node_modules/
+showcase/dist/
+showcase/.output/
+walkthrough/node_modules/
+walkthrough/dist/

@@ -1,0 +1,142 @@
+{
+  "schema": "vehiclegpt.phase_a4_edge.v1",
+  "generated_utc": "2026-12-03T02:34:25.386951+00:00",
+  "model_name": "MiniCPM5-1B-fastcall-Q4_0.gguf",
+  "model_sha256": "cd9926366a2935f2b8a22d1804eedf73a15911ac356cc61c44ffa671879243a2",
+  "edge_1_incident_r3": {
+    "n": 6,
+    "compact_fast_call": {
+      "p50_ms": 1454.1,
+      "p95_ms": 1608.9,
+      "call_exact": 1.0,
+      "latencies_ms": [
+        1556.0,
+        1528.2,
+        1379.9,
+        913.9,
+        1301.6,
+        1626.5
+      ]
+    },
+    "full_2turn_baseline": {
+      "p50_ms": 10936.4,
+      "p95_ms": 15799.7,
+      "call_exact": 1.0,
+      "latencies_ms": [
+        10782.6,
+        10483.4,
+        11090.2,
+        8756.9,
+        11463.5,
+        17245.1
+      ]
+    },
+    "paired_bootstrap_ms": {
+      "n": 6,
+      "n_boot": 2000,
+      "seed": 42,
+      "mean_a": 11636.95,
+      "mean_b": 1384.35,
+      "diff_b_minus_a": -10252.6,
+      "ci95": [
+        -12538.6,
+        -8710.3167
+      ],
+      "p_value": 0.001,
+      "significant_95": true
+    },
+    "telemetry": {
+      "governor": "ondemand",
+      "clock_mhz_start": 1600.0,
+      "clock_mhz_min": 1500.0,
+      "clock_mhz_median": 1500.0,
+      "clock_mhz_max": 1900.0,
+      "clock_mhz_end": 1500.0,
+      "temp_c_start": 60.9,
+      "temp_c_max": 69.7,
+      "temp_c_end": 65.9,
+      "throttled_flags": [
+        "0x0"
+      ],
+      "repack": true,
+      "threads": 2,
+      "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p1170-i1171.scope",
+      "memory_current_mib": 33.3,
+      "memory_peak_mib": 843.0,
+      "memory_max_bytes": 2147483648,
+      "memory_swap_max_bytes": 0,
+      "canonical_cap_verified": true,
+      "run_tier": "canonical_capped_2g_swap0"
+    }
+  },
+  "edge_2_prefix_kv_cache": {
+    "slot_filename": "vgpt_prefix_cd9926366a29_29908af0e6d1.bin",
+    "saved": true,
+    "restored": true,
+    "slot_file_mib": 6.66,
+    "cold_start_before_ms": 5570.4,
+    "restore_io_ms": 3.5,
+    "first_query_after_restore_ms": 1888.5,
+    "cold_start_after_total_ms": 1892.0
+  },
+  "edge_4_thread_sweep": [
+    {
+      "threads": 1,
+      "p50_ms": 2736.1,
+      "p95_ms": 3002.5,
+      "tg_tok_s_mean": 10.87,
+      "telemetry": {
+        "governor": "ondemand",
+        "clock_mhz_start": 1500.0,
+        "clock_mhz_min": 1500.0,
+        "clock_mhz_median": 1700.0,
+        "clock_mhz_max": 1700.0,
+        "clock_mhz_end": 1700.0,
+        "temp_c_start": 65.9,
+        "temp_c_max": 65.9,
+        "temp_c_end": 62.6,
+        "throttled_flags": [
+          "0x0"
+        ],
+        "repack": true,
+        "threads": 1,
+        "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p1170-i1171.scope",
+        "memory_current_mib": 26.8,
+        "memory_peak_mib": 843.0,
+        "memory_max_bytes": 2147483648,
+        "memory_swap_max_bytes": 0,
+        "canonical_cap_verified": true,
+        "run_tier": "canonical_capped_2g_swap0"
+      }
+    },
+    {
+      "threads": 2,
+      "p50_ms": 1437.7,
+      "p95_ms": 1601.6,
+      "tg_tok_s_mean": 17.83,
+      "telemetry": {
+        "governor": "ondemand",
+        "clock_mhz_start": 1700.0,
+        "clock_mhz_min": 1500.0,
+        "clock_mhz_median": 1800.0,
+        "clock_mhz_max": 1900.0,
+        "clock_mhz_end": 1900.0,
+        "temp_c_start": 62.6,
+        "temp_c_max": 67.5,
+        "temp_c_end": 66.4,
+        "throttled_flags": [
+          "0x0"
+        ],
+        "repack": true,
+        "threads": 2,
+        "cgroup_path": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p1170-i1171.scope",
+        "memory_current_mib": 26.0,
+        "memory_peak_mib": 843.0,
+        "memory_max_bytes": 2147483648,
+        "memory_swap_max_bytes": 0,
+        "canonical_cap_verified": true,
+        "run_tier": "canonical_capped_2g_swap0"
+      }
+    }
+  ]
+}

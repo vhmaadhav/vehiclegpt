@@ -1,0 +1,173 @@
+{
+ "label": "base_legacy",
+ "tree": "/home/hermoine/vehiclegpt-r2lat",
+ "model": "MiniCPM5-1B-Q4_K_M.gguf",
+ "threads": 2,
+ "cpus": "2,3",
+ "llama_cmd": [
+  "/home/hermoine/vehiclegpt/llama.cpp/build-ref/bin/llama-server",
+  "-m",
+  "/home/hermoine/vehiclegpt/models/MiniCPM5-1B-Q4_K_M.gguf",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8095",
+  "-c",
+  "2048",
+  "-ngl",
+  "0",
+  "-t",
+  "2",
+  "--jinja",
+  "-np",
+  "1"
+ ],
+ "env": [
+  "VGPT_RULES_FIRST=0",
+  "VGPT_ARM_G_LAYOUT=legacy",
+  "VGPT_PRE_EVENT_PRECHECK=0"
+ ],
+ "ready_s": 30.08,
+ "cap_mhz_at_start": 1800,
+ "llama_peak_rss_kb": 1474800,
+ "self_peak_rss_kb": 42160,
+ "run_wall_s": 350.6,
+ "categories": {
+  "lookup": {
+   "n": 30,
+   "errors": 0,
+   "p50_ms": 3091.0,
+   "p95_ms": 3625.6,
+   "p99_ms": 3958.8,
+   "mean_ms": 2551.7,
+   "ttft_p50_ms": 2784.1,
+   "ttft_p95_ms": 3157.4,
+   "answered": 30,
+   "model_calls_mean": 1,
+   "routes": {
+    "model": 30
+   }
+  },
+  "event_list": {
+   "n": 30,
+   "errors": 0,
+   "p50_ms": 2.7,
+   "p95_ms": 2.8,
+   "p99_ms": 2.8,
+   "mean_ms": 2.7,
+   "ttft_p50_ms": 2.7,
+   "ttft_p95_ms": 2.8,
+   "answered": 30,
+   "model_calls_mean": 0,
+   "routes": {
+    "rules": 30
+   }
+  },
+  "trend": {
+   "n": 30,
+   "errors": 0,
+   "p50_ms": 1546.3,
+   "p95_ms": 3877.2,
+   "p99_ms": 3932.2,
+   "mean_ms": 1785.0,
+   "ttft_p50_ms": 1114.9,
+   "ttft_p95_ms": 3544.0,
+   "answered": 30,
+   "model_calls_mean": 0.67,
+   "routes": {
+    "model": 20,
+    "rules": 10
+   }
+  },
+  "compare": {
+   "n": 30,
+   "errors": 0,
+   "p50_ms": 2730.5,
+   "p95_ms": 4032.5,
+   "p99_ms": 4303.9,
+   "mean_ms": 2662.2,
+   "ttft_p50_ms": 2324.6,
+   "ttft_p95_ms": 3672.4,
+   "answered": 30,
+   "model_calls_mean": 1,
+   "routes": {
+    "model": 30
+   }
+  },
+  "why": {
+   "n": 30,
+   "errors": 0,
+   "p50_ms": 30.0,
+   "p95_ms": 36.8,
+   "p99_ms": 37.9,
+   "mean_ms": 31.0,
+   "ttft_p50_ms": 30.0,
+   "ttft_p95_ms": 36.8,
+   "answered": 0,
+   "model_calls_mean": 0,
+   "routes": {
+    "rules": 30
+   }
+  },
+  "pre_event": {
+   "n": 29,
+   "errors": 1,
+   "p50_ms": 1924.0,
+   "p95_ms": 4397.7,
+   "p99_ms": 4548.1,
+   "mean_ms": 1658.2,
+   "ttft_p50_ms": 1535.0,
+   "ttft_p95_ms": 4049.5,
+   "answered": 28,
+   "model_calls_mean": 0.72,
+   "routes": {
+    "model": 21,
+    "rules": 8,
+    "None": 1
+   }
+  },
+  "freeform": {
+   "n": 30,
+   "errors": 0,
+   "p50_ms": 2107.0,
+   "p95_ms": 3943.6,
+   "p99_ms": 7852.2,
+   "mean_ms": 2704.7,
+   "ttft_p50_ms": 1713.2,
+   "ttft_p95_ms": 3578.5,
+   "answered": 30,
+   "model_calls_mean": 1,
+   "routes": {
+    "model": 30
+   }
+  }
+ },
+ "route_share": {
+  "model": 0.624,
+  "rules": 0.371,
+  "None": 0.005
+ },
+ "all": {
+  "n": 209,
+  "p50_ms": 1549.1,
+  "p95_ms": 3948.1,
+  "p99_ms": 4434.1
+ },
+ "http_check": [
+  {
+   "qid": "lookup-00",
+   "http_ms": 6.57,
+   "pipeline_total_ms": 1.1
+  },
+  {
+   "qid": "lookup-01",
+   "http_ms": 2.01,
+   "pipeline_total_ms": 0.9
+  },
+  {
+   "qid": "lookup-02",
+   "http_ms": 2.18,
+   "pipeline_total_ms": 1.0
+  }
+ ]
+}

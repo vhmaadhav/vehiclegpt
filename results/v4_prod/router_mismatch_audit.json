@@ -1,0 +1,256 @@
+{
+  "schema": "vehiclegpt.router_mismatch_audit.v1",
+  "thresholds_shipped": {
+    "min_confidence": 0.35,
+    "min_margin": 0.05,
+    "min_raw_score": 0.15
+  },
+  "cert_json": "results/v4_prod/pi5_q4_v4_1_cert616.json",
+  "rule_added": {
+    "name": "revision_cue",
+    "class": "self-correction / retracted clause",
+    "pattern": "\\b(?:actually|scratch that|never\\s?mind|forget (?:that|it)|i mean|make that|correction|sorry|oops|hold on|(?:no,?\\s+)?wait[,.!])",
+    "placement": "CalibratedFastRouter.decide, right after the long/narrative check",
+    "effect": "escalate to LLM; never adds a bypass"
+  },
+  "numeric_thresholds_changed": false,
+  "blind_cert_200_spent_for_router_decisions": true,
+  "dev_clean_recalibration_pending_data_owner": false,
+  "dev_clean_recalibration": {
+    "status": "rerun_with_revision_cue",
+    "result": {
+      "min_confidence": 0.35,
+      "min_margin": 0.05,
+      "min_raw_score": 0.15,
+      "dev_n": 328,
+      "dev_bypass_count": 65,
+      "dev_bypass_rate": 0.1982,
+      "dev_wrong_accept_count": 0
+    },
+    "thresholds_unchanged_from_shipped": true
+  },
+  "suites": {
+    "dev_clean": {
+      "status": "evaluated",
+      "source": "results/v4_prod/synth/v4_sft_dev_clean.jsonl",
+      "n": 328,
+      "before": {
+        "bypass_count": 64,
+        "wrong_count": 0,
+        "chain_errors": 0
+      },
+      "after": {
+        "bypass_count": 64,
+        "wrong_count": 0,
+        "chain_errors": 0
+      },
+      "coverage_lost_bypasses": 0,
+      "coverage_lost_correct": 0,
+      "coverage_lost_wrong": 0,
+      "wrong_items_before": [],
+      "wrong_items_after": [],
+      "after_escalate_reasons": {
+        "low_router_margin": 109,
+        "long_or_narrative": 108,
+        "date_out_of_scope": 19,
+        "unsupported_unit": 11,
+        "negation_or_oos_cue": 8,
+        "revision_cue": 7,
+        "ambiguous_or_missing_signal": 2
+      }
+    },
+    "audit_holdout": {
+      "status": "evaluated",
+      "source": "results/v4_prod/synth/v4_sft_audit.jsonl",
+      "n": 256,
+      "before": {
+        "bypass_count": 47,
+        "wrong_count": 0,
+        "chain_errors": 0
+      },
+      "after": {
+        "bypass_count": 47,
+        "wrong_count": 0,
+        "chain_errors": 0
+      },
+      "coverage_lost_bypasses": 0,
+      "coverage_lost_correct": 0,
+      "coverage_lost_wrong": 0,
+      "wrong_items_before": [],
+      "wrong_items_after": [],
+      "after_escalate_reasons": {
+        "low_router_margin": 112,
+        "long_or_narrative": 62,
+        "unsupported_unit": 10,
+        "ambiguous_or_missing_signal": 6,
+        "revision_cue": 6,
+        "negation_or_oos_cue": 6,
+        "date_out_of_scope": 6,
+        "unit_or_norm_refusal": 1
+      }
+    },
+    "queries_200_routine": {
+      "status": "evaluated",
+      "source": "data/queries.jsonl",
+      "n": 200,
+      "before": {
+        "bypass_count": 149,
+        "wrong_count": 0,
+        "chain_errors": 0
+      },
+      "after": {
+        "bypass_count": 149,
+        "wrong_count": 0,
+        "chain_errors": 0
+      },
+      "coverage_lost_bypasses": 0,
+      "coverage_lost_correct": 0,
+      "coverage_lost_wrong": 0,
+      "wrong_items_before": [],
+      "wrong_items_after": [],
+      "after_escalate_reasons": {
+        "low_router_margin": 51
+      },
+      "cert_json_reference": {
+        "router_bypass_count": 149,
+        "router_wrong_count": 0
+      },
+      "matches_cert_json_before": true
+    },
+    "nhtsa_ev_ood_v2": {
+      "status": "evaluated",
+      "source": "results/v4_prod/nhtsa_ev_ood_v2_prompts.jsonl",
+      "n": 160,
+      "before": {
+        "bypass_count": 0,
+        "wrong_count": 0,
+        "chain_errors": 0
+      },
+      "after": {
+        "bypass_count": 0,
+        "wrong_count": 0,
+        "chain_errors": 0
+      },
+      "coverage_lost_bypasses": 0,
+      "coverage_lost_correct": 0,
+      "coverage_lost_wrong": 0,
+      "wrong_items_before": [],
+      "wrong_items_after": [],
+      "after_escalate_reasons": {
+        "long_or_narrative": 160
+      },
+      "cert_json_reference": {
+        "router_bypass_count": 0,
+        "router_wrong_count": 0
+      },
+      "matches_cert_json_before": true
+    },
+    "carbench_mit": {
+      "status": "evaluated",
+      "source": "results/v4_prod/carbench_external_episodes.jsonl",
+      "n": 75,
+      "before": {
+        "bypass_count": 0,
+        "wrong_count": 0,
+        "chain_errors": 0
+      },
+      "after": {
+        "bypass_count": 0,
+        "wrong_count": 0,
+        "chain_errors": 0
+      },
+      "coverage_lost_bypasses": 0,
+      "coverage_lost_correct": 0,
+      "coverage_lost_wrong": 0,
+      "wrong_items_before": [],
+      "wrong_items_after": [],
+      "after_escalate_reasons": {
+        "long_or_narrative": 53,
+        "date_out_of_scope": 18,
+        "low_router_margin": 2,
+        "negation_or_oos_cue": 2
+      },
+      "cert_json_reference": {
+        "router_bypass_count": 0,
+        "router_wrong_count": 0
+      },
+      "matches_cert_json_before": true
+    },
+    "blind_cert_200": {
+      "status": "evaluated",
+      "source": "results/v4_prod/blind_cert_200.jsonl",
+      "n": 200,
+      "before": {
+        "bypass_count": 36,
+        "wrong_count": 1,
+        "chain_errors": 0
+      },
+      "after": {
+        "bypass_count": 35,
+        "wrong_count": 0,
+        "chain_errors": 0
+      },
+      "coverage_lost_bypasses": 1,
+      "coverage_lost_correct": 0,
+      "coverage_lost_wrong": 1,
+      "wrong_items_before": [
+        {
+          "idx": 9,
+          "id": "cert200_010",
+          "pred": "signal_daily_mean range_km",
+          "target": "signal_daily_mean soc_pct",
+          "revision_cue_in_question": true
+        }
+      ],
+      "wrong_items_after": [],
+      "after_escalate_reasons": {
+        "low_router_margin": 62,
+        "long_or_narrative": 53,
+        "date_out_of_scope": 18,
+        "unsupported_unit": 9,
+        "revision_cue": 8,
+        "ambiguous_or_missing_signal": 7,
+        "ambiguous_or_missing_event": 5,
+        "negation_or_oos_cue": 2,
+        "missing_pair_slot_or_minutes": 1
+      },
+      "cert_json_reference": {
+        "router_bypass_count": 36,
+        "router_wrong_count": 1
+      },
+      "matches_cert_json_before": true
+    },
+    "ood_v1_synthetic": {
+      "status": "evaluated",
+      "source": "bench/ood_r2/ood_v1.jsonl",
+      "n": 60,
+      "before": {
+        "bypass_count": 11,
+        "wrong_count": 0,
+        "chain_errors": 0
+      },
+      "after": {
+        "bypass_count": 11,
+        "wrong_count": 0,
+        "chain_errors": 0
+      },
+      "coverage_lost_bypasses": 0,
+      "coverage_lost_correct": 0,
+      "coverage_lost_wrong": 0,
+      "wrong_items_before": [],
+      "wrong_items_after": [],
+      "after_escalate_reasons": {
+        "low_router_margin": 34,
+        "long_or_narrative": 11,
+        "ambiguous_or_missing_signal": 2,
+        "ambiguous_or_missing_event": 1,
+        "date_out_of_scope": 1
+      }
+    }
+  },
+  "totals_after": {
+    "suites_evaluated": 7,
+    "wrong_accepts_after": 0,
+    "wrong_accepts_before": 1
+  }
+}

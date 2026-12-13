@@ -1,0 +1,128 @@
+{
+  "label": "laptop",
+  "machine": "x86_64",
+  "maxrss_mb": 92.4,
+  "python": "3.14.8",
+  "runs": [
+    {
+      "mode": "off",
+      "read_p50_ms": 5.531,
+      "read_p95_ms": 7.922,
+      "records": 200000,
+      "repeat": 0,
+      "store_bytes": 35209216,
+      "stored_signal_rows": 200000,
+      "write_records_per_s": 390405.0,
+      "write_s": 0.512
+    },
+    {
+      "mode": "pseudonym_scrub",
+      "read_p50_ms": 5.493,
+      "read_p95_ms": 8.346,
+      "records": 200000,
+      "repeat": 0,
+      "store_bytes": 35209216,
+      "stored_signal_rows": 200000,
+      "write_records_per_s": 278099.0,
+      "write_s": 0.719
+    },
+    {
+      "mode": "pseudonym_scrub_sqlcipher",
+      "read_p50_ms": 23.706,
+      "read_p95_ms": 43.192,
+      "records": 200000,
+      "repeat": 0,
+      "store_bytes": 35483648,
+      "stored_signal_rows": 200000,
+      "write_records_per_s": 115222.0,
+      "write_s": 1.736
+    },
+    {
+      "mode": "off",
+      "read_p50_ms": 5.672,
+      "read_p95_ms": 9.137,
+      "records": 200000,
+      "repeat": 1,
+      "store_bytes": 35209216,
+      "stored_signal_rows": 200000,
+      "write_records_per_s": 384280.0,
+      "write_s": 0.52
+    },
+    {
+      "mode": "pseudonym_scrub",
+      "read_p50_ms": 5.357,
+      "read_p95_ms": 7.552,
+      "records": 200000,
+      "repeat": 1,
+      "store_bytes": 35209216,
+      "stored_signal_rows": 200000,
+      "write_records_per_s": 233671.0,
+      "write_s": 0.856
+    },
+    {
+      "mode": "pseudonym_scrub_sqlcipher",
+      "read_p50_ms": 23.571,
+      "read_p95_ms": 43.382,
+      "records": 200000,
+      "repeat": 1,
+      "store_bytes": 35483648,
+      "stored_signal_rows": 200000,
+      "write_records_per_s": 122599.0,
+      "write_s": 1.631
+    },
+    {
+      "mode": "off",
+      "read_p50_ms": 5.452,
+      "read_p95_ms": 7.738,
+      "records": 200000,
+      "repeat": 2,
+      "store_bytes": 35209216,
+      "stored_signal_rows": 200000,
+      "write_records_per_s": 393821.0,
+      "write_s": 0.508
+    },
+    {
+      "mode": "pseudonym_scrub",
+      "read_p50_ms": 5.35,
+      "read_p95_ms": 7.718,
+      "records": 200000,
+      "repeat": 2,
+      "store_bytes": 35209216,
+      "stored_signal_rows": 200000,
+      "write_records_per_s": 281592.0,
+      "write_s": 0.71
+    },
+    {
+      "mode": "pseudonym_scrub_sqlcipher",
+      "read_p50_ms": 23.566,
+      "read_p95_ms": 43.352,
+      "records": 200000,
+      "repeat": 2,
+      "store_bytes": 35483648,
+      "stored_signal_rows": 200000,
+      "write_records_per_s": 124773.0,
+      "write_s": 1.603
+    }
+  ],
+  "sqlcipher": true,
+  "summary": {
+    "off": {
+      "read_p50_ms_median": 5.531,
+      "read_p95_ms_median": 7.922,
+      "store_bytes": 35209216,
+      "write_records_per_s_median": 390405.0
+    },
+    "pseudonym_scrub": {
+      "read_p50_ms_median": 5.357,
+      "read_p95_ms_median": 7.718,
+      "store_bytes": 35209216,
+      "write_records_per_s_median": 278099.0
+    },
+    "pseudonym_scrub_sqlcipher": {
+      "read_p50_ms_median": 23.571,
+      "read_p95_ms_median": 43.352,
+      "store_bytes": 35483648,
+      "write_records_per_s_median": 122599.0
+    }
+  }
+}

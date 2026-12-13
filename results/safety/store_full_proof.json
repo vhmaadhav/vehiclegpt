@@ -1,0 +1,204 @@
+{
+  "all_pass": true,
+  "cases": [
+    {
+      "actual": {
+        "dropped_frames": 0,
+        "event_rows": 300,
+        "purged_rows": 4025,
+        "purged_something": true,
+        "retried_row_present": true,
+        "retried_writes": 1,
+        "rollup_rows": 600,
+        "sample_rows_after_purge": 1,
+        "state": "OK"
+      },
+      "audit_chain_verifies": null,
+      "case": "sqlite_full_purge_retry_recovers",
+      "expected": {
+        "dropped_frames": 0,
+        "event_rows": 300,
+        "purged_something": true,
+        "retried_row_present": true,
+        "rollup_rows": 600,
+        "state": "OK"
+      },
+      "pass": true,
+      "rollups_queryable": true
+    },
+    {
+      "actual": {
+        "answer_flag": true,
+        "default_threshold_in_use": true,
+        "degraded_since": "2026-12-04T07:46:58.526223+00:00",
+        "dropped_frames": 5,
+        "fill_rows_consuming_freed_pages": 82,
+        "free_page_threshold": 32,
+        "free_pages_at_degraded": 1,
+        "nonraw_write_refused": true,
+        "purged_rows": 8192,
+        "raw_rows_left": 35808,
+        "raw_writes_dropped": 5,
+        "rollup_rows": 600,
+        "state": "DEGRADED_READONLY"
+      },
+      "audit_chain_verifies": null,
+      "case": "persistent_full_degrades_readonly",
+      "expected": {
+        "answer_flag": true,
+        "default_threshold_in_use": true,
+        "dropped_frames": 5,
+        "nonraw_write_refused": true,
+        "raw_writes_dropped": 5,
+        "rollup_rows": 600,
+        "state": "DEGRADED_READONLY"
+      },
+      "pass": true,
+      "rollups_queryable": true
+    },
+    {
+      "actual": {
+        "attempted": true,
+        "default_threshold_in_use": true,
+        "dropped_frames_total": 5,
+        "free_page_threshold": 32,
+        "free_pages": 173,
+        "purged_rows_this_tick": 8192,
+        "purged_something": true,
+        "recovered": true,
+        "row_written": true,
+        "state": "OK"
+      },
+      "audit_chain_verifies": null,
+      "case": "recovery_tick_recovers_with_default_threshold",
+      "expected": {
+        "attempted": true,
+        "default_threshold_in_use": true,
+        "purged_something": true,
+        "recovered": true,
+        "row_written": true,
+        "state": "OK"
+      },
+      "pass": true,
+      "rollups_queryable": true
+    },
+    {
+      "actual": {
+        "answer_flag": true,
+        "attempted": true,
+        "fill_rows_inserted": 362,
+        "free_page_threshold": 32,
+        "free_pages": 1,
+        "nonraw_write_refused": true,
+        "purged_rows_this_tick": 0,
+        "recovered": false,
+        "state": "DEGRADED_READONLY"
+      },
+      "audit_chain_verifies": null,
+      "case": "recovery_blocked_when_truly_full",
+      "expected": {
+        "answer_flag": true,
+        "attempted": true,
+        "nonraw_write_refused": true,
+        "purged_rows_this_tick": 0,
+        "recovered": false,
+        "state": "DEGRADED_READONLY"
+      },
+      "pass": true,
+      "rollups_queryable": true
+    },
+    {
+      "actual": {
+        "dropped_frames": 1,
+        "enospc_raised": true,
+        "handled_as_disk_full": true,
+        "state": "DEGRADED_READONLY",
+        "write_dropped": true
+      },
+      "audit_chain_verifies": null,
+      "case": "enospc_wal_journal_path_degrades",
+      "expected": {
+        "dropped_frames": 1,
+        "handled_as_disk_full": true,
+        "state": "DEGRADED_READONLY",
+        "write_dropped": true
+      },
+      "pass": true,
+      "rollups_queryable": null
+    },
+    {
+      "actual": {
+        "raised": true
+      },
+      "audit_chain_verifies": null,
+      "case": "degraded_readonly_refuses_nonraw_writes",
+      "expected": {
+        "raised": true
+      },
+      "pass": true,
+      "rollups_queryable": null
+    },
+    {
+      "actual": {
+        "purged_rows": 0,
+        "state": "OK",
+        "surfaced": true
+      },
+      "audit_chain_verifies": null,
+      "case": "non_disk_full_error_surfaces_unchanged",
+      "expected": {
+        "purged_rows": 0,
+        "state": "OK",
+        "surfaced": true
+      },
+      "pass": true,
+      "rollups_queryable": null
+    },
+    {
+      "actual": {
+        "bad_seq": null,
+        "buffered": 1,
+        "chain_verifies": true,
+        "flushed": 1,
+        "raised_to_caller": true,
+        "still_pending": 0,
+        "verify_msg": "OK (2 records verified)"
+      },
+      "audit_chain_verifies": true,
+      "case": "audit_failure_buffered_then_flushed_chain_verifies",
+      "expected": {
+        "buffered": 1,
+        "chain_verifies": true,
+        "flushed": 1,
+        "raised_to_caller": true,
+        "still_pending": 0
+      },
+      "pass": true,
+      "rollups_queryable": null
+    },
+    {
+      "actual": {
+        "actor": "driver",
+        "event_type": "storage_event",
+        "speed": 43.0
+      },
+      "audit_chain_verifies": null,
+      "case": "audit_ring_preserves_payload",
+      "expected": {
+        "actor": "driver",
+        "event_type": "storage_event",
+        "speed": 43.0
+      },
+      "pass": true,
+      "rollups_queryable": null
+    }
+  ],
+  "generated_utc": "2026-12-04T07:46:59.165149+00:00",
+  "method": {
+    "audit": "safety/audit_log.py hash chain + demo/degraded.py AuditRingBuffer",
+    "enospc": "OSError(errno.ENOSPC) injected from the WAL/journal path (unittest.mock-style stub)",
+    "sqlite_full": "PRAGMA max_page_count on a temp WAL store (no sudo)",
+    "state_machine": "demo/degraded.py OK -> PURGING -> DEGRADED_READONLY -> OK"
+  },
+  "scope": "R2_PART_A_DISK_FULL_STORAGE_DEGRADED_PROOF"
+}

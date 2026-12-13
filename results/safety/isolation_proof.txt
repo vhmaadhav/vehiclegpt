@@ -1,0 +1,174 @@
+2026-11-29T08:14:33.741+00:00 START units
+2026-11-29T08:14:34.083+00:00 AI active=True pid=31952 ingest pid=31945 ingest state=active
+2026-11-29T08:14:54.093+00:00 baseline: store rows 497 ingest active
+2026-11-29T08:14:54.113+00:00 FAULT A-oom: AI pid 31952, ingest pid 31945, store rows 497; injecting
+2026-11-29T08:15:04.396+00:00 FAULT A-oom: AI recovered=True in 7.1 s (new pid 32123); ingest pid 31945->31945; store rows 497->988
+2026-11-29T08:15:19.416+00:00 FAULT B-kill9: AI pid 32123, ingest pid 31945, store rows 1982; injecting
+2026-11-29T08:15:25.021+00:00 FAULT B-kill9: AI recovered=True in 2.6 s (new pid 32226); ingest pid 31945->31945; store rows 1982->1982
+2026-11-29T08:15:40.040+00:00 FAULT C-sigstop-hang: AI pid 32226, ingest pid 31945, store rows 2970; injecting
+2026-11-29T08:15:55.350+00:00 FAULT C-sigstop-hang: AI recovered=True in 12.3 s (new pid 32398); ingest pid 31945->31945; store rows 2970->3464
+2026-11-29T08:15:55.350+00:00 waiting for the ingest replay to finish its 300 s window
+2026-11-29T08:19:36.835+00:00 ingest: result=success NRestarts=0 dropped_total=0 sent=11893 received=11893
+
+JSON
+{
+  "faults": [
+    {
+      "ai_pid_after": 32123,
+      "ai_pid_before": 31952,
+      "ai_probe_after_restart": "AF_UNIX=OPENED AF_INET=DENIED AF_CAN_RAW=DENIED AF_PACKET=DENIED",
+      "ai_recovered": true,
+      "ai_recovery_s": 7.05,
+      "ai_restarts_total": "1",
+      "fault": "A-oom",
+      "ingest_pid_after": 31945,
+      "ingest_pid_before": 31945,
+      "journal": [
+        "2026-11-29T13:44:54+05:30 pi5 systemd[27507]: vehiclegpt-ai.service: Sent signal SIGUSR1 to main process 31952 (python3) on client request.",
+        "2026-11-29T13:44:54+05:30 pi5 python3[31952]: oom-test: allocating 2.5 GiB",
+        "2026-11-29T13:44:54+05:30 pi5 python3[31952]: oom-test: 0 GiB touched",
+        "2026-11-29T13:44:54+05:30 pi5 python3[31952]: oom-test: 0 GiB touched",
+        "2026-11-29T13:44:54+05:30 pi5 python3[31952]: oom-test: 0 GiB touched",
+        "2026-11-29T13:44:54+05:30 pi5 python3[31952]: oom-test: 1 GiB touched",
+        "2026-11-29T13:44:54+05:30 pi5 python3[31952]: oom-test: 1 GiB touched",
+        "2026-11-29T13:44:54+05:30 pi5 python3[31952]: oom-test: 1 GiB touched",
+        "2026-11-29T13:44:55+05:30 pi5 python3[31952]: oom-test: 1 GiB touched",
+        "2026-11-29T13:44:55+05:30 pi5 systemd[27507]: vehiclegpt-ai.service: A process of this unit has been killed by the OOM killer.",
+        "2026-11-29T13:44:55+05:30 pi5 systemd[27507]: vehiclegpt-ai.service: Main process exited, code=killed, status=9/KILL",
+        "2026-11-29T13:44:55+05:30 pi5 systemd[27507]: vehiclegpt-ai.service: Failed with result 'oom-kill'.",
+        "2026-11-29T13:44:55+05:30 pi5 systemd[27507]: vehiclegpt-ai.service: Consumed 826ms CPU time, 2G memory peak.",
+        "2026-11-29T13:44:57+05:30 pi5 systemd[27507]: vehiclegpt-ai.service: Scheduled restart job, restart counter is at 1.",
+        "2026-11-29T13:45:01+05:30 pi5 systemd[27507]: Started vehiclegpt-ai.service - VehicleGPT AI partition (no CAN, no network, bounded memory and CPU).",
+        "2026-11-29T13:45:01+05:30 pi5 python3[32123]: ai-worker: heartbeat store_signal_rows=988",
+        "2026-11-29T13:45:03+05:30 pi5 python3[32123]: ai-worker: heartbeat store_signal_rows=988"
+      ],
+      "since_utc": "2026-11-29T08:14:54.113+00:00",
+      "store_rows_after": 988,
+      "store_rows_before": 497
+    },
+    {
+      "ai_pid_after": 32226,
+      "ai_pid_before": 32123,
+      "ai_probe_after_restart": "AF_UNIX=OPENED AF_INET=DENIED AF_CAN_RAW=DENIED AF_PACKET=DENIED",
+      "ai_recovered": true,
+      "ai_recovery_s": 2.58,
+      "ai_restarts_total": "2",
+      "fault": "B-kill9",
+      "ingest_pid_after": 31945,
+      "ingest_pid_before": 31945,
+      "journal": [
+        "2026-11-29T13:45:19+05:30 pi5 systemd[27507]: vehiclegpt-ai.service: Main process exited, code=killed, status=9/KILL",
+        "2026-11-29T13:45:19+05:30 pi5 systemd[27507]: vehiclegpt-ai.service: Failed with result 'signal'.",
+        "2026-11-29T13:45:21+05:30 pi5 systemd[27507]: vehiclegpt-ai.service: Scheduled restart job, restart counter is at 2.",
+        "2026-11-29T13:45:21+05:30 pi5 systemd[27507]: Started vehiclegpt-ai.service - VehicleGPT AI partition (no CAN, no network, bounded memory and CPU).",
+        "2026-11-29T13:45:21+05:30 pi5 python3[32226]: ai-worker: heartbeat store_signal_rows=1982",
+        "2026-11-29T13:45:23+05:30 pi5 python3[32226]: ai-worker: heartbeat store_signal_rows=1982"
+      ],
+      "since_utc": "2026-11-29T08:15:19.416+00:00",
+      "store_rows_after": 1982,
+      "store_rows_before": 1982
+    },
+    {
+      "ai_pid_after": 32398,
+      "ai_pid_before": 32226,
+      "ai_probe_after_restart": "AF_UNIX=OPENED AF_INET=DENIED AF_CAN_RAW=DENIED AF_PACKET=DENIED",
+      "ai_recovered": true,
+      "ai_recovery_s": 12.29,
+      "ai_restarts_total": "3",
+      "fault": "C-sigstop-hang",
+      "ingest_pid_after": 31945,
+      "ingest_pid_before": 31945,
+      "journal": [
+        "2026-11-29T13:45:49+05:30 pi5 systemd[27507]: vehiclegpt-ai.service: Watchdog timeout (limit 10s)!",
+        "2026-11-29T13:45:49+05:30 pi5 systemd[27507]: vehiclegpt-ai.service: Killing process 32226 (python3) with signal SIGABRT.",
+        "2026-11-29T13:45:49+05:30 pi5 systemd[27507]: vehiclegpt-ai.service: Main process exited, code=killed, status=6/ABRT",
+        "2026-11-29T13:45:49+05:30 pi5 systemd[27507]: vehiclegpt-ai.service: Failed with result 'watchdog'.",
+        "2026-11-29T13:45:51+05:30 pi5 systemd[27507]: vehiclegpt-ai.service: Scheduled restart job, restart counter is at 3.",
+        "2026-11-29T13:45:52+05:30 pi5 systemd[27507]: Started vehiclegpt-ai.service - VehicleGPT AI partition (no CAN, no network, bounded memory and CPU).",
+        "2026-11-29T13:45:52+05:30 pi5 python3[32398]: ai-worker: heartbeat store_signal_rows=3464",
+        "2026-11-29T13:45:54+05:30 pi5 python3[32398]: ai-worker: heartbeat store_signal_rows=3464"
+      ],
+      "since_utc": "2026-11-29T08:15:40.040+00:00",
+      "store_rows_after": 3464,
+      "store_rows_before": 2970
+    }
+  ],
+  "summary": {
+    "ingest_nrestarts": "0",
+    "ingest_report": {
+      "decode_errors": null,
+      "dropped_total": 0,
+      "frames_or_units_received": 11893,
+      "frames_or_units_sent": 11893,
+      "normalised_total": 14567,
+      "per_protocol": {
+        "adas": {
+          "decode_errors": 0,
+          "dropped": 0,
+          "normalised": 60,
+          "received": 30,
+          "sent": 30
+        },
+        "camera": {
+          "decode_errors": 0,
+          "dropped": 0,
+          "normalised": 20,
+          "received": 20,
+          "sent": 20
+        },
+        "can_fd": {
+          "decode_errors": 0,
+          "dropped": 0,
+          "normalised": 12020,
+          "received": 9015,
+          "sent": 9015
+        },
+        "qnx": {
+          "decode_errors": 0,
+          "dropped": 0,
+          "normalised": 20,
+          "received": 121,
+          "sent": 121
+        },
+        "someip": {
+          "decode_errors": 0,
+          "dropped": 0,
+          "normalised": 562,
+          "received": 822,
+          "sent": 822
+        },
+        "uds": {
+          "decode_errors": 0,
+          "dropped": 0,
+          "normalised": 50,
+          "received": 50,
+          "sent": 50
+        },
+        "vhal": {
+          "decode_errors": 0,
+          "dropped": 0,
+          "normalised": 1835,
+          "received": 1835,
+          "sent": 1835
+        }
+      },
+      "stop": "duration reached",
+      "store_write": {
+        "events": 142,
+        "signals": 14425,
+        "skipped_non_numeric": 0
+      },
+      "transport_can": "vcan",
+      "wall_s": 300.52
+    },
+    "ingest_result": "success"
+  }
+}
+
+== 2026-11-29 08:46Z: system unit with PrivateNetwork (installed by Maadhav with sudo) ==
+/etc/systemd/system/vehiclegpt-ai.service, User=hermoine
+PrivateNetwork=yes  ActiveState=active  MemoryMax=2147483648  AllowedCPUs=2-3  NRestarts=0
+host netns: net:[4026531833]   unit netns: net:[4026532526]   interfaces inside the unit: lo only
+socket probe (pid 34974, 08:46:02Z): AF_INET, AF_CAN_RAW and AF_PACKET DENIED (EAFNOSUPPORT); AF_UNIX OPENED;
+CapBnd=0 CapEff=0 NoNewPrivs=1 Seccomp=2
+Note: the worker is still the stand-in (safety/isolation/ai_worker.py), not llama.cpp.

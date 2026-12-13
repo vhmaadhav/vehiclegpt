@@ -1,0 +1,35 @@
+Proof 2: vcan replay with a receive-only capture
+date (UTC): 2026-12-02T11:13:51+00:00
+repo HEAD: 8f1f634
+re-run: python3 -B safety/vcan_replay_proof.py
+
+frame set: synthetic, seed 20261122, 500 frames (about 10% extended IDs)
+replay log: /tmp/safety-5s0aobd1/vcan_replay_synthetic.log
+replay log sha256: 7dc7f1e558e246b086ca96bd8bf0faf0d88f5f5d937b2fddda67e5e9287dce04
+
+== inner run inside unshare -rn (private namespace; only lo and vcan0) ==
+ip -details link show vcan0:
+2: vcan0: <NOARP,UP,LOWER_UP> mtu 2060 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000
+    link/can  promiscuity 0 allmulti 0 minmtu 0 maxmtu 0 
+    vcan addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536
+listen-only on vcan0 (kernel link flag): rc=2 RTNETLINK answers: Operation not supported
+listen-only is therefore enforced by the capture socket: it only calls recv().
+
+first frames replayed (id, ext, dlc, data):
+  sent     (2039, False, 8, b'y\xc4\x12\x1f\xc6\x08W\xdf')
+  sent     (1071, False, 3, b'\xb9\x99\xcc')
+  sent     (1139, False, 8, b'\xf1\x90\xacF\xc8\xbc\xdfr')
+  sent     (1875, False, 7, b'l\xce\x86\x1e3\xe6\xb0')
+  sent     (339, False, 8, b'\x98\xc9\x87^A\xd9o\xe6')
+first frames captured:
+  captured (2039, False, 8, b'y\xc4\x12\x1f\xc6\x08W\xdf')
+  captured (1071, False, 3, b'\xb9\x99\xcc')
+  captured (1139, False, 8, b'\xf1\x90\xacF\xc8\xbc\xdfr')
+  captured (1875, False, 7, b'l\xce\x86\x1e3\xe6\xb0')
+  captured (339, False, 8, b'\x98\xc9\x87^A\xd9o\xe6')
+sha256 of replayed set: 172053aab7b0972fb84980f7e78444d66f034d5c247f80b2d01a04e1d93bd8cb
+sha256 of captured set: 172053aab7b0972fb84980f7e78444d66f034d5c247f80b2d01a04e1d93bd8cb
+COMPARE sent=500 captured=500 mismatches=0 extra_after=0 timed_out=False
+
+
+RESULT PASS: 500 replayed frames captured on vcan0 in order, identical id/ext/dlc/data, nothing extra, receiver never transmits

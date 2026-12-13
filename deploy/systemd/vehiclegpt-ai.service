@@ -1,0 +1,62 @@
+# VehicleGPT AI partition (QM). User unit: install to ~/.config/systemd/user/, no sudo.
+# Data flow is one way: ingest writes the store, this unit only reads it (mode=ro).
+# This unit cannot open CAN (AF_CAN) or IP (AF_INET) sockets; only AF_UNIX.
+# The ExecStart here is the stand-in worker from safety/isolation (not the llama.cpp model).
+[Unit]
+Description=VehicleGPT AI partition (no CAN, no network, bounded memory and CPU)
+Documentation=file:///home/maadhav/Documents/Development/vsl-wt-int/safety/isolation/__init__.py
+
+[Service]
+Type=notify
+NotifyAccess=main
+WorkingDirectory=%h/vehiclegpt-iso
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStartPre=-/usr/bin/python3 -m safety.isolation.probe --out %h/vehiclegpt-iso/data/ai_socket_probe.jsonl
+ExecStart=/usr/bin/python3 -m safety.isolation.ai_worker --store %h/vehiclegpt-iso/data/store.sqlite
+Restart=on-failure
+RestartSec=2
+StartLimitIntervalSec=120
+StartLimitBurst=10
+WatchdogSec=10
+TimeoutAbortSec=5
+
+# Resources: memory cap, CPU share, and two cores only (cores 2-3 on the Pi 5)
+MemoryMax=2G
+MemorySwapMax=0
+CPUQuota=200%
+AllowedCPUs=2-3
+
+# Privilege and filesystem
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/vehiclegpt-iso/data
+InaccessiblePaths=%h/vehiclegpt-iso/keys
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+UMask=0077
+
+# Network: no network namespace interfaces, and only the Unix socket family is allowed
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+
+# Syscalls and execution
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+
+[Install]
+WantedBy=default.target

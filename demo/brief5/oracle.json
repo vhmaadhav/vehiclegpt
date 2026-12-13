@@ -1,0 +1,241 @@
+{
+ "answers": {
+  "q1_range": {
+   "baseline": {
+    "distance_km": 402.179,
+    "kwh_per_100km": 21.287,
+    "mean_range_km": 323.6,
+    "trips": 21
+   },
+   "baseline_days": [
+    "2026-10-07",
+    "2026-10-13"
+   ],
+   "highway_km_share": {
+    "baseline": 0.195,
+    "recent": 0.681
+   },
+   "kwh_per_100km_change_by_factor": {
+    "auxiliary": -1.155,
+    "cold_battery": 1.279,
+    "hvac": 1.597,
+    "inertia": -2.51,
+    "motion": 10.453
+   },
+   "largest_factor": "motion",
+   "mean_ambient_c": {
+    "baseline": 16.81,
+    "recent": 5.29
+   },
+   "note": "motion includes the highway share and the 6 % climb of the recent window; the cold effect shows in cold_battery, hvac and the ambient means",
+   "range_drop_km": 133.71,
+   "range_drop_pct": 41.32,
+   "recent": {
+    "distance_km": 858.774,
+    "kwh_per_100km": 30.294,
+    "mean_range_km": 189.89,
+    "trips": 22
+   },
+   "recent_days": [
+    "2026-10-14",
+    "2026-10-21"
+   ]
+  },
+  "q2_efficiency": {
+   "date": "2026-10-21",
+   "delta_kwh_per_100km": 15.0,
+   "largest_fall_date": "2026-10-11",
+   "largest_fall_kwh_per_100km": -5.293,
+   "runner_up_date": "2026-10-14",
+   "runner_up_delta_kwh_per_100km": 11.015,
+   "signal_after": 38.772,
+   "signal_before": 23.772,
+   "trip_weighted_kwh_per_100km": {
+    "after": 48.57,
+    "before": 23.551
+   }
+  },
+  "q3_adas_yesterday": {
+   "by_reason": {
+    "driver_override": 2,
+    "lane_lines_lost": 1,
+    "sensor_blocked": 1
+   },
+   "count": 4,
+   "date": "2026-10-20",
+   "events": [
+    {
+     "feature": "LKA",
+     "reason": "driver_override",
+     "speed_kmh": 107.3,
+     "ts": "2026-10-20T10:20:00Z"
+    },
+    {
+     "feature": "ACC",
+     "reason": "sensor_blocked",
+     "speed_kmh": 109.6,
+     "ts": "2026-10-20T10:33:00Z"
+    },
+    {
+     "feature": "LKA",
+     "reason": "lane_lines_lost",
+     "speed_kmh": 111.5,
+     "ts": "2026-10-20T10:41:00Z"
+    },
+    {
+     "feature": "ACC",
+     "reason": "driver_override",
+     "speed_kmh": 94.9,
+     "ts": "2026-10-20T15:25:00Z"
+    }
+   ],
+   "other_days_count": 2
+  },
+  "q4_pre_overheat": {
+   "chain": [
+    {
+     "ts": "2026-10-21T15:00:00Z",
+     "what": "climb trip starts (6 % grade, 118-120 km/h)"
+    },
+    {
+     "ts": "2026-10-21T15:08:00Z",
+     "what": "coolant pump SOME/IP service BatteryManagement stops offering (StopOffer)"
+    },
+    {
+     "ts": "2026-10-21T15:24:57Z",
+     "what": "pack temperature passes 45 C"
+    },
+    {
+     "ts": "2026-10-21T15:35:26Z",
+     "what": "DTC P0A80 set (pack at 52 C held 30 s)"
+    },
+    {
+     "ts": "2026-10-21T15:39:29Z",
+     "what": "BATTERY_OVERHEAT_WARN (pack at 55 C)"
+    }
+   ],
+   "pack_temp_180s_before_warning_c": 52.98,
+   "pack_temp_at_warning_c": 54.96,
+   "pump_service_down_ts": "2026-10-21T15:08:00Z",
+   "qnx_errors_before_warning": 62,
+   "warning_ts": "2026-10-21T15:39:29Z"
+  },
+  "q5_city_vs_highway": {
+   "city": {
+    "distance_km": 795.994,
+    "kwh_per_100km": 20.873,
+    "kwh_per_100km_emitted_mean": 20.874,
+    "trips": 50
+   },
+   "highway": {
+    "distance_km": 567.997,
+    "kwh_per_100km": 33.507,
+    "kwh_per_100km_emitted_mean": 32.672,
+    "trips": 8
+   },
+   "mixed_trips": 3,
+   "window_days": [
+    0,
+    20
+   ]
+  },
+  "q6_dtcs": {
+   "active": [
+    {
+     "dtc": "U0100",
+     "kind": "U",
+     "ts": "2026-10-21T09:20:00Z"
+    },
+    {
+     "dtc": "U0121",
+     "kind": "U",
+     "ts": "2026-10-21T09:20:00Z"
+    },
+    {
+     "dtc": "U0155",
+     "kind": "U",
+     "ts": "2026-10-21T09:20:00Z"
+    },
+    {
+     "dtc": "U0140",
+     "kind": "U",
+     "ts": "2026-10-21T09:20:00Z"
+    },
+    {
+     "dtc": "U0073",
+     "kind": "U",
+     "ts": "2026-10-21T09:20:00Z"
+    },
+    {
+     "dtc": "U0415",
+     "kind": "U",
+     "ts": "2026-10-21T09:20:00Z"
+    },
+    {
+     "dtc": "P0A80",
+     "kind": "P",
+     "ts": "2026-10-21T15:35:26Z"
+    }
+   ],
+   "date": "2026-10-21"
+  },
+  "q7_someip_today": {
+   "date": "2026-10-21",
+   "down_count": 3,
+   "events": [
+    {
+     "service": "ChassisControl",
+     "state": "down",
+     "ts": "2026-10-21T09:20:05Z"
+    },
+    {
+     "service": "BatteryManagement",
+     "state": "down",
+     "ts": "2026-10-21T09:25:00Z"
+    },
+    {
+     "service": "BatteryManagement",
+     "state": "up",
+     "ts": "2026-10-21T09:40:00Z"
+    },
+    {
+     "service": "BatteryManagement",
+     "state": "down",
+     "ts": "2026-10-21T15:08:00Z"
+    }
+   ],
+   "services_with_outage": [
+    "BatteryManagement",
+    "ChassisControl"
+   ]
+  },
+  "q8_qnx_before_warning": {
+   "bursts_before_warning": [
+    {
+     "count": 37,
+     "minute": "2026-10-21T09:20"
+    },
+    {
+     "count": 25,
+     "minute": "2026-10-21T15:12"
+    }
+   ],
+   "count_before_warning": 62,
+   "count_total_today": 62,
+   "first_ts": "2026-10-21T09:20:00Z",
+   "last_ts": "2026-10-21T15:12:01Z"
+  }
+ },
+ "generator": {
+  "days": 21,
+  "engine_version": "scen-engine-v1",
+  "generation_seconds": 3.507,
+  "records": 602388,
+  "seed": 52
+ },
+ "notes": "Computed from the engine's internal state (noise-free truth). The Q1 factor split uses the truth-only energy breakdown (account=True), not the emitted signals.",
+ "reference_ts": "2026-10-21T23:59:00Z",
+ "scenario": "brief5_demo",
+ "today": "2026-10-21",
+ "yesterday": "2026-10-20"
+}

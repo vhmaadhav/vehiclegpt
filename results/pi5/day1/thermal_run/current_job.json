@@ -1,0 +1,22 @@
+{
+ "cmd": "/home/hermoine/vehiclegpt/run_bench.sh build-ref Q8_0",
+ "csv": "/home/hermoine/vehiclegpt/results/thermal/bench-ref-q8-20261120-224103.csv",
+ "elapsed_s": 47.5,
+ "exit_code": 0,
+ "kill_at_c": 80.0,
+ "log": "/home/hermoine/vehiclegpt/results/thermal/bench-ref-q8-20261120-224103.log",
+ "max_temp_c": 69.95,
+ "name": "bench-ref-q8",
+ "pause_at_c": 75.0,
+ "paused": false,
+ "paused_s": 0.0,
+ "pauses": 0,
+ "pid": 17247,
+ "resume_at_c": 65.0,
+ "started": 1795194663.7795076,
+ "state": "done",
+ "temp_c": 66.65,
+ "throttled_after": "0x0",
+ "throttled_before": "0x0",
+ "updated": 1795194711.3065848
+}

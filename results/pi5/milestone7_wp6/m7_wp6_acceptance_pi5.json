@@ -1,0 +1,129 @@
+{
+  "scope": "M7_WP6_PI5_PRODUCTION_STABILITY_RECOVERY_LATENCY",
+  "generated_utc": "2026-11-26T15:38:06.442413+00:00",
+  "soak_duration_s": 90.9,
+  "soak_samples_count": 9,
+  "memory_growth_mib": 0.4,
+  "latency_stratified": {
+    "ordinary_vehicle_queries": {
+      "n": 21,
+      "p50_ms": 514.2,
+      "p95_ms": 2709.3,
+      "p99_ms": 3085.2,
+      "max_ms": 3179.2
+    },
+    "historical_analytics": {
+      "n": 6,
+      "p50_ms": 7.2,
+      "p95_ms": 433.8,
+      "p99_ms": 437.0,
+      "max_ms": 437.8
+    },
+    "incident_replay_ingestion": {
+      "n": 13,
+      "p50_ms": 5.9,
+      "p95_ms": 6.6,
+      "p99_ms": 7.2,
+      "max_ms": 7.3
+    },
+    "complex_incident_qa": {
+      "n": 2,
+      "p50_ms": 7225.8,
+      "p95_ms": 8450.7,
+      "p99_ms": 8559.6,
+      "max_ms": 8586.8
+    }
+  },
+  "failure_recovery": {
+    "llm_kill_graceful_degraded": true,
+    "llm_restart_recovered": true,
+    "sqlite_wal_integrity_check": "ok",
+    "app_server_restart_persistence": true,
+    "voice_failure_graceful_503": true
+  },
+  "cgroup_memory": {
+    "cgroup_dir": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p10000-i10001.scope",
+    "peak_bytes": 1391476736,
+    "peak_mib": 1327.0,
+    "current_mib": 1214.8,
+    "stat": {
+      "anon_mib": 1211.1,
+      "file_mib": 0.2,
+      "kernel_mib": 1.8
+    },
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "soak_timeline": [
+    {
+      "elapsed_s": 0.5,
+      "cgroup_cur_mib": 1267.4,
+      "cgroup_peak_mib": 1327.0,
+      "temp_c": 68.1,
+      "incident_db_kb": 64.0
+    },
+    {
+      "elapsed_s": 11.1,
+      "cgroup_cur_mib": 1267.0,
+      "cgroup_peak_mib": 1327.0,
+      "temp_c": 59.8,
+      "incident_db_kb": 64.0
+    },
+    {
+      "elapsed_s": 21.6,
+      "cgroup_cur_mib": 1267.5,
+      "cgroup_peak_mib": 1327.0,
+      "temp_c": 59.3,
+      "incident_db_kb": 64.0
+    },
+    {
+      "elapsed_s": 32.2,
+      "cgroup_cur_mib": 1267.5,
+      "cgroup_peak_mib": 1327.0,
+      "temp_c": 55.4,
+      "incident_db_kb": 64.0
+    },
+    {
+      "elapsed_s": 42.7,
+      "cgroup_cur_mib": 1267.1,
+      "cgroup_peak_mib": 1327.0,
+      "temp_c": 56.5,
+      "incident_db_kb": 64.0
+    },
+    {
+      "elapsed_s": 53.3,
+      "cgroup_cur_mib": 1267.6,
+      "cgroup_peak_mib": 1327.0,
+      "temp_c": 55.4,
+      "incident_db_kb": 64.0
+    },
+    {
+      "elapsed_s": 63.8,
+      "cgroup_cur_mib": 1266.7,
+      "cgroup_peak_mib": 1327.0,
+      "temp_c": 54.9,
+      "incident_db_kb": 64.0
+    },
+    {
+      "elapsed_s": 74.3,
+      "cgroup_cur_mib": 1267.2,
+      "cgroup_peak_mib": 1327.0,
+      "temp_c": 54.3,
+      "incident_db_kb": 64.0
+    },
+    {
+      "elapsed_s": 84.9,
+      "cgroup_cur_mib": 1267.8,
+      "cgroup_peak_mib": 1327.0,
+      "temp_c": 54.9,
+      "incident_db_kb": 64.0
+    }
+  ],
+  "ok": true
+}

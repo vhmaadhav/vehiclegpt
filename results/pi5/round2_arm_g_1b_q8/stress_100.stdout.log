@@ -1,0 +1,17 @@
+{
+  "n": 100,
+  "overall_correct": 100,
+  "answerable_correct": "80/80",
+  "true_refusal_rate": "20/20",
+  "false_refusal_rate": "0/80",
+  "number_audit_pass": "100/100",
+  "by_category": {
+    "paraphrases": "30/30",
+    "dates_spoken": "20/20",
+    "diagnostics": "20/20",
+    "refusals": "20/20",
+    "provenance_partial": "10/10"
+  },
+  "total_ms_p50": 421.7,
+  "total_ms_p95": 2030.4
+}

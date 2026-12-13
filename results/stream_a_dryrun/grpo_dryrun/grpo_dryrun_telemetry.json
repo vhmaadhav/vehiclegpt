@@ -1,0 +1,29 @@
+{
+  "schema": "vehiclegpt.v4_grpo_telemetry.v1",
+  "dry_run": true,
+  "config": {
+    "model_id": "Qwen/Qwen3-0.6B",
+    "sft_adapter": "",
+    "preset": "smoke",
+    "group_size": 8,
+    "max_groups": 128,
+    "max_completion_tokens": 32,
+    "beta": 0.01,
+    "epsilon": 0.2,
+    "lr": 5e-06,
+    "scale_rewards": "none",
+    "enable_thinking": false,
+    "gpu_type": "A10G",
+    "gpu_hourly_usd": 1.1,
+    "max_cost_usd": 15.0,
+    "seed": 42
+  },
+  "groups_completed": 16,
+  "informative_group_frac": 1.0,
+  "mean_group_reward": 0.1875,
+  "mean_silent_wrong_rate": 0.125,
+  "abstention_collapse_alerts": 0,
+  "estimated_cumulative_cost_usd": 0.0088,
+  "within_cost_cap": true,
+  "steps_jsonl": "results/stream_a_dryrun/grpo_dryrun/grpo_dryrun_steps.jsonl"
+}

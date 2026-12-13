@@ -1,0 +1,147 @@
+{
+  "scope": "M7_WP6_PI5_PRODUCTION_STABILITY_RECOVERY_LATENCY",
+  "generated_utc": "2026-12-02T12:10:39.377879+00:00",
+  "model": "q4_0.gguf",
+  "hardware_telemetry": {
+    "throttled_start": "0x0",
+    "throttled_end": "0x0",
+    "unthrottled": true
+  },
+  "soak_duration_s": 90.7,
+  "soak_samples_count": 9,
+  "memory_growth_mib": -0.4,
+  "latency_stratified": {
+    "ordinary_vehicle_queries": {
+      "n": 21,
+      "p50_ms": 35.9,
+      "p95_ms": 56.8,
+      "p99_ms": 66.2,
+      "max_ms": 68.5
+    },
+    "historical_analytics": {
+      "n": 6,
+      "p50_ms": 7.8,
+      "p95_ms": 443.8,
+      "p99_ms": 446.8,
+      "max_ms": 447.5
+    },
+    "incident_replay_ingestion": {
+      "n": 13,
+      "p50_ms": 7.4,
+      "p95_ms": 8.7,
+      "p99_ms": 8.7,
+      "max_ms": 8.7
+    },
+    "complex_incident_qa": {
+      "n": 2,
+      "p50_ms": 5699.9,
+      "p95_ms": 7313.0,
+      "p99_ms": 7456.4,
+      "max_ms": 7492.2
+    }
+  },
+  "failure_recovery": {
+    "llm_kill_graceful_degraded": true,
+    "llm_restart_recovered": true,
+    "sqlite_wal_integrity_check": "ok",
+    "app_server_restart_persistence": true,
+    "voice_failure_graceful_503": true
+  },
+  "cgroup_memory": {
+    "cgroup_dir": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p7320-i7321.scope",
+    "memory_max_bytes": 2147483648,
+    "memory_swap_max_bytes": 0,
+    "peak_bytes": 833519616,
+    "peak_mib": 794.9,
+    "current_mib": 752.0,
+    "stat": {
+      "anon_mib": 748.5,
+      "file_mib": 0.2,
+      "kernel_mib": 1.6
+    },
+    "events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    }
+  },
+  "soak_timeline": [
+    {
+      "elapsed_s": 0.0,
+      "cgroup_cur_mib": 768.0,
+      "cgroup_peak_mib": 776.5,
+      "temp_c": 62.0,
+      "incident_db_kb": 68.0
+    },
+    {
+      "elapsed_s": 10.1,
+      "cgroup_cur_mib": 767.4,
+      "cgroup_peak_mib": 776.5,
+      "temp_c": 52.1,
+      "incident_db_kb": 68.0
+    },
+    {
+      "elapsed_s": 20.2,
+      "cgroup_cur_mib": 768.0,
+      "cgroup_peak_mib": 776.5,
+      "temp_c": 49.4,
+      "incident_db_kb": 68.0
+    },
+    {
+      "elapsed_s": 30.3,
+      "cgroup_cur_mib": 767.8,
+      "cgroup_peak_mib": 776.5,
+      "temp_c": 49.4,
+      "incident_db_kb": 68.0
+    },
+    {
+      "elapsed_s": 40.3,
+      "cgroup_cur_mib": 768.8,
+      "cgroup_peak_mib": 776.5,
+      "temp_c": 49.4,
+      "incident_db_kb": 68.0
+    },
+    {
+      "elapsed_s": 50.4,
+      "cgroup_cur_mib": 767.3,
+      "cgroup_peak_mib": 776.5,
+      "temp_c": 48.8,
+      "incident_db_kb": 68.0
+    },
+    {
+      "elapsed_s": 60.5,
+      "cgroup_cur_mib": 768.9,
+      "cgroup_peak_mib": 776.5,
+      "temp_c": 48.3,
+      "incident_db_kb": 68.0
+    },
+    {
+      "elapsed_s": 70.6,
+      "cgroup_cur_mib": 768.8,
+      "cgroup_peak_mib": 776.5,
+      "temp_c": 47.2,
+      "incident_db_kb": 68.0
+    },
+    {
+      "elapsed_s": 80.7,
+      "cgroup_cur_mib": 767.6,
+      "cgroup_peak_mib": 776.5,
+      "temp_c": 48.3,
+      "incident_db_kb": 68.0
+    }
+  ],
+  "acceptance_checks": {
+    "soak_completed": true,
+    "memory_growth_within_limit": true,
+    "ordinary_p50_under_target": true,
+    "recovery_all_ok": true
+  },
+  "acceptance_limits": {
+    "max_mem_growth_mib": 64.0,
+    "ordinary_p50_target_ms": 2000.0
+  },
+  "ok": true
+}

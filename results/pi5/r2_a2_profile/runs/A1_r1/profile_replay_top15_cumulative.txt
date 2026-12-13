@@ -1,0 +1,24 @@
+session=flagship_concurrent_cooling_tamper wall_ms_in_timed_run=161.1
+         10070 function calls (9991 primitive calls) in 0.012 seconds
+
+   Ordered by: cumulative time
+   List reduced from 297 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.012    0.012 /home/hermoine/r2_profile/A1/cyber_physical/product.py:223(replay_session)
+        1    0.000    0.000    0.010    0.010 /home/hermoine/r2_profile/A1/cyber_physical/engine.py:363(investigate_incident)
+        1    0.000    0.000    0.003    0.003 /home/hermoine/r2_profile/A1/cansec/fusion.py:94(evaluate_window)
+        2    0.000    0.000    0.002    0.001 /home/hermoine/r2_profile/A1/qsig/dual_axis.py:328(assess_dual_axis)
+        1    0.000    0.000    0.002    0.002 /home/hermoine/r2_profile/A1/cansec/bus_monitors.py:794(evaluate)
+        1    0.000    0.000    0.002    0.002 /home/hermoine/r2_profile/A1/physics/residuals.py:83(evaluate_physics_consistency)
+        1    0.000    0.000    0.001    0.001 /home/hermoine/r2_profile/A1/cansec/bus_monitors.py:585(_scan_periodic_and_payload)
+        1    0.000    0.000    0.001    0.001 /home/hermoine/r2_profile/A1/diag/hypotheses.py:463(diagnose_deviation)
+        2    0.000    0.000    0.001    0.001 /home/hermoine/r2_profile/A1/qsig/quality.py:587(compute_signal_quality)
+        1    0.000    0.000    0.001    0.001 /home/hermoine/r2_profile/A1/cel/verifier.py:112(verify_claim)
+       13    0.000    0.000    0.001    0.000 /usr/lib/python3.13/json/__init__.py:183(dumps)
+        1    0.000    0.000    0.001    0.001 /home/hermoine/r2_profile/A1/cel/verifier.py:73(_find_unexplained_numbers)
+       13    0.000    0.000    0.001    0.000 /usr/lib/python3.13/json/encoder.py:183(encode)
+      109    0.000    0.000    0.001    0.000 {built-in method builtins.sum}
+     79/1    0.000    0.000    0.001    0.001 /home/hermoine/r2_profile/A1/cel/verifier.py:37(_collect_allowed)
+
+

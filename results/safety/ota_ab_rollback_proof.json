@@ -1,0 +1,247 @@
+{
+  "all_pass": true,
+  "cases": [
+    {
+      "actual": {
+        "boot_attempts": 0,
+        "current_slot": "slot_a",
+        "installed": true,
+        "last_good_version": 2,
+        "pending": false,
+        "promoted": true,
+        "version": 2,
+        "version_floor": 2
+      },
+      "case": "good_update_promoted",
+      "expected": {
+        "boot_attempts": 0,
+        "installed": true,
+        "last_good_version": 2,
+        "pending": false,
+        "promoted": true,
+        "version": 2,
+        "version_floor": 2
+      },
+      "note": "v1 baseline on slot_b, v2 boots from slot_a",
+      "pass": true
+    },
+    {
+      "actual": {
+        "current_slot": "slot_a",
+        "pending": false,
+        "reasons": [
+          "sha256 mismatch: model.gguf",
+          "REJECT: artifact sha256 mismatch (expected 5f799913364ef3c79bba68afddeb9194da618c6f52f4041d0080bfec0ba85d0d, got aa739a0cf15d2f6f1baa152bccbf41f0be72c77b53068a59f8b403a893bfd73f)"
+        ],
+        "rejected": true,
+        "version": 2
+      },
+      "case": "tampered_payload_rejected_before_swap",
+      "expected": {
+        "current_slot": "slot_a",
+        "pending": false,
+        "rejected": true,
+        "version": 2
+      },
+      "note": "one byte flipped in model.gguf; nothing mutated",
+      "pass": true
+    },
+    {
+      "actual": {
+        "mentions_floor": true,
+        "pending": false,
+        "reasons": [
+          "REJECT: rollback blocked (version 1 < floor 2)"
+        ],
+        "rejected": true,
+        "version": 2
+      },
+      "case": "rollback_attack_older_version_rejected",
+      "expected": {
+        "mentions_floor": true,
+        "pending": false,
+        "rejected": true,
+        "version": 2
+      },
+      "note": "bundle v1 < version_floor 2",
+      "pass": true
+    },
+    {
+      "actual": {
+        "mentions_expired": true,
+        "pending": false,
+        "reasons": [
+          "REJECT: manifest expired (2026-01-01T00:00:00+00:00)"
+        ],
+        "rejected": true,
+        "version": 2
+      },
+      "case": "expired_metadata_rejected",
+      "expected": {
+        "mentions_expired": true,
+        "pending": false,
+        "rejected": true,
+        "version": 2
+      },
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "audit_ok": true,
+        "boot_attempts": 0,
+        "current_slot": "slot_a",
+        "pending": false,
+        "reason": "selftest_failed",
+        "rolled_back": true,
+        "version": 2
+      },
+      "case": "failed_selftest_auto_reverts",
+      "expected": {
+        "audit_ok": true,
+        "boot_attempts": 0,
+        "current_slot": "slot_a",
+        "pending": false,
+        "rolled_back": true,
+        "version": 2
+      },
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "current_slot": "slot_a",
+        "note_cut": "simulated power cut after copy+fsync, before the state write",
+        "pending": false,
+        "power_cut_raised": true,
+        "version": 2
+      },
+      "case": "power_cut_mid_install_keeps_old_slot",
+      "expected": {
+        "current_slot": "slot_a",
+        "pending": false,
+        "power_cut_raised": true,
+        "version": 2
+      },
+      "note": "artifact copied into the inactive slot; the symlink swap never ran",
+      "pass": true
+    },
+    {
+      "actual": {
+        "attempts_seen": [
+          1,
+          2
+        ],
+        "audit_ok": true,
+        "boot_attempts": 0,
+        "chain_msg": "OK (8 records verified)",
+        "current_slot": "slot_a",
+        "pending": false,
+        "third_boot_rolled_back": true,
+        "version": 2
+      },
+      "case": "third_failed_boot_auto_reverts",
+      "expected": {
+        "attempts_seen": [
+          1,
+          2
+        ],
+        "audit_ok": true,
+        "boot_attempts": 0,
+        "current_slot": "slot_a",
+        "pending": false,
+        "third_boot_rolled_back": true,
+        "version": 2
+      },
+      "note": "",
+      "pass": true
+    },
+    {
+      "actual": {
+        "current_slot": "slot_b",
+        "installed_version": 5,
+        "last_good_artifact_unchanged": true,
+        "last_good_slot": "slot_a",
+        "pending": true,
+        "pending_refused": true,
+        "refusal": "PendingUpdateError: a version is pending self-test; run reconcile_boot() + self_test() (promote or auto-revert) before installing again",
+        "version": 5
+      },
+      "case": "second_install_while_pending_rejected",
+      "expected": {
+        "current_slot": "slot_b",
+        "installed_version": 5,
+        "last_good_artifact_unchanged": true,
+        "pending": true,
+        "pending_refused": true,
+        "version": 5
+      },
+      "note": "install() refuses while a version is pending self-test; the slot holding last_good keeps its artifact byte-for-byte",
+      "pass": true
+    },
+    {
+      "actual": {
+        "audit_ok": true,
+        "booted_slot": "slot_a",
+        "booted_version": 6,
+        "current_slot_after": "slot_b",
+        "pending": true,
+        "pending_after": false,
+        "power_cut_raised": true,
+        "reconciled": true,
+        "rolled_back": true,
+        "state_slot_was": "slot_b",
+        "version_after": 5
+      },
+      "case": "power_cut_between_swap_and_state_write_boot_reconciled",
+      "expected": {
+        "audit_ok": true,
+        "booted_slot": "slot_a",
+        "booted_version": 6,
+        "current_slot_after": "slot_b",
+        "pending": true,
+        "pending_after": false,
+        "power_cut_raised": true,
+        "reconciled": true,
+        "rolled_back": true,
+        "version_after": 5
+      },
+      "note": "the pending state was written BEFORE the swap, so the boot reconcile knows an install was in flight and the self-test runs",
+      "pass": true
+    },
+    {
+      "actual": {
+        "current_slot": "slot_b",
+        "current_slot_after": "slot_b",
+        "pending": true,
+        "pending_after": false,
+        "power_cut_raised": true,
+        "promoted": true,
+        "reconciled": false,
+        "version": 5,
+        "version_after": 5
+      },
+      "case": "power_cut_between_state_write_and_swap_boots_old_slot",
+      "expected": {
+        "current_slot": "slot_b",
+        "pending": true,
+        "pending_after": false,
+        "power_cut_raised": true,
+        "promoted": true,
+        "reconciled": false,
+        "version": 5
+      },
+      "note": "the OLD slot keeps booting; the self-test on the old known-good model promotes it and clears the stale pending flag",
+      "pass": true
+    }
+  ],
+  "generated_utc": "2026-12-04T07:45:08.235983+00:00",
+  "method": {
+    "bundle": "dummy 1 MiB GGUF + HMAC-signed release.json (safety/signed_updates.py) + manifest.json + Ed25519 manifest.sig (safety/signed_bundle_proof.py)",
+    "gguf_loaded": false,
+    "layout": "temp models root: slot_a/ slot_b/ current -> symlink state.json",
+    "llm_involved": false,
+    "power_cut": "fault injected between copy/fsync and the symlink swap, then state reloaded"
+  },
+  "scope": "R2_PART_B_MODEL_OTA_AB_ROLLBACK_PROOF"
+}
